@@ -40,3 +40,7 @@ Give each item a pass or a fail for each mascot, and name the frame that shows i
 - Elf hero and archer: arms started in the middle of the chest and looked bent out of place.
 - Penguin: the tail was drawn in front of a foot.
 - Firefighter (found by the reviewer): arms left the shoulders when the hose went up, the hose was not joined to its coil, and the ladder turned round instead of the firefighter.
+- Fox-mask girl (found by the reviewer): the mask appeared from nothing and changed layers in view. A prop comes out from behind the body, already in the hand, and changes layers only while it is hidden.
+- Wolf-caller (found by the reviewer): the whistle sat behind his sleeve, and his tall hat still showed over the card's edge while he was hidden.
+- Half angel, half demon (found by the reviewer): a foot sank into the card when it leaned over, and a hand shrank to a spike when it turned round.
+- Long tricks (found by the reviewer): one ran on while the mascot left. A trick ends before the mascot walks off.

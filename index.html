@@ -6469,6 +6469,8 @@
   /* ---------- Mascots ----------
      One roams the page on each visit. Every drawing is 100 x 100, faces right and stands on y = 97. "gait" is how it gets
      around. A leg has its hip, the x its foot rests on, half its length, its width, and "at", its turn in the step. */
+  const FOX_MASK = `<path d="M-20 -8 L-22 -29 L-8 -19 Q0 -21 8 -19 L22 -29 L20 -8 Q21 4 11 13 Q5 20 0 20 Q-5 20 -11 13 Q-21 4 -20 -8Z" fill="#FFFDF6"/><path d="M-18 -13 L-18.6 -22.6 L-11.6 -17.6Z M18 -13 L18.6 -22.6 L11.6 -17.6Z" fill="#C93A3F" stroke="none"/><path d="M-15 -3 Q-9 -9 -4 -1 Q-10 1.6 -15 -3Z M15 -3 Q9 -9 4 -1 Q10 1.6 15 -3Z" fill="#2A1E28" stroke="#C93A3F" stroke-width="2"/><path d="M0 -17 V-9 M-4 -15 L-3 -10 M4 -15 L3 -10" stroke="#C93A3F" stroke-width="2.4"/><path d="M-17 5 L-9 6 M-14 9.6 L-8 9 M17 5 L9 6 M14 9.6 L8 9" stroke="#C93A3F" stroke-width="2.2"/><path d="M-2.6 9.6 H2.6 L0 12.6Z" fill="#2A1E28" stroke-width="1.4"/><path d="M-4 15.4 Q-1.6 16.6 0 14 Q1.6 16.6 4 15.4" fill="none" stroke-width="1.8"/>`; // the girl's, drawn behind her back and in front of her
+  const MASK_THUMB = '<path d="M21 13 Q17 15.6 12.4 12.6 Q10 9.6 13 8 Q17 7.6 21.6 8" fill="#F8D9C4" stroke-width="2.6"/>';
   const MASCOTS = [
     { id: 'frog', gait: 'hop', hop: { time: 1.15, ground: 0.6 }, travel: 'leap', line: '#2C5A2E', stride: 72, bob: 13, svg: `
       <g fill="#5E9E42"><path data-s="footFar"/></g><path data-s="shinFar" fill="none" stroke-width="13"/><path data-s="shinFar" fill="none" stroke="#5E9E42" stroke-width="7"/><path data-s="thighFar" fill="none" stroke-width="19"/><path data-s="thighFar" fill="none" stroke="#5E9E42" stroke-width="13"/>
@@ -6644,18 +6646,25 @@
       {x:hindFar}{x:foreFar}{o:hind}{o:fore}
       <g data-g="body" data-p="48 72"><path d="M16 70 Q16 54 36 54 H70 Q80 58 78 74 Q76 86 60 86 H30 Q16 86 16 70Z" fill="#FFF"/></g>
       {f:hind}{f:fore}
-      <g data-g="head" data-p="60 60"><path d="M64 4 Q74 -1 80 8 Q91 7 91 18 Q101 24 95 34 Q101 45 91 51 Q90 62 78 62 Q72 71 62 66 Q51 71 46 62 Q34 62 34 51 Q25 45 31 34 Q25 23 36 18 Q36 7 48 8 Q54 -1 64 4Z" fill="#BCD3EA"/>
+      <g data-g="head" data-p="60 60"><path d="M100.0 42.7 Q105.5 45.8 105.5 49.4 Q101.3 55.8 94.1 55.7 Q97.9 60.6 96.2 63.9 Q89.7 68.1 83.1 65.2 Q84.5 71.2 81.6 73.6 Q73.8 74.9 69.1 69.7 Q67.8 75.7 64.1 76.8 Q56.5 74.9 54.3 68.4 Q48.6 72.6 41.2 69.9 Q38.8 67.0 41.4 61.4 Q34.4 63.1 28.8 57.8 Q27.8 54.2 32.6 50.1 Q25.4 48.9 22.6 41.9 Q23.2 38.3 29.3 36.3 Q23.3 32.4 23.7 25.0 Q25.9 21.9 32.3 22.5 Q28.5 16.6 32.0 10.0 Q35.3 8.0 40.9 11.0 Q39.9 4.2 46.0 -0.5 Q49.8 -1.1 53.7 3.8 Q55.7 -2.8 63.2 -4.7 Q67.0 -3.7 68.4 2.2 Q72.0 -3.2 77.9 -2.9 Q82.8 0.0 82.5 6.5 Q87.3 2.3 91.0 3.5 Q96.0 9.3 93.7 15.8 Q99.7 13.9 102.6 16.4 Q104.7 23.6 99.8 28.6 Q106.2 29.2 107.7 32.6 Q106.6 40.0 100.0 42.7Z" fill="#F7FAFD"/><path d="M90.0 39.5 Q94.2 41.7 94.2 45.1 Q90.9 51.2 85.2 51.7 Q87.7 55.7 86.0 58.6 Q79.9 62.3 74.7 60.0 Q74.9 64.6 71.9 66.4 Q64.7 66.6 61.4 62.1 Q57.2 65.8 50.3 64.3 Q47.6 62.0 48.8 57.5 Q43.2 58.7 38.0 54.0 Q36.9 50.7 40.2 47.4 Q34.8 45.7 32.7 39.1 Q33.4 35.8 38.0 34.5 Q34.2 30.4 35.8 23.7 Q38.1 21.2 42.8 22.3 Q41.6 16.9 46.5 11.9 Q49.8 10.8 53.3 14.0 Q55.0 8.7 61.8 6.8 Q65.2 7.4 66.6 11.9 Q69.8 8.0 75.1 8.6 Q79.5 11.5 79.2 16.5 Q83.3 14.1 86.4 15.7 Q90.1 21.6 87.8 26.6 Q92.6 26.5 94.4 29.4 Q94.6 36.3 90.0 39.5Z" fill="#D6E4F1" stroke="#A9BFD6" stroke-width="2"/>
         <circle cx="44" cy="19" r="6.5" fill="#FFF"/><circle cx="84" cy="19" r="6.5" fill="#FFF"/>
         <path d="M42 34 Q42 16 64 16 Q86 16 86 34 Q86 56 64 56 Q42 56 42 34Z" fill="#FFF"/>
         <g class="m-ey" data-g="eyes" data-p="60 33" stroke="none"><ellipse cx="55" cy="33" rx="4.2" ry="5.2" fill="#2B6CB0"/><ellipse cx="76" cy="33" rx="4.2" ry="5.2" fill="#2B6CB0"/><circle cx="56.5" cy="31" r="1.5" fill="#FFF"/><circle cx="77.5" cy="31" r="1.5" fill="#FFF"/></g>
-        <path d="M61 41 H71 L66 46Z" fill="#E58FA0" stroke-width="1.6"/><path d="M58 48 Q62 52 66 47 Q70 52 74 48" fill="none" stroke-width="2.4"/><g data-g="roar" data-p="66 48"><ellipse cx="66" cy="51" rx="7" ry="6" fill="#B8485C"/></g><g data-g="sound" data-p="92 34"><path d="M99 22 Q108 34 99 46 M106 14 Q119 34 106 54" fill="none" stroke="#E0912B" stroke-width="3"/></g></g>
-      <g data-g="neck" data-p="62 62"><path d="M42 61 Q64 74 86 60 L84 69 L70 71 L62 82 L56 70 L43 69Z" fill="#1F9C94" stroke="#0F5A55"/></g>`,
-      pose(s, part) {
+        <path d="M61 41 H71 L66 46Z" fill="#E58FA0" stroke-width="1.6"/><path d="M58 48 Q62 52 66 47 Q70 52 74 48" fill="none" stroke-width="2.4"/><g data-g="roar" data-p="66 48"><ellipse cx="66" cy="51" rx="7" ry="6" fill="#B8485C"/></g><g data-g="sound" data-p="92 34"><path d="M108 24 Q116 35 108 46 M115 16 Q127 35 115 54" fill="none" stroke="#E0912B" stroke-width="3"/></g></g>
+      <g data-g="neck" data-p="62 62"><path d="M38 60 Q36 70 45 71 Q46 79 54 77 Q60 86 66 79 Q74 83 77 75 Q87 75 88 66 L92 58 Q64 72 38 60Z" fill="#F7FAFD"/><path d="M50 69 Q52 73 55 74 M78 68 Q77 72 74 74" fill="none" stroke="#A9BFD6" stroke-width="2.2"/>
+        <path d="M41 60 Q64 82 89 59" fill="none" stroke="#2B3040" stroke-width="3.4"/><g fill="#E3B24C" stroke="none"><circle cx="50" cy="66.4" r="2.1"/><circle cx="79" cy="66" r="2.1"/></g>
+        <g data-g="charm" data-p="65 70"><g data-g="tassel" data-p="65 81"><path d="M63 81 H67 L68.2 88 Q65 89.6 61.8 88Z" fill="#3F78C9" stroke="#1E2F5C" stroke-width="1.8"/><circle cx="65" cy="81.4" r="1.9" fill="#E3B24C" stroke="#1E2F5C" stroke-width="1.2"/></g>
+          <circle cx="65" cy="74.4" r="6.6" fill="#24479A" stroke="#1E2F5C" stroke-width="2.6"/><circle cx="65" cy="74.4" r="5.5" fill="none" stroke="#E3B24C" stroke-width="1.3"/><path d="M65 70.2 L66.2 73.1 L69.3 73.3 L66.9 75.3 L67.7 78.3 L65 76.7 L62.3 78.3 L63.1 75.3 L60.7 73.3 L63.8 73.1Z" fill="#FFE9A8" stroke="none"/></g></g>`,
+      pose(s, part, reach, c) {
         followHead(part);
+        /* The pendant hangs from the chain, and its tassel swings a little after it */
+        part('charm').r = 11 * Math.sin(2 * c - 0.9) * s.walk + 2.2 * wave(s.t, 1.8) + 16 * s.air - part('neck').r;
+        part('tassel').r = 9 * Math.sin(2 * c - 1.7) * s.walk + 2.6 * wave(s.t, 1.8, -0.8) + 12 * s.air;
         const roar = glide((s.trick - 0.35) / 0.35) * (1 - glide((s.trick - 1.5) / 0.4)) * (s.trick ? 1 : 0);
         part('head').r += 5 * bump(s.trick, 0, 0.5) - 9 * roar + 0.8 * roar * wave(s.t, 40);
         Object.assign(part('roar'), { sx: 0.3 + 0.7 * roar, sy: Math.max(0.05, roar), o: roar > 0.05 ? 1 : 0 });
         Object.assign(part('sound'), { o: roar, x: 3 * wave(s.t, 14) * roar - 5 * (1 - roar) });
+        part('charm').r += 3 * roar * wave(s.t, 24);
       } },
     { id: 'reindeer', gait: 'four', travel: 'leap', line: '#5B3A20', stride: 20, lift: 5, bob: 2, legs: longLeap(fourLegs([27, 67], [53, 69], 7, 12.4, 10, '#BE8E60', '#8F6440', '#7D5230')), svg: `
       <g data-g="body" data-p="44 68"><g data-g="rump" data-p="23 58"><path d="M20 60 Q8 56 10 48 Q20 48 26 56Z" fill="#FFF3DF"/></g></g>
@@ -7143,6 +7152,716 @@
           armB: sleeveTo([69, 60], gloveB, -2.5), cuffB: bend([69, 60], gloveB, -2.5)
         };
       } },
+    { id: 'wolfcaller', aims: true, trickFor: 4.7, gait: 'two', travel: 'leap', line: '#2B3440', stride: 13, lift: 5, bob: 1.6, legs: {
+      far: { hip: [40, 80], x: 38, len: 7, w: 8.5, fill: '#5C4A48', boot: '#B98A56', bootTop: 0.4, bend: -1, at: 0.5, toe: 4, air: [-13, -4] },
+      near: { hip: [53, 80], x: 54, len: 7, w: 8.5, fill: '#6B5754', boot: '#D0A06A', bootTop: 0.4, bend: -1, at: 0, toe: 5, air: [12, -7] } }, svg: `
+      <g data-g="body" data-p="47 92"><g data-g="hood" data-p="40 58"><path d="M30 56 Q17 57 17 67 Q19 76 32 73 L45 62Z" fill="#3B7350"/><path d="M29 57 Q22 60 23 69" fill="none" stroke="#F6EEDC" stroke-width="3.4"/></g></g>
+      {x:far}{x:near}
+      <g data-g="body" data-p="47 92">${sleeve('armFar', '#3F7A55', 7.5)}<g data-g="mittFar" data-p="0 0">${mitten('#C96A35')}</g>
+        <path d="M32 55 H62 Q68 69 69 83 Q48 89 26 83 Q27 68 32 55Z" fill="#4F9169"/><path d="M26 81 Q48 87 69 81 L69.5 87 Q48 93 25.5 87Z" fill="#F6EEDC"/><path d="M50 62 V83" stroke="#2F6245" stroke-width="2.2"/><path d="M30 73 l4 -4 4 4 4 -4 4 4 M54 74 l4 -4 4 4 4 -4" fill="none" stroke="#F3C766" stroke-width="2.2"/></g>
+      <g data-g="head" data-p="48 54"><path d="M26 30 Q19 42 23 53 L29 50 L31 56 L37 51Z" fill="#D67A35" stroke="#7C3F16"/>
+        <path d="M24 33 C24 17 34 11 49 11 C65 11 76 18 76 33 C76 47 65 55 50 55 C35 55 24 48 24 33Z" fill="#F0C09A"/>
+        <path d="M30 27 L33 35 L39 27 L44 33 L51 25 L59 31 L65 24 L72 29 L74 20 H29Z" fill="#D67A35" stroke="#7C3F16" stroke-width="2.4"/>
+        <path d="M25 25 C23 5 36 -2 50 -2 C64 -2 77 5 75 25Z" fill="#3F78B8" stroke="#1E3F68"/><path d="M34 13 l4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5" fill="none" stroke="#BFDDF5" stroke-width="2.4"/>
+        <path d="M22 20 Q50 11 78 20 Q80 25 77 28 Q50 19 23 28 Q20 25 22 20Z" fill="#F6EEDC" stroke="#1E3F68"/>
+        <g data-g="pom" data-p="50 -2"><path d="M42 -4 Q39 -10 45 -11 Q48 -16 53 -12 Q60 -12 58 -5 Q58 1 50 0 Q43 1 42 -4Z" fill="#F6EEDC" stroke="#1E3F68"/></g>
+        <g data-g="flap" data-p="27 27"><path d="M22 25 Q19 38 24 46 Q30 49 34 43 Q36 33 33 25Z" fill="#3F78B8" stroke="#1E3F68"/><path d="M26 47 L24 56" stroke="#F3C766" stroke-width="3.4"/></g>
+        <g class="m-ey" data-g="eyes" data-p="60 37" stroke="none"><ellipse cx="45" cy="37" rx="4" ry="4.9" fill="#6B4A2C"/><ellipse cx="66" cy="37" rx="4" ry="4.9" fill="#6B4A2C"/><ellipse cx="45.5" cy="37.4" rx="2.2" ry="3.1" fill="#24170D"/><ellipse cx="66.5" cy="37.4" rx="2.2" ry="3.1" fill="#24170D"/><circle cx="46.6" cy="35.2" r="1.5" fill="#FFF"/><circle cx="67.6" cy="35.2" r="1.5" fill="#FFF"/></g>
+        <g data-g="smile" data-p="56 47"><path d="M50 46 Q56 52 63 45.5" fill="none" stroke-width="2.6"/></g><g data-g="oh" data-p="58 47"><ellipse cx="58" cy="47" rx="4" ry="4.6" fill="#8E3B45" stroke-width="2.2"/></g>
+        <g fill="#E98F76" stroke="none"><ellipse cx="39" cy="45" rx="4.2" ry="2.7"/><ellipse cx="71" cy="44.5" rx="3" ry="2.4"/></g><path d="M37 42.5 h0.1 M40.5 43.6 h0.1 M70 41.8 h0.1 M72.6 43 h0.1" stroke="#B8653F" stroke-width="1.7"/></g>
+      <g data-g="body" data-p="47 92"><path d="M30 54 Q48 66 67 54 L68 61 Q48 74 29 62Z" fill="#E8823A" stroke="#7C3F16"/>
+        <path data-s="cord" fill="none" stroke="#7C3F16" stroke-width="2"/><g data-g="whistle" data-p="0 0"><path d="M-6 -2.6 H6 Q8.5 0 6 2.6 H-6 Q-7.5 0 -6 -2.6Z" fill="#E9D3A4" stroke="#6B4720" stroke-width="2.2"/><path d="M-1 -2 V0.6" stroke="#6B4720" stroke-width="2"/></g></g>
+      ${wolfDrawing()}
+      <g data-g="body" data-p="47 92">${sleeve('armNear', '#5BA077', 7.5)}<g data-g="mittNear" data-p="0 0">${mitten('#E8823A')}</g>${fist('gripNear', '#E8823A')}</g>
+      <g data-g="toot" data-p="78 44"><path d="M80 37 L87 32 M82 44.5 H91 M80 52 L87 57" fill="none" stroke="#E0912B" stroke-width="3"/></g>
+      <g data-g="clap" data-p="0 0"><path d="M0 -10 V-17 M7 -8 L12 -14 M-6 -9 L-9 -15" fill="none" stroke="#E0912B" stroke-width="3"/></g>
+      <g data-g="song" data-p="0 0"><path d="M-5 0 Q0 -5 5 0 M-9 -6 Q0 -14 9 -6" fill="none" stroke="#5B8FC7" stroke-width="2.8"/></g>
+      <g data-g="snow" data-p="104 97"><path d="M86 94 L80 90 M91 90 L87 84 M121 94 L127 90 M116 90 L120 84" fill="none" stroke="#8DBBDD" stroke-width="3"/></g>`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.25) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const round = (s.round || 0) % 3; // 0 a backflip, 1 a high five, 2 a howl together
+        const flip = round === 0;
+        const five = round === 1;
+        const howl = round === 2;
+        part('hood').r = 4 * Math.sin(2 * c - 1) * s.walk + 1.2 * wave(s.t, 1.5) + 8 * s.air;
+        part('flap').r = 6 * Math.sin(2 * c - 1) * s.walk + 1.5 * wave(s.t, 1.6) + 16 * s.air;
+        part('pom').r = 9 * Math.sin(2 * c - 1.4) * s.walk + 2 * wave(s.t, 1.9) - 10 * s.air;
+
+        /* He takes the whistle that hangs round his neck and blows it. The wolf jumps up from behind the card. */
+        const take = during(0, 1.45, 0.3);
+        const blow = during(0.25, 1.2, 0.3);
+        const toot = Math.max(bump(k, 0.52, 0.76), bump(k, 0.76, 1.02));
+        const cue = flip ? during(1.55, 2.4, 0.3) : 0;
+        const offer = five ? during(1.65, 3.05, 0.35) : 0;
+        const sing = howl ? during(1.7, 3.35, 0.35) : 0;
+        const bye = during(3.45, 4.5, 0.3);
+        const head = part('head');
+        part('body').r += -1.5 * toot - 3 * sing + 2 * offer;
+        head.r += -3 * toot - 13 * sing - 5 * cue * bump(k, 1.9, 2.75);
+        head.x -= 1.5 * sing;
+        const oh = Math.max(sing, blow);
+        Object.assign(part('oh'), { o: sing > 0.15 ? 1 : 0, sx: 0.5 + 0.5 * sing, sy: 0.4 + 0.6 * sing + 0.08 * wave(s.t, 22) * sing });
+        part('smile').o = oh > 0.15 ? 0 : 1;
+        part('eyes').sy *= 1 - 0.85 * sing;
+
+        const mouth = turn([61 + head.x, 48 + head.y], [48, 54], head.r);
+        const chest = [49 + 0.8 * Math.sin(2 * c - 0.8) * s.walk, 76 + 0.4 * wave(s.t, 1.7)];
+        const pipe = mixPoint(chest, [mouth[0] + 6, mouth[1]], blow);
+        Object.assign(part('whistle'), { x: pipe[0], y: pipe[1], r: mix(78, -4, blow) });
+        Object.assign(part('toot'), { o: toot, sx: 0.7 + 0.4 * toot, sy: 0.7 + 0.4 * toot });
+
+        const swing = Math.sin(c + 0.4) * s.walk;
+        const shoulder = [61, 63];
+        let hand = [70 - 4 * swing, 82 - Math.abs(swing) - 6 * s.air];
+        hand = mixPoint(hand, [pipe[0] + 1.5, pipe[1] + 3], take);
+        const up = bump(k, 1.75, 2.35);
+        hand = mixPoint(hand, [76, 58 - 16 * up], cue);
+        hand = mixPoint(hand, [83.5, 63 - 2 * bump(k, 2.25, 2.6)], offer);
+        hand = mixPoint(hand, [mouth[0] + 9, mouth[1] + 8], sing);
+        hand = mixPoint(hand, [76 + 2.5 * wave(k, 15), 45], bye);
+        const farShoulder = [34, 63];
+        const farHand = [24 + 4 * swing, 81 - Math.abs(swing) - 5 * s.air];
+        const limb = (name, from, to, side) => {
+          const elbow = elbowOf(from, to, 12, 12, side);
+          const far = Math.min(1, 24 / Math.hypot(to[0] - from[0], to[1] - from[1]));
+          const end = mixPoint(from, to, far);
+          Object.assign(part(name), { x: end[0], y: end[1], r: Math.atan2(end[1] - elbow[1], end[0] - elbow[0]) * 180 / Math.PI + 90 });
+          return sleeveTo(from, end, 0.5 * side * Math.hypot(elbow[0] - (from[0] + end[0]) / 2, elbow[1] - (from[1] + end[1]) / 2) * -1 * -1);
+        };
+        const armNear = limb('mittNear', shoulder, hand, -1);
+        /* A closed fist round the whistle, an open palm for the wolf, and a hand cupped at his mouth to howl */
+        const grips = take > 0.6;
+        Object.assign(part('gripNear'), { x: hand[0], y: hand[1], r: -8, o: grips ? 1 : 0 });
+        const mitt = part('mittNear');
+        mitt.o = grips ? 0 : 1;
+        mitt.r = mix(mix(mitt.r, 14, offer), -22, sing);
+        const armFar = limb('mittFar', farShoulder, farHand, 1);
+
+        /* The wolf: in, its trick, a turn, and off behind the card again */
+        const inn = (k - 0.8) / 0.62;
+        const out = (k - 3.95) / 0.55;
+        const w = { x: 104, y: 0, face: -1, spin: 0, squash: 0, tuck: 0, rear: 0, sit: 0, sing: 0, wag: 1 };
+        const hop = (p, from, to, high) => mix(from, to, p) - 4 * high * p * (1 - p);
+        if (inn < 1) {
+          const p = Math.max(0, inn);
+          Object.assign(w, { x: mix(113, 104, p), y: hop(p, 66, 0, 45), spin: mix(-26, 14, p) * (1 - glide((p - 0.75) / 0.25)), tuck: 1 - glide((p - 0.75) / 0.25) });
+        } else if (out > 0) {
+          const p = Math.min(1, out);
+          Object.assign(w, { x: mix(104, 112, p), y: hop(p, 0, 66, 45), spin: mix(-18, 38, p) * glide(p / 0.25), tuck: glide(p / 0.25) });
+        }
+        w.squash = bump(k, 1.4, 1.65) + bump(k, 3.78, 3.98);
+        w.face = mix(-1, 1, glide((k - 3.55) / 0.24));
+        if (flip) {
+          const p = Math.min(1, Math.max(0, (k - 2) / 0.68));
+          w.squash += bump(k, 1.78, 2.02) + 1.1 * bump(k, 2.67, 2.95);
+          w.y -= 4 * 33 * p * (1 - p);
+          w.x += 9 * glide((k - 1.75) / 0.35) * (1 - glide((k - 3) / 0.4));
+          w.spin -= 360 * mix(p, glide(p), 0.7);
+          w.tuck = Math.max(w.tuck, bump(p, 0, 1) ** 0.5);
+        }
+        if (five) { w.rear = during(1.8, 3, 0.38); w.x += 4 * w.rear; }
+        if (howl) { w.sit = during(1.55, 3.45, 0.32); w.sing = sing; }
+        const shown = k > 0.8 && k < 4.5;
+        const wolf = poseWolf(s, part, w, shown);
+        Object.assign(part('snow'), { o: Math.max(bump(k, 1.4, 1.7), flip ? bump(k, 2.67, 3) : 0), sx: 0.9 + 0.2 * glide((k - (k > 2 ? 2.67 : 1.4)) / 0.3), sy: 1 });
+        Object.assign(part('clap'), { x: 90, y: 56, o: five ? bump(k, 2.28, 2.62) : 0, sx: 0.8 + 0.4 * glide((k - 2.28) / 0.3), sy: 0.8 + 0.4 * glide((k - 2.28) / 0.3) });
+        Object.assign(part('song'), { x: 104, y: 36 - 3 * wave(s.t, 7), o: howl ? sing * (0.7 + 0.3 * wave(s.t, 7)) : 0, r: -12 });
+        const neck = [[38, 62], [59, 62]];
+        return { armNear, armFar, cord: `M${neck[0].join(' ')}Q${num(mix(42, 44, blow))} ${num(mix(72, 66, blow))} ${num(pipe[0])} ${num(pipe[1] - 4 * (1 - blow))}Q${num(mix(57, 62, blow))} ${num(mix(72, 64, blow))} ${neck[1].join(' ')}`, ...wolf };
+      } },
+    { id: 'towelarcher', aims: true, trickFor: 4.2, gait: 'two', travel: 'leap', line: '#33372E', stride: 11, lift: 5, bob: 1.8, legs: {
+      far: { hip: [38, 84], x: 36, len: 5, w: 8, fill: '#55713F', boot: '#6E4A2B', bootTop: 0.45, bend: -1, at: 0.5, toe: 4, air: [-12, -3] },
+      near: { hip: [59, 84], x: 60, len: 5, w: 8, fill: '#66864B', boot: '#855B36', bootTop: 0.45, bend: -1, at: 0, toe: 5, air: [11, -5] } }, svg: `
+      <g data-g="spill" data-p="112 96"><path d="M99 96.5 Q98 92.5 105 93 Q109 90.5 115 92.5 Q124 91.5 125 95 Q125 98 119 98 H104 Q99 98.5 99 96.5Z" fill="#6DB9E8" stroke="#2F75A8" stroke-width="2.2"/><path d="M106 94.6 H111" stroke="#D8F0FC" stroke-width="1.8"/></g>
+      <g data-g="drip" data-p="112 60"><path d="M112 52 Q118 60 115.6 64 Q112 67.5 108.4 64 Q106 60 112 52Z" fill="#6DB9E8" stroke="#2F75A8" stroke-width="2.2"/></g>
+      <g data-g="body" data-p="48 92"><g data-g="quiver" data-p="26 62"><g fill="#FFFDF6" stroke-width="2.4"><path d="M2 33 L10 28 L20 44 L12 49Z"/><path d="M10 27 L18 23 L27 40 L19 44Z"/></g><g fill="none" stroke="#B7B09C" stroke-width="1.6"><path d="M5 34 L9 31.4 M13 28 L17 25.8"/></g><path d="M8 45 L25 35 L38 66 L27 73Z" fill="#8A5A33"/><path d="M10.5 50 L27 40.5" stroke="#D9A95C" stroke-width="3"/></g></g>
+      {x:far}{x:near}
+      <g data-g="body" data-p="48 92"><g data-g="head" data-p="50 44">
+        <path d="M30 27 Q20 26 8 14 Q9 31 29 37Z" fill="#7DB765"/><path d="M26 31 Q18 28 13 21" fill="none" stroke="#4F8740" stroke-width="2"/><path d="M71 27 Q79 26 88 16 Q88 31 72 36Z" fill="#7DB765"/>
+        <path d="M28 46 V26 Q29 8 50 8 Q72 8 72 26 V46Z" fill="#7DB765"/>
+        <g class="m-ey" data-g="eyes" data-p="52 28" stroke="none"><circle cx="41.5" cy="28" r="8" fill="#FBF3C4"/><circle cx="62" cy="28" r="8" fill="#FBF3C4"/><g data-g="look" data-p="52 28"><circle cx="43.5" cy="29" r="3.8" fill="#2A2C22"/><circle cx="64" cy="29" r="3.8" fill="#2A2C22"/><circle cx="44.8" cy="27.6" r="1.3" fill="#FFF"/><circle cx="65.3" cy="27.6" r="1.3" fill="#FFF"/></g></g>
+        <circle cx="41.5" cy="28" r="8" fill="none" stroke-width="2.4"/><circle cx="62" cy="28" r="8" fill="none" stroke-width="2.4"/>
+        <g data-g="lids" data-p="52 20"><path d="M31.5 18 Q41 15 51 25.5 L50 28 Q42 23.5 33 23.5Z M73 17.5 Q63 15.5 53.5 25.5 L54.5 28 Q62 23.5 71 23Z" fill="#5E9A4B" stroke-width="2.2"/></g>
+        <path d="M27 27 C22 8 38 2 51 2 C66 2 78 10 74 27 L69 16 L64 22 L58 13 L51 20 L45 12 L39 21 L33 16Z" fill="#E9C660" stroke="#7A5B18"/>
+        <g data-g="knot" data-p="50 3"><path d="M44 3 Q36 -8 47 -10 Q53 -15 58 -8 Q64 -3 55 3Z" fill="#E9C660" stroke="#7A5B18"/><path d="M43.5 2.5 Q50 5 56.5 2.5" fill="none" stroke="#5E8F3E" stroke-width="4"/><path d="M47 -5 Q51 -8 55 -4" fill="none" stroke="#7A5B18" stroke-width="1.8"/></g></g>
+        <path d="M22 46 Q22 38 30 38 H68 Q76 38 76 46 V80 Q76 86 70 86 H28 Q22 86 22 80Z" fill="#F7F4EA"/><path d="M68 38 Q76 38 76 46 V80 Q76 86 70 86 H67 Q70 84 70 79 V45 Q70 40 68 38Z" fill="#D9D6C8" stroke="none"/><path d="M22 46 Q22 38 30 38 H68 Q76 38 76 46 V80 Q76 86 70 86 H28 Q22 86 22 80Z" fill="none"/>
+        <g data-g="mouth" data-p="51 45"><path d="M44 47.5 Q51 42.5 58 47" fill="none" stroke-width="2.6"/></g>
+        <path d="M31 77 H65 Q67 77 67 79.5 Q67 82 65 82 H31 Q29 82 29 79.5 Q29 77 31 77Z" fill="#4A4D44" stroke-width="2"/>
+        <path d="M23 55 L75 74" stroke="#33372E" stroke-width="7.6" stroke-linecap="butt"/><path d="M23.6 55.2 L74.4 73.8" stroke="#8A5A33" stroke-width="3.8" stroke-linecap="butt"/><path d="M45 60 L52 62.6 L50 68 L43 65.4Z" fill="#E3B24C" stroke-width="2"/></g>
+      <path data-s="towel" fill="#FFFDF6" stroke-width="2.4"/><path data-s="dots" fill="none" stroke="#CFC8B4" stroke-width="1.8"/>
+      <g data-g="body" data-p="48 92"><g fill="#E9C660" stroke="#7A5B18" stroke-width="2.2"><g data-g="braid" data-p="27 36"><path d="M24 59 L20.5 67 H29Z"/><ellipse cx="26" cy="38" rx="4.4" ry="4.2"/><ellipse cx="25" cy="44.5" rx="4.4" ry="4.2"/><ellipse cx="24.5" cy="51" rx="4.4" ry="4.2"/><ellipse cx="24.5" cy="57" rx="4" ry="3.8"/><path d="M21.5 60.5 H27.5" stroke="#5E8F3E" stroke-width="3"/></g><g data-g="braidB" data-p="74 36"><path d="M76 57 L73 64 H80Z"/><ellipse cx="74.5" cy="38" rx="3.7" ry="3.8"/><ellipse cx="75.5" cy="44" rx="3.7" ry="3.8"/><ellipse cx="76" cy="50" rx="3.7" ry="3.8"/><ellipse cx="76" cy="55.5" rx="3.4" ry="3.4"/><path d="M73.5 58.5 H78.5" stroke="#5E8F3E" stroke-width="2.8"/></g></g></g>
+      <g data-g="sheet" data-p="112 95"><path d="M96 96.4 L103 90.4 Q112 88.6 121 90.4 L128 96.4 Q112 98.6 96 96.4Z" fill="#FFFDF6" stroke-width="2.4"/><g data-g="wet" data-p="112 95"><path d="M99.5 95.4 L104 91.6 Q112 90 120 91.6 L124.5 95.4 Q112 97 99.5 95.4Z" fill="#9ED3F0" stroke="none"/></g></g>
+      <g data-g="body" data-p="48 92">${sleeve('bowArm', '#66864B', 7)}
+        <path data-s="bowString" fill="none" stroke="#6B6A58" stroke-width="1.8"/>
+        <g data-g="bow" data-p="0 0"><path d="M-10 -28 C-3 -27 -5 -18 -1 -10 Q2 0 -1 10 C-5 18 -3 27 -10 28" fill="none" stroke-width="7.4"/><path d="M-10 -28 C-3 -27 -5 -18 -1 -10 Q2 0 -1 10 C-5 18 -3 27 -10 28" fill="none" stroke="#B9793C" stroke-width="3.8"/><path d="M-0.6 -8 V8" stroke="#5E8F3E" stroke-width="4"/></g></g>
+      <g data-g="arrow" data-p="0 0"><path d="M0 0 H50" stroke-width="4.6"/><path d="M0 0 H50" stroke="#D9A95C" stroke-width="2"/><path d="M3 0 L-1 -4 M7 0 L3 -4 M3 0 L-1 4 M7 0 L3 4" stroke="#5E8F3E" stroke-width="2"/><g data-g="roll" data-p="48 0"><path d="M43 -5.5 H57 V5.5 H43Z" fill="#FFFDF6" stroke-width="2.4"/><ellipse cx="57" cy="0" rx="2.8" ry="5.5" fill="#EFE9D8" stroke-width="2.2"/><path d="M46.5 -2 h0.1 M50 2 h0.1 M52.5 -2 h0.1" stroke="#CFC8B4" stroke-width="1.8"/></g></g>
+      <g data-g="wad" data-p="0 0"><path d="M-9 3 Q-13 -3 -7 -6 Q-5 -13 1 -10 Q8 -13 9 -6 Q14 -2 9 3 Q5 8 0 5 Q-6 8 -9 3Z" fill="#FFFDF6" stroke-width="2.4"/><path d="M-5 -4 L-1 -1 M4 -7 L3 -3 M6 0 L2 1" fill="none" stroke="#B7B09C" stroke-width="1.8"/></g>
+      <g data-g="body" data-p="48 92">${sleeve('drawArm', '#77984F', 7)}${fist('stringHand', '#7DB765')}${fist('gripHand', '#7DB765')}</g>
+      <g data-g="shine" data-p="112 82"><path d="M112 72 L114 79 L121 81 L114 83 L112 90 L110 83 L103 81 L110 79Z" fill="#FFE07A" stroke="#C48A1C" stroke-width="2"/></g>
+      <g data-g="huh" data-p="84 14"><path d="M84 -2 V9 M84 15.5 V16" fill="none" stroke="#D8443C" stroke-width="4.4"/></g>`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.3) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const spill = k > 0 && (s.round || 0) % 2 === 0; // he mops up a spill from afar, or his own towel runs away
+        const runs = k > 0 && !spill;
+        const body = part('body');
+        const swing = Math.sin(c + 0.4) * s.walk;
+        part('head').r *= 0.5; // sits low in its box
+        part('braid').r = 6 * Math.sin(2 * c - 1.2) * s.walk + 1.6 * wave(s.t, 1.7) + 14 * s.air;
+        part('braidB').r = 6 * Math.sin(2 * c - 1.5) * s.walk + 1.6 * wave(s.t, 1.7, 1) + 10 * s.air;
+        part('knot').r = 7 * Math.sin(2 * c - 1.3) * s.walk + 1.5 * wave(s.t, 1.8) - 10 * s.air;
+        part('quiver').r = 3 * Math.sin(2 * c - 0.8) * s.walk + 4 * s.air;
+
+        /* The spill: a drop falls, he glares, shoots a rolled towel into it, and it soaks everything up */
+        const TILT = -15;
+        const aim = spill ? during(0.45, 2.85, 0.4) : 0;
+        const drawn = spill && k < 1.75 ? glide((k - 1.12) / 0.45) : 0;
+        const apart = spill ? glide((k - 1.12) / 0.45) * (1 - glide((k - 2.15) / 0.5)) : 0;
+        const kick = spill ? bump(k, 1.75, 2.1) : 0;
+        const free = k - 1.75;
+        const fly = Math.min(1, Math.max(0, free / 0.42));
+        const fell = Math.min(1, k / 0.3);
+        const soak = glide((k - 2.2) / 0.7);
+        const gone = glide((k - 3.45) / 0.35);
+        Object.assign(part('drip'), { o: spill && fell < 1 ? glide(k / 0.08) : 0, y: -34 + 66 * fell * fell });
+        const puddle = spill ? glide((k - 0.28) / 0.25) * (1 - soak) : 0;
+        Object.assign(part('spill'), { o: puddle > 0.02 ? 1 : 0, sx: Math.max(0.01, puddle), sy: Math.max(0.01, puddle) });
+
+        /* The runaway towel rolls out over the floor, he stares at it, then yanks it back in */
+        const tug = t => glide((k - t) / 0.2) * (1 - glide((k - t - 0.24) / 0.18)); // his fist on the paper, up and back down
+        const roll = runs ? glide((k - 0.3) / 1.4) * (1 - 0.5 * glide((k - 2.3) / 0.2) - 0.5 * glide((k - 2.72) / 0.2)) : 0;
+        const wad = runs ? glide((k - 2.24) / 0.12) * (0.6 + 0.4 * glide((k - 2.72) / 0.2)) * (1 - glide((k - 3.12) / 0.2)) : 0;
+        const stare = runs ? during(0.45, 2.75, 0.25) : 0;
+        const yank = runs ? Math.max(tug(2.3), tug(2.72)) : 0;
+
+        body.r += -2 * drawn - 3 * kick - 5 * yank + 2.5 * stare;
+        body.y += -2 * bump(k, 0.3, 0.6) * (runs ? 1 : 0) - 3 * bump(k, 2.85, 3.15) * (runs ? 1 : 0);
+        const down = Math.max(stare, spill ? during(0.15, 0.9, 0.2) : 0, spill ? during(1.9, 3.4, 0.25) : 0);
+        Object.assign(part('look'), { x: 2.2 * down + 0.8 * aim, y: 2.6 * down });
+        Object.assign(part('lids'), { y: -4.5 * stare + 1.6 * Math.max(drawn, during(3.05, 4, 0.2)), sy: 1 });
+        part('head').r += 3 * down;
+        part('head').y += 1.6 * (spill ? bump(k, 2.95, 3.3) : 0);
+        Object.assign(part('huh'), { o: runs ? during(0.5, 1.5, 0.15) : 0, y: -1.5 * wave(k, 12) });
+
+        const bow = Object.assign(part('bow'), { x: mix(82 + 1.6 * swing, 75, aim) + 19 * apart + 3 * kick, y: mix(68, 71, aim) - 22 * apart + 0.5 * wave(s.t, 2) * (1 - aim) - 4 * s.air, r: mix(14, 4, aim) + (TILT - 4) * apart + 3 * swing - 4 * kick });
+        const onBow = p => { const q = turn(p, [0, 0], bow.r); return [q[0] + bow.x, q[1] + bow.y]; };
+        const rest = onBow([-10, 0]);
+        const twang = free > 0 ? 3 * Math.cos(free * 55) * Math.exp(-free * 9) : 0;
+        const cheek = [46, 61];
+        const nock = drawn ? mixPoint(rest, cheek, drawn) : [rest[0] + (spill ? twang : 0), rest[1]];
+        const side = [17 - 3 * swing, 78 - Math.abs(swing) - 4 * s.air];
+        const open = [37, 55];
+        let hand = side;
+        /* Pulls an arrow out of the quiver on his back and swings it down on to the string */
+        const quiver = mixPoint([21, 58], [12, 42], glide((k - 0.55) / 0.17));
+        const swung = glide((k - 0.7) / 0.36);
+        const fetched = mixPoint(mixPoint(side, quiver, glide((k - 0.3) / 0.25)), nock, swung);
+        if (spill) hand = k < 1.75 ? [fetched[0], fetched[1] - 14 * bump(swung, 0, 1)] : mixPoint(mixPoint(cheek, open, glide(free / 0.14)), side, glide((k - 2.2) / 0.55));
+        const grip = [48, 88 - 17 * Math.max(tug(2.3), tug(2.72)) - 3 * bump(k, 3, 3.3)];
+        if (runs) hand = mixPoint(side, grip, during(1.95, 3.65, 0.3));
+        const shoulder = [25, 60];
+        const away = Math.min(1, Math.hypot(hand[0] - side[0], hand[1] - side[1]) / 22); // the arm hangs loose at his side
+        const high = spill ? glide((k - 1.12) / 0.35) * (1 - glide((k - 2.1) / 0.4)) : 0; // the elbow comes up to draw
+        const elbow = elbowOf(shoulder, hand, mix(10.5, 19, away), mix(11, 21, away), mix(1, -1, high));
+        const at = p => p.map(num).join(' ');
+        Object.assign(part('stringHand'), { x: hand[0], y: hand[1], r: mix(95, 0, away) });
+        Object.assign(part('gripHand'), { x: bow.x, y: bow.y, r: bow.r });
+
+        /* The arrow is on the string, then in the air, then standing in the towel it has pinned to the spill */
+        const start = turn(nock, [48, 92], body.r);
+        const held = turn(hand, [48, 92], body.r);
+        const stuck = fly === 1 ? 5 * Math.cos((free - 0.42) * 34) * Math.exp(-(free - 0.42) * 6) : 0;
+        const from = turn(cheek, [48, 92], body.r);
+        /* Off the string and up along the arrow's own line, over the top, and down into the spill */
+        const tipFrom = [from[0] + 52 * Math.cos(TILT * Math.PI / 180), from[1] + 52 * Math.sin(TILT * Math.PI / 180)];
+        const over = [132, tipFrom[1] - 34];
+        const goal = [112, 94];
+        const curveAt = p => [0, 1].map(i => (1 - p) ** 2 * tipFrom[i] + 2 * p * (1 - p) * over[i] + p * p * goal[i]);
+        const tilt = mix(TILT, 78, glide((fly - 0.15) / 0.75)) + stuck;
+        const tip = curveAt(fly);
+        const tail = turn([-52, 0], [0, 0], tilt);
+        Object.assign(part('arrow'), k > 1.75 ? { x: tip[0] + tail[0], y: tip[1] + tail[1], r: tilt, o: spill ? 1 - gone : 0 } : { x: (k < 1.06 ? held[0] : start[0]) + body.x, y: (k < 1.06 ? held[1] : start[1]) + body.y, r: (k < 1.06 ? mix(-118, bow.r - 360, swung) : bow.r) + body.r, sx: mix(0.12, 1, glide((k - 0.55) / 0.17)), o: spill && k > 0.55 ? 1 : 0 });
+        Object.assign(part('wad'), { x: hand[0] + body.x, y: hand[1] + body.y - 4, o: wad > 0.02 ? 1 : 0, sx: wad, sy: wad });
+        part('roll').o = fly < 1 ? 1 : 0;
+        const wide = spill ? glide((fly - 0.9) / 0.1 * 0.4 + (k - 2.17) / 0.16) * (fly === 1 ? 1 : 0) : 0;
+        Object.assign(part('sheet'), { o: wide > 0.02 ? 1 - gone : 0, sx: Math.max(0.01, wide), sy: Math.max(0.01, wide) });
+        Object.assign(part('shine'), { o: spill ? bump(k, 2.8, 3.4) : 0, sx: 0.5 + 0.6 * glide((k - 2.8) / 0.4), sy: 0.5 + 0.6 * glide((k - 2.8) / 0.4), r: 40 * glide((k - 2.8) / 0.6) });
+        part('wet').o = soak;
+
+        /* The towel hangs out of the slot, down to the floor and along it */
+        const slot = [[37, 80], [59, 80]].map(p => { const q = turn(p, [48, 92], body.r); return [q[0] + body.x, q[1] + body.y]; });
+        const blow = 2.2 * Math.sin(2 * c - 0.9) * s.walk + 0.5 * wave(s.t, 1.6) - 5 * s.air;
+        const fall = Math.min(1, roll * 5);
+        const long = 10 + 5.5 * fall - 3 * bump(k, 2.95, 3.3) * (runs ? 1 : 0);
+        const far = 62 * Math.max(0, (roll - 0.2) / 0.8);
+        const low = [[slot[0][0] + blow, slot[0][1] + long], [slot[1][0] + blow, slot[1][1] + long - 0.6]];
+        let towel = `M${at(slot[0])}L${at(low[0])}`;
+        let dots = `M${at(mixPoint(mixPoint(slot[0], low[0], 0.55), mixPoint(slot[1], low[1], 0.55), 0.25))}h0.1M${at(mixPoint(mixPoint(slot[0], low[0], 0.55), mixPoint(slot[1], low[1], 0.55), 0.7))}h0.1`;
+        if (far > 1) {
+          const end = low[1][0] + far;
+          const hump = 2.2 * wave(k, 7);
+          towel += `Q${num(low[0][0] + 1)} 97.5 ${num(low[0][0] + 6)} 97.5L${num(end - 3)} 97.5Q${num(end + 4)} 97 ${num(end + 2)} ${num(91 - 2 * roll)}Q${num(end - 2)} 88 ${num(end - 4)} 92Q${num(mix(low[1][0], end, 0.6))} ${num(91 + hump)} ${num(low[1][0] + 3)} 91.5Q${at([low[1][0], 90])} ${at([slot[1][0], slot[1][1] + 6])}L${at(slot[1])}Z`;
+          for (let x = low[0][0] + 12; x < end - 6; x += 9) dots += `M${num(x)} 94.6h0.1`;
+        } else {
+          for (let i = 1; i <= 4; i += 1) { const p = mixPoint(low[0], low[1], i / 4); const q = mixPoint(low[0], low[1], (i - 0.5) / 4); towel += `L${num(q[0])} ${num(q[1] + 2.2)}L${at(p)}`; }
+          towel += `L${at(slot[1])}Z`;
+        }
+        return {
+          towel, dots,
+          bowString: `M${at(onBow([-10, -28]))}L${at(nock)}L${at(onBow([-10, 28]))}`,
+          bowArm: sleeveTo([72, 60], [bow.x, bow.y], mix(mix(1.5, 4, aim), 0.6, apart)),
+          drawArm: `M${at(shoulder)}L${at(elbow)}L${at(hand)}`
+        };
+      } },
+    { id: 'samuraicat', aims: true, trickFor: 4, gait: 'two', travel: 'leap', line: '#2A2638', stride: 12, lift: 5, bob: 1.6, legs: {
+      far: { hip: [43, 82], x: 41, len: 6, w: 9, fill: '#A97B4B', boot: '#F2EDE2', bootTop: 0.55, bend: -1, at: 0.5, toe: 4, air: [-12, -4] },
+      near: { hip: [58, 82], x: 59, len: 6, w: 9, fill: '#C29560', boot: '#FFFDF6', bootTop: 0.55, bend: -1, at: 0, toe: 5, air: [11, -6] } },
+      tail: { p: [[36, 82], [24, 86], [13, 80], [8, 69], [10, 57]], w: 8, fill: '#C29560', boot: '#7C5230', rings: '5 7', swing: 8 }, svg: `
+      {o:tail}{f:tail}{b:tail}{x:far}{x:near}
+      <g data-g="body" data-p="50 92">
+        <g fill="#3D4470"><path d="M32 78 L46 80 L44 92 L28 89Z"/><path d="M58 80 L70 78 L75 89 L60 92Z"/><path d="M43 79 H60 L62 93 H42Z"/></g><path d="M29.6 85.4 L44.8 87.8 M42.6 88 H61.4 M59.6 87.8 L73.4 85" fill="none" stroke="#D2483E" stroke-width="2.8"/>
+        <path d="M34 56 H68 Q72 68 71 80 Q51 86 31 80 Q30 68 34 56Z" fill="#3D4470"/><path d="M32 66.4 Q51 71 70.4 66.4 M31.6 73.4 Q51 78.4 70.8 73.4" fill="none" stroke="#D2483E" stroke-width="2.8"/><path d="M31.6 79 Q51 85 70.6 79" fill="none" stroke="#E3B24C" stroke-width="3.4"/></g>
+      <g data-g="head" data-p="53 54"><path d="M29 22 Q18 32 16 47 Q24 52 34 50 L38 34Z M77 22 Q88 32 90 46 Q83 51 74 49 L70 34Z" fill="#3D4470"/><path d="M23.4 32 L33 35.4 M19.4 40.4 L33 43.6 M83 32 L74 35 M87 40 L75 43" fill="none" stroke="#D2483E" stroke-width="2.6"/>
+        <path d="M28 21 L23 -1 L43 9Z M66 9 L84 -1 L79 21Z" fill="#C29560"/><path d="M30 14 L28 5 L37 9.6Z M71 9.6 L79 5 L77 14Z" fill="#F0B3A4" stroke="none"/>
+        <path d="M27 36 C27 20 39 13 54 13 C69 13 81 20 81 36 C81 50 70 57 54 57 C38 57 27 50 27 36Z" fill="#C29560"/>
+        <path d="M27.6 41 L36 41 M30 48 L37 46.4 M80.4 41 L75.5 41 M78 48 L74 46.4" fill="none" stroke="#7C5230" stroke-width="3.2"/>
+        <path d="M39 49 Q41 39 57 39 Q73 39 75 49 Q70 55.6 55 55.6 Q43 55.6 39 49Z" fill="#FFFDF6" stroke="none"/>
+        <g class="m-ey" data-g="eyes" data-p="57 35" stroke="none"><ellipse cx="46" cy="35.5" rx="4.4" ry="4.8" fill="#8CC36A"/><ellipse cx="69" cy="35.5" rx="4.4" ry="4.8" fill="#8CC36A"/><g data-g="look" data-p="57 35"><ellipse cx="46.8" cy="35.8" rx="2.3" ry="3.9" fill="#1F1D1A"/><ellipse cx="69.6" cy="35.8" rx="2.3" ry="3.9" fill="#1F1D1A"/><circle cx="47.7" cy="34" r="1.3" fill="#FFF"/><circle cx="70.5" cy="34" r="1.3" fill="#FFF"/></g></g>
+        <g data-g="proud" data-p="57 36"><path d="M41.5 36 Q46 40 50.5 36 M64.5 36 Q69 40 73.5 36" fill="none" stroke-width="2.8"/></g>
+        <path d="M54.6 41.6 H61 L57.8 45.4Z" fill="#E98A8A" stroke-width="1.4"/><path d="M50.6 47.6 Q54.4 51.4 57.8 47 Q61.4 51.4 65 47.6" fill="none" stroke-width="2.3"/>
+        <path d="M36 47.5 L24.5 45.5 M36.5 51 L26 53.5 M78 47.5 L89 45.5 M77.6 51 L88 53.5" fill="none" stroke="#FFFDF6" stroke-width="3.6"/><path d="M36 47.5 L24.5 45.5 M36.5 51 L26 53.5 M78 47.5 L89 45.5 M77.6 51 L88 53.5" fill="none" stroke-width="1.5"/>
+        <path d="M29 27 C29 9 41 3 54 3 C67 3 79 9 79 27 Q54 17 29 27Z" fill="#3D4470"/><path d="M54 4 V20 M41.6 7.4 Q38.6 14 38.6 22 M66.4 7.4 Q69.4 14 69.4 22" fill="none" stroke="#5E68A0" stroke-width="2.4"/>
+        <path d="M25 29 Q54 16 83 29 L81.6 33 Q54 21.6 26.4 33Z" fill="#E3B24C" stroke="#7A5310" stroke-width="2.4"/>
+        <g data-g="crest" data-p="54 18"><path d="M54 21 C40 20 31 9 34 -10 C37 2 44 9 54 10 C64 9 71 2 74 -10 C77 9 68 20 54 21Z" fill="#F6CB55" stroke="#7A5310" stroke-width="2.6"/><circle cx="54" cy="15.6" r="5.4" fill="#D2483E" stroke="#7A5310" stroke-width="2.2"/><path d="M54 17.2 h0.1 M51.6 14.4 h0.1 M54 13 h0.1 M56.4 14.4 h0.1" stroke="#FFFDF6" stroke-width="2"/></g></g>
+      <path data-s="slash" fill="#CFEBFF" stroke="#7FB9DD" stroke-width="1.8"/>
+      ${[0, 1, 2].map(i => `<g data-g="maki${i}" data-p="0 0"><g data-g="long${i}" data-p="0 0"><path d="M-5.4 -6.5 H5.4 V6.5 H-5.4Z" fill="#2F5B45" stroke-width="2.2"/><path d="M-2 -3.6 V-0.6 M2.4 1 V4" stroke="#4E8468" stroke-width="1.8"/></g><g data-g="cut${i}" data-p="0 0"><circle r="6.6" fill="#FFFDF6" stroke="#2F5B45" stroke-width="3.4"/><circle r="2.7" fill="#F28A5E" stroke="none"/><path d="M-0.6 -2.4 Q2.6 -2.6 2.6 0.4" fill="none" stroke="#7DB765" stroke-width="1.7"/></g></g>`).join('')}
+      <g data-g="body" data-p="50 92">${sleeve('armFar', '#565F96', 7)}<g data-g="blade" data-p="0 0"><path d="M-2.6 -8 L-2.9 -46 Q0 -53 4 -55 Q2.4 -32 2.4 -8Z" fill="#E6EEF6" stroke-width="2.4"/><path d="M0.4 -11 Q0 -32 1.6 -46" fill="none" stroke="#9DB2C8" stroke-width="1.6"/><path d="M0 -6 V14" stroke-width="7"/><path d="M0 -6 V14" stroke="#D2483E" stroke-width="3.2"/><path d="M-6.5 -7.6 H6.5" stroke-width="6.4"/><path d="M-6.5 -7.6 H6.5" stroke="#E3B24C" stroke-width="2.6"/></g>
+        ${fist('pawFar', '#FFFDF6')}${sleeve('armNear', '#565F96', 7)}${fist('pawNear', '#FFFDF6')}
+        <path d="M27 56 L42 54 L43 69 L26 71Z M62 54 L76 56 L78 70 L63 68Z" fill="#3D4470"/><path d="M27 63.6 L42.4 62 M63 61.8 L77 63.6" fill="none" stroke="#D2483E" stroke-width="2.6"/><path d="M26.4 70 L42.8 68.2 M63.4 67.4 L77.6 69.2" fill="none" stroke="#E3B24C" stroke-width="2.6"/></g>
+      <g data-g="moth" data-p="0 0"><g data-g="flutter" data-p="0 0"><path d="M0 0 C-3 -9 -12 -9 -10 -2 C-13 3 -5 6 0 1Z M0 0 C3 -9 12 -9 10 -2 C13 3 5 6 0 1Z" fill="#F29AB8" stroke="#8E3B5C" stroke-width="2.2"/></g><path d="M0 -4 V4" stroke="#4A2338" stroke-width="3"/><path d="M-0.4 -5 L-3 -9 M0.4 -5 L3 -9" fill="none" stroke="#4A2338" stroke-width="1.6"/></g>
+      <g data-g="shine" data-p="112 74"><path d="M99 76 V82 M96 79 H102 M112 68 V76 M108 72 H116 M125 76 V82 M122 79 H128" fill="none" stroke="#E0A92B" stroke-width="2.8"/></g>`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.3) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const sushi = k > 0 && (s.round || 0) % 2 === 0; // he slices a sushi roll in the air, or a butterfly lands on his sword
+        const guest = k > 0 && !sushi;
+        const body = part('body');
+        const swing = Math.sin(c + 0.4) * s.walk;
+        part('crest').r = 1.6 * Math.sin(2 * c - 1) * s.walk;
+
+        /* Three cuts: down, up and down again, all from the shoulders */
+        const cuts = [0.95, 1.22, 1.49];
+        const calmly = guest ? during(0.3, 3.6, 0.5) : 0;
+        const hold = k => { // the two-pawed grip and the turn of the sword at any moment
+          const ready = sushi ? glide((k - 0.35) / 0.4) * (1 - glide((k - 1.85) / 0.45)) : 0;
+          const low = sushi ? cuts.reduce((v, t, i) => v + (i === 1 ? -1 : 1) * glide((k - t) / 0.16), 0) : 0;
+          return { ready, low, x: mix(mix(71, 84, ready), 74, calmly) + 5 * low * ready, y: mix(mix(74, 56, ready), 71, calmly) + 12 * low * ready, r: mix(mix(34, 6, ready), 26, calmly) + 96 * low * ready };
+        };
+        const now = hold(k);
+        const { ready, low } = now;
+        const at = [now.x, now.y + 0.6 * wave(s.t, 2) * (1 - ready) - 1.2 * Math.abs(swing)];
+        const angle = now.r + 3 * swing + 14 * s.air;
+        Object.assign(part('blade'), { x: at[0], y: at[1], r: angle });
+        const onBlade = y => { const q = turn([0, y], [0, 0], angle); return [q[0] + at[0], q[1] + at[1]]; };
+        const near = onBlade(8.5);
+        const far = onBlade(-1);
+        Object.assign(part('pawNear'), { x: near[0], y: near[1], r: angle });
+        Object.assign(part('pawFar'), { x: far[0], y: far[1], r: angle });
+        body.r += (-4 * (1 - low) + 5 * low) * ready;
+        part('head').r += (3 * (1 - low) - 3 * low) * ready;
+
+        const inBody = p => { const q = turn(p, [50, 92], body.r); return [q[0] + body.x, q[1] + body.y]; };
+        /* The streak follows the blade: from where it was a moment ago to where it is */
+        let slash = 'M0 0';
+        if (sushi && cuts.some(t => k > t && k < t + 0.26)) {
+          const past = [0, 1, 2, 3, 4, 5].map(i => hold(k - i * 0.022));
+          const along = (h, y) => { const q = turn([0, y], [0, 0], h.r); return `${num(q[0] + h.x)} ${num(q[1] + h.y)}`; };
+          if (Math.abs(past[0].r - past[5].r) > 4) slash = `M${past.map(h => along(h, -54)).join('L')}L${[...past].reverse().map((h, i) => along(h, -54 + 4.4 * i)).join('L')}Z`;
+        }
+
+        const fall = glide(k / 0.6);
+        const gone = glide((k - 3.4) / 0.35);
+        [0, 1, 2].forEach(i => {
+          const drop = Math.min(1, Math.max(0, (k - 1.68 - i * 0.07) / 0.42));
+          const bounce = bump(k, 2.1 + i * 0.07, 2.34 + i * 0.07);
+          const apart = Math.max(glide((k - cuts[i]) / 0.2) * 0.35, glide(drop));
+          const show = glide((drop - 0.1) / 0.6); // turns its cut side to us as it falls
+          Object.assign(part(`maki${i}`), {
+            o: sushi ? glide(k / 0.12) * (1 - gone) : 0,
+            x: 112 + (i - 1) * mix(10.8, 14.5, apart), y: mix(mix(22, 47, fall) + 1.2 * wave(k, 9) * (1 - drop), 88.6, drop * drop) - 4 * bounce
+          });
+          Object.assign(part(`long${i}`), { o: show < 0.5 ? 1 : 0, sx: Math.max(0.12, 1 - 2 * show) });
+          Object.assign(part(`cut${i}`), { o: show >= 0.5 ? 1 : 0, sx: Math.max(0.12, 2 * show - 1) });
+        });
+        const glad = Math.max(sushi ? during(2.45, 3.6, 0.2) : 0, 0);
+        part('eyes').o = glad > 0.5 ? 0 : 1;
+        part('proud').o = glad > 0.5 ? 1 : 0;
+        part('head').y += 2.4 * (sushi ? bump(k, 2.5, 2.95) : 0);
+        Object.assign(part('shine'), { o: sushi ? bump(k, 2.4, 3.1) : 0, sy: 0.7 + 0.4 * glide((k - 2.4) / 0.4), sx: 1 });
+
+        /* The butterfly flutters in, rests on the tip while he holds his breath, and goes on its way */
+        const tip = inBody(onBlade(-55));
+        const come = glide(k / 1.2);
+        const leave = glide((k - 2.7) / 1);
+        const air = 1 - come * (1 - leave);
+        const spot = leave ? [mix(tip[0], 126, leave), mix(tip[1], -2, leave)] : [mix(128, tip[0], come), mix(56, tip[1], come)];
+        Object.assign(part('moth'), { o: guest ? glide(k / 0.2) * (1 - glide((k - 3.4) / 0.3)) : 0, x: spot[0] + 5 * wave(k, 7) * air, y: spot[1] - 3 + 4 * wave(k, 11) * air, r: 14 * wave(k, 5) * air });
+        part('flutter').sx = 0.62 + 0.38 * wave(s.t, mix(5, 30, glide(air * 6)) );
+        const gaze = guest ? during(0.3, 3.7, 0.3) : 0;
+        Object.assign(part('look'), { x: 1.5 * gaze, y: -1.7 * gaze });
+        part('head').r += -5 * gaze;
+        return { slash, armFar: sleeveTo([67, 62], far, 1.5), armNear: sleeveTo([37, 63], near, mix(-4, -2, ready)) };
+      } },
+    { id: 'turkey', aims: true, trickFor: 3.8, gait: 'two', travel: 'leap', line: '#33241F', stride: 12, lift: 6, bob: 1.8, legs: {
+      far: { hip: [44, 82], x: 42, len: 7, w: 4, fill: '#D08A32', bend: 1, at: 0.5, toe: 7, heel: 4, air: [-12, -4] },
+      near: { hip: [57, 82], x: 58, len: 7, w: 4, fill: '#EDA544', bend: 1, at: 0, toe: 7, heel: 4, air: [10, -6] } }, svg: `
+      <g data-g="body" data-p="50 90"><g data-g="fan" data-p="46 70"><path d="M38.9 74.1 L13.5 87.2 Q0.8 90.2 -2.1 83.8 Q-3.0 76.8 9.3 72.6 L37.8 70.3Z" fill="#7B452C"/><path d="M5.9 87.7 Q0.3 88.3 -0.5 83.3 Q-2.5 78.7 2.6 76.2 Q2.7 82.4 5.9 87.7Z" fill="#F3DFB4" stroke="none"/><path d="M13.4 85.2 Q9.5 80.5 10.3 74.4" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M37.8 71.2 L9.4 74.1 Q-3.4 72.3 -3.8 65.2 Q-2.1 58.3 10.9 59.0 L38.2 67.2Z" fill="#93573A"/><path d="M2.2 71.8 Q-3.3 70.3 -2.2 65.4 Q-2.3 60.3 3.4 59.9 Q1.2 65.7 2.2 71.8Z" fill="#F3DFB4" stroke="none"/><path d="M10.1 72.2 Q8.2 66.4 11.2 61.0" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M38.0 68.2 L10.5 60.4 Q-0.8 54.0 1.4 47.3 Q5.5 41.5 17.4 46.9 L39.8 64.6Z" fill="#7B452C"/><path d="M4.6 55.6 Q0.1 52.2 2.9 48.0 Q4.6 43.3 10.1 45.0 Q5.9 49.6 4.6 55.6Z" fill="#F3DFB4" stroke="none"/><path d="M11.8 58.9 Q12.1 52.7 16.9 48.9" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M39.2 65.3 L16.5 48.1 Q8.3 37.9 12.9 32.6 Q18.8 28.7 27.8 38.0 L42.2 62.7Z" fill="#93573A"/><path d="M12.7 41.5 Q9.8 36.6 13.9 33.8 Q17.3 30.0 21.7 33.5 Q16.2 36.3 12.7 41.5Z" fill="#F3DFB4" stroke="none"/><path d="M18.3 47.1 Q20.8 41.5 26.7 39.7" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M41.4 63.2 L26.5 38.8 Q22.7 26.3 28.9 23.0 Q35.8 21.6 40.8 33.6 L45.1 61.8Z" fill="#7B452C"/><path d="M25.5 31.3 Q24.5 25.7 29.4 24.5 Q33.9 22.2 36.8 27.2 Q30.6 27.7 25.5 31.3Z" fill="#F3DFB4" stroke="none"/><path d="M28.6 38.6 Q33.0 34.3 39.1 34.7" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M44.2 62.0 L39.3 33.8 Q40.3 20.8 47.3 20.0 Q54.3 21.2 54.5 34.2 L48.2 62.1Z" fill="#93573A"/><path d="M41.1 26.5 Q42.3 20.9 47.3 21.6 Q52.3 21.1 53.1 26.8 Q47.2 25.0 41.1 26.5Z" fill="#F3DFB4" stroke="none"/><path d="M41.3 34.4 Q47.0 32.0 52.5 34.7" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M47.3 61.9 L53.1 33.9 Q58.7 22.2 65.5 24.0 Q71.6 27.6 67.1 39.8 L51.0 63.4Z" fill="#7B452C"/><path d="M57.4 27.7 Q60.5 22.9 64.9 25.4 Q69.7 26.8 68.5 32.4 Q63.6 28.6 57.4 27.7Z" fill="#F3DFB4" stroke="none"/><path d="M54.7 35.1 Q60.8 35.0 65.0 39.5" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M50.2 62.9 L65.8 39.0 Q75.4 30.1 81.0 34.3 Q85.3 40.0 76.7 49.6 L53.0 65.7Z" fill="#93573A"/><path d="M72.1 34.8 Q76.8 31.5 79.9 35.5 Q83.9 38.6 80.7 43.3 Q77.5 37.9 72.1 34.8Z" fill="#F3DFB4" stroke="none"/><path d="M66.9 40.8 Q72.6 42.9 74.9 48.6" fill="none" stroke="#3E9C94" stroke-width="3.2"/>
+        <path d="M52.5 64.9 L75.8 48.4 Q87.9 43.7 91.7 49.7 Q93.6 56.5 82.0 62.3 L54.1 68.6Z" fill="#7B452C"/><path d="M83.2 46.9 Q88.7 45.5 90.2 50.3 Q92.8 54.6 88.1 57.8 Q87.1 51.7 83.2 46.9Z" fill="#F3DFB4" stroke="none"/><path d="M76.2 50.4 Q80.7 54.5 80.7 60.7" fill="none" stroke="#3E9C94" stroke-width="3.2"/></g></g>
+      {x:far}{x:near}
+      <g data-g="body" data-p="50 90"><path d="M29 66 C29 50 38 44 51 44 C65 44 74 52 74 67 C74 82 65 89 51 89 C37 89 29 81 29 66Z" fill="#93573A"/><path d="M40 82 l4 3 4 -3 4 3 4 -3 4 3" fill="none" stroke="#5E3522" stroke-width="2"/>
+        ${sleeve('wingFar', '#7B452C', 7)}${fist('handFar', '#A9694A')}
+        <path d="M51 46 C38 47 28 56 24 73 L30 74 L33 79 L39 77 L44 82 L50 79 L56 82 L61 77 L67 79 L71 74 L78 73 C75 56 64 47 51 46Z" fill="#E0A93A"/><path d="M27.4 66.6 Q51 79 75.4 66.6" fill="none" stroke="#B5402F" stroke-width="4"/><path d="M31.6 59 Q51 69 71.4 59" fill="none" stroke="#3E9C94" stroke-width="3"/></g>
+      <g data-g="head" data-p="54 52"><path d="M43 54 C44 46 41 40 41 30 C41 18 50 13 59 13 C69 13 76 19 76 29 C76 38 69 42 66 46 L67 55 Q55 61 43 54Z" fill="#8FB9D8"/>
+        <path d="M46 42 h0.1 M50 47 h0.1 M45.6 49 h0.1" stroke="#5F8DB0" stroke-width="2.6"/>
+        <g data-g="wattle" data-p="66 40"><path d="M61 40 Q57 52 62 60 Q67 65 71 59 Q74 50 71 40Z" fill="#D8443C"/><path d="M65 47 Q64 53 66.4 57" fill="none" stroke="#F28A7C" stroke-width="2.2"/></g>
+        <g data-g="jaw" data-p="68 38"><path d="M66 38 L84 40 Q78 46 67 44Z" fill="#D9922B"/></g><path d="M63 31 Q75 25 86 34 Q91 39 87 43 Q83 39 76 40 Q67 42 62 39Z" fill="#F4B740"/><path d="M76 32.6 L79.4 33.6" stroke-width="1.8"/>
+        <g data-g="snood" data-p="68 29"><path d="M66 27 Q73 26 73 33 Q74 43 70.6 46 Q67 46 67.4 40 Q67.6 34 64 32Z" fill="#D8443C" stroke-width="2.4"/></g>
+        <g class="m-ey" data-g="eyes" data-p="58 27" stroke="none"><circle cx="54" cy="28" r="6" fill="#FFF" stroke="#33241F" stroke-width="2.2"/><circle cx="73.6" cy="26" r="4" fill="#FFF" stroke="#33241F" stroke-width="2.2"/><circle cx="56" cy="28.6" r="3" fill="#33241F"/><circle cx="74.8" cy="26.4" r="2.2" fill="#33241F"/><circle cx="57" cy="27.4" r="1" fill="#FFF"/></g>
+        <g data-g="brow" data-p="62 23"><path d="M46 21 L62 26.4 M69.6 24.6 L79 20" fill="none" stroke-width="4.4"/></g>
+        <g data-g="hat" data-p="56 18"><g transform="translate(0 -4)"><path d="M30 14 Q34 20 56 19.4 Q80 19 88 10 Q90 15 84 20 Q74 26.4 56 26 Q36 26 29 19.4 Q26 15 30 14Z" fill="#5C7A46"/><path d="M39 18.6 Q38 -3 47 -5 Q52 -5.4 56 -2 Q62 -7 68 -5 Q75 -2 76 17 Q58 23 39 18.6Z" fill="#6E9155"/><path d="M38.8 12.6 Q57 18 75.8 11.6 L76.2 17 Q58 23 39 18.6Z" fill="#B5402F" stroke-width="2.2"/><path d="M42 13 C36 8 32 0 33 -9 C40 -6 45 2 46 13Z" fill="#F3DFB4" stroke-width="2.2"/><path d="M36 -4 Q40 5 44 12" fill="none" stroke="#B99A5E" stroke-width="1.6"/></g></g></g>
+      <g data-g="smoke" data-p="0 0"><path d="M-9 4 Q-13 -2 -7 -4 Q-6 -11 1 -9 Q8 -12 9 -5 Q15 -2 10 3 Q6 9 0 6 Q-5 9 -9 4Z" fill="#FFF" stroke="#A9B4BE" stroke-width="2.2"/></g>
+      ${['#D8443C', '#3E9C94', '#E8A92E', '#7A64B8'].map((color, i) => `<path data-s="bits${i}" fill="none" stroke="${color}" stroke-width="3.6"/>`).join('')}
+      <g data-g="body" data-p="50 90">${sleeve('wingNear', '#93573A', 7)}
+        <g data-g="gun" data-p="0 0"><g data-g="flag" data-p="29 0"><path d="M27 0 H47" stroke-width="4.4"/><path d="M27 0 H47" stroke="#D9A95C" stroke-width="1.8"/><path data-s="cloth" fill="#FFFDF6" stroke-width="2.2"/><path d="M41 9.4 V17 M41 13.4 L37.2 10 M41 13.4 L44.8 10" fill="none" stroke="#D8443C" stroke-width="2.2"/></g>
+          <path d="M-4 -4 Q3 -7 9 -5 L8 3 L3 3.4 Q1 8 -1 13 Q-6 15 -9 11 Q-6 4 -4 -4Z" fill="#8A5A33" stroke-width="2.4"/><path d="M4 3 Q5 9 11 8 L11 3" fill="none" stroke-width="2.2"/><path d="M7 -5.2 H20 L29 -8.6 V7.4 L20 3.4 H7Z" fill="#E3B24C" stroke-width="2.4"/><path d="M12.6 -4.6 V3 M20 -4.6 V3" fill="none" stroke="#8A5F0C" stroke-width="2"/><path d="M4 -6 L1.4 -10.4" stroke-width="3.6"/><g data-g="cork" data-p="29 0"><path d="M28 -4.6 L34 -3.6 V3 L28 4Z" fill="#D9A878" stroke-width="2.2"/></g></g>
+        ${fist('handNear', '#A9694A')}</g>
+      <g data-g="flash" data-p="0 0"><path d="M0 -13 V-19 M9 -9 L14 -14 M-9 -9 L-14 -14 M13 0 H19" fill="none" stroke="#E0912B" stroke-width="3"/></g>`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.3) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const party = k > 0 && (s.round || 0) % 2 === 0; // his popgun is full of confetti, or only has a little flag in it
+        const joke = k > 0 && !party;
+        const SHOT = 1.45;
+        const body = part('body');
+        const head = part('head');
+        const swing = Math.sin(c + 0.4) * s.walk;
+        /* Like other birds, the head stays put and then darts forward */
+        const p = (((s.step * 2) % 1) + 1) % 1;
+        head.x += (p < 0.6 ? 2 - 4 * p / 0.6 : -2 + 4 * glide((p - 0.6) / 0.4)) * s.walk;
+        part('wattle').r = 9 * Math.sin(4 * Math.PI * s.step - 1) * s.walk + 2.4 * wave(s.t, 1.9) + 10 * s.air;
+        part('snood').r = 6 * Math.sin(4 * Math.PI * s.step - 1.4) * s.walk + 1.6 * wave(s.t, 1.9, -0.6) + 8 * s.air;
+
+        const kick = k > SHOT ? Math.exp(-(k - SHOT) * 7) * glide((k - SHOT) / 0.05) * (party ? 1 : 0.35) : 0;
+        const proud = Math.max(party ? during(SHOT, 3.3, 0.3) : 0, 0.6 * during(0.1, 1.2, 0.3));
+        Object.assign(part('fan'), { sx: 0.9 + 0.1 * proud + 0.008 * wave(s.t, 1.7) - 0.06 * s.air, sy: 0.9 + 0.1 * proud + 0.008 * wave(s.t, 1.7), r: 2.4 * Math.sin(c - 0.8) * s.walk + 3 * kick });
+        body.r += -7 * kick;
+        head.r += -6 * kick + 5 * (joke ? during(1.75, 3.1, 0.25) : 0);
+        const hatUp = party ? bump(k, SHOT + 0.03, SHOT + 0.5) : 0;
+        Object.assign(part('hat'), { y: -9 * hatUp, r: -9 * hatUp + 1.2 * Math.sin(2 * c - 0.8) * s.walk });
+        part('brow').y = 1.4 * (joke ? during(1.9, 3.1, 0.2) : 0) - 2 * hatUp;
+        part('jaw').r = 14 * (party ? during(SHOT, 2.3, 0.15) : 0) + 1.5;
+
+        /* Tosses the popgun up, well clear of his head, catches it, points it at the sky and fires */
+        const toss = Math.min(1, Math.max(0, (k - 0.35) / 0.68));
+        const high = 4 * toss * (1 - toss);
+        const aim = during(0.9, 3.45, 0.35);
+        const hold = during(0.05, 3.7, 0.3);
+        const hand = [mix(82 + 2 * swing, 88, hold) - 2 * kick, mix(76, 62, hold) + 2 * aim + 2 * kick + 0.5 * wave(s.t, 2) - Math.abs(swing) - 4 * s.air + 5 * bump(k, 0.12, 0.42) + 4 * bump(k, 1, 1.25)];
+        const angle = -58 + 4 * swing + 6 * aim - 8 * kick;
+        const middle = turn([9, 0], [0, 0], angle);
+        const turned = turn([9, 0], [0, 0], angle + 360 * toss); // in the air it spins about its middle
+        const flown = toss > 0 && toss < 1;
+        Object.assign(part('gun'), { x: hand[0] + (flown ? middle[0] - turned[0] + 36 * Math.sqrt(high) * (1 - 0.3 * toss) : 0), y: hand[1] + (flown ? middle[1] - turned[1] - 27 * high : 0), r: angle + (flown ? 360 * toss : 0) });
+        Object.assign(part('handNear'), { x: hand[0] - 0.5, y: hand[1] + 1.5, r: mix(18, 12, hold) });
+        const toPage = q => { const g = turn(q, [0, 0], -52); return [g[0] + 88, g[1] + 64]; };
+        const mouth = toPage([30, 0]); // where the shot leaves, before the kick
+        part('cork').o = k > SHOT && k < 3.55 ? 0 : 1;
+        Object.assign(part('flash'), { x: mouth[0], y: mouth[1], r: 32, o: k ? bump(k, SHOT, SHOT + 0.25) : 0, sx: 0.8 + glide((k - SHOT) / 0.25) * 0.3, sy: 0.8 + glide((k - SHOT) / 0.25) * 0.3 });
+        const puff = (k - SHOT) / 1.1;
+        Object.assign(part('smoke'), { o: k ? (party ? 0.95 : 0.7) * glide(puff * 12) * (1 - glide((puff - 0.4) / 0.6)) : 0, x: mouth[0] + 5 * glide(puff), y: mouth[1] - 9 * glide(puff), sx: (party ? 1 : 0.6) * (0.4 + 0.8 * glide(puff * 1.6)), sy: (party ? 1 : 0.6) * (0.4 + 0.8 * glide(puff * 1.6)) });
+        /* The flag drops out of the barrel and dangles, and he looks at it without a word */
+        const out = joke ? glide((k - SHOT) / 0.12) * (1 - glide((k - 3) / 0.25)) : 0;
+        Object.assign(part('flag'), { sx: Math.max(0.01, out), sy: Math.max(0.01, out), o: out > 0.03 ? 1 : 0 });
+        const flap = 1.8 * wave(s.t, 6) * out;
+
+        const shape = {};
+        const t = k - SHOT;
+        [0, 1, 2, 3].forEach(i => {
+          let d = '';
+          for (let j = 0; party && t > 0 && t < 2.1 && j < 6; j += 1) {
+            const n = i * 6 + j;
+            const seed = Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1; // the same scatter every time
+            const wide = Math.abs(Math.sin(n * 78.233 + 4) * 24634.6345) % 1;
+            const slow = 1 - Math.exp(-t * 4.2);
+            const x = mouth[0] + (-7 + 31 * wide) * slow + 2.5 * wave(t, 5, n);
+            const y = Math.min(96, mouth[1] - (2 + 34 * seed) * slow + 34 * Math.max(0, t - 0.15) ** 1.35 * (0.5 + 1.3 * ((seed * 7) % 1)));
+            const a = n + (y < 96 ? t * (4 + 5 * seed) : 0);
+            const half = 2.1 * (1 - glide((t - 1.7) / 0.4));
+            const tall = y < 96 ? Math.sin(a) : 0;
+            if (half > 0.1) d += `M${num(x - half * Math.cos(a * 0.7))} ${num(y - half * tall)}L${num(x + half * Math.cos(a * 0.7))} ${num(y + half * tall)}`;
+          }
+          shape[`bits${i}`] = d || 'M0 0';
+        });
+        const farHand = [22 + 2.5 * swing, 76 - 4 * s.air];
+        Object.assign(part('handFar'), { x: farHand[0], y: farHand[1], r: 90 + 8 * swing });
+        return { ...shape, cloth: `M34 1 H48 V${num(20 + flap)} L41 ${num(17.4 + flap)} L34 ${num(20 + flap)}Z`,
+          wingNear: sleeveTo([69, 60], [hand[0] - 1, hand[1] + 2], 3), wingFar: sleeveTo([34, 58], farHand, 3) };
+      } },
+    { id: 'halfwing', aims: true, trickFor: 4.2, gait: 'waddle', travel: 'fly', line: '#3A2730', stride: 9, lift: 5, bob: 1.6, feet: { footA: { at: 0 }, footB: { at: 0.5 } }, svg: `
+      <g data-g="body" data-p="50 92"><g data-g="tail" data-p="68 82"><path d="M66 82 Q80 92 87 81 Q91 74 86 69" fill="none" stroke-width="6.4"/><path d="M66 82 Q80 92 87 81 Q91 74 86 69" fill="none" stroke="#B83240" stroke-width="2.8"/><path d="M85.6 71 Q77 68 80 61 Q83.6 60 84.6 63 Q87 59.6 90 62 Q92 69 85.6 71Z" fill="#B83240" stroke-width="2.4"/></g>
+        <g data-g="wingA" data-p="30 58"><path d="M32 52 C24 40 14 26 0 25 C-9 25 -12 34 -9 42 L-3 40 Q-9 50 -4 56 L2 52 Q-1 61 5 65 L10 60 Q10 69 17 71 L32 66Z" fill="#FFFDF6"/><path d="M-1 34 Q9 34 17 47 M4 46 Q12 47 19 55 M11 56 Q17 57 22 61" fill="none" stroke="#C9C2D4" stroke-width="2.2"/></g>
+        <g data-g="wingB" data-p="70 58"><path d="M68 52 C74 38 84 26 98 20 L97 27 Q108 32 109 48 Q102 44 97 50 Q95 59 90 64 Q87 58 81 61 L70 66Z" fill="#B83240"/><path d="M97 27 Q82 38 74 56 M97 28 Q97 40 96.6 49 M96 29 Q88 44 88.6 60" fill="none" stroke="#6E1B2A" stroke-width="2.2"/></g></g>
+      <g data-g="footA" data-p="40 90"><path d="M33 89 Q28 97 33 97 H48 Q50 91 45 88Z" fill="#F3E3C8"/></g><g data-g="footB" data-p="62 90"><path d="M55 88 Q51 97 55 97 H71 Q74 91 67 88Z" fill="#8E2533"/></g>
+      <g data-g="body" data-p="50 92">
+        <path d="M50 24 C31 24 22 38 22 58 C22 80 32 91 50 91 C68 91 78 80 78 58 C78 38 69 24 50 24Z" fill="#FFF6E3"/><path d="M51 25.4 C68.6 25.4 76.5 38 76.5 58 C76.5 79 67 89.5 51 89.5 L54 80 L48 71 L54 61 L48 51 L54 42 L48 33Z" fill="#CC4250" stroke="none"/>
+        <path d="M50 24 C31 24 22 38 22 58 C22 80 32 91 50 91 C68 91 78 80 78 58 C78 38 69 24 50 24Z" fill="none"/>
+        <g data-g="horn" data-p="67 30"><path d="M60 28 Q69 23 71 9 Q82 21 73 35Z" fill="#5A2430"/><path d="M66.4 26 L73.4 30 M69.6 20.4 L75.4 23" stroke="#8E4A58" stroke-width="2"/></g>
+        <g data-g="curl" data-p="50 25"><path d="M50 26 Q38 24 38 15 Q44 19 48 16 Q44 8 52 4 Q51 12 57 14 Q61 21 50 26Z" fill="#F0C65A"/></g>
+        <g class="m-ey" data-g="eyes" data-p="52 48" stroke="none"><ellipse cx="41" cy="48" rx="5" ry="6" fill="#4C8FD0"/><ellipse cx="42" cy="48.6" rx="2.9" ry="4" fill="#1E2A44"/><circle cx="43.4" cy="46" r="1.8" fill="#FFF"/><ellipse cx="65" cy="48" rx="5" ry="6" fill="#FFD35C"/><ellipse cx="66" cy="48.6" rx="2" ry="4.4" fill="#3A1218"/><circle cx="67" cy="46" r="1.3" fill="#FFF"/></g>
+        <g data-g="browA" data-p="41 38"><path d="M35.6 39.6 Q40 36 45.6 37.6" fill="none" stroke="#B98A3A" stroke-width="2.6"/></g><g data-g="browB" data-p="65 38"><path d="M58.6 41 L72 36.6" fill="none" stroke-width="3.4"/></g>
+        <path d="M44 58 Q51 65 61 57.4 Q64 55.6 65 53.6" fill="none" stroke-width="2.6"/><path d="M58 59.8 L60.6 64.6 L62.4 57.2Z" fill="#FFF" stroke-width="1.8"/><ellipse cx="34.5" cy="57" rx="4" ry="2.6" fill="#F5B5A8" stroke="none"/>
+        <path d="M24 66 Q50 81 76.6 66 L76 74 Q50 88 24.6 74Z" fill="#3F4256"/><path d="M36 71.6 L35 79 M50 74.4 V82 M64 71.6 L65 79" stroke="#8A90B0" stroke-width="2.6"/><g data-g="scarf" data-p="33 76"><path d="M29 75 L25 91 L36 92 L39 78Z" fill="#3F4256"/><path d="M27.4 85.6 L37 86.8" stroke="#8A90B0" stroke-width="2.6"/></g>
+        ${sleeve('armA', '#FFF6E3', 6.5)}${sleeve('armB', '#CC4250', 6.5)}<g data-g="handA" data-p="0 0"><g transform="scale(-1 1)">${mitten('#FFF6E3', '#F0C65A')}</g></g><g data-g="handB" data-p="0 0">${mitten('#CC4250', '#5A2430')}</g></g>
+      <g data-g="halo" data-p="36 14"><ellipse cx="34" cy="14" rx="13" ry="4.6" fill="none" stroke="#8A5F0C" stroke-width="6.4"/><ellipse cx="34" cy="14" rx="13" ry="4.6" fill="none" stroke="#FFE07A" stroke-width="3"/></g>
+      <g data-g="flame" data-p="0 0"><path d="M0 2 C-9 2 -10 -6 -5 -11 C-5 -8 -2 -8 -2 -11 C-2 -16 0 -19 3 -21 C3 -14 10 -11 9.4 -5 C9 0 5 2 0 2Z" fill="#F28A2E" stroke="#B4481A" stroke-width="2.4"/><path d="M0 1 C-4 1 -4 -4 -1 -7 C0 -4 4.6 -5 4 -2 C4 0 2 1 0 1Z" fill="#FFE07A" stroke="none"/></g>
+      <g data-g="bloom" data-p="0 0"><path d="M0 4 V-8" stroke="#3F7D45" stroke-width="3"/><g fill="#FFFDF6" stroke="#B5669A" stroke-width="2"><circle cx="0" cy="-17.4" r="4"/><circle cx="5.2" cy="-13.6" r="4"/><circle cx="3.2" cy="-7.6" r="4"/><circle cx="-3.2" cy="-7.6" r="4"/><circle cx="-5.2" cy="-13.6" r="4"/></g><circle cx="0" cy="-12" r="3.4" fill="#F0C65A" stroke="#B5669A" stroke-width="1.6"/></g>
+      <g data-g="body" data-p="50 92">${fist('hold', '#CC4250')}</g>
+      <g data-g="spark" data-p="0 0"><path d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2Z" fill="#FFF3B8" stroke="#C48A1C" stroke-width="2"/></g>
+      <g data-g="poof" data-p="0 0"><path d="M0 -13 V-19 M9 -9 L14 -14 M-9 -9 L-14 -14 M13 0 H19 M-13 0 H-19" fill="none" stroke="#E3AE2E" stroke-width="3"/></g>
+      <g data-g="love" data-p="0 0"><path d="M0 -5 C-4 -11 -11 -7 -7 -1 L0 6 L7 -1 C11 -7 4 -11 0 -5Z" fill="#EE7F8C" stroke="#A63C4C" stroke-width="2.2"/></g>`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.3) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const fire = k > 0 && (s.round || 0) % 2 === 0; // the demon side lights a flame and the angel side makes it a flower, or the wings can't agree
+        const tug = k > 0 && !fire;
+        ['footA', 'footB'].forEach(name => {
+          const f = footAt(this, s, name);
+          Object.assign(part(name), { x: f.x, y: -5 * f.up - 5 * s.air, r: 14 * f.up + 22 * s.air });
+        });
+        const root = part('root');
+        const body = part('body');
+
+        /* First one wing pulls him over, then the other. When they beat together, up he goes. */
+        const bad = tug ? during(0.2, 1.25, 0.3) : 0;
+        const good = tug ? during(1.1, 2.15, 0.3) : 0;
+        const both = tug ? during(2.15, 3.75, 0.4) : 0;
+        const lean = -13 * bad + 13 * good;
+        root.r += lean;
+        root.x += 4 * (good - bad);
+        root.y -= 25 * Math.sin(Math.abs(lean) * Math.PI / 180); // the lower sole stays on the ground
+        root.y += -14 * both - 2.2 * wave(k, 9) * both;
+        const beat = wave(s.t, 24);
+        const openA = Math.max(s.air, good, both);
+        const openB = Math.max(s.air, bad, both);
+        part('wingA').r = mix(-24, 4 + 24 * beat, openA) + 2.5 * wave(s.t, 1.8) * (1 - openA) - 4 * Math.sin(2 * c - 0.8) * s.walk;
+        part('wingB').r = mix(24, -4 - 24 * beat, openB) - 2.5 * wave(s.t, 1.8, 0.6) * (1 - openB) + 4 * Math.sin(2 * c - 0.8) * s.walk;
+        ['wingA', 'wingB'].forEach((name, i) => { const o = i ? openB : openA; Object.assign(part(name), { sx: mix(0.84, 1, o), sy: mix(0.84, 1, o) }); });
+        part('tail').r = 7 * wave(s.t, 2.3) + 6 * Math.sin(2 * c - 1.2) * s.walk;
+        part('scarf').r = 7 * Math.sin(2 * c - 1) * s.walk + 2 * wave(s.t, 1.7) + 18 * s.air - 0.5 * lean;
+        part('curl').r = 5 * wave(s.t, 2) - 6 * s.air;
+        /* The halo floats a little behind every movement */
+        const glow = fire ? during(1.3, 2.9, 0.3) : 0;
+        Object.assign(part('halo'), { x: body.x - 0.12 * body.r, y: body.y * 0.7 + 1.1 * wave(s.t, 2.4) - 3 * glow, r: -12 + 0.8 * body.r + 3 * wave(s.t, 1.6), sx: 1 + 0.1 * glow, sy: 1 + 0.1 * glow });
+
+        const lit = fire ? glide((k - 0.45) / 0.35) * (1 - glide((k - 1.82) / 0.12)) : 0;
+        const grown = fire ? glide((k - 1.86) / 0.3) * (1 - glide((k - 3.5) / 0.3)) : 0;
+        const show = fire ? during(0.1, 3.95, 0.35) : 0;
+        const scold = fire ? during(1.15, 2.2, 0.3) : 0;
+        const handB = [mix(84, 90, show), mix(77, 65, show) + 0.6 * wave(s.t, 2.2) - 9 * Math.max(bad, both)];
+        const handA = mixPoint([16, 77 - 9 * Math.max(good, both)], [12 + 2 * wave(k, 14) * scold, 53], scold); // up in warning
+        body.r += 3 * lit * (1 - scold) - 1.5 * scold;
+        part('browB').y = -2 * lit * (1 - scold) + 2.2 * glow - 1.6 * both;
+        part('browB').r = -8 * both;
+        part('browA').y = -2.4 * Math.max(scold, bad) - 1.5 * both;
+        const out = p => { const q = turn(p, [50, 92], body.r); return [q[0] + body.x, q[1] + body.y]; };
+        const palm = out([handB[0] + 5, handB[1] - 5]);
+        const holding = fire && k > 1.93 && k < 3.8;
+        /* The angel side sends a spark from the halo to put things right */
+        const sent = (k - 1.45) / 0.4;
+        const way = glide(sent);
+        Object.assign(part('spark'), { x: mix(36, palm[0], way), y: mix(12, palm[1] - 8, way) - 34 * way * (1 - way), r: 260 * way, o: fire && sent > 0 && sent < 1 ? glide(sent * 6) : 0 });
+        Object.assign(part('flame'), { x: palm[0], y: palm[1], o: lit > 0.02 ? 1 : 0, sx: lit * (1 + 0.06 * wave(s.t, 17)), sy: lit * (1 + 0.12 * wave(s.t, 13)) });
+        Object.assign(part('bloom'), { x: palm[0], y: palm[1], o: grown > 0.02 ? 1 : 0, sx: grown * (1 + 0.15 * bump(k, 2.05, 2.4)), sy: grown * (1 + 0.15 * bump(k, 2.05, 2.4)), r: 4 * wave(s.t, 2.6) });
+        Object.assign(part('poof'), { x: palm[0], y: palm[1] - 10, o: fire ? bump(k, 1.8, 2.2) : 0, sx: 0.6 + 0.5 * glide((k - 1.8) / 0.35), sy: 0.6 + 0.5 * glide((k - 1.8) / 0.35) });
+        const rise = (k - 2.5) / 1.2;
+        Object.assign(part('love'), { x: 98 + 2 * wave(k, 6), y: 26 - 14 * glide(rise), o: tug ? bump(rise, 0, 1) : 0, sx: 0.5 + 0.6 * glide(rise * 3), sy: 0.5 + 0.6 * glide(rise * 3) });
+        /* Both arms have an elbow and keep their length */
+        const arm = (name, from, to, side) => {
+          const elbow = elbowOf(from, to, 10, 10.5, side);
+          Object.assign(part(name), { x: to[0], y: to[1], r: Math.atan2(to[1] - elbow[1], to[0] - elbow[0]) * 180 / Math.PI + 90 });
+          return `M${from.join(' ')}L${elbow.map(num).join(' ')}L${to.map(num).join(' ')}`;
+        };
+        const armA = arm('handA', [27, 64], handA, 1);
+        const armB = arm('handB', [73, 64], handB, -1);
+        part('handB').r = mix(part('handB').r, 90, show); // palm up, thumb on top
+        part('handB').sx = show < 0.5 ? 1 : -1;
+        part('handB').o = holding ? 0 : 1;
+        Object.assign(part('hold'), { x: handB[0] + 4, y: handB[1], r: 0, o: holding ? 1 : 0 });
+        return { armA, armB };
+      } },
+    { id: 'musicgirl', aims: true, trickFor: 5, gait: 'two', travel: 'leap', line: '#2A1E28', stride: 12, lift: 5, bob: 1.6, legs: Object.fromEntries([['', ['#3B3540', '#C9C2C6'], ['#4A4350', '#F4EFEA']], ['Fox', ['#2B2430', '#8E2229'], ['#352C3A', '#B32D33']]].flatMap(([look, far, near]) => [
+      [`far${look}`, { hip: [46, 82], x: 45, len: 6, w: 8, fill: far[0], boot: far[1], bootTop: 0.72, bend: -1, at: 0.5, toe: 4, air: [-12, -4] }],
+      [`near${look}`, { hip: [60, 82], x: 61, len: 6, w: 8, fill: near[0], boot: near[1], bootTop: 0.72, bend: -1, at: 0, toe: 5, air: [11, -6] }]])), svg: `
+      <g data-g="behind"><g data-g="body" data-p="54 92">${sleeve('armB', '#D94A4B', 8)}${fist('handBack', '#F8D9C4')}</g><g data-g="maskBack" data-p="0 0">${FOX_MASK}${MASK_THUMB}</g></g>
+      <g data-g="casual"><g data-g="body" data-p="54 92"><g data-g="pack" data-p="34 60"><path d="M34 57 Q20 57 19 68 V79 Q20 86 34 85Z" fill="#4A4654"/><path d="M20 72 H31 M25 72 V77" fill="none" stroke="#8D879A" stroke-width="2.4"/></g></g>
+      <path data-s="band" fill="none" stroke-width="8"/><path data-s="band" fill="none" stroke="#C93A3F" stroke-width="3.4"/></g>
+      <g data-g="head" data-p="56 54"><g data-g="hair" data-p="54 24"><path d="M30 26 C24 40 25 58 22 73 Q28 71 31 75 Q36 71 41 76 Q47 72 54 74 Q62 72 68 76 Q73 71 78 75 Q80 71 86 72 C83 56 86 40 81 26Z" fill="#3A2B3C"/><path d="M29 48 Q29 60 27 68 M80 50 Q80 61 81 68" fill="none" stroke="#7A4258" stroke-width="2.4"/></g></g>
+      <g data-g="casual">{x:far}{x:near}</g><g data-g="fox">{x:farFox}{x:nearFox}</g>
+      <g data-g="casual"><g data-g="body" data-p="54 92"><path d="M40 56 H70 Q77 70 77 84 Q55 91 31 84 Q32 69 40 56Z" fill="#D23B3E"/><path d="M31.4 82 Q55 89 76.8 82" fill="none" stroke="#8F2229" stroke-width="2.4"/><path d="M42 85 L45 74 H65 L68 85" fill="none" stroke="#8F2229" stroke-width="2.4"/>
+        <path d="M57 62.4 L58.7 66.4 L63 66.7 L59.7 69.5 L60.8 73.7 L57 71.4 L53.2 73.7 L54.3 69.5 L51 66.7 L55.3 66.4Z" fill="#F7C948" stroke="#8A5F0C" stroke-width="1.6"/>
+        <path d="M38 58 Q39 70 36 82" fill="none" stroke-width="5.6"/><path d="M38 58 Q39 70 36 82" fill="none" stroke="#4A4654" stroke-width="2.6"/>
+        <path d="M37 57 Q55 70 74 56 L72 52 H40Z" fill="#B52E34"/></g></g>
+      <g data-g="fox"><g data-g="body" data-p="54 92"><path d="M41 55 H69 Q74 66 73 76 L79 88 Q55 95 29 88 L35 76 Q34 66 41 55Z" fill="#3A3040"/><path d="M29.6 86.4 Q55 93.4 78.4 86.4" fill="none" stroke="#C93A3F" stroke-width="3.2"/><path d="M45 55 L56 69 L67 55" fill="none" stroke="#F4EFEA" stroke-width="3.4"/><path d="M34.6 70.6 Q54 76 73.4 70.6 L73.6 77.6 Q54 83 34.4 77.6Z" fill="#C93A3F" stroke-width="2.4"/><path d="M57 77 L53 88 M58 77 L62 88" stroke="#F7C948" stroke-width="2.6"/><circle cx="57.4" cy="76" r="3" fill="#F7C948" stroke="#8A5F0C" stroke-width="1.6"/><path d="M45 56 Q56 61.4 67 56" fill="none" stroke-width="5"/></g></g>
+      <g data-g="head" data-p="56 54"><path d="M31 34 C31 17 42 10 57 10 C73 10 83 18 83 34 C83 47 72 54.5 57 54.5 C42 54.5 31 47 31 34Z" fill="#F8D9C4"/>
+        <path d="M29 45 C22 28 29 5 56 4 C82 4 91 26 84 45 C81 40 80 33 79 27 L74 31 L71 23 L65 31 L60 22 L53 32 L48 23 L42 32 L39 28 C36 33 34 39 29 45Z" fill="#3A2B3C"/><path d="M42 13 Q49 8.6 58 8.8 M36 21 Q38 17 41 15" fill="none" stroke="#7A4258" stroke-width="2.6"/>
+        <g class="m-ey" data-g="eyes" data-p="60 38" stroke="none"><ellipse cx="50" cy="38.6" rx="4.2" ry="4.6" fill="#A5383E"/><ellipse cx="71" cy="38.6" rx="4.2" ry="4.6" fill="#A5383E"/><ellipse cx="50.6" cy="39" rx="2.2" ry="3" fill="#2A1218"/><ellipse cx="71.6" cy="39" rx="2.2" ry="3" fill="#2A1218"/><circle cx="51.6" cy="37.6" r="1.4" fill="#FFF"/><circle cx="72.6" cy="37.6" r="1.4" fill="#FFF"/></g>
+        <g data-g="lids" data-p="60 34"><path d="M44.6 36.4 Q50 33.4 56 36.4 M65.4 36.4 Q71 33.4 76.4 36.4" fill="none" stroke-width="3.4"/></g><g data-g="happy" data-p="60 38"><path d="M45.6 40 Q50 35.4 54.8 40 M66.4 40 Q71 35.4 75.4 40" fill="none" stroke-width="2.8"/></g>
+        <g data-g="mouth" data-p="62 47.6"><path d="M58 48 Q62 49.6 66.4 46.6" fill="none" stroke="#A83A44" stroke-width="2.8"/></g><g fill="#F2A3A0" stroke="none"><ellipse cx="43.6" cy="45.6" rx="3.8" ry="2.3"/><ellipse cx="77" cy="45" rx="2.8" ry="2.1"/></g>
+        <g data-g="earring" data-p="33.6 45"><path d="M33.6 45 V50" stroke="#8A5F0C" stroke-width="1.8"/><path d="M33.6 49 L35.4 52.6 L33.6 56.4 L31.8 52.6Z" fill="#F7C948" stroke="#8A5F0C" stroke-width="1.5"/></g>
+        <g data-g="fox"><path d="M46.4 43.6 L49.6 48 M50.8 44.2 L52.4 47" fill="none" stroke="#C93A3F" stroke-width="2"/><g data-g="tassels" data-p="30 28"><path d="M27 30 Q25 40 27 49 M32 31 Q32 38 33 44" fill="none" stroke="#C93A3F" stroke-width="2.4"/><path d="M25 48 H29.4 L30 57 H24.4Z M31 43 H35 L35.8 51 H30.6Z" fill="#C93A3F" stroke="#6E1620" stroke-width="1.8"/></g>
+          <g stroke="#6E1620" stroke-width="2"><g fill="#E04A4C"><circle cx="29" cy="20" r="4.6"/><circle cx="35" cy="24" r="4.6"/><circle cx="32.6" cy="31" r="4.6"/><circle cx="25.4" cy="31" r="4.6"/><circle cx="23.2" cy="24" r="4.6"/></g><circle cx="29" cy="26" r="3.2" fill="#F7C948"/><g fill="#C93A3F"><circle cx="37" cy="12" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="36" cy="17" r="3"/></g></g></g></g>
+      <g data-g="casual"><g data-g="body" data-p="54 92">${sleeve('armA', '#D94A4B', 8)}<g data-g="armFront">${sleeve('armB', '#D94A4B', 8)}</g></g>
+      <g data-g="cupA" data-p="0 0"><path d="M-5 -7 Q-6.6 0 -5 7 H2.4 Q5.6 5 5.6 0 Q5.6 -5 2.4 -7Z" fill="#C93A3F" stroke-width="2.6"/><path d="M2.6 -5.6 V5.6" stroke-width="3.4"/></g><g data-g="cupB" data-p="0 0"><path d="M5 -7 Q6.6 0 5 7 H-2.4 Q-5.6 5 -5.6 0 Q-5.6 -5 -2.4 -7Z" fill="#C93A3F" stroke-width="2.6"/><path d="M-2.6 -5.6 V5.6" stroke-width="3.4"/></g></g>
+      <g data-g="fox"><g data-g="body" data-p="54 92">${sleeve('armA', '#4A3E52', 7)}${sleeve('armB', '#4A3E52', 7)}<path data-s="laceA" fill="none" stroke-width="12" stroke-linecap="butt"/><path data-s="laceA" fill="none" stroke="#C93A3F" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="2 1.6"/><path data-s="laceB" fill="none" stroke-width="12" stroke-linecap="butt"/></g></g>
+      <g data-g="body" data-p="54 92">${fist('handA', '#F8D9C4')}${fist('handB', '#F8D9C4')}</g>
+      <g data-g="mask" data-p="0 0">${FOX_MASK}${MASK_THUMB}</g>
+      <g data-g="veil" data-p="54 104"><path d="M22 110 Q-2 106 8 80 Q-6 70 6 57 Q-4 42 12 34 Q8 14 28 12 Q36 -9 56 -3 Q78 -13 89 4 Q108 10 104 32 Q116 43 104 57 Q114 70 101 81 Q110 106 86 110Z" fill="#FFF3F1" stroke="#D79AA0" stroke-width="2.6"/><path d="M24 40 Q30 28 42 30 M66 24 Q78 24 82 36 M22 72 Q26 84 38 82 M70 78 Q84 80 88 66 M46 56 Q54 48 64 56" fill="none" stroke="#EBBFC2" stroke-width="2.6"/></g>
+      <path data-s="petals" fill="#D8413F" stroke="#7C1B22" stroke-width="1.6"/>
+      <g data-g="gum" data-p="0 0"><circle r="12" fill="#F7A6C4" stroke="#B24A78" stroke-width="2.4"/><path d="M-6 -4 Q-4.4 -7.4 -1 -8" fill="none" stroke="#FFF" stroke-width="2.4"/></g>
+      <g data-g="pop" data-p="0 0"><path d="M9 -6 L14 -11 M11 3 H18 M7 10 L12 15 M-2 12 L-4 18" fill="none" stroke="#E57FA8" stroke-width="3"/></g>
+      ${['noteA', 'noteB'].map((n, i) => `<g data-g="${n}" data-p="0 0"><ellipse cx="-3" cy="5" rx="3.8" ry="3" fill="${i ? '#E0A92B' : '#C93A3F'}" stroke-width="2"/><path d="M0.6 4.6 V-8 Q6 -7 7 -2" fill="none" stroke-width="2.6"/></g>`).join('')}`,
+      pose(s, part, reach, c) {
+        const k = s.trick;
+        const during = (from, to, ease = 0.3) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const round = (s.round || 0) % 4; // every other time she transforms with her fox mask; in between she dances or blows a bubble
+        const magic = k > 0 && round % 2 === 0;
+        const dance = k > 0 && round === 1;
+        const chew = k > 0 && round === 3;
+        const body = part('body');
+        const head = part('head');
+
+        /* On her ears, she moves with the beat: hips one way, head the other */
+        const on = dance ? glide((k - 0.32) / 0.66) * (1 - glide((k - 3.65) / 0.7)) : 0;
+        const groove = dance ? during(0.95, 3.7, 0.35) : 0;
+        const beat = Math.sin((k - 0.95) * 7.4);
+        body.r += 5 * beat * groove;
+        body.x += 1.6 * beat * groove;
+        body.y += (2.4 * Math.abs(beat) - 2.4) * groove;
+        head.r += -6 * beat * groove;
+        head.x += 3 * beat * groove;
+        head.y += (2 * Math.abs(beat) - 2) * groove;
+        part('hair').r = 2.4 * Math.sin(2 * c - 0.9) * s.walk + 0.9 * wave(s.t, 1.5) + 7 * s.air + 4 * Math.sin((k - 1.08) * 7.4) * groove;
+        part('pack').y = 1.2 * Math.sin(2 * c - 0.7) * s.walk;
+        part('earring').r = 13 * Math.sin(2 * c - 1.2) * s.walk + 3 * wave(s.t, 2.1) + 16 * Math.sin((k - 1.15) * 7.4) * groove - head.r;
+        part('happy').o = groove > 0.5 ? 1 : 0;
+        part('eyes').o = part('lids').o = groove > 0.5 ? 0 : 1;
+
+        const onHead = p => { const q = turn(p, [56, 54], head.r); return [q[0] + head.x, q[1] + head.y]; };
+        const onBody = p => { const q = turn(p, [54, 92], body.r); return [q[0] + body.x, q[1] + body.y]; };
+        const inBody = p => turn([p[0] - body.x, p[1] - body.y], [54, 92], -body.r);
+        const wide = 8 * bump(on, 0, 1);
+        const cupA = mixPoint(onBody([43, 59]), onHead([29, 37]), on);
+        const cupB = mixPoint(onBody([69, 58]), onHead([84.5, 36.5]), on);
+        cupA[0] -= wide;
+        cupB[0] += wide;
+        Object.assign(part('cupA'), { x: cupA[0], y: cupA[1], r: mix(-28 + body.r, head.r, on) });
+        Object.assign(part('cupB'), { x: cupB[0], y: cupB[1], r: mix(28 + body.r, head.r, on) });
+        const arch = mix(44, onHead([56, -11])[1], on) - 44 * bump(on, 0, 1); // up from behind her neck, over her hair and down on it
+
+        /* Hands stay in the pocket unless there is something to do */
+        const lift = dance ? Math.max(during(0.05, 1.15, 0.3), during(3.4, 4.5, 0.3)) : 0;
+        const free = Math.max(lift, groove);
+        const pocketA = [46, 79];
+        const pocketB = [66, 79];
+        const up = (side) => 7 * side * beat;
+        let handA = mixPoint(pocketA, [23, 60 + up(1)], groove);
+        let handB = mixPoint(pocketB, [87, 60 + up(-1)], groove);
+        handA = mixPoint(handA, inBody([cupA[0] - 3, cupA[1] + 4]), lift);
+        handB = mixPoint(handB, inBody([cupB[0] + 3, cupB[1] + 4]), lift);
+        const shoulderA = [37, 64];
+        const shoulderB = [73, 64];
+        /* The mask comes out from behind her back and up to her face. Everything vanishes in a cloud of petals, and she lowers
+           the mask in her other outfit. Then the same way back. */
+        const CHANGE = 1.45;
+        const BACK = 3.6;
+        const fox = magic && k > CHANGE && k < BACK;
+        part('fox').o = fox ? 1 : 0;
+        part('casual').o = fox ? 0 : 1;
+        const held = magic ? glide((k - 0.06) / 0.2) * (1 - glide((k - 4.72) / 0.22)) : 0;
+        const drawn = magic ? glide((k - 0.42) / 0.3) * (1 - glide((k - 4.2) / 0.3)) : 0; // out from behind her back
+        const worn = magic ? Math.max(during(0.74, 2.2, 0.36), during(3, 4.18, 0.38)) : 0;
+        const size = 0.84;
+        const place = mixPoint(mixPoint(onBody([66, 60]), [101, 52 + 1.2 * wave(k, 4)], drawn), onHead([59, 37]), worn);
+        const tilt = mix(48 + 3 * wave(k, 4) * drawn, head.r, worn);
+        const reached = magic ? glide((k - 0.26) / 0.16) * (1 - glide((k - 4.5) / 0.2)) : 0; // her hand goes round to her back for it
+        const behind = magic && worn === 0 && held > 0.98; // the arm, the hand and the mask are all behind her, or all in front
+        Object.assign(part('mask'), { x: place[0], y: place[1], r: tilt, sx: size, sy: size, o: magic && drawn > 0.01 && !behind ? 1 : 0 });
+        Object.assign(part('maskBack'), { x: place[0], y: place[1], r: tilt, sx: size, sy: size, o: magic && drawn > 0.01 && behind ? 1 : 0 });
+        const rim = turn([20, 11], [0, 0], tilt).map(v => v * size); // fingers behind the cheek, thumb in front
+        handB = mixPoint(handB, mixPoint([87, 80], inBody([place[0] + rim[0] - 2, place[1] + rim[1] + 2]), reached), held);
+        const show = magic ? during(1.85, 3.25, 0.35) : 0;
+        handA = mixPoint(handA, [27, 73], show); // hand on her hip
+        head.r += 4 * show;
+        const swirl = [CHANGE, BACK].map(t => glide((k - t + 0.36) / 0.26) * (1 - glide((k - t - 0.1) / 0.32)));
+        const cloud = magic ? Math.max(...swirl) : 0;
+        Object.assign(part('veil'), { o: cloud > 0.02 ? Math.min(1, cloud * 3) : 0, sx: 0.35 + 0.65 * cloud, sy: 0.35 + 0.65 * cloud, r: 5 * wave(k, 5) });
+        let petals = '';
+        [CHANGE, BACK].forEach(t => {
+          const p = (k - t + 0.4) / 1.25;
+          if (!magic || p <= 0 || p >= 1) return;
+          for (let i = 0; i < 12; i += 1) {
+            const a = i * 2.4 + 5.5 * p;
+            const r = (18 + 34 * glide(p * 1.8)) * (0.72 + 0.28 * Math.abs(Math.sin(i * 7.7)));
+            const at = [54 + r * Math.cos(a), 52 + 0.82 * r * Math.sin(a) + 14 * p * p];
+            const big = 4.4 * bump(p, 0, 1) ** 0.6;
+            const q = (x, y) => turn([at[0] + x * big, at[1] + y * big], at, a * 90).map(num).join(' ');
+            petals += `M${q(-1, 0)}Q${q(-0.3, -0.9)} ${q(1, -0.2)}Q${q(0.4, 0.9)} ${q(-1, 0)}Z`;
+          }
+        });
+        part('tassels').r = 9 * wave(k, 4.4) * (fox ? 1 : 0) - 0.6 * head.r;
+        const busy = Math.max(free, held, show);
+        const hand = (name, from, to, out) => {
+          const far = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
+          Object.assign(part(name), { x: to[0] + (to[0] - from[0]) / far * 4.6, y: to[1] + (to[1] - from[1]) / far * 4.6, o: out > 0.12 ? 1 : 0, r: Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI });
+        };
+        hand('handA', shoulderA, handA, Math.max(free, show, fox ? 1 : 0));
+        hand('handB', shoulderB, handB, busy);
+        Object.assign(part('handBack'), part('handB'), { o: 1 });
+        part('behind').o = behind ? 1 : 0;
+        part('armFront').o = behind ? 0 : 1;
+        if (behind) part('handB').o = 0;
+
+        ['noteA', 'noteB'].forEach((name, i) => {
+          const p = ((k - 1) * 0.72 + i * 0.5) % 1;
+          Object.assign(part(name), { x: (i ? 108 : 100) + 5 * wave(k, 5, i * 2), y: 44 - 32 * p, r: 10 * wave(k, 6, i), o: groove > 0.6 && p > 0 ? bump(p, 0, 1) : 0 });
+        });
+
+        /* Blows a big bubble, it bursts, and she couldn't care less */
+        const blown = chew && k > 0.7 && k < 2.6 ? 0.12 + 0.88 * glide((k - 0.7) / 1.7) + 0.03 * wave(k, 13) : 0;
+        const lips = onHead([64, 47.6]);
+        Object.assign(part('gum'), { x: lips[0] + 7.6 * blown, y: lips[1] + 5.4 * blown, o: blown ? 1 : 0, sx: 0.72 * blown || 0.01, sy: 0.72 * blown || 0.01 });
+        Object.assign(part('pop'), { x: lips[0] + 8, y: lips[1] + 5, o: chew ? bump(k, 2.58, 3) : 0, sx: 0.8 + 0.4 * glide((k - 2.6) / 0.3), sy: 0.8 + 0.4 * glide((k - 2.6) / 0.3) });
+        const chewing = chew ? Math.max(during(0.1, 0.75, 0.15), during(2.95, 4.3, 0.2)) : 0;
+        Object.assign(part('mouth'), { y: 1.1 * wave(k, 15) * chewing, sx: 1 - 0.55 * (blown ? 1 : 0) });
+        const startled = chew ? bump(k, 2.58, 2.95) : 0;
+        head.x -= 2 * startled;
+        part('lids').y = -2.4 * startled + 1.4 * (chew ? during(2.95, 4.2, 0.2) : 0);
+        const at = p => p.map(num).join(' ');
+        const cuff = (from, to) => { const far = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1; return `M${at(mixPoint(to, from, 3.4 / far))}L${at(mixPoint(to, from, -1.6 / far))}`; };
+        return {
+          band: `M${at(cupA)}C${num(cupA[0] + 1)} ${num(arch)} ${num(cupB[0] - 1)} ${num(arch)} ${at(cupB)}`,
+          armA: sleeveTo(shoulderA, handA, mix(4, 3, free)), armB: sleeveTo(shoulderB, handB, mix(-4, -3, busy)), petals: petals || 'M0 0',
+          laceA: cuff(shoulderA, handA), laceB: cuff(shoulderB, handB)
+        };
+      } },
     { id: 'raccoon', gait: 'waddle', travel: 'leap', line: '#3A3D4A', stride: 10, lift: 5, bob: 1.5, legs: {
       far: { hip: [45, 86], x: 42, len: 4, w: 9, fill: '#474B5A', bend: -1, at: 0.5, toe: 3, air: [-8, -3] },
       near: { hip: [62, 86], x: 62, len: 4, w: 9, fill: '#474B5A', bend: -1, at: 0, toe: 5, air: [8, -4] } },
@@ -7233,6 +7952,68 @@
   /* A small fist around a handle. The handle runs up and down through its middle. */
   function fist(name, fill, line = '') {
     return `<g data-g="${name}" data-p="0 0"><path d="M-3 -5.6 H2.6 Q6 -5.6 6 -2.6 V2.6 Q6 5.6 2.6 5.6 H-2 Q-5.4 5.6 -5.4 2 V-2.6 Q-5.4 -5.6 -3 -5.6Z" fill="${fill}" stroke-width="2.4"/><path d="M0.5 -2 H5 M0.5 1.8 H5" fill="none" stroke-width="1.5"${line && ` stroke="${line}"`}/></g>`;
+  }
+  /* A mitten on the end of a sleeve, pointing up from the wrist */
+  function mitten(fill, cuff = '#F6EEDC') {
+    return `<path d="M3 0.5 Q8.4 0 8 -4.2 Q6.6 -7 3.6 -4" fill="${fill}" stroke-width="2.4"/><path d="M-4.6 2 V-4.6 Q-4.4 -9.4 0 -9.4 Q4.4 -9.4 4.6 -4.6 V2Z" fill="${fill}" stroke-width="2.4"/><path d="M-5 1.6 H5" stroke="${cuff}" stroke-width="3.6"/>`;
+  }
+  /* The wolf-caller's wolf. It stands on 0, 0 and is drawn facing right; "wolf" places it and turns it to him. */
+  function wolfDrawing() {
+    const leg = (name, w = 6) => [`<path data-s="${name}" fill="none" stroke-width="${w + 5}"/>`, `<path data-s="${name}" fill="none" stroke="${/Far/.test(name) ? '#71839A' : '#93A6BC'}" stroke-width="${w}"/>`, `<path data-s="${name}Paw" fill="none" stroke="#F3F1E8" stroke-width="${w}"/>`];
+    const [a, b, c, d] = ['wolfHindFar', 'wolfForeFar', 'wolfHind', 'wolfFore'].map(n => leg(n));
+    return `<g data-g="wolf" data-p="0 0" stroke-width="2.6"><g data-g="wolfSpin" data-p="-1 -22">
+      ${a.join('')}${b.join('')}
+      <g data-g="wolfBody" data-p="-11 -15"><g data-g="wolfTail" data-p="-15 -22"><path d="M-13 -19 C-22 -17 -31 -24 -30 -37 C-25 -35 -17 -33 -12 -26Z" fill="#93A6BC"/><path d="M-30 -37 C-30.6 -32 -29.5 -28 -27.5 -25.5 L-25 -28.5 L-22.5 -26.8 L-21.5 -32.6 C-24.5 -34 -27.5 -36 -30 -37Z" fill="#F3F1E8" stroke="none"/></g></g>
+      ${c[0]}${d[0]}
+      <g data-g="wolfBody" data-p="-11 -15"><path d="M-18 -19 Q-18 -28 -8 -28 H6 Q15 -29 15 -20 Q14 -11 5 -10.5 H-9 Q-18 -10 -18 -19Z" fill="#93A6BC"/><path d="M-11 -27 Q-3 -23 7 -27.5" fill="none" stroke="#5F7087" stroke-width="3.4"/><path d="M6 -11.5 Q14.5 -13 13.8 -22 L8 -18Z" fill="#F3F1E8" stroke="none"/></g>
+      ${c[1]}${c[2]}${d[1]}${d[2]}
+      <g data-g="wolfHead" data-p="9 -26"><path d="M3 -42 L1 -54 L11 -46Z M13 -46 L19 -55 L21 -43Z" fill="#71839A"/><path d="M4.6 -44 L4 -49.6 L8.6 -45.6Z" fill="#E7B6A6" stroke="none"/>
+        <path d="M0 -34 C0 -43 6 -47.5 13 -47.5 C20 -47.5 24 -43 25 -38 C31 -37 33 -34 32 -31 C30 -27 25 -26 20 -26 C15 -23.5 9 -23.5 6 -25 L3 -23.5 L2.5 -28 L-2 -28.5 L0 -34Z" fill="#93A6BC"/>
+        <g data-g="wolfJaw" data-p="19 -29"><path d="M18 -30 L30 -29.6 Q28 -24.6 21 -25.4Z" fill="#F3F1E8" stroke-width="2"/></g>
+        <path d="M14 -34 Q19 -38 25 -37.4 Q31.5 -36.6 32 -31.6 Q29 -28.4 21 -28.6 Q14 -27 9 -26 Q9 -31 14 -34Z" fill="#F3F1E8" stroke="none"/><path d="M25 -38 C31 -37 33 -34 32 -31 Q28 -28.4 21 -28.8" fill="none" stroke-width="2.2"/>
+        <ellipse cx="31" cy="-35.2" rx="2.9" ry="2.3" fill="#2B3440" stroke="none"/>
+        <g data-g="wolfEye" data-p="16 -39" stroke="none"><ellipse cx="16.4" cy="-38.6" rx="3" ry="3.6" fill="#F0B23A"/><ellipse cx="17" cy="-38.4" rx="1.8" ry="2.6" fill="#2B3440"/><circle cx="17.7" cy="-39.8" r="0.9" fill="#FFF"/></g></g>
+      <g data-g="wolfScarf" data-p="9 -25"><path d="M-1 -29 Q8 -21 19 -25.5 L17 -20.5 L11 -14 L4 -19.5 Q0 -22 -2.5 -25Z" fill="#E8823A" stroke="#7C3F16" stroke-width="2.4"/></g></g></g>`;
+  }
+  /* "rear" lifts it onto its hind legs, "sit" sits it down, "tuck" folds its legs in the air, and "sing" makes it howl */
+  function poseWolf(s, part, w, shown) {
+    const lean = -58 * w.rear - 32 * w.sit;
+    const low = 5 * w.sit + 4 * w.squash;
+    Object.assign(part('wolf'), { x: w.x, y: 97 + w.y, o: shown ? 1 : 0, sx: (w.face < 0 ? -1 : 1) * (0.35 + 0.65 * Math.abs(w.face)) * (1 + 0.05 * w.squash) * 0.92, sy: 0.92 });
+    part('wolfSpin').r = w.spin;
+    const breath = 0.4 * wave(s.t, 3.2);
+    Object.assign(part('wolfBody'), { y: low + breath, r: lean });
+    const onBody = p => { const q = turn(p, [-11, -15], lean); return [q[0], q[1] + low + breath]; };
+    const neck = onBody([9, -26]);
+    Object.assign(part('wolfHead'), { x: neck[0] - 9, y: neck[1] + 26 + 1.5 * w.squash, r: 0.22 * lean - 14 * w.rear - 52 * w.sing + 2 * wave(s.t, 2.4) });
+    Object.assign(part('wolfScarf'), { x: neck[0] - 9, y: neck[1] + 26 + 1.2 * w.squash, r: 0.5 * lean - 6 * w.sing });
+    part('wolfJaw').r = 20 * w.sing + 5 * (1 - w.sing) * Math.max(0, wave(s.t, 6));
+    part('wolfEye').sy = Math.min(1 - 0.85 * w.sing, 1 - 0.9 * bump(s.t % 3.7, 3.5, 3.66));
+    part('wolfTail').r = 13 * wave(s.t, 13) * w.wag * (1 - w.tuck) - 0.7 * lean - 22 * w.tuck;
+    const shape = {};
+    [['HindFar', -7, -5, 1], ['ForeFar', 12, 12, -1], ['Hind', -12, -11, 1], ['Fore', 7, 7, -1]].forEach(([n, hipX, footX, bend]) => {
+      const hind = /Hind/.test(n);
+      const hip = onBody([hipX, -16]);
+      let foot = [footX, -4];
+      if (hind) foot[0] += 9 * w.sit + 3 * w.rear;
+      else {
+        foot[0] -= 4 * w.sit;
+        /* Up on its hind legs, one paw meets his hand and the other hangs */
+        foot = mixPoint(foot, n === 'Fore' ? [hip[0] + 15, hip[1] - 8] : [hip[0] + 8, hip[1] + 9], w.rear);
+      }
+      foot = mixPoint(foot, [hip[0] + (hind ? -8 : 8), hip[1] + 8], w.tuck);
+      const half = 7.6;
+      const dx = foot[0] - hip[0];
+      const dy = foot[1] - hip[1];
+      const far = Math.hypot(dx, dy) || 1;
+      const off = Math.sqrt(Math.max(0, half * half - far * far / 4)) * bend * 1.5;
+      const knee = [(hip[0] + foot[0]) / 2 + dy / far * off, (hip[1] + foot[1]) / 2 - dx / far * off];
+      const toe = [foot[0] + 2.4, foot[1] - (hind ? 0 : 2 * w.rear)];
+      const at = p => p.map(num).join(' ');
+      shape[`wolf${n}`] = `M${at(hip)}Q${at(knee)} ${at(foot)}L${at(toe)}`;
+      shape[`wolf${n}Paw`] = `M${at(mixPoint(knee, foot, 0.85))}L${at(foot)}L${at(toe)}`;
+    });
+    return shape;
   }
   function sleeve(name, fill, w = 7) {
     return `<path data-s="${name}" fill="none" stroke-width="${w + 5}"/><path data-s="${name}" fill="none" stroke="${fill}" stroke-width="${w}"/>`;
@@ -7537,6 +8318,7 @@
     });
     /* A trick repeats while wanted. When it is cut short, it runs quickly to its end. */
     const length = m.trickFor || 2.4;
+    if (want.act && !s.trick) s.round = (s.round === undefined ? Math.floor(Math.random() * 3) : s.round + 1); // for those with several tricks
     if (want.act) s.trick = (s.trick + dt) % length;
     else if (s.trick) s.trick = s.trick + dt * 2.5 >= length ? 0 : s.trick + dt * 2.5;
   }
@@ -7572,6 +8354,7 @@
 
   const MASCOT_KEY = 'wos_mascot_away_v1';
   const MASCOT_SIZE = 50;
+  const MASCOT_HIDDEN = MASCOT_SIZE + 14; // this far down, even the tallest hat is behind the card
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pet = { day: 0, who: null, rig: null, state: null, want: {}, go: null, el: null, btn: null, spot: null, x: 0, run: 0, bubble: null, frame: 0, last: 0, facing: 1, turn: 1, turnSpeed: 0, back: false, arriving: null, leaving: false };
   const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -7722,7 +8505,7 @@
 
   /* Comes up from behind the card, or goes back down */
   function petRise(up) {
-    const low = { translate: `0 ${MASCOT_SIZE + 4}px` };
+    const low = { translate: `0 ${MASCOT_HIDDEN}px` };
     const high = { translate: `0 ${MASCOT_SIZE - pet.spot.rise}px` };
     return petPlay(pet.btn.firstChild, up ? [low, high] : [high, low], { duration: 420, easing: 'ease-in-out', fill: up ? 'none' : 'forwards' });
   }
@@ -7737,7 +8520,7 @@
   async function petEntrance(good) {
     const { who, spot, state: s } = pet;
     const face = pet.btn.firstChild;
-    const low = MASCOT_SIZE + 4;
+    const low = MASCOT_HIDDEN;
     const high = MASCOT_SIZE - spot.rise;
     const slide = (ys, duration, easing) => petPlay(face, ys.map(y => ({ translate: `0 ${y}px` })), { duration, easing, fill: 'forwards' });
     const look = right => { petFace(right); Object.assign(pet, { turn: pet.facing, turnSpeed: 0 }); };
@@ -7914,7 +8697,7 @@
     pet.el.getAnimations({ subtree: true }).forEach(a => a.cancel());
     petMood('');
     let spot = pet.spot && !pet.el.classList.contains('hidden') && stillGood(pet.spot);
-    if (!spot) pet.el.classList.add('hidden');
+    if (!spot) { pet.el.classList.add('hidden'); pet.state.trick = 0; }
     let steps = 0;
     while (mine()) {
       if (petHidden()) { await wait(1000); continue; }
@@ -7991,7 +8774,7 @@
     pet.x = box.left + window.scrollX;
     pet.el.style.transform = petAt(pet.x, box.bottom + window.scrollY);
     const visit = pet.run;
-    if (pet.spot) petTrick(() => visit === pet.run);
+    if (pet.spot) petTrick(() => visit === pet.run).then(() => { if (visit === pet.run && pet.who.trickFor > 3) petMood(''); }); // long tricks play once, short ones repeat
     else petMood('act');
     const bubble = document.createElement('div');
     bubble.className = 'mascot-bubble';
@@ -8031,6 +8814,9 @@
     if (pet.arriving) await pet.arriving;
     while (pet.go && pet.go.to) await wait(40);
     petHalt();
+    /* Ends its trick first, so nothing it was playing with is left behind */
+    petMood('');
+    for (let i = 0; i < 60 && pet.state.trick && !calm.matches && !el.classList.contains('hidden'); i += 1) await wait(40);
     if (!calm.matches && pet.spot && !el.classList.contains('hidden')) {
       const inner = pet.btn.firstChild;
       const jump = [{ transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }];
