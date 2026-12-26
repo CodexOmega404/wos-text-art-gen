@@ -23,6 +23,15 @@ Give each item a pass or a fail for each mascot, and name the frame that shows i
 8. **On the page.** Looks right at phone and computer size, never covers text while it stands, walks or does its trick, and stands properly on the card's edge.
 9. **Request and style.** Matches what was asked and the reference, and has the same line weight, proportions and finish as the other mascots.
 
+## The team show
+
+A new or changed mascot also joins the "Avengers assemble" show, so look at it there too.
+
+- Open the page with `?assemble` at the end of its address, or tap the small line above the title five times. The cast and the parts change every time.
+- `node tools/check_team.js` plays all 144 combinations at three widths and checks when the show comes and goes.
+- Set `aims: true` on a mascot whose trick reaches outside its own drawing. It then stands on the outside of the group, facing away from the others.
+- In the group, check that no face stays hidden in a held pose, nobody touches the lettering or is cut by the edge, and paths don't cross in group moves.
+
 ## Rules
 
 - Fix every fail, render the frames again, and repeat the whole review for that mascot until all nine items pass.
