@@ -1547,6 +1547,7 @@
       lineBreaksWord: "line breaks",
       copyBtn: "Copy Message for Alliance Chat",
       updateTitle: "AVG Event Guide Update",
+      updateTools: "To visit all other tools of the alliance, go here:",
       copyInbox: "Copy Message for Alliance Inbox",
       copiedToast: "Copied to clipboard!",
       langChangedToast: "Language switched to English",
@@ -1680,6 +1681,7 @@
       lineBreaksWord: "줄바꿈",
       copyBtn: "연맹 채팅용 메시지 복사",
       updateTitle: "AVG 이벤트 가이드 업데이트",
+      updateTools: "연맹의 다른 모든 도구는 여기에서 확인하세요:",
       copyInbox: "연맹 우편용 메시지 복사",
       copiedToast: "클립보드에 복사되었습니다!",
       langChangedToast: "언어가 한국어로 변경되었습니다",
@@ -1813,6 +1815,7 @@
       lineBreaksWord: "换行",
       copyBtn: "复制联盟聊天消息",
       updateTitle: "AVG 活动指南更新",
+      updateTools: "联盟的其他所有工具请看这里：",
       copyInbox: "复制联盟邮件消息",
       copiedToast: "已复制到剪贴板！",
       langChangedToast: "语言已切换为简体中文",
@@ -1946,6 +1949,7 @@
       lineBreaksWord: "改行",
       copyBtn: "同盟チャット用にコピー",
       updateTitle: "AVG イベントガイド更新情報",
+      updateTools: "同盟のほかのツールはすべてこちら：",
       copyInbox: "同盟メール用にコピー",
       copiedToast: "クリップボードにコピーしました！",
       langChangedToast: "言語を日本語に変更しました",
@@ -2079,6 +2083,7 @@
       lineBreaksWord: "saltos de línea",
       copyBtn: "Copiar Mensaje para Chat de Alianza",
       updateTitle: "Novedades de la Guía de Eventos AVG",
+      updateTools: "Todas las demás herramientas de la alianza:",
       copyInbox: "Copiar Mensaje para el Correo de Alianza",
       copiedToast: "¡Copiado al portapapeles!",
       langChangedToast: "Idioma cambiado a Español",
@@ -2212,6 +2217,7 @@
       lineBreaksWord: "quebras de linha",
       copyBtn: "Copiar Mensagem para Chat da Aliança",
       updateTitle: "Novidades do Guia de Eventos AVG",
+      updateTools: "Todas as outras ferramentas da aliança:",
       copyInbox: "Copiar Mensagem para o Correio da Aliança",
       copiedToast: "Copiado para a área de transferência!",
       langChangedToast: "Idioma alterado para Português",
@@ -2345,6 +2351,7 @@
       lineBreaksWord: "satır sonu",
       copyBtn: "İttifak Sohbeti için Mesajı Kopyala",
       updateTitle: "AVG Etkinlik Rehberi Güncellemesi",
+      updateTools: "İttifakın diğer tüm araçları burada:",
       copyInbox: "İttifak Postası için Mesajı Kopyala",
       copiedToast: "Panoya kopyalandı!",
       langChangedToast: "Dil Türkçe olarak değiştirildi",
@@ -2478,6 +2485,7 @@
       lineBreaksWord: "أسطر",
       copyBtn: "نسخ الرسالة لدردشة التحالف",
       updateTitle: "تحديث دليل فعاليات AVG",
+      updateTools: "جميع أدوات التحالف الأخرى هنا:",
       copyInbox: "نسخ الرسالة لبريد التحالف",
       copiedToast: "تم النسخ إلى الحافظة!",
       langChangedToast: "تم تغيير اللغة إلى العربية",
@@ -2611,6 +2619,7 @@
       lineBreaksWord: "baris",
       copyBtn: "Salin Pesan untuk Obrolan Aliansi",
       updateTitle: "Pembaruan Panduan Event AVG",
+      updateTools: "Semua alat aliansi lainnya ada di sini:",
       copyInbox: "Salin Pesan untuk Kotak Masuk Aliansi",
       copiedToast: "Berhasil disalin!",
       langChangedToast: "Bahasa diubah ke Bahasa Indonesia",
@@ -2744,6 +2753,7 @@
       lineBreaksWord: "Zeilenumbrüche",
       copyBtn: "Nachricht für Allianz-Chat kopieren",
       updateTitle: "AVG Event-Guide Update",
+      updateTools: "Alle anderen Tools der Allianz findest du hier:",
       copyInbox: "Nachricht für Allianz-Post kopieren",
       copiedToast: "In die Zwischenablage kopiert!",
       langChangedToast: "Sprache auf Deutsch geändert",
@@ -2877,6 +2887,7 @@
       lineBreaksWord: "sauts de ligne",
       copyBtn: "Copier le message pour le Chat d'Alliance",
       updateTitle: "Mise à jour du Guide des Événements AVG",
+      updateTools: "Tous les autres outils de l'alliance :",
       copyInbox: "Copier le message pour la Messagerie d'Alliance",
       copiedToast: "Copié dans le presse-papiers !",
       langChangedToast: "Langue changée en Français",
@@ -3010,6 +3021,7 @@
       lineBreaksWord: "interruzioni di riga",
       copyBtn: "Copia Messaggio per Chat Alleanza",
       updateTitle: "Aggiornamento Guida Eventi AVG",
+      updateTools: "Tutti gli altri strumenti dell'alleanza:",
       copyInbox: "Copia Messaggio per la Posta Alleanza",
       copiedToast: "Copiato negli appunti!",
       langChangedToast: "Lingua cambiata in Italiano",
@@ -5530,11 +5542,12 @@
   /* What's new in the guide, for the game's Alliance Inbox: plain text without emojis, and the inbox has its own limits.
      It carries the date of the update, so an older one never reads as today's. docs/DAILY_UPDATE.md says when to rewrite it. */
   const GUIDE_LINK = 'https://sites.google.com/view/avg-event-guide/';
+  const TOOLKIT_LINK = 'https://sites.google.com/view/avg-toolkit/';
   function updateMessage() {
     const date = fmt(dayOf(DATA.update.date), { month: 'short', day: 'numeric' }, true);
     return {
       title: `${t('updateTitle')} — ${date}`,
-      text: `${t('updateTitle')} (${date})\n\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${GUIDE_LINK}`,
+      text: `${t('updateTitle')} (${date})\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${GUIDE_LINK}\n\n${t('updateTools')}\n${TOOLKIT_LINK}`,
       inbox: true
     };
   }
