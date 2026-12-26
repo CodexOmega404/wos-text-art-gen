@@ -3,7 +3,7 @@
    Usage: node tools/check_embed.js
    The guide is shown inside a Google Site, which can be scrolled by code in the embed but not back by the visitor.
    This puts the page in a frame inside a frame on another origin, with 200px to spare below it like the real site,
-   and uses both tools step by step. The outer pages must not move. The tab menu must be in view after every step that
+   and uses the tools step by step. The outer pages must not move. The tab menu must be in view after every step that
    opens a new view; the phone menu is pinned, so there it must always be.
    Exit code 0 = passed, 1 = problems found. */
 const http = require('http');
@@ -87,9 +87,15 @@ async function visit(browser, name, options) {
   await guide.selectOption('#pl-l-furnace', 'FC9');
   await outer[0].evaluate(() => { window.moved = 0; });
   for (const [step, selector] of [['set all levels', '#pl-match'], ['show the plan', '#planner .pl-foot .btn-green'], ['one building', '[data-pl-mode="1"]'], ['pick a building', '[data-pl-one]'],
-    ['several buildings', '[data-pl-mode="2"]'], ['tap a building', '[data-pl-many]'], ['smart', '[data-pl-mode="0"]'], ['back to step 3', '#planner .pl-foot [data-pl-go="2"]'], ['step 1 from the top', '[data-pl-go="0"]'], ['back to the calculator', '#pl-back']]) {
+    ['several buildings', '[data-pl-mode="2"]'], ['tap a building', '[data-pl-many]'], ['smart', '[data-pl-mode="0"]'], ['back to step 3', '#planner .pl-foot [data-pl-go="2"]'], ['step 1 from the top', '[data-pl-go="0"]'], ['choose Train Troops', '[data-pl-goal="1"]'], ['turn on Mobilize', '[data-tr-bonus="mob"]'], ['on to the camps', '#planner .pl-foot .btn-green']]) {
     await down();
     await click(step, selector, /data-pl-go|btn-green|pl-back/.test(selector));
+  }
+  await guide.selectOption('#tr-l-infantry', 'FC9');
+  await outer[0].evaluate(() => { window.moved = 0; });
+  for (const [step, selector] of [['unlock T11', '#tr-t11-infantry'], ['show the troop plan', '#planner .pl-foot .btn-green'], ['promote only', '[data-tr-mode="1"]'], ['train only', '[data-tr-mode="2"]'], ['back to the calculator', '#pl-back']]) {
+    await down();
+    await click(step, selector, /btn-green|pl-back/.test(selector));
   }
   await click('open the Refined Fire Crystal calculator', '#rfc-open', true);
   const fields = [['rfc-done'], ['rfc-fc', 'rfc-have'], ['rfc-goal']];
@@ -168,7 +174,7 @@ async function main() {
   await browser.close();
   server.close();
   problems.forEach(p => console.log('PROBLEM:', p));
-  console.log(`both tools in an embed at 3 screen sizes, and a site stuck scrolled down: ${problems.length} problems`);
+  console.log(`the tools in an embed at 3 screen sizes, and a site stuck scrolled down: ${problems.length} problems`);
   process.exit(problems.length ? 1 : 0);
 }
 

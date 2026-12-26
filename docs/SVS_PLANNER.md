@@ -1,6 +1,6 @@
 # SvS Points Planner
 
-The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research and Train Troops are placeholders marked "Coming soon".
+The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research is a placeholder marked "Coming soon". Train Troops has its own section at the end; everything before it is about buildings.
 
 ## Points
 
@@ -66,3 +66,49 @@ WoSTools' terms bar bots and WoS Guru's bar bulk copying. Use them to check valu
     node tools/check_planner.js 45
 
 The second one replays each plan for random players and checks costs, prerequisites, points and leftovers, the FC 9 to FC 10 example, number formats, and the layout in 12 languages.
+
+## Train Troops
+
+Same four steps: what to do, what you have and the training bonuses, camps with the troops that can be promoted, and the plan.
+
+**Points.** Training a troop scores on Day 4 only: 3, 4, 5, 8, 12, 18, 25, 35, 45, 60, 75 for T1 to T11. A promotion scores the difference between the two tiers. Both are in Out of Games, and WoSTools gives the same totals. Speedups score 30 a minute on Days 1, 2 and 5 and nothing on Day 4, so the page compares the two and says which day is worth more. At low training speed the other days win.
+
+**How it decides**
+
+- Smart suggestion solves for the most points (simplex method) with the speedups, the four resources and the owned troops as limits. It trains only the two highest tiers of each camp, although lower tiers give more points per resource, because players rarely want those troops. When plans tie, the one with the shortest busiest camp wins, so camps share the work.
+- Promote only and Train only use one of the two. Train only uses the highest tier.
+- Promotions always go to the highest unlocked tier, as the game does (WoS Guru).
+- "Finish by itself" is one full batch per camp from what the plan leaves over. It is not in the total.
+
+**Formulas**
+
+- Minutes = seconds per troop × troops ÷ (1 + all speed) ÷ 60. A promotion takes the difference in seconds.
+- A promotion costs the difference in resources. Helios Training research takes 5% a level off the T11 price before the subtraction.
+- Batch size: the training capacity plus the Minister's extra. A promotion batch holds capacity × seconds of the new tier ÷ seconds of the promotion, rounded up. This is WoSTools' rule (1,000 capacity gives 7,239 T9 to T10); no second source.
+
+| Bonus | Value |
+| --- | --- |
+| Troops Bonus | typed by the player, Training Speed in the game's Bonus Overview |
+| President Skill: Mobilize | +30% speed, 24 hours |
+| Chief Order: Advanced Training | +20% speed, 2 hours |
+| Vice President | +10% speed, +15% under a Supreme President |
+| Minister of Education | +50% speed and +200 capacity, +75% and +300 under a Supreme President |
+| Valeria: Well Prepared | +2% SvS points per level |
+
+A player holds one seat at a time. Speed bonuses add up. Mobilize, Advanced Training and both seats: `whiteout-survival-data` and WoSTools agree.
+
+**Data.** `tools/build_troops.py` writes `data/troops.json` from the same npm package. Checked on 26 December 2026: all 33 rows of cost, time and camp level equal WoS Guru's calculator (game version 1.34.19) after one correction, T10 Marksman meat, 1,743 instead of 1,740, which WoSTools confirms. Several values were also read on WoSTools' page in the user's browser.
+
+**Not confirmed in the game**
+
+- Where Training Speed is in Bonus Overview: WoS Guru says Troops, WoSTools says Military.
+- That the number includes running buffs. It does for Construction and Research, seen in the game.
+- That it includes the camps' own speed bonus. Neither calculator adds it. The page shows the time of 1,000 T10, so players can compare.
+- That points count when the training finishes (one guide, FCCrazy).
+- Minister of Education in every language but English, and all new wording, are our own translations. Mobilize and Advanced Training stay in English.
+
+T12 is left out: State 2931 can't have it before about April 2027 (WoS Guru: around day 697), and the package and WoS Guru list different costs for it.
+
+    node tools/check_troops.js 40
+
+It adds up every plan again for random players, and checks examples worked out by hand and the layout in 12 languages. On 26 December 2026 120 of its plans were also compared with a separate solver (SciPy): none was more than 100 points below the best possible.
