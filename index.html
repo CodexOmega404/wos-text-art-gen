@@ -890,6 +890,18 @@
   .pl-build .pl-pic { width: 64px; height: 64px; }
   .pl-build label { font-size: 12.5px; font-weight: 700; overflow-wrap: anywhere; }
   .pl-build select { width: 100%; max-width: 260px; margin-top: auto; padding: 8px 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; }
+  .tr-camps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); align-items: start; }
+  .tr-camp small { font-size: 12px; color: var(--ink-muted); }
+  .tr-camp .tr-field { margin-top: 4px; }
+  .tr-camp select { margin-top: 0; }
+  .tr-camp .tr-t11 { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; cursor: pointer; }
+  .tr-t11 input { width: 20px; height: 20px; flex: none; margin: 0; }
+  .tr-line { margin: 4px 0; }
+  .tr-own { width: 100%; max-width: 260px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12.5px; }
+  .tr-own label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .tr-own label span { flex: none; white-space: nowrap; }
+  .tr-own input { width: 60%; min-width: 0; padding: 8px 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; }
+  .tr-own summary { padding: 10px 0 4px; font-weight: 700; color: var(--accent-blue); cursor: pointer; }
   .pl-can { font-size: 12px; font-weight: 700; color: var(--accent-green); }
   .pl-big { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
   .pl-total p { margin: 8px 0; font-size: 12.5px; }
@@ -3293,10 +3305,230 @@
     it: { locale: 'it-IT', days: ['Giorno 1', 'Giorno 2', 'Giorno 3', 'Giorno 4', 'Giorno 5'], evOn: 'Eventi del {d}', noEv: 'Nessun evento a punti per questa risorsa il {d}.', copyFail: 'Seleziona e copia il testo manualmente.', evTip: 'Tocca per vedere gli eventi di oggi e in arrivo con i punti esatti', aria: ['Seleziona lingua', 'Sezioni principali', 'Modalità tabella', 'Sezioni mobili', 'Chiudi dettagli', 'Chiudi selettore lingua'] }
   };
 
+  /* Train Troops wording of the SvS Points Planner. What is not here comes from PLANNER_I18N. {t} is a tier such as T10. */
+  const TROOPS_I18N = {
+    en: {
+      lead: 'See what you can upgrade or train with what you have, and the SvS points it really earns.', step3: 'Camps and troops',
+      bonus: 'Training bonuses (optional)', speed: 'Military Bonus: Training Speed (%)', find: 'In Bonus Overview, go to Military and copy Training Speed.',
+      cap: 'Training capacity (optional)', capHint: 'The most troops one camp can train at once: Training Capacity, just above Training Speed in Bonus Overview. If your camps have different levels, open each camp’s details and use the lowest number. Leave out a Minister of Education buff.',
+      seat: 'Vice President or Minister of Education', minister: 'Minister of Education', seatFx: 'Training speed. The Minister also adds training capacity.', fxSpeed: 'Training speed', fxCap: 'Training capacity',
+      sample: '1,000 new T10 troops take {t}. Compare it with your camp in the game.', noBonus: 'No bonuses chosen. Training takes its full time.',
+      note3: 'Choose the level of each camp you want to use. A camp without a level stays out of the plan. The game always promotes troops to the highest tier you have unlocked.',
+      t11: 'T11 (Helios) unlocked', helios: 'Helios Training research', heliosFx: 'T11 cost', own: 'Troops you can promote to {t}', lower: 'Lower tiers',
+      modes: ['Smart suggestion', 'Promote only', 'Train only'],
+      rules: ['The mix of promoting and training that gives the most SvS points. It trains only your two highest tiers and shares the work between your camps.', 'Only troops you already have, moved up to your highest tier.', 'Only new troops, in the highest tier each camp can train.'],
+      day: 'These points count on {d} only, when the troops finish.', list: 'What to do in each camp', promote: 'Promote', train: 'Train', batches: 'Batches: {n} (up to {m} each)',
+      moreTime: 'Your speedups run out first. One more day of speedups adds about {n} points.', moreRes: 'What runs out first: {r}. More of it would raise your points.', allUp: 'Every troop you entered is promoted.',
+      keep: 'Keep these speedups for {d}. The same speedups used on {o} give only {n} points.', other: 'These speedups are worth more on {o}: {n} points. Troops that finish on those days do not count for {d}.',
+      idle: 'Also start one batch in each camp and let it finish by itself on {d}. It takes about {t} and adds about {n} points without speedups. They are not in the total above.', askCap: 'Enter your training capacity in step 2 to see how many batches you need, and the points from troops that finish without speedups.',
+      window: 'A Vice President or Minister of Education seat lasts 30 minutes, and Advanced Training 2 hours. Start every batch in this plan within that time.',
+      noCamps: 'Set the level of at least one camp in step 3 first.', noOwn: 'Enter the troops you can promote in step 3.', nothing: 'What you entered can’t train any troops yet. Add speedups and resources in step 2.',
+      fine: 'Each batch can use up to one minute more than shown, because the smallest speedup is one minute. T12 is not included.'
+    },
+    ko: {
+      lead: '보유한 자원으로 무엇을 업그레이드하거나 훈련할 수 있고 실제로 SvS 포인트를 얼마나 얻는지 확인하세요.', step3: '병영과 병력',
+      bonus: '훈련 보너스 (선택)', speed: '군사 보너스: 훈련 속도 (%)', find: '보너스 보기의 군사 항목에서 훈련 속도를 입력하세요.',
+      cap: '훈련 수용량 (선택)', capHint: '병영 하나가 한 번에 훈련할 수 있는 최대 병력입니다. 보너스 보기에서 훈련 속도 바로 위의 훈련 수용량을 입력하세요. 병영 레벨이 서로 다르면 각 병영의 상세 정보에서 가장 낮은 값을 쓰세요. 교육 장관 버프는 빼고 입력하세요.',
+      seat: '부집행관 또는 교육 장관', minister: '교육 장관', seatFx: '훈련 속도. 교육 장관은 훈련 수용량도 늘립니다.', fxSpeed: '훈련 속도', fxCap: '훈련 수용량',
+      sample: 'T10 병력 1,000명 훈련에 {t} 걸립니다. 게임의 병영과 비교해 보세요.', noBonus: '선택한 보너스가 없습니다. 훈련에 원래 시간이 걸립니다.',
+      note3: '사용할 병영의 레벨을 고르세요. 레벨을 고르지 않은 병영은 계획에서 빠집니다. 게임은 항상 해제한 최고 등급으로 병력을 승급합니다.',
+      t11: 'T11(헬리오스) 해제됨', helios: '헬리오스 훈련 연구', heliosFx: 'T11 비용', own: '{t}(으)로 승급할 수 있는 병력', lower: '낮은 등급',
+      modes: ['스마트 추천', '승급만', '훈련만'],
+      rules: ['SvS 포인트를 가장 많이 얻는 승급과 훈련의 조합입니다. 가장 높은 두 등급만 훈련하고 병영들이 일을 나눕니다.', '이미 보유한 병력만 최고 등급으로 승급합니다.', '각 병영이 훈련할 수 있는 최고 등급의 새 병력만 훈련합니다.'],
+      day: '이 포인트는 병력이 완료되는 시점 기준으로 {d}에만 계산됩니다.', list: '병영별로 할 일', promote: '승급', train: '훈련', batches: '횟수: {n} (한 번에 최대 {m}명)',
+      moreTime: '가속이 가장 먼저 떨어집니다. 가속이 하루치 더 있으면 약 {n}포인트가 늘어납니다.', moreRes: '가장 먼저 떨어지는 자원: {r}. 더 있으면 포인트가 늘어납니다.', allUp: '입력한 병력이 모두 승급됩니다.',
+      keep: '이 가속은 {d}에 쓰세요. 같은 가속을 {o}에 쓰면 {n}포인트밖에 얻지 못합니다.', other: '이 가속은 {o}에 더 가치가 있습니다: {n}포인트. 그날 완료된 병력은 {d}에 계산되지 않습니다.',
+      idle: '각 병영에서 한 차례를 더 시작해 {d}에 저절로 끝나게 하세요. 약 {t} 걸리며 가속 없이 약 {n}포인트가 추가됩니다. 위 합계에는 포함되지 않았습니다.', askCap: '2단계에 훈련 수용량을 입력하면 필요한 횟수와 가속 없이 얻는 포인트를 볼 수 있습니다.',
+      window: '부집행관과 교육 장관 자리는 30분, Advanced Training은 2시간 동안 유지됩니다. 이 계획의 모든 훈련을 그 안에 시작하세요.',
+      noCamps: '먼저 3단계에서 병영 레벨을 하나 이상 설정하세요.', noOwn: '3단계에 승급할 수 있는 병력을 입력하세요.', nothing: '입력한 자원으로는 아직 병력을 훈련할 수 없습니다. 2단계에 가속과 자원을 추가하세요.',
+      fine: '가장 작은 가속이 1분이라서 한 차례마다 표시보다 최대 1분이 더 들 수 있습니다. T12는 포함되지 않습니다.'
+    },
+    zh: {
+      lead: '看看您现有的资源能升级或训练什么，以及实际能获得多少 SvS 积分。', step3: '兵营和士兵',
+      bonus: '训练加成（可选）', speed: '军事加成：训练速度 (%)', find: '在加成总览的“军事”中，填写训练速度。',
+      cap: '训练容量（可选）', capHint: '一个兵营一次最多能训练的士兵数，即加成总览中训练速度上方的训练容量。如果各兵营等级不同，请查看每个兵营的详情，填写最低的数值。请不要计入教育部长的加成。',
+      seat: '副执政官或教育部长', minister: '教育部长', seatFx: '训练速度。教育部长还会增加训练容量。', fxSpeed: '训练速度', fxCap: '训练容量',
+      sample: '训练 1,000 名 T10 士兵需要 {t}。可与游戏中的兵营对比。', noBonus: '未选择加成，训练需要完整时间。',
+      note3: '请选择要使用的兵营等级。未选择等级的兵营不会列入计划。游戏总是把士兵晋升到您已解锁的最高级别。',
+      t11: '已解锁 T11（赫利俄斯）', helios: '赫利俄斯训练研究', heliosFx: 'T11 费用', own: '可晋升到 {t} 的士兵', lower: '更低级别',
+      modes: ['智能建议', '仅晋升', '仅训练'],
+      rules: ['能获得最多 SvS 积分的晋升与训练组合。只训练您最高的两个级别，并由各兵营分担。', '只把您已有的士兵晋升到最高级别。', '只训练新士兵，使用每个兵营可训练的最高级别。'],
+      day: '这些积分只在{d}计算，以士兵完成的时间为准。', list: '每个兵营要做什么', promote: '晋升', train: '训练', batches: '批数：{n}（每批最多 {m} 名）',
+      moreTime: '最先用完的是加速。再多一天的加速约可增加 {n} 积分。', moreRes: '最先用完的是：{r}。数量更多即可提高积分。', allUp: '您填写的士兵已全部晋升。',
+      keep: '请把这些加速留到{d}。同样的加速用在{o}只能得到 {n} 积分。', other: '这些加速用在{o}更划算：{n} 积分。那几天完成的士兵不计入{d}。',
+      idle: '还可以在每个兵营各开始一批，让它在{d}自行完成。约需 {t}，不用加速即可再得约 {n} 积分。上面的总数未包含这部分。', askCap: '在第 2 步填写训练容量，即可看到需要多少批，以及不用加速就能完成的士兵积分。',
+      window: '副执政官或教育部长的职位持续 30 分钟，Advanced Training 持续 2 小时。请在此时间内开始计划中的每一批。',
+      noCamps: '请先在第 3 步设置至少一个兵营的等级。', noOwn: '请在第 3 步填写可以晋升的士兵。', nothing: '您输入的资源还不能训练士兵。请在第 2 步添加加速和资源。',
+      fine: '最小的加速是 1 分钟，因此每批最多可能比显示的多用 1 分钟。不包含 T12。'
+    },
+    ja: {
+      lead: '手持ちの資源で何を強化・訓練でき、実際に SvS ポイントを何点獲得できるかがわかります。', step3: '兵舎と兵士',
+      bonus: '訓練ボーナス（任意）', speed: '軍事ボーナス：訓練速度 (%)', find: '強化一覧の「軍事」で、訓練速度を確認して入力します。',
+      cap: '訓練容量（任意）', capHint: '1つの兵舎が一度に訓練できる最大人数です。強化一覧の訓練速度のすぐ上にある訓練容量を入力します。兵舎のレベルが違うときは、各兵舎の詳細で一番小さい数字を使ってください。教育大臣のバフは含めないでください。',
+      seat: '副執政官または教育大臣', minister: '教育大臣', seatFx: '訓練速度。教育大臣は訓練容量も増えます。', fxSpeed: '訓練速度', fxCap: '訓練容量',
+      sample: 'T10兵士1,000人の訓練に {t} かかります。ゲームの兵舎と比べてみてください。', noBonus: 'ボーナスは選ばれていません。訓練には本来の時間がかかります。',
+      note3: '使う兵舎のレベルを選んでください。レベルを選ばない兵舎はプランに入りません。ゲームでは、兵士は常に解放済みの最高階級へ昇格します。',
+      t11: 'T11（ヘリオス）解放済み', helios: 'ヘリオス訓練の研究', heliosFx: 'T11の費用', own: '{t} に昇格できる兵士', lower: '下の階級',
+      modes: ['スマート提案', '昇格のみ', '訓練のみ'],
+      rules: ['SvS ポイントが最も多くなる昇格と訓練の組み合わせです。訓練するのは上位2つの階級だけで、兵舎どうしで分担します。', '今いる兵士だけを最高階級へ昇格させます。', '各兵舎で訓練できる最高階級の新しい兵士だけを訓練します。'],
+      day: 'このポイントは兵士が完了した時点で、{d}にのみ加算されます。', list: '兵舎ごとにやること', promote: '昇格', train: '訓練', batches: '回数：{n}（1回最大 {m} 人）',
+      moreTime: '最初に尽きるのは加速です。加速があと1日分あると約 {n} ポイント増えます。', moreRes: '最初に尽きるもの：{r}。増やすとポイントが上がります。', allUp: '入力した兵士はすべて昇格します。',
+      keep: 'この加速は{d}まで取っておきましょう。同じ加速を{o}に使うと {n} ポイントにしかなりません。', other: 'この加速は{o}に使うほうが得です：{n} ポイント。その日に完了した兵士は{d}には加算されません。',
+      idle: '各兵舎でもう1回分を開始し、{d}に自然に終わるようにしましょう。約 {t} かかり、加速なしで約 {n} ポイント増えます。上の合計には含まれていません。', askCap: 'ステップ2で訓練容量を入力すると、必要な回数と、加速なしで完了する兵士のポイントがわかります。',
+      window: '副執政官と教育大臣の任期は30分、Advanced Training は2時間です。このプランの訓練はすべてその間に開始してください。',
+      noCamps: '先にステップ3で兵舎のレベルを1つ以上設定してください。', noOwn: 'ステップ3で昇格できる兵士を入力してください。', nothing: '入力した内容ではまだ兵士を訓練できません。ステップ2で加速と資源を追加してください。',
+      fine: '最小の加速が1分のため、1回ごとに表示より最大1分多くかかることがあります。T12は含まれません。'
+    },
+    es: {
+      lead: 'Mira qué puedes mejorar o entrenar con lo que tienes y cuántos puntos SvS te da de verdad.', step3: 'Cuarteles y tropas',
+      bonus: 'Bonos de entrenamiento (opcional)', speed: 'Bono militar: velocidad de entrenamiento (%)', find: 'En Resumen de bonificaciones, ve a Militar y copia la velocidad de entrenamiento.',
+      cap: 'Capacidad de entrenamiento (opcional)', capHint: 'El máximo de tropas que un cuartel entrena a la vez: la capacidad de entrenamiento, justo encima de la velocidad en Resumen de bonificaciones. Si tus cuarteles tienen niveles distintos, abre los detalles de cada uno y usa el número más bajo. No incluyas el bono de Ministro de Educación.',
+      seat: 'Vicepresidente o Ministro de Educación', minister: 'Ministro de Educación', seatFx: 'Velocidad de entrenamiento. El Ministro también suma capacidad.', fxSpeed: 'Velocidad de entrenamiento', fxCap: 'Capacidad de entrenamiento',
+      sample: '1000 tropas T10 nuevas tardan {t}. Compáralo con tu cuartel en el juego.', noBonus: 'No hay bonos elegidos. El entrenamiento tarda su tiempo completo.',
+      note3: 'Elige el nivel de cada cuartel que quieras usar. Un cuartel sin nivel queda fuera del plan. El juego siempre asciende a las tropas al rango más alto que tengas desbloqueado.',
+      t11: 'T11 (Helios) desbloqueado', helios: 'Investigación de entrenamiento Helios', heliosFx: 'Coste de T11', own: 'Tropas que puedes ascender a {t}', lower: 'Rangos más bajos',
+      modes: ['Sugerencia inteligente', 'Solo ascender', 'Solo entrenar'],
+      rules: ['La mezcla de ascensos y entrenamiento que da más puntos SvS. Solo entrena tus dos rangos más altos y reparte el trabajo entre tus cuarteles.', 'Solo las tropas que ya tienes, ascendidas a tu rango más alto.', 'Solo tropas nuevas, del rango más alto que cada cuartel puede entrenar.'],
+      day: 'Estos puntos solo cuentan el {d}, cuando las tropas terminan.', list: 'Qué hacer en cada cuartel', promote: 'Ascender', train: 'Entrenar', batches: 'Tandas: {n} (hasta {m} cada una)',
+      moreTime: 'Lo primero que se acaba son los aceleradores. Un día más de aceleradores suma unos {n} puntos.', moreRes: 'Lo primero que se acaba: {r}. Con más, subirían tus puntos.', allUp: 'Todas las tropas que pusiste quedan ascendidas.',
+      keep: 'Guarda estos aceleradores para el {d}. Los mismos aceleradores usados el {o} dan solo {n} puntos.', other: 'Estos aceleradores valen más el {o}: {n} puntos. Las tropas que terminan esos días no cuentan para el {d}.',
+      idle: 'Empieza además una tanda en cada cuartel y deja que termine sola el {d}. Tarda unos {t} y suma unos {n} puntos sin aceleradores. No están en el total de arriba.', askCap: 'Pon tu capacidad de entrenamiento en el paso 2 para ver cuántas tandas necesitas y los puntos de las tropas que terminan sin aceleradores.',
+      window: 'El puesto de Vicepresidente o Ministro de Educación dura 30 minutos, y Advanced Training 2 horas. Empieza todas las tandas de este plan en ese tiempo.',
+      noCamps: 'Primero pon el nivel de al menos un cuartel en el paso 3.', noOwn: 'Pon en el paso 3 las tropas que puedes ascender.', nothing: 'Con lo que pusiste aún no puedes entrenar tropas. Añade aceleradores y recursos en el paso 2.',
+      fine: 'Cada tanda puede gastar hasta un minuto más de lo mostrado, porque el acelerador más pequeño es de un minuto. T12 no está incluido.'
+    },
+    pt: {
+      lead: 'Veja o que dá para melhorar ou treinar com o que você tem e quantos pontos SvS isso rende de verdade.', step3: 'Acampamentos e tropas',
+      bonus: 'Bônus de treino (opcional)', speed: 'Bônus militar: velocidade de treino (%)', find: 'Em Visão geral de bônus, vá a Militar e copie a velocidade de treino.',
+      cap: 'Capacidade de treino (opcional)', capHint: 'O máximo de tropas que um acampamento treina de uma vez: a capacidade de treino, logo acima da velocidade em Visão geral de bônus. Se seus acampamentos têm níveis diferentes, abra os detalhes de cada um e use o menor número. Não inclua o bônus de Ministro da Educação.',
+      seat: 'Vice-Presidente ou Ministro da Educação', minister: 'Ministro da Educação', seatFx: 'Velocidade de treino. O Ministro também aumenta a capacidade.', fxSpeed: 'Velocidade de treino', fxCap: 'Capacidade de treino',
+      sample: '1.000 tropas T10 novas levam {t}. Compare com o seu acampamento no jogo.', noBonus: 'Nenhum bônus escolhido. O treino leva o tempo completo.',
+      note3: 'Escolha o nível de cada acampamento que quer usar. Um acampamento sem nível fica fora do plano. O jogo sempre promove as tropas ao nível mais alto que você desbloqueou.',
+      t11: 'T11 (Helios) desbloqueado', helios: 'Pesquisa de treinamento Helios', heliosFx: 'Custo de T11', own: 'Tropas que você pode promover a {t}', lower: 'Níveis mais baixos',
+      modes: ['Sugestão inteligente', 'Só promover', 'Só treinar'],
+      rules: ['A mistura de promoção e treino que rende mais pontos SvS. Treina só os seus dois níveis mais altos e divide o trabalho entre os acampamentos.', 'Só as tropas que você já tem, promovidas ao seu nível mais alto.', 'Só tropas novas, no nível mais alto que cada acampamento treina.'],
+      day: 'Estes pontos só contam no {d}, quando as tropas ficam prontas.', list: 'O que fazer em cada acampamento', promote: 'Promover', train: 'Treinar', batches: 'Lotes: {n} (até {m} cada)',
+      moreTime: 'Os aceleradores acabam primeiro. Mais um dia de aceleradores rende cerca de {n} pontos.', moreRes: 'O que acaba primeiro: {r}. Com mais, seus pontos subiriam.', allUp: 'Todas as tropas que você informou são promovidas.',
+      keep: 'Guarde estes aceleradores para o {d}. Os mesmos aceleradores usados no {o} rendem só {n} pontos.', other: 'Estes aceleradores valem mais no {o}: {n} pontos. Tropas que terminam nesses dias não contam para o {d}.',
+      idle: 'Comece também um lote em cada acampamento e deixe terminar sozinho no {d}. Leva cerca de {t} e rende cerca de {n} pontos sem aceleradores. Eles não estão no total acima.', askCap: 'Informe sua capacidade de treino na etapa 2 para ver quantos lotes são necessários e os pontos das tropas que terminam sem aceleradores.',
+      window: 'O cargo de Vice-Presidente ou Ministro da Educação dura 30 minutos, e Advanced Training 2 horas. Comece todos os lotes deste plano nesse tempo.',
+      noCamps: 'Defina primeiro o nível de pelo menos um acampamento na etapa 3.', noOwn: 'Informe na etapa 3 as tropas que você pode promover.', nothing: 'O que você informou ainda não treina nenhuma tropa. Adicione aceleradores e recursos na etapa 2.',
+      fine: 'Cada lote pode gastar até um minuto a mais do que o mostrado, porque o menor acelerador é de um minuto. T12 não está incluído.'
+    },
+    tr: {
+      lead: 'Elindekilerle neyi yükseltebileceğini veya eğitebileceğini ve bunun gerçekte kaç SvS puanı getireceğini gör.', step3: 'Kamplar ve birlikler',
+      bonus: 'Eğitim bonusları (isteğe bağlı)', speed: 'Askeri bonus: eğitim hızı (%)', find: 'Bonus Özeti’nde Askeri bölümündeki eğitim hızını yaz.',
+      cap: 'Eğitim kapasitesi (isteğe bağlı)', capHint: 'Bir kampın tek seferde eğitebildiği en fazla birlik: Bonus Özeti’nde eğitim hızının hemen üstündeki eğitim kapasitesi. Kamplarının seviyeleri farklıysa her kampın ayrıntılarına bak ve en düşük sayıyı yaz. Eğitim Bakanı bonusunu katma.',
+      seat: 'Başkan Yardımcısı veya Eğitim Bakanı', minister: 'Eğitim Bakanı', seatFx: 'Eğitim hızı. Bakan ayrıca eğitim kapasitesini artırır.', fxSpeed: 'Eğitim hızı', fxCap: 'Eğitim kapasitesi',
+      sample: '1.000 yeni T10 birliği {t} sürer. Oyundaki kampınla karşılaştır.', noBonus: 'Bonus seçilmedi. Eğitim tam süresini alır.',
+      note3: 'Kullanmak istediğin her kampın seviyesini seç. Seviyesi seçilmeyen kamp plana girmez. Oyun, birlikleri her zaman açtığın en yüksek kademeye terfi ettirir.',
+      t11: 'T11 (Helios) açık', helios: 'Helios eğitim araştırması', heliosFx: 'T11 maliyeti', own: '{t} kademesine terfi edebilecek birlikler', lower: 'Daha düşük kademeler',
+      modes: ['Akıllı öneri', 'Yalnızca terfi', 'Yalnızca eğitim'],
+      rules: ['En çok SvS puanı veren terfi ve eğitim karışımı. Yalnızca en yüksek iki kademeni eğitir ve işi kampların arasında paylaştırır.', 'Yalnızca elindeki birlikler, en yüksek kademene terfi eder.', 'Yalnızca yeni birlikler, her kampın eğitebildiği en yüksek kademede.'],
+      day: 'Bu puanlar yalnızca {d} için, birlikler tamamlanınca sayılır.', list: 'Her kampta ne yapmalı', promote: 'Terfi', train: 'Eğit', batches: 'Parti: {n} (her biri en fazla {m})',
+      moreTime: 'Önce hızlandırmaların biter. Bir günlük daha hızlandırma yaklaşık {n} puan ekler.', moreRes: 'Önce biten: {r}. Daha fazlası puanını artırır.', allUp: 'Yazdığın tüm birlikler terfi ediyor.',
+      keep: 'Bu hızlandırmaları {d} için sakla. Aynı hızlandırmalar şu günlerde yalnızca {n} puan verir: {o}.', other: 'Bu hızlandırmalar şu günlerde daha değerli: {o} ({n} puan). O günlerde biten birlikler {d} için sayılmaz.',
+      idle: 'Ayrıca her kampta bir parti başlat ve {d} içinde kendiliğinden bitmesini bekle. Yaklaşık {t} sürer ve hızlandırma olmadan yaklaşık {n} puan ekler. Yukarıdaki toplama dahil değildir.', askCap: 'Kaç parti gerektiğini ve hızlandırmasız biten birliklerin puanını görmek için 2. adımda eğitim kapasiteni yaz.',
+      window: 'Başkan Yardımcısı veya Eğitim Bakanı koltuğu 30 dakika, Advanced Training 2 saat sürer. Bu plandaki her partiyi bu süre içinde başlat.',
+      noCamps: 'Önce 3. adımda en az bir kampın seviyesini ayarla.', noOwn: 'Terfi edebilecek birliklerini 3. adımda yaz.', nothing: 'Yazdıklarınla henüz birlik eğitilemiyor. 2. adımda hızlandırma ve kaynak ekle.',
+      fine: 'En küçük hızlandırma bir dakika olduğu için her parti gösterilenden en fazla bir dakika fazla harcayabilir. T12 dahil değildir.'
+    },
+    ar: {
+      lead: 'اعرف ما يمكنك ترقيته أو تدريبه بما لديك، وكم نقطة SvS ستكسب فعلاً.', step3: 'المعسكرات والقوات',
+      bonus: 'مكافآت التدريب (اختياري)', speed: 'المكافأة العسكرية: سرعة التدريب (%)', find: 'في نظرة عامة على المكافآت، اذهب إلى القسم العسكري وانسخ سرعة التدريب.',
+      cap: 'سعة التدريب (اختياري)', capHint: 'أكبر عدد من القوات يدربه معسكر واحد دفعة واحدة: سعة التدريب، فوق سرعة التدريب مباشرة في نظرة عامة على المكافآت. إذا اختلفت مستويات معسكراتك، فافتح تفاصيل كل معسكر واستخدم أصغر رقم. لا تحسب مكافأة وزير التعليم.',
+      seat: 'نائب الرئيس أو وزير التعليم', minister: 'وزير التعليم', seatFx: 'سرعة التدريب. يزيد الوزير سعة التدريب أيضاً.', fxSpeed: 'سرعة التدريب', fxCap: 'سعة التدريب',
+      sample: 'تدريب 1000 جندي T10 يستغرق {t}. قارنه بمعسكرك في اللعبة.', noBonus: 'لم تختر أي مكافأة. يستغرق التدريب وقته الكامل.',
+      note3: 'اختر مستوى كل معسكر تريد استخدامه. المعسكر الذي بلا مستوى يبقى خارج الخطة. ترقّي اللعبة القوات دائماً إلى أعلى مستوى فتحته.',
+      t11: 'T11 (هيليوس) مفتوح', helios: 'بحث تدريب هيليوس', heliosFx: 'تكلفة T11', own: 'القوات التي يمكنك ترقيتها إلى {t}', lower: 'مستويات أدنى',
+      modes: ['اقتراح ذكي', 'ترقية فقط', 'تدريب فقط'],
+      rules: ['مزيج الترقية والتدريب الذي يعطي أكثر نقاط SvS. يدرب أعلى مستويين لديك فقط ويوزع العمل بين معسكراتك.', 'القوات التي لديك فقط، تُرقّى إلى أعلى مستوى لديك.', 'قوات جديدة فقط، بأعلى مستوى يستطيع كل معسكر تدريبه.'],
+      day: 'تُحسب هذه النقاط في {d} فقط، عند اكتمال القوات.', list: 'ما تفعله في كل معسكر', promote: 'ترقية', train: 'تدريب', batches: 'الدفعات: {n} (حتى {m} لكل دفعة)',
+      moreTime: 'المسرّعات تنفد أولاً. يوم إضافي من المسرّعات يضيف نحو {n} نقطة.', moreRes: 'ما ينفد أولاً: {r}. المزيد منه يرفع نقاطك.', allUp: 'كل القوات التي أدخلتها تُرقّى.',
+      keep: 'احتفظ بهذه المسرّعات إلى {d}. المسرّعات نفسها في {o} تعطي {n} نقطة فقط.', other: 'هذه المسرّعات أكثر قيمة في {o}: {n} نقطة. القوات التي تكتمل في تلك الأيام لا تُحسب في {d}.',
+      idle: 'ابدأ أيضاً دفعة في كل معسكر ودعها تكتمل وحدها في {d}. تستغرق نحو {t} وتضيف نحو {n} نقطة دون مسرّعات. وهي غير محسوبة في المجموع أعلاه.', askCap: 'أدخل سعة التدريب في الخطوة 2 لترى عدد الدفعات المطلوبة ونقاط القوات التي تكتمل دون مسرّعات.',
+      window: 'يستمر منصب نائب الرئيس أو وزير التعليم 30 دقيقة، وAdvanced Training ساعتين. ابدأ كل دفعات هذه الخطة خلال هذا الوقت.',
+      noCamps: 'حدد مستوى معسكر واحد على الأقل في الخطوة 3 أولاً.', noOwn: 'أدخل القوات التي يمكنك ترقيتها في الخطوة 3.', nothing: 'ما أدخلته لا يكفي لتدريب أي قوات بعد. أضف المسرّعات والموارد في الخطوة 2.',
+      fine: 'قد تستهلك كل دفعة حتى دقيقة أكثر من المعروض، لأن أصغر مسرّع دقيقة واحدة. T12 غير مشمول.'
+    },
+    id: {
+      lead: 'Lihat apa yang bisa ditingkatkan atau dilatih dengan milikmu dan berapa poin SvS yang benar-benar didapat.', step3: 'Kamp dan pasukan',
+      bonus: 'Bonus latihan (opsional)', speed: 'Bonus militer: kecepatan latihan (%)', find: 'Di Ikhtisar Bonus, buka Militer dan salin kecepatan latihan.',
+      cap: 'Kapasitas latihan (opsional)', capHint: 'Jumlah pasukan terbanyak yang bisa dilatih satu kamp sekaligus: kapasitas latihan, tepat di atas kecepatan latihan di Ikhtisar Bonus. Jika level kampmu berbeda, buka detail tiap kamp dan pakai angka terendah. Jangan hitung buff Menteri Pendidikan.',
+      seat: 'Wakil Presiden atau Menteri Pendidikan', minister: 'Menteri Pendidikan', seatFx: 'Kecepatan latihan. Menteri juga menambah kapasitas latihan.', fxSpeed: 'Kecepatan latihan', fxCap: 'Kapasitas latihan',
+      sample: '1.000 pasukan T10 baru butuh {t}. Bandingkan dengan kampmu di game.', noBonus: 'Tidak ada bonus dipilih. Latihan memakan waktu penuh.',
+      note3: 'Pilih level setiap kamp yang ingin dipakai. Kamp tanpa level tidak masuk rencana. Game selalu mempromosikan pasukan ke tingkat tertinggi yang sudah kamu buka.',
+      t11: 'T11 (Helios) terbuka', helios: 'Riset latihan Helios', heliosFx: 'Biaya T11', own: 'Pasukan yang bisa dipromosikan ke {t}', lower: 'Tingkat lebih rendah',
+      modes: ['Saran cerdas', 'Promosi saja', 'Latih saja'],
+      rules: ['Campuran promosi dan latihan yang memberi poin SvS terbanyak. Hanya melatih dua tingkat tertinggimu dan membagi kerja antar kamp.', 'Hanya pasukan yang sudah kamu punya, dinaikkan ke tingkat tertinggimu.', 'Hanya pasukan baru, di tingkat tertinggi yang bisa dilatih tiap kamp.'],
+      day: 'Poin ini hanya dihitung pada {d}, saat pasukan selesai.', list: 'Yang dilakukan di tiap kamp', promote: 'Promosi', train: 'Latih', batches: 'Gelombang: {n} (maks. {m} tiap kali)',
+      moreTime: 'Percepatanmu habis lebih dulu. Satu hari percepatan lagi menambah sekitar {n} poin.', moreRes: 'Yang habis lebih dulu: {r}. Lebih banyak akan menaikkan poinmu.', allUp: 'Semua pasukan yang kamu isi dipromosikan.',
+      keep: 'Simpan percepatan ini untuk {d}. Percepatan yang sama pada {o} hanya memberi {n} poin.', other: 'Percepatan ini lebih bernilai pada {o}: {n} poin. Pasukan yang selesai pada hari itu tidak dihitung untuk {d}.',
+      idle: 'Mulai juga satu gelombang di tiap kamp dan biarkan selesai sendiri pada {d}. Butuh sekitar {t} dan menambah sekitar {n} poin tanpa percepatan. Ini belum termasuk total di atas.', askCap: 'Isi kapasitas latihan di langkah 2 untuk melihat jumlah gelombang yang dibutuhkan dan poin dari pasukan yang selesai tanpa percepatan.',
+      window: 'Kursi Wakil Presiden atau Menteri Pendidikan berlangsung 30 menit, dan Advanced Training 2 jam. Mulai semua gelombang rencana ini dalam waktu itu.',
+      noCamps: 'Atur level setidaknya satu kamp di langkah 3 dulu.', noOwn: 'Isi pasukan yang bisa dipromosikan di langkah 3.', nothing: 'Yang kamu isi belum bisa melatih pasukan. Tambahkan percepatan dan sumber daya di langkah 2.',
+      fine: 'Tiap gelombang bisa memakai hingga satu menit lebih dari yang ditampilkan, karena percepatan terkecil adalah satu menit. T12 tidak termasuk.'
+    },
+    de: {
+      lead: 'Sieh, was du mit deinem Vorrat ausbauen oder ausbilden kannst und wie viele SvS-Punkte das wirklich bringt.', step3: 'Lager und Truppen',
+      bonus: 'Ausbildungsboni (optional)', speed: 'Militär-Bonus: Ausbildungsgeschwindigkeit (%)', find: 'Geh in der Bonusübersicht zu Militär und übernimm die Ausbildungsgeschwindigkeit.',
+      cap: 'Ausbildungskapazität (optional)', capHint: 'So viele Truppen kann ein Lager höchstens auf einmal ausbilden: die Ausbildungskapazität, direkt über der Ausbildungsgeschwindigkeit in der Bonusübersicht. Haben deine Lager verschiedene Stufen, öffne die Details jedes Lagers und nimm die kleinste Zahl. Ohne den Bonus als Bildungsminister.',
+      seat: 'Vizepräsident oder Bildungsminister', minister: 'Bildungsminister', seatFx: 'Ausbildungsgeschwindigkeit. Der Minister erhöht auch die Kapazität.', fxSpeed: 'Ausbildungsgeschwindigkeit', fxCap: 'Ausbildungskapazität',
+      sample: '1.000 neue T10-Truppen dauern {t}. Vergleiche es mit deinem Lager im Spiel.', noBonus: 'Keine Boni gewählt. Die Ausbildung dauert die volle Zeit.',
+      note3: 'Wähle die Stufe jedes Lagers, das du nutzen willst. Ein Lager ohne Stufe bleibt außen vor. Das Spiel befördert Truppen immer auf die höchste freigeschaltete Stufe.',
+      t11: 'T11 (Helios) freigeschaltet', helios: 'Forschung Helios-Ausbildung', heliosFx: 'T11-Kosten', own: 'Truppen, die du auf {t} befördern kannst', lower: 'Niedrigere Stufen',
+      modes: ['Kluger Vorschlag', 'Nur befördern', 'Nur ausbilden'],
+      rules: ['Die Mischung aus Befördern und Ausbilden mit den meisten SvS-Punkten. Sie bildet nur deine zwei höchsten Stufen aus und verteilt die Arbeit auf deine Lager.', 'Nur Truppen, die du schon hast, auf deine höchste Stufe befördert.', 'Nur neue Truppen, in der höchsten Stufe, die jedes Lager ausbilden kann.'],
+      day: 'Diese Punkte zählen nur an {d}, wenn die Truppen fertig werden.', list: 'Was in jedem Lager zu tun ist', promote: 'Befördern', train: 'Ausbilden', batches: 'Durchgänge: {n} (je bis zu {m})',
+      moreTime: 'Deine Beschleuniger gehen zuerst aus. Ein weiterer Tag an Beschleunigern bringt etwa {n} Punkte.', moreRes: 'Das geht zuerst aus: {r}. Mehr davon erhöht deine Punkte.', allUp: 'Alle eingegebenen Truppen werden befördert.',
+      keep: 'Heb diese Beschleuniger für {d} auf. Dieselben Beschleuniger bringen an {o} nur {n} Punkte.', other: 'Diese Beschleuniger sind an {o} mehr wert: {n} Punkte. Truppen, die dann fertig werden, zählen nicht für {d}.',
+      idle: 'Starte außerdem in jedem Lager einen Durchgang und lass ihn an {d} von selbst fertig werden. Er dauert etwa {t} und bringt ohne Beschleuniger etwa {n} Punkte. Sie sind oben nicht mitgezählt.', askCap: 'Gib in Schritt 2 deine Ausbildungskapazität ein, um die Zahl der Durchgänge und die Punkte für Truppen ohne Beschleuniger zu sehen.',
+      window: 'Das Amt als Vizepräsident oder Bildungsminister dauert 30 Minuten, Advanced Training 2 Stunden. Starte alle Durchgänge dieses Plans in dieser Zeit.',
+      noCamps: 'Stelle zuerst in Schritt 3 die Stufe von mindestens einem Lager ein.', noOwn: 'Gib in Schritt 3 die Truppen ein, die du befördern kannst.', nothing: 'Mit deinen Angaben lassen sich noch keine Truppen ausbilden. Ergänze in Schritt 2 Beschleuniger und Ressourcen.',
+      fine: 'Jeder Durchgang kann bis zu einer Minute mehr verbrauchen als angezeigt, weil der kleinste Beschleuniger eine Minute hat. T12 ist nicht enthalten.'
+    },
+    fr: {
+      lead: 'Voyez ce que vous pouvez améliorer ou entraîner avec vos réserves et combien de points SvS cela rapporte vraiment.', step3: 'Camps et troupes',
+      bonus: 'Bonus d’entraînement (facultatif)', speed: 'Bonus militaire : vitesse d’entraînement (%)', find: 'Dans Aperçu des bonus, allez à Militaire et copiez la vitesse d’entraînement.',
+      cap: 'Capacité d’entraînement (facultatif)', capHint: 'Le maximum de troupes qu’un camp entraîne en une fois : la capacité d’entraînement, juste au-dessus de la vitesse dans Aperçu des bonus. Si vos camps ont des niveaux différents, ouvrez les détails de chacun et prenez le plus petit nombre. Sans le bonus de Ministre de l’Éducation.',
+      seat: 'Vice-président ou Ministre de l’Éducation', minister: 'Ministre de l’Éducation', seatFx: 'Vitesse d’entraînement. Le Ministre augmente aussi la capacité.', fxSpeed: 'Vitesse d’entraînement', fxCap: 'Capacité d’entraînement',
+      sample: '1 000 nouvelles troupes T10 prennent {t}. Comparez avec votre camp dans le jeu.', noBonus: 'Aucun bonus choisi. L’entraînement prend tout son temps.',
+      note3: 'Choisissez le niveau de chaque camp à utiliser. Un camp sans niveau reste hors du plan. Le jeu promeut toujours les troupes au rang le plus élevé que vous avez débloqué.',
+      t11: 'T11 (Hélios) débloqué', helios: 'Recherche d’entraînement Hélios', heliosFx: 'Coût T11', own: 'Troupes à promouvoir en {t}', lower: 'Rangs inférieurs',
+      modes: ['Suggestion intelligente', 'Promouvoir seulement', 'Entraîner seulement'],
+      rules: ['Le mélange de promotions et d’entraînement qui rapporte le plus de points SvS. Il n’entraîne que vos deux rangs les plus élevés et répartit le travail entre vos camps.', 'Seulement les troupes que vous avez déjà, promues à votre rang le plus élevé.', 'Seulement de nouvelles troupes, au rang le plus élevé de chaque camp.'],
+      day: 'Ces points ne comptent que le {d}, quand les troupes sont prêtes.', list: 'Que faire dans chaque camp', promote: 'Promouvoir', train: 'Entraîner', batches: 'Séries : {n} (jusqu’à {m} chacune)',
+      moreTime: 'Vos accélérateurs s’épuisent en premier. Un jour d’accélérateurs de plus ajoute environ {n} points.', moreRes: 'Ce qui s’épuise en premier : {r}. En avoir plus augmenterait vos points.', allUp: 'Toutes les troupes saisies sont promues.',
+      keep: 'Gardez ces accélérateurs pour le {d}. Les mêmes accélérateurs utilisés le {o} ne donnent que {n} points.', other: 'Ces accélérateurs valent plus le {o} : {n} points. Les troupes prêtes ces jours-là ne comptent pas pour le {d}.',
+      idle: 'Lancez aussi une série dans chaque camp et laissez-la finir seule le {d}. Elle prend environ {t} et ajoute environ {n} points sans accélérateurs. Ils ne sont pas dans le total ci-dessus.', askCap: 'Saisissez votre capacité d’entraînement à l’étape 2 pour voir le nombre de séries et les points des troupes prêtes sans accélérateurs.',
+      window: 'Le poste de Vice-président ou de Ministre de l’Éducation dure 30 minutes, et Advanced Training 2 heures. Lancez toutes les séries de ce plan dans ce délai.',
+      noCamps: 'Choisissez d’abord le niveau d’au moins un camp à l’étape 3.', noOwn: 'Saisissez à l’étape 3 les troupes que vous pouvez promouvoir.', nothing: 'Ce que vous avez saisi ne permet pas encore d’entraîner des troupes. Ajoutez des accélérateurs et des ressources à l’étape 2.',
+      fine: 'Chaque série peut utiliser jusqu’à une minute de plus qu’affiché, car le plus petit accélérateur est d’une minute. T12 n’est pas inclus.'
+    },
+    it: {
+      lead: 'Scopri cosa puoi potenziare o addestrare con ciò che hai e quanti punti SvS ottieni davvero.', step3: 'Campi e truppe',
+      bonus: 'Bonus di addestramento (facoltativi)', speed: 'Bonus militare: velocità di addestramento (%)', find: 'In Riepilogo bonus, vai a Militare e copia la velocità di addestramento.',
+      cap: 'Capacità di addestramento (facoltativa)', capHint: 'Il massimo di truppe che un campo addestra in una volta: la capacità di addestramento, subito sopra la velocità in Riepilogo bonus. Se i tuoi campi hanno livelli diversi, apri i dettagli di ciascuno e usa il numero più basso. Escludi il bonus di Ministro dell’Istruzione.',
+      seat: 'Vicepresidente o Ministro dell’Istruzione', minister: 'Ministro dell’Istruzione', seatFx: 'Velocità di addestramento. Il Ministro aumenta anche la capacità.', fxSpeed: 'Velocità di addestramento', fxCap: 'Capacità di addestramento',
+      sample: '1.000 nuove truppe T10 richiedono {t}. Confronta con il tuo campo nel gioco.', noBonus: 'Nessun bonus scelto. L’addestramento richiede tutto il suo tempo.',
+      note3: 'Scegli il livello di ogni campo che vuoi usare. Un campo senza livello resta fuori dal piano. Il gioco promuove sempre le truppe al grado più alto che hai sbloccato.',
+      t11: 'T11 (Helios) sbloccato', helios: 'Ricerca addestramento Helios', heliosFx: 'Costo T11', own: 'Truppe che puoi promuovere a {t}', lower: 'Gradi inferiori',
+      modes: ['Suggerimento intelligente', 'Solo promuovere', 'Solo addestrare'],
+      rules: ['Il mix di promozioni e addestramento che dà più punti SvS. Addestra solo i tuoi due gradi più alti e divide il lavoro tra i campi.', 'Solo le truppe che hai già, promosse al tuo grado più alto.', 'Solo truppe nuove, del grado più alto che ogni campo può addestrare.'],
+      day: 'Questi punti contano solo il {d}, quando le truppe sono pronte.', list: 'Cosa fare in ogni campo', promote: 'Promuovi', train: 'Addestra', batches: 'Lotti: {n} (fino a {m} ciascuno)',
+      moreTime: 'Gli acceleratori finiscono per primi. Un giorno in più di acceleratori aggiunge circa {n} punti.', moreRes: 'Ciò che finisce per primo: {r}. Averne di più alzerebbe i tuoi punti.', allUp: 'Tutte le truppe inserite vengono promosse.',
+      keep: 'Tieni questi acceleratori per il {d}. Gli stessi acceleratori usati il {o} danno solo {n} punti.', other: 'Questi acceleratori valgono di più il {o}: {n} punti. Le truppe pronte in quei giorni non contano per il {d}.',
+      idle: 'Avvia anche un lotto in ogni campo e lascialo finire da solo il {d}. Richiede circa {t} e aggiunge circa {n} punti senza acceleratori. Non sono nel totale qui sopra.', askCap: 'Inserisci la capacità di addestramento al passo 2 per vedere quanti lotti servono e i punti delle truppe pronte senza acceleratori.',
+      window: 'La carica di Vicepresidente o Ministro dell’Istruzione dura 30 minuti, Advanced Training 2 ore. Avvia tutti i lotti di questo piano entro quel tempo.',
+      noCamps: 'Imposta prima il livello di almeno un campo al passo 3.', noOwn: 'Inserisci al passo 3 le truppe che puoi promuovere.', nothing: 'Con quanto inserito non puoi ancora addestrare truppe. Aggiungi acceleratori e risorse al passo 2.',
+      fine: 'Ogni lotto può usare fino a un minuto in più di quanto mostrato, perché l’acceleratore più piccolo è di un minuto. T12 non è incluso.'
+    }
+  };
+
   /* SvS Points Planner wording. Building names are in data/buildings.json. */
   const PLANNER_I18N = {
     en: {
-      btn: 'SvS Points Planner', lead: 'See what you can upgrade with what you have, and the SvS points it really earns.', back: 'Back to the calculator',
+      btn: 'SvS Points Planner', back: 'Back to the calculator',
       steps: ['What to do', 'What you have', 'Building levels', 'Your plan'], next: 'Next', prev: 'Back', show: 'Show my plan',
       note1: 'In the game, your Backpack has a Resource & Speedup Summary. Copy the Total Resources column here, and your speedups from the Speedup tab. Custom Resource Chests are not included. Leave a box empty if you have none.',
       general: 'General Speedup', units: ['Days', 'Hours', 'Minutes'], res: ['Meat', 'Wood', 'Coal', 'Iron'],
@@ -3321,7 +3553,7 @@
       fine: 'The plan finishes every upgrade at once with speedups. Resource costs are the rounded numbers the game shows, so small differences are possible.'
     },
     ko: {
-      btn: 'SvS 포인트 플래너', lead: '보유한 자원으로 무엇을 업그레이드할 수 있고 실제로 SvS 포인트를 얼마나 얻는지 확인하세요.', back: '계산기로 돌아가기',
+      btn: 'SvS 포인트 플래너', back: '계산기로 돌아가기',
       steps: ['할 일', '보유 자원', '건물 레벨', '내 계획'], next: '다음', prev: '뒤로', show: '내 계획 보기',
       note1: '게임 배낭의 자원 및 가속 요약(Resource & Speedup Summary)을 여세요. 총 자원 열의 숫자를 입력하고, 가속은 가속 탭에서 확인하세요. 자원 선택 상자는 포함되지 않습니다. 없으면 비워 두세요.',
       general: '일반 가속', units: ['일', '시간', '분'], res: ['생고기', '목재', '석탄', '철광'],
@@ -3346,7 +3578,7 @@
       fine: '모든 업그레이드를 가속으로 즉시 완료하는 계획입니다. 자원 비용은 게임에 표시되는 반올림 수치라서 조금 다를 수 있습니다.'
     },
     zh: {
-      btn: 'SvS 积分规划器', lead: '看看您现有的资源能升级什么，以及实际能获得多少 SvS 积分。', back: '返回计算器',
+      btn: 'SvS 积分规划器', back: '返回计算器',
       steps: ['要做什么', '现有资源', '建筑等级', '您的计划'], next: '下一步', prev: '返回', show: '查看我的计划',
       note1: '请打开游戏背包中的资源与加速汇总（Resource & Speedup Summary），填写“总资源”一列的数字；加速请看加速标签页。自选资源宝箱不计算在内。没有的可以留空。',
       general: '通用加速', units: ['天', '小时', '分钟'], res: ['生肉', '木材', '煤块', '铁矿'],
@@ -3371,7 +3603,7 @@
       fine: '此计划用加速立即完成每次升级。资源费用是游戏显示的取整数字，可能会有少量误差。'
     },
     ja: {
-      btn: 'SvS ポイントプランナー', lead: '手持ちの資源で何を強化でき、実際に SvS ポイントを何点獲得できるかがわかります。', back: '計算機に戻る',
+      btn: 'SvS ポイントプランナー', back: '計算機に戻る',
       steps: ['やること', '手持ち', '建物レベル', 'プラン'], next: '次へ', prev: '戻る', show: 'プランを見る',
       note1: 'ゲームのバックパックにある資源と加速のまとめ（Resource & Speedup Summary）を開き、「資源合計」の列の数字を入力してください。加速は加速タブで確認できます。資源の選択宝箱は含まれません。ない場合は空欄で構いません。',
       general: '汎用加速', units: ['日', '時間', '分'], res: ['生肉', '木材', '石炭', '鉄鉱'],
@@ -3396,7 +3628,7 @@
       fine: 'すべての強化を加速ですぐに完了させるプランです。資源のコストはゲームに表示される端数処理後の数値なので、わずかに異なる場合があります。'
     },
     es: {
-      btn: 'Planificador de puntos SvS', lead: 'Mira qué puedes mejorar con lo que tienes y cuántos puntos SvS te da de verdad.', back: 'Volver a la calculadora',
+      btn: 'Planificador de puntos SvS', back: 'Volver a la calculadora',
       steps: ['Qué hacer', 'Lo que tienes', 'Niveles', 'Tu plan'], next: 'Siguiente', prev: 'Atrás', show: 'Ver mi plan',
       note1: 'En el juego, tu mochila tiene un resumen de recursos y aceleradores (Resource & Speedup Summary). Copia la columna del total de recursos y, de la otra pestaña, tus aceleradores. No incluye los cofres de recursos a elegir. Deja vacío lo que no tengas.',
       general: 'Acelerador general', units: ['Días', 'Horas', 'Minutos'], res: ['Carne', 'Madera', 'Carbón', 'Hierro'],
@@ -3421,7 +3653,7 @@
       fine: 'El plan termina cada mejora al instante con aceleradores. Los costos son los números redondeados que muestra el juego, así que puede haber pequeñas diferencias.'
     },
     pt: {
-      btn: 'Planejador de pontos SvS', lead: 'Veja o que dá para melhorar com o que você tem e quantos pontos SvS isso rende de verdade.', back: 'Voltar à calculadora',
+      btn: 'Planejador de pontos SvS', back: 'Voltar à calculadora',
       steps: ['O que fazer', 'O que você tem', 'Níveis', 'Seu plano'], next: 'Avançar', prev: 'Voltar', show: 'Ver meu plano',
       note1: 'No jogo, sua mochila tem um resumo de recursos e aceleradores (Resource & Speedup Summary). Copie a coluna do total de recursos e, da outra aba, seus aceleradores. Não inclui os baús de recursos à escolha. Deixe vazio o que não tiver.',
       general: 'Acelerador geral', units: ['Dias', 'Horas', 'Minutos'], res: ['Carne', 'Madeira', 'Carvão', 'Ferro'],
@@ -3446,7 +3678,7 @@
       fine: 'O plano conclui cada melhoria na hora com aceleradores. Os custos são os números arredondados que o jogo mostra, então pode haver pequenas diferenças.'
     },
     tr: {
-      btn: 'SvS Puan Planlayıcı', lead: 'Elindekilerle neyi yükseltebileceğini ve bunun gerçekte kaç SvS puanı getireceğini gör.', back: 'Hesaplayıcıya dön',
+      btn: 'SvS Puan Planlayıcı', back: 'Hesaplayıcıya dön',
       steps: ['Ne yapılacak', 'Elindekiler', 'Bina seviyeleri', 'Planın'], next: 'İleri', prev: 'Geri', show: 'Planımı göster',
       note1: 'Oyunda çantanda kaynak ve hızlandırma özeti (Resource & Speedup Summary) var. Toplam kaynak sütununu buraya yaz, hızlandırmaları diğer sekmeden al. Seçmeli kaynak sandıkları dahil değildir. Olmayanları boş bırak.',
       general: 'Genel Hızlandırma', units: ['Gün', 'Saat', 'Dakika'], res: ['Et', 'Odun', 'Kömür', 'Demir'],
@@ -3471,7 +3703,7 @@
       fine: 'Plan her yükseltmeyi hızlandırmalarla hemen bitirir. Maliyetler oyunun gösterdiği yuvarlanmış sayılardır, küçük farklar olabilir.'
     },
     ar: {
-      btn: 'مخطط نقاط SvS', lead: 'اعرف ما يمكنك ترقيته بما لديك، وكم نقطة SvS ستكسب فعلاً.', back: 'العودة إلى الحاسبة',
+      btn: 'مخطط نقاط SvS', back: 'العودة إلى الحاسبة',
       steps: ['ماذا ستفعل', 'ما لديك', 'مستويات المباني', 'خطتك'], next: 'التالي', prev: 'رجوع', show: 'اعرض خطتي',
       note1: 'في اللعبة، تجد في حقيبتك ملخص الموارد والتسريعات (Resource & Speedup Summary). انسخ عمود إجمالي الموارد، وخذ التسريعات من تبويب التسريع. لا يشمل صناديق الموارد الاختيارية. اترك الخانة فارغة إن لم يكن لديك شيء.',
       general: 'تسريع عام', units: ['أيام', 'ساعات', 'دقائق'], res: ['لحوم', 'خشب', 'فحم', 'حديد'],
@@ -3496,7 +3728,7 @@
       fine: 'تُنهي الخطة كل ترقية فوراً بالتسريعات. التكاليف هي الأرقام المقربة التي تعرضها اللعبة، لذا قد تظهر فروق بسيطة.'
     },
     id: {
-      btn: 'Perencana Poin SvS', lead: 'Lihat apa yang bisa ditingkatkan dengan milikmu dan berapa poin SvS yang benar-benar didapat.', back: 'Kembali ke kalkulator',
+      btn: 'Perencana Poin SvS', back: 'Kembali ke kalkulator',
       steps: ['Yang dilakukan', 'Yang kamu punya', 'Level bangunan', 'Rencanamu'], next: 'Lanjut', prev: 'Kembali', show: 'Lihat rencanaku',
       note1: 'Di game, tas kamu punya ringkasan sumber daya dan percepatan (Resource & Speedup Summary). Salin kolom total sumber daya ke sini, dan percepatan dari tab lainnya. Peti sumber daya pilihan tidak termasuk. Kosongkan jika tidak ada.',
       general: 'Percepatan Umum', units: ['Hari', 'Jam', 'Menit'], res: ['Daging', 'Kayu', 'Batu Bara', 'Besi'],
@@ -3521,7 +3753,7 @@
       fine: 'Rencana ini langsung menyelesaikan setiap peningkatan dengan percepatan. Biaya adalah angka bulat yang ditampilkan game, jadi bisa ada selisih kecil.'
     },
     de: {
-      btn: 'SvS-Punkteplaner', lead: 'Sieh, was du mit deinem Vorrat ausbauen kannst und wie viele SvS-Punkte das wirklich bringt.', back: 'Zurück zum Rechner',
+      btn: 'SvS-Punkteplaner', back: 'Zurück zum Rechner',
       steps: ['Was tun', 'Dein Vorrat', 'Stufen', 'Dein Plan'], next: 'Weiter', prev: 'Zurück', show: 'Meinen Plan zeigen',
       note1: 'Im Spiel hat dein Rucksack eine Übersicht über Ressourcen und Beschleunigungen (Resource & Speedup Summary). Übernimm die Spalte mit den gesamten Ressourcen und aus dem anderen Reiter deine Beschleunigungen. Auswählbare Ressourcenkisten sind nicht dabei. Lass leer, was du nicht hast.',
       general: 'Allgemeine Beschleunigung', units: ['Tage', 'Stunden', 'Minuten'], res: ['Fleisch', 'Holz', 'Kohle', 'Eisen'],
@@ -3546,7 +3778,7 @@
       fine: 'Der Plan schließt jeden Ausbau sofort mit Beschleunigungen ab. Die Kosten sind die gerundeten Zahlen aus dem Spiel, kleine Abweichungen sind möglich.'
     },
     fr: {
-      btn: 'Planificateur de points SvS', lead: 'Voyez ce que vous pouvez améliorer avec vos réserves et combien de points SvS cela rapporte vraiment.', back: 'Retour au calculateur',
+      btn: 'Planificateur de points SvS', back: 'Retour au calculateur',
       steps: ['Que faire', 'Vos réserves', 'Niveaux', 'Votre plan'], next: 'Suivant', prev: 'Retour', show: 'Voir mon plan',
       note1: 'Dans le jeu, votre sac contient un résumé des ressources et accélérations (Resource & Speedup Summary). Copiez la colonne du total des ressources et, depuis l’autre onglet, vos accélérations. Les coffres de ressources au choix ne sont pas inclus. Laissez vide ce que vous n’avez pas.',
       general: 'Accélération générale', units: ['Jours', 'Heures', 'Minutes'], res: ['Viande', 'Bois', 'Charbon', 'Fer'],
@@ -3571,7 +3803,7 @@
       fine: 'Le plan termine chaque amélioration tout de suite avec des accélérations. Les coûts sont les chiffres arrondis affichés en jeu, de petits écarts sont possibles.'
     },
     it: {
-      btn: 'Pianificatore punti SvS', lead: 'Scopri cosa puoi potenziare con ciò che hai e quanti punti SvS ottieni davvero.', back: 'Torna al calcolatore',
+      btn: 'Pianificatore punti SvS', back: 'Torna al calcolatore',
       steps: ['Cosa fare', 'Cosa hai', 'Livelli', 'Il tuo piano'], next: 'Avanti', prev: 'Indietro', show: 'Mostra il mio piano',
       note1: 'Nel gioco, il tuo zaino ha un riepilogo di risorse e acceleratori (Resource & Speedup Summary). Copia la colonna delle risorse totali e, dall’altra scheda, gli acceleratori. I forzieri di risorse a scelta non sono inclusi. Lascia vuoto ciò che non hai.',
       general: 'Acceleratore generale', units: ['Giorni', 'Ore', 'Minuti'], res: ['Carne', 'Legno', 'Carbone', 'Ferro'],
@@ -4608,8 +4840,8 @@
   const PL_UNIT_RES = { K: 1e3, M: 1e6, B: 1e9 };
   let BUILD = null; // buildings by id, once loaded
   const pl = {
-    open: false, step: 0, mode: 0, one: '', many: null, failed: false,
-    have: {}, unit: { build: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
+    open: false, goal: 0, step: 0, mode: 0, one: '', many: null, failed: false,
+    have: {}, unit: { build: 'd', train: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
     bonus: { speed: '', nowOn: false, nowMerc: false, nowPet: 0, nowVp: 0, merc: false, double: false, pet: 0, vp: 0, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
   };
   const pt = (key, vars) => {
@@ -4622,6 +4854,10 @@
       const saved = JSON.parse(localStorage.getItem(PLANNER_KEY)) || {};
       ['have', 'unit', 'bonus', 'levels'].forEach(k => Object.assign(pl[k], saved[k]));
       Object.keys(pl.have).forEach(plMoveUnit);
+      if (saved.troops) {
+        Object.assign(tr.bonus, saved.troops.bonus);
+        TR_KINDS.forEach(k => Object.assign(tr.camps[k], saved.troops.camps[k]));
+      }
       /* Saved before the checkbox existed: a marked buff means it was on */
       if (saved.bonus && !('nowOn' in saved.bonus)) pl.bonus.nowOn = !!(pl.bonus.nowVp || pl.bonus.nowPet || pl.bonus.nowMerc);
     } catch (e) {}
@@ -4629,7 +4865,7 @@
 
   function savePlanner() {
     const { have, unit, bonus, levels } = pl;
-    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ have, unit, bonus, levels })); } catch (e) {}
+    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ have, unit, bonus, levels, troops: { bonus: tr.bonus, camps: tr.camps } })); } catch (e) {}
   }
 
   /* "800M", "1.2b" and "1,234,567" all work. A lone separator before three digits groups thousands,
@@ -4808,10 +5044,10 @@
     return ((up ? Math.ceil(v * f - 1e-9) : Math.floor(v * f + 1e-9)) / f).toLocaleString(tx('locale')) + unit;
   }
   const plTime = min => [[Math.floor(min / 1440), 'd'], [Math.floor(min / 60) % 24, 'h'], [min % 60, 'm']].filter(x => x[0]).map(x => fmtNum(x[0]) + x[1]).join(' ') || '0m';
-  const plAmount = (k, n, up) => (k === 'min' || k === 'build' || k === 'general' ? plTime(n) : k === 'fc' || k === 'rfc' ? fmtNum(n) : plShort(n, up));
+  const plAmount = (k, n, up) => (k === 'min' || k === 'build' || k === 'train' || k === 'general' ? plTime(n) : k === 'fc' || k === 'rfc' ? fmtNum(n) : plShort(n, up));
   const plRow = id => DATA.rows.find(r => r.id === id);
-  const plLabelOf = k => (k === 'min' || k === 'build' ? loc(plRow('build').name) : k === 'general' ? pt('general') : k === 'fc' || k === 'rfc' ? loc(plRow(k).name) : pt('res')[PL_RES.indexOf(k)]);
-  const plIcon = k => `<img class="res-icon" src="${esc(k === 'min' || k === 'build' ? plRow('build').image : k === 'general' ? 'images/general-speedup.png' : k === 'fc' || k === 'rfc' ? plRow(k).image : `images/${k}.png`)}" alt="">`;
+  const plLabelOf = k => (k === 'min' || k === 'build' ? loc(plRow(pl.goal ? 'train' : 'build').name) : k === 'train' ? loc(plRow(k).name) : k === 'general' ? pt('general') : k === 'fc' || k === 'rfc' ? loc(plRow(k).name) : pt('res')[PL_RES.indexOf(k)]);
+  const plIcon = k => `<img class="res-icon" src="${esc(k === 'min' || k === 'build' ? plRow(pl.goal ? 'train' : 'build').image : k === 'train' ? plRow(k).image : k === 'general' ? 'images/general-speedup.png' : k === 'fc' || k === 'rfc' ? plRow(k).image : `images/${k}.png`)}" alt="">`;
   const plChips = (cost, up) => `<span class="pl-chips">${['min', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].filter(k => cost[k]).map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}<bdi dir="ltr">${esc(plAmount(k, cost[k], up))}</bdi></span>`).join('')}</span>`;
   const plPic = id => `<img class="pl-pic" src="${esc(BUILD[id].image)}" alt="" loading="lazy">`;
   const plLevelHtml = label => `<bdi dir="ltr">${esc(plLabel(label))}</bdi>`;
@@ -4837,43 +5073,46 @@
     return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${on.map((v, i) => (v ? `<li>${esc(pt('fx')[i])} <b><bdi dir="ltr">${v}</bdi></b></li>` : '')).join('')}</ul>${on[0] || on[1] || on[2] ? esc(pt('tenDays', { t: plTime(plMinutes(864000)) })) : ''}</div>`;
   }
 
-  function plStepHave() {
-    const field = (k, units) => `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label><div class="pl-pair">
+  /* A box for what the player has, with its unit menu */
+  function plField(k) {
+    const units = ['build', 'train', 'general'].includes(k) ? Object.keys(PL_UNIT_MIN).map((u, i) => [u, pt('units')[i]]) : k in pl.unit ? Object.keys(PL_UNIT_RES).map(u => [u, u]) : null;
+    return `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label><div class="pl-pair">
       <input type="text" inputmode="decimal" autocomplete="off" id="pl-${k}" data-pl-have="${k}" value="${esc(pl.have[k] || '')}" placeholder="0">
       ${units ? `<select data-pl-unit="${k}" aria-label="${esc(plLabelOf(k))}">${plOptions(units, pl.unit[k])}</select>` : ''}</div></div>`;
-    const times = ['d', 'h', 'm'].map((u, i) => [u, pt('units')[i]]);
-    const sizes = Object.keys(PL_UNIT_RES).map(u => [u, u]);
-    const ltr = text => `\u2066${text}\u2069`; // keeps "+10%" in order in Arabic, where a menu can't hold a <bdi>
-    const menu = (k, options, fx) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(options, pl.bonus[k])}</select><small>${esc(pt('fx')[fx])}</small></div>`;
-    const level = (k, top, text, fx) => menu(k, levels(top, text), fx);
+  }
+  const plLtr = text => `\u2066${text}\u2069`; // keeps "+10%" in order in Arabic, where a menu can't hold a <bdi>
+  const plLevels = (top, text) => Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${plLtr(text(n))})` : '–']);
+  const plMenu = (k, options, fx) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(options, pl.bonus[k])}</select><small>${esc(pt('fx')[fx])}</small></div>`;
+  const plLevelMenu = (k, top, text, fx) => plMenu(k, plLevels(top, text), fx);
+
+  function plStepHave() {
     const toggle = (k, text, fx) => `<label class="field-box pl-check"><input type="checkbox" data-pl-bonus="${k}"${pl.bonus[k] ? ' checked' : ''}> <span>${esc(pt(k))} <b><bdi dir="ltr">${text}</bdi></b><small>${esc(pt('fx')[fx])}</small></span></label>`;
-    const levels = (top, text) => Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${ltr(text(n))})` : '–']);
-    const seats = [[0, '–'], [1, ltr(`+${PL_VP[1]}%`)], [2, pt('supreme', { v: ltr(`+${PL_VP[2]}%`) })]];
+    const seats = [[0, '–'], [1, plLtr(`+${PL_VP[1]}%`)], [2, pt('supreme', { v: plLtr(`+${PL_VP[2]}%`) })]];
     const petText = n => `+${PL_PET[n]}%`;
     const now = (k, key, options) => `<label><span>${esc(plShortName(k))}</span><select id="pl-b-${key}" data-pl-bonus="${key}">${plOptions(options, pl.bonus[key])}</select></label>`;
     return `<p class="card-desc">${esc(pt('note1'))}</p>
-      <div class="pl-grid">${field('build', times)}${field('general', times)}${field('fc')}${field('rfc')}${['meat', 'wood', 'coal', 'iron'].map(k => field(k, sizes)).join('')}</div>
+      <div class="pl-grid">${['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].map(plField).join('')}</div>
       <h3>${esc(pt('bonus'))}</h3>
       <div class="pl-grid">
         <div class="field-box pl-wide"><label for="pl-speed">${esc(pt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="pl-speed" data-pl-bonus="speed" value="${esc(pl.bonus.speed)}" placeholder="0">
           <label class="pl-now-on"><input type="checkbox" data-pl-bonus="nowOn" aria-controls="pl-now"${pl.bonus.nowOn ? ' checked' : ''}> <span>${esc(pt('nowOn'))}</span></label>
           <div id="pl-now"${pl.bonus.nowOn ? '' : ' hidden'}><small>${esc(pt('speedHint'))}</small>
-            <div class="pl-now">${now('vp', 'nowVp', seats)}${now('pet', 'nowPet', levels(5, petText))}
+            <div class="pl-now">${now('vp', 'nowVp', seats)}${now('pet', 'nowPet', plLevels(5, petText))}
               <label><span>${esc(plShortName('merc'))} <bdi dir="ltr">+${PL_MERC}%</bdi></span><input type="checkbox" data-pl-bonus="nowMerc"${pl.bonus.nowMerc ? ' checked' : ''}></label></div>
             <div id="pl-sum" aria-live="polite">${plSum()}</div></div>
           <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol>${pt('find').map((text, i) => `<li>${esc(text)}<img src="images/find-${i ? 'speed' : 'power'}.png" alt="" loading="lazy"></li>`).join('')}</ol></details></div>
         <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
         ${toggle('merc', `+${PL_MERC}%`, 0)}${toggle('double', '−20%', 1)}
-        ${level('pet', 5, petText, 0)}
-        ${menu('vp', seats, 0)}
-        ${level('agnes', 5, n => `−${PL_AGNES[n]}h`, 2)}${level('zinman', 5, n => `−${3 * n}%`, 3)}${level('valeria', 10, n => `+${2 * n}%`, 4)}
+        ${plLevelMenu('pet', 5, petText, 0)}
+        ${plMenu('vp', seats, 0)}
+        ${plLevelMenu('agnes', 5, n => `−${PL_AGNES[n]}h`, 2)}${plLevelMenu('zinman', 5, n => `−${3 * n}%`, 3)}${plLevelMenu('valeria', 10, n => `+${2 * n}%`, 4)}
       </div>
       <div id="pl-effect" aria-live="polite">${plEffect()}</div>`;
   }
 
   function plStepDo() {
     const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="">`];
-    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i ? '' : ' active'}"${i ? ' disabled' : ' data-pl-go="1"'}>${icons[i]}<strong>${esc(name)}</strong>${i ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
+    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i === (pl.goal ? 2 : 0) ? ' active' : ''}"${i === 1 ? ' disabled' : ` data-pl-goal="${i / 2}"`}>${icons[i]}<strong>${esc(name)}</strong>${i === 1 ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
   }
 
   function plStepLevels() {
@@ -4968,6 +5207,308 @@
       <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoSTools', 'https://wostools.net/building-calculator'), link('WoS Guru', 'https://wosguru.com/building-calculator')].join(', '))}</p>`;
   }
 
+  /* ---------- Train Troops, inside the SvS Points Planner ----------
+     Works out how many troops the player's own speedups and resources can train and promote, and their SvS points.
+     Costs, times and points: data/troops.json. Sources and how it decides: docs/SVS_PLANNER.md. */
+  const TR_CAMP = { infantry: 'infantry-camp', lancer: 'lancer-camp', marksman: 'marksman-camp' };
+  const TR_KINDS = Object.keys(TR_CAMP);
+  const TR_RES = PL_RES.slice(0, 4);
+  /* [% training speed, extra capacity]: off, Vice President, the same under a Supreme President, Minister of Education, the same */
+  const TR_SEATS = [[0, 0], [10, 0], [15, 0], [50, 200], [75, 300]];
+  const TR_MOB = 30; // % training speed
+  const TR_ADV = 20; // % training speed
+  let TROOPS = null; // data/troops.json, once loaded
+  const tr = {
+    mode: 0,
+    bonus: { speed: '', cap: '', nowOn: false, nowSeat: 0, nowMob: false, nowAdv: false, seat: 0, mob: false, adv: false },
+    camps: Object.fromEntries(TR_KINDS.map(k => [k, { t11: false, helios: 0, own: {} }])) // `level` appears once it is chosen here
+  };
+  const tt = (key, vars) => {
+    const text = (TROOPS_I18N[currentLang] || TROOPS_I18N.en)[key];
+    return vars ? text.replace(/\{(\w)\}/g, (m, k) => vars[k]) : text;
+  };
+  /* "President Skill: Mobilize". The skill names in other languages are unconfirmed, so they stay in English. */
+  const trSkill = (like, name) => pt(like).replace(/([:：]\s*).*$/, `$1${name}`);
+
+  /* The level set here, or the one from the building plan */
+  const trLevel = kind => (tr.camps[kind].level === undefined ? pl.levels[TR_CAMP[kind]] : tr.camps[kind].level) || '';
+  /* The highest tier a camp can train, 1 to 11 */
+  function trTop(kind) {
+    const rank = plRank(trLevel(kind));
+    if (rank >= 30) return tr.camps[kind].t11 ? 11 : 10;
+    return TROOPS.camp.filter(level => level <= rank).length;
+  }
+  const trUsed = () => TR_KINDS.filter(trLevel);
+
+  /* As with construction: buffs that were running are inside the game's number, so they come off first */
+  const trNow = () => (!tr.bonus.nowOn ? [] : [[tr.bonus.nowSeat > 2 ? tt('minister') : pt('vp'), TR_SEATS[tr.bonus.nowSeat][0]], ['Mobilize', tr.bonus.nowMob ? TR_MOB : 0], ['Advanced Training', tr.bonus.nowAdv ? TR_ADV : 0]].filter(x => x[1]));
+  const trPermanent = () => plNumber(tr.bonus.speed) - trNow().reduce((sum, x) => sum + x[1], 0);
+  const trSpeed = () => Math.max(trPermanent(), 0) + TR_SEATS[tr.bonus.seat][0] + (tr.bonus.mob ? TR_MOB : 0) + (tr.bonus.adv ? TR_ADV : 0);
+  const trSeconds = (from, to) => (TROOPS.seconds[to - 1] - (from ? TROOPS.seconds[from - 1] : 0)) * 100 / (100 + trSpeed());
+  const trPointsEach = (from, to) => TROOPS.points[to - 1] - (from ? TROOPS.points[from - 1] : 0);
+  /* Troops in one batch. A camp's limit is the time of a full batch of new troops, so more promotions fit in one. */
+  function trBatch(from, to) {
+    const typed = Math.floor(plNumber(tr.bonus.cap, 1, true));
+    if (!typed) return 0;
+    const full = typed + TR_SEATS[tr.bonus.seat][1];
+    return from ? Math.ceil(full * TROOPS.seconds[to - 1] / (TROOPS.seconds[to - 1] - TROOPS.seconds[from - 1])) : full;
+  }
+  /* What n troops cost. Promoting costs the difference between the two tiers; Helios research takes 5% a level off T11. */
+  function trCost(kind, from, to, n) {
+    const rows = TROOPS.cost[kind];
+    const keep = to === 11 ? 100 - 5 * tr.camps[kind].helios : 100;
+    return Object.fromEntries(TR_RES.map((r, i) => [r, Math.ceil(rows[to - 1][i] * n * keep / 100 - 1e-6) - (from ? rows[from - 1][i] * n : 0)]));
+  }
+  const trOwn = (kind, tier) => Math.floor(plNumber(tr.camps[kind].own[tier], 1, true));
+
+  /* Everything a camp could do. Mode 0 both, 1 promote only, 2 train only. */
+  function trJobs(mode) {
+    return trUsed().flatMap(kind => {
+      const top = trTop(kind);
+      const jobs = [];
+      if (mode !== 2) for (let from = top - 1; from > 0; from -= 1) if (trOwn(kind, from)) jobs.push({ kind, from, to: top, max: trOwn(kind, from) });
+      if (mode !== 1) for (let to = top; to > Math.max(0, top - (mode ? 1 : 2)); to -= 1) jobs.push({ kind, from: 0, to, max: Infinity });
+      return jobs.map(j => ({ ...j, points: trPointsEach(j.from, j.to), seconds: trSeconds(j.from, j.to) }));
+    });
+  }
+
+  /* Simplex method: the x >= 0 with the highest gain·x where every row·x <= limit. All limits are 0 or more. */
+  function plMaximize(gain, rows, limits) {
+    const n = gain.length;
+    const m = rows.length;
+    const table = rows.map((row, i) => [...row, ...rows.map((_, k) => (k === i ? 1 : 0)), limits[i]]);
+    const goal = [...gain.map(g => -g), ...rows.map(() => 0), 0];
+    const basis = rows.map((_, i) => n + i);
+    for (let round = 0; round < 2000; round += 1) {
+      const col = goal.findIndex((v, j) => j < n + m && v < -1e-10); // the first one, so it can't go round in circles
+      if (col < 0) break;
+      let row = -1;
+      for (let i = 0; i < m; i += 1) {
+        if (table[i][col] <= 1e-11) continue;
+        const gap = row < 0 ? -1 : table[i][n + m] / table[i][col] - table[row][n + m] / table[row][col];
+        if (gap < -1e-12 || (Math.abs(gap) <= 1e-12 && basis[i] < basis[row])) row = i;
+      }
+      if (row < 0) break;
+      const pivot = table[row][col];
+      table[row] = table[row].map(v => v / pivot);
+      [...table, goal].forEach(line => {
+        const by = line[col];
+        if (line === table[row] || !by) return;
+        for (let j = 0; j <= n + m; j += 1) line[j] -= by * table[row][j];
+      });
+      basis[row] = col;
+    }
+    const x = gain.map(() => 0);
+    basis.forEach((b, i) => { if (b < n) x[b] = table[i][n + m]; });
+    return x;
+  }
+
+  function trStock() {
+    const stock = plStock();
+    const train = Math.floor(plNumber(pl.have.train, PL_UNIT_MIN[pl.unit.train]) + 1e-6);
+    return { ...Object.fromEntries(TR_RES.map(r => [r, stock[r]])), train, min: train + stock.min - stock.build };
+  }
+
+  /* The most points for this stock. When two plans earn the same, the one that keeps the busiest camp shorter wins, so camps share the work. */
+  function trPlan(mode, stock) {
+    const jobs = trJobs(mode).filter(j => j.max > 0);
+    const kinds = trUsed();
+    const size = 1000; // the solver counts in thousands of troops, and every row is scaled to 1
+    const scaled = (row, limit) => [row.map(v => v / (limit || 1)), limit ? 1 : 0];
+    const each = jobs.map(j => trCost(j.kind, j.from, j.to, size));
+    const rows = [scaled([...jobs.map(j => j.seconds * size), 0], stock.min * 60), ...TR_RES.map(r => scaled([...each.map(c => c[r]), 0], stock[r]))];
+    jobs.forEach((j, i) => { if (j.max < Infinity) rows.push([[...jobs.map((_, k) => (k === i ? 1 : 0)), 0], j.max / size]); });
+    kinds.forEach(kind => rows.push([[...jobs.map(j => (j.kind === kind ? j.seconds : 0)), -1], 0]));
+    const x = plMaximize([...jobs.map(j => j.points), -1e-5], rows.map(r => r[0]), rows.map(r => r[1]));
+    const count = jobs.map((j, i) => Math.min(j.max, Math.max(0, Math.floor(x[i] * size + 1e-6))));
+    const use = () => {
+      const used = { min: Math.ceil(jobs.reduce((sum, j, i) => sum + j.seconds * count[i], 0) / 60 - 1e-6) };
+      TR_RES.forEach(r => { used[r] = 0; });
+      jobs.forEach((j, i) => { const c = trCost(j.kind, j.from, j.to, count[i]); TR_RES.forEach(r => { used[r] += c[r]; }); });
+      return used;
+    };
+    const fits = () => { const used = use(); return Object.keys(used).every(k => used[k] <= stock[k]); };
+    /* Whole troops only: step back if rounding went over, then fill what is left */
+    const order = jobs.map((_, i) => i).sort((a, b) => jobs[b].points / jobs[b].seconds - jobs[a].points / jobs[a].seconds);
+    for (let guard = 0; guard < 100 && !fits(); guard += 1) count.forEach((n, i) => { if (n) count[i] = n - 1; });
+    order.filter(i => count[i] || !x.some(n => n > 1e-6)).forEach(i => {
+      for (let step = 1024; step >= 1; step /= 2) {
+        if (count[i] + step > jobs[i].max) continue;
+        count[i] += step;
+        if (!fits()) count[i] -= step;
+      }
+    });
+    const used = use();
+    const lines = jobs.map((j, i) => ({ ...j, n: count[i], cost: trCost(j.kind, j.from, j.to, count[i]) })).filter(l => l.n);
+    const left = Object.fromEntries(Object.keys(used).map(k => [k, stock[k] - used[k]]));
+    return { jobs, lines, used, left, points: trWithValeria(lines.reduce((sum, l) => sum + l.n * l.points, 0)) };
+  }
+  const trWithValeria = points => Math.floor(points * (100 + 2 * pl.bonus.valeria) / 100);
+
+  /* One full batch in every camp that finishes by itself, from what the plan leaves over */
+  function trIdle(mode, plan) {
+    const left = { ...plan.left };
+    let points = 0;
+    let seconds = 0;
+    trUsed().forEach(kind => {
+      const best = plan.jobs.filter(j => j.kind === kind).map(j => {
+        const done = (plan.lines.find(l => l.kind === kind && l.from === j.from && l.to === j.to) || { n: 0 }).n;
+        let n = Math.min(trBatch(j.from, j.to), j.max - done);
+        TR_RES.forEach(r => { const one = trCost(kind, j.from, j.to, 1e6)[r] / 1e6; n = Math.min(n, Math.floor(Math.max(0, left[r] - 1) / one)); });
+        return { ...j, n };
+      }).sort((a, b) => b.n * b.points - a.n * a.points)[0];
+      if (!best || best.n <= 0) return;
+      const cost = trCost(kind, best.from, best.to, best.n);
+      TR_RES.forEach(r => { left[r] -= cost[r]; });
+      points += best.n * best.points;
+      seconds = Math.max(seconds, best.n * best.seconds);
+    });
+    return { points: trWithValeria(points), minutes: Math.ceil(seconds / 60) };
+  }
+
+  /* "Your permanent bonus: 150% − 50% Minister of Education = 100%" */
+  function trSum() {
+    const now = trNow();
+    if (!now.length || !plNumber(tr.bonus.speed)) return '';
+    if (trPermanent() < 0) return `<p class="pl-low">${esc(pt('low'))}</p>`;
+    return `<p>${esc(pt('perm'))}: <span dir="ltr">${fmtNum(plNumber(tr.bonus.speed))}%${now.map(([name, v]) => ` − ${v}% <bdi>${esc(name)}</bdi>`).join('')} = <b>${fmtNum(+trPermanent().toFixed(2))}%</b></span></p>`;
+  }
+
+  /* The time of 1,000 troops lets players compare the page with their own camp */
+  function trEffect() {
+    const speed = trSpeed();
+    const extra = TR_SEATS[tr.bonus.seat][1];
+    const { valeria } = pl.bonus;
+    if (!speed && !valeria) return `<p class="pl-note">${esc(tt('noBonus'))}</p>`;
+    const on = [[tt('fxSpeed'), speed && `+${fmtNum(+speed.toFixed(2))}%`], [tt('fxCap'), extra && `+${extra}`], [pt('fx')[4], valeria && `+${2 * valeria}%`]];
+    return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${on.map(([name, v]) => (v ? `<li>${esc(name)} <b><bdi dir="ltr">${v}</bdi></b></li>` : '')).join('')}</ul>${speed ? esc(tt('sample', { t: plTime(Math.floor(trSeconds(0, 10) * 1000 / 60)) })) : ''}</div>`;
+  }
+
+  function trStepHave() {
+    const { bonus } = tr;
+    const seats = TR_SEATS.map(([v], i) => {
+      const name = `${plLtr(`+${v}%`)} ${i > 2 ? tt('minister') : pt('vp')}`; // the number first, so a narrow menu can't hide it
+      return [i, !i ? '–' : i % 2 ? name : pt('supreme', { v: name })];
+    });
+    const toggle = (k, name, v) => `<label class="field-box pl-check"><input type="checkbox" data-tr-bonus="${k}"${bonus[k] ? ' checked' : ''}> <span>${esc(name)} <b><bdi dir="ltr">+${v}%</bdi></b><small>${esc(tt('fxSpeed'))}</small></span></label>`;
+    const now = (k, name, v) => `<label><span>${name} <bdi dir="ltr">+${v}%</bdi></span><input type="checkbox" data-tr-bonus="${k}"${bonus[k] ? ' checked' : ''}></label>`;
+    return `<p class="card-desc">${esc(pt('note1'))}</p>
+      <div class="pl-grid">${plField('train')}${plField('general')}${TR_RES.map(plField).join('')}</div>
+      <h3>${esc(tt('bonus'))}</h3>
+      <div class="pl-grid">
+        <div class="field-box pl-wide"><label for="tr-speed">${esc(tt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="tr-speed" data-tr-bonus="speed" value="${esc(bonus.speed)}" placeholder="0">
+          <label class="pl-now-on"><input type="checkbox" data-tr-bonus="nowOn" aria-controls="pl-now"${bonus.nowOn ? ' checked' : ''}> <span>${esc(pt('nowOn'))}</span></label>
+          <div id="pl-now"${bonus.nowOn ? '' : ' hidden'}><small>${esc(pt('speedHint'))}</small>
+            <div class="pl-now"><label><span>${esc(tt('seat'))}</span><select id="tr-b-nowSeat" data-tr-bonus="nowSeat">${plOptions(seats, bonus.nowSeat)}</select></label>
+              ${now('nowMob', 'Mobilize', TR_MOB)}${now('nowAdv', 'Advanced Training', TR_ADV)}</div>
+            <div id="pl-sum" aria-live="polite">${trSum()}</div></div>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" loading="lazy"></li><li>${esc(tt('find'))}</li></ol></details></div>
+        <div class="field-box pl-wide"><label for="tr-cap">${esc(tt('cap'))}</label><input type="text" inputmode="numeric" autocomplete="off" id="tr-cap" data-tr-bonus="cap" value="${esc(bonus.cap)}" placeholder="0"><small>${esc(tt('capHint'))}</small></div>
+        <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
+        ${toggle('mob', trSkill('merc', 'Mobilize'), TR_MOB)}${toggle('adv', trSkill('double', 'Advanced Training'), TR_ADV)}
+        <div class="field-box"><label for="tr-b-seat">${esc(tt('seat'))}</label><select id="tr-b-seat" data-tr-bonus="seat">${plOptions(seats, bonus.seat)}</select><small>${esc(tt('seatFx'))}</small></div>
+        ${plLevelMenu('valeria', 10, n => `+${2 * n}%`, 4)}
+      </div>
+      <div id="pl-effect" aria-live="polite">${trEffect()}</div>`;
+  }
+
+  function trStepCamps() {
+    const card = kind => {
+      const id = TR_CAMP[kind];
+      const camp = tr.camps[kind];
+      const level = trLevel(kind);
+      const list = BUILD[id].levels.map(r => [r[0], plLabel(r[0])]).reverse();
+      let more = '';
+      if (level) {
+        const top = trTop(kind);
+        const own = from => `<label><span dir="ltr">T${from} <i class="pl-arrow">→</i> T${top}</span><input type="text" inputmode="numeric" autocomplete="off" data-tr-own="${kind}|${from}" aria-label="${esc(plName(id))}, T${from}" value="${esc(camp.own[from] || '')}" placeholder="0"></label>`;
+        const tiers = Array.from({ length: top - 1 }, (_, i) => top - 1 - i);
+        const lower = tiers.slice(3);
+        more = `${plRank(level) >= 30 ? `<label class="tr-t11"><input type="checkbox" id="tr-t11-${kind}" data-tr-t11="${kind}"${camp.t11 ? ' checked' : ''}> <span>${esc(tt('t11'))}</span></label>` : ''}
+          ${top === 11 ? `<label class="tr-field" for="tr-h-${kind}">${esc(tt('helios'))}</label><select id="tr-h-${kind}" data-tr-helios="${kind}">${plOptions(Array.from({ length: 11 }, (_, n) => [n, n ? `${pt('lv', { n })} (${plLtr(`−${5 * n}%`)})` : '–']), camp.helios)}</select><small>${esc(tt('heliosFx'))}</small>` : ''}
+          ${tiers.length ? `<div class="tr-own"><b>${esc(tt('own', { t: `T${top}` }))}</b>${tiers.slice(0, 3).map(own).join('')}${lower.length ? `<details${lower.some(n => trOwn(kind, n)) ? ' open' : ''}><summary>${esc(tt('lower'))}</summary>${lower.map(own).join('')}</details>` : ''}</div>` : ''}`;
+      }
+      return `<div class="pl-build tr-camp${level ? ' set' : ''}">${plPic(id)}<label for="tr-l-${kind}">${esc(plName(id))}</label>
+        <select id="tr-l-${kind}" data-tr-level="${kind}">${plOptions([['', pt('pick')], ...list], level)}</select>${more}</div>`;
+    };
+    return `<p class="card-desc">${esc(tt('note3'))}</p><div class="pl-builds tr-camps">${TR_KINDS.map(card).join('')}</div>`;
+  }
+
+  /* What stops the plan from earning more */
+  function trStops(mode, stock, plan) {
+    if (plan.jobs.every(j => j.max < Infinity && plan.lines.some(l => l.kind === j.kind && l.from === j.from && l.n === j.max))) return `<p class="pl-note" data-tr-stop="troops">${esc(tt('allUp'))}</p>`;
+    const gain = more => trPlan(mode, { ...stock, ...more }).points - plan.points;
+    const day = gain({ min: stock.min + 1440 });
+    const lack = TR_RES.map(r => [r, gain({ [r]: stock[r] * 1.1 + 1e6 })]).filter(x => x[1] > plan.points / 1000 + 100).map(x => x[0]);
+    const time = day > plan.points / 1000 + 100;
+    /* Two things can run out together, and then more of only one changes nothing */
+    if (!time && !lack.length) TR_RES.filter(r => plan.left[r] * 1000 < stock[r] || !stock[r]).forEach(r => lack.push(r));
+    return (time ? `<p class="pl-note" data-tr-stop="min">${esc(tt('moreTime', { n: fmtNum(day) }))}</p>` : '')
+      + (lack.length ? `<p class="pl-note" data-tr-stop="${lack.join(' ')}">${esc(tt('moreRes', { r: lack.map(plLabelOf).join(', ') }))}</p>` : '');
+  }
+
+  function trStepPlan() {
+    const kinds = trUsed();
+    if (!kinds.length) return `<p class="pl-note"><strong>${esc(tt('noCamps'))}</strong></p>`;
+    const { mode } = tr;
+    const stock = trStock();
+    const plan = trPlan(mode, stock);
+    const { lines, used, left, points } = plan;
+    const ev = DATA.events.svsprep;
+    const day4 = ev.scoring.find(s => s.action === 't10').stages[0];
+    const speedups = ev.scoring.find(s => s.action === 'spd_train');
+    const tabs = `<div class="filter-bar" role="group">${tt('modes').map((name, i) => `<button type="button" class="chip-btn${mode === i ? ' active' : ''}" aria-pressed="${mode === i}" data-tr-mode="${i}">${esc(name)}</button>`).join('')}</div>`;
+    const step = l => (l.from ? `T${l.from} <i class="pl-arrow">→</i> T${l.to}` : `T${l.to}`);
+    /* The same job in different camps is one row of the sum */
+    const sums = {};
+    lines.forEach(l => { const k = `${l.to}-${l.from}`; sums[k] = sums[k] || { ...l, n: 0 }; sums[k].n += l.n; });
+    const parts = Object.values(sums).map(l => `<li>${esc(tt(l.from ? 'promote' : 'train'))} <bdi dir="ltr"><strong>${step(l)}</strong>: ${fmtNum(l.n)} × ${l.points}</bdi> <b>${fmtNum(l.n * l.points)}</b></li>`);
+    if (pl.bonus.valeria && points) parts.push(`<li>${esc(pt('valeria'))} <b>+${2 * pl.bonus.valeria}%</b></li>`);
+    const goals = `<div class="pl-goals"><span>${esc(dayName(day4))}</span>${ev.targets[day4 - 1].map(n => `<span class="pill-badge ${points >= n ? 'green' : ''}">${points >= n ? '✓ ' : ''}${fmtNum(n)}</span>`).join('')}</div>`;
+    const list = kinds.filter(kind => lines.some(l => l.kind === kind)).map(kind => {
+      const mine = lines.filter(l => l.kind === kind);
+      const cost = {};
+      mine.forEach(l => Object.keys(l.cost).forEach(k => { cost[k] = (cost[k] || 0) + l.cost[k]; }));
+      cost.min = Math.ceil(mine.reduce((sum, l) => sum + l.n * l.seconds, 0) / 60 - 1e-6);
+      return `<li>${plPic(TR_CAMP[kind])}<div><strong>${esc(plName(TR_CAMP[kind]))}</strong>${mine.map(l => {
+        const batch = trBatch(l.from, l.to);
+        return `<p class="tr-line" data-tr-line="${l.kind}|${l.from}|${l.to}|${l.n}"><span class="pl-level">${esc(tt(l.from ? 'promote' : 'train'))} <bdi dir="ltr">${step(l)}: ${fmtNum(l.n)}</bdi></span>
+          ${batch ? `<small>${esc(tt('batches', { n: fmtNum(Math.ceil(l.n / batch)), m: fmtNum(batch) }))}</small>` : ''}</p>`;
+      }).join('')}${plChips(cost, true)}</div>
+        <b class="pl-pts"><bdi dir="ltr">+${fmtNum(trWithValeria(mine.reduce((sum, l) => sum + l.n * l.points, 0)))}</bdi></b></li>`;
+    }).join('');
+    let more = '';
+    if (mode === 1 && !plan.jobs.length) more = `<p class="pl-note"><strong>${esc(tt('noOwn'))}</strong></p>`;
+    else if (!lines.length) more = `<p class="pl-note"><strong>${esc(tt('nothing'))}</strong></p>`;
+    else {
+      const elsewhere = trWithValeria(used.min * speedups.points);
+      const o = speedups.stages.map(dayName).join(', ');
+      more = `<p class="pl-note${points > elsewhere ? ' tip' : ''}" data-tr-days="${elsewhere}">${points > elsewhere ? '💡' : '⚠️'} ${esc(tt(points > elsewhere ? 'keep' : 'other', { d: dayName(day4), o, n: fmtNum(elsewhere) }))}</p>${trStops(mode, stock, plan)}`;
+    }
+    if (plan.jobs.length) {
+      const idle = trIdle(mode, plan);
+      if (!trBatch(0, 1)) more += `<p class="pl-note">${esc(tt('askCap'))}</p>`;
+      else if (idle.points) more += `<p class="pl-note tip" data-tr-idle="${idle.points}">💡 ${esc(tt('idle', { d: dayName(day4), t: plTime(idle.minutes), n: fmtNum(idle.points) }))}</p>`;
+    }
+    /* Training speedups go first, because general ones also work elsewhere */
+    const train = Math.min(used.min, stock.train);
+    const row = (k, u, l) => `<tr><th>${plIcon(k)} ${esc(plLabelOf(k))}</th><td><bdi dir="ltr">${esc(plAmount(k, u, true))}</bdi></td><td><bdi dir="ltr">${esc(plAmount(k, l))}</bdi></td></tr>`;
+    const table = row('train', train, stock.train - train) + row('general', used.min - train, left.min - stock.train + train) + TR_RES.map(r => row(r, used[r], left[r])).join('');
+    const link = (name, url) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+    return `${tabs}<p class="card-desc">${esc(tt('rules')[mode])}</p>
+      <div class="calc-summary pl-total"><div class="pl-can">${esc(pt('can'))}</div><div class="pl-big" id="pl-points" data-points="${points}">${fmtNum(points)}</div>
+        ${parts.length ? `<ul class="pl-parts">${parts.join('')}</ul>` : ''}
+        <p>${esc(tt('day', { d: dayName(day4) }))}</p>
+        <div class="pl-can">${esc(t('milestones'))}</div>${goals}</div>
+      ${lines.length ? `<h3>${esc(tt('list'))}</h3><ol class="pl-list">${list}</ol>` : ''}
+      ${more}
+      ${lines.length && (tr.bonus.seat || tr.bonus.adv) ? `<p class="pl-note">⏱ ${esc(tt('window'))}</p>` : ''}
+      ${trEffect()}
+      ${lines.length ? `<table class="pl-table"><thead><tr><td></td><th>${esc(pt('use'))}</th><th>${esc(pt('left'))}</th></tr></thead><tbody>${table}</tbody></table>` : ''}
+      <p class="rec-fine">${esc(tt('fine'))}</p>
+      <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoSTools', 'https://wostools.net/troop-training-calculator'), link('WoS Guru', 'https://wosguru.com/troop-calculator')].join(', '))}</p>`;
+  }
+
   /* Only one of the event calculator, the planner and the Refined Fire Crystal calculator is on screen */
   function showTool() {
     document.getElementById('calc-card').classList.toggle('hidden', pl.open || rfcView.open);
@@ -4978,18 +5519,18 @@
   function renderPlanner() {
     const box = document.getElementById('planner');
     document.getElementById('pl-open-name').textContent = pt('btn');
-    document.getElementById('pl-open-lead').textContent = pt('lead');
+    document.getElementById('pl-open-lead').textContent = tt('lead');
     showTool();
     if (!pl.open || !DATA) return;
-    if (!BUILD) {
+    if (!BUILD || !TROOPS) {
       box.innerHTML = `<button type="button" class="btn" id="pl-back">‹ ${esc(pt('back'))}</button>${pl.failed ? `<p class="pl-note">${esc(t('loadErr'))}</p>` : ''}`;
       return;
     }
     plClamp();
     const last = pl.step === 3;
     box.innerHTML = `<div class="pl-head"><h2 class="card-title">${esc(pt('btn'))}</h2><button type="button" class="btn" id="pl-back"><i class="pl-arrow">‹</i> ${esc(pt('back'))}</button></div>
-      <div class="pl-steps">${pt('steps').map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
-      <div class="pl-body">${[plStepDo, plStepHave, plStepLevels, plStepPlan][pl.step]()}</div>
+      <div class="pl-steps">${pt('steps').map((name, i) => (pl.goal && i === 2 ? tt('step3') : name)).map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
+      <div class="pl-body">${(pl.goal ? [plStepDo, trStepHave, trStepCamps, trStepPlan] : [plStepDo, plStepHave, plStepLevels, plStepPlan])[pl.step]()}</div>
       <div class="pl-foot">${pl.step ? `<button type="button" class="btn" data-pl-go="${pl.step - 1}">${esc(pt('prev'))}</button>` : '<span></span>'}
         ${last ? '' : `<button type="button" class="btn btn-green" data-pl-go="${pl.step + 1}">${esc(pt(pl.step === 2 ? 'show' : 'next'))}</button>`}</div>`;
   }
@@ -5006,11 +5547,15 @@
     pl.failed = false;
     renderPlanner();
     scrollToCard(document.getElementById('planner'));
-    if (BUILD) return;
+    if (BUILD && TROOPS) return;
     try {
-      const res = await fetch(`data/buildings.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`);
-      if (!res.ok) throw new Error(`buildings: ${res.status}`);
-      const { buildings } = await res.json();
+      const load = async name => {
+        const res = await fetch(`data/${name}.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`);
+        if (!res.ok) throw new Error(`${name}: ${res.status}`);
+        return res.json();
+      };
+      const [{ buildings }, troops] = await Promise.all([load('buildings'), load('troops')]);
+      TROOPS = troops;
       BUILD = Object.fromEntries(buildings.map(b => [b.id, { ...b, at: Object.fromEntries(b.levels.map((r, i) => [r[0], i])) }]));
     } catch (e) { pl.failed = true; }
     renderPlanner();
@@ -5022,7 +5567,7 @@
     const box = document.getElementById('planner');
     document.getElementById('pl-open').addEventListener('click', openPlanner);
     box.addEventListener('input', e => {
-      const { plHave, plBonus } = e.target.dataset;
+      const { plHave, plBonus, trBonus, trOwn: own } = e.target.dataset;
       if (plHave) {
         pl.have[plHave] = e.target.value;
         if (plMoveUnit(plHave)) {
@@ -5030,18 +5575,29 @@
           box.querySelector(`[data-pl-unit="${plHave}"]`).value = pl.unit[plHave];
         }
       }
-      else if (plBonus) {
-        pl.bonus[plBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
-        document.getElementById('pl-effect').innerHTML = plEffect();
-        document.getElementById('pl-sum').innerHTML = plSum();
-        document.getElementById('pl-now').hidden = !pl.bonus.nowOn;
+      else if (plBonus || trBonus) {
+        const bonus = plBonus ? pl.bonus : tr.bonus;
+        bonus[plBonus || trBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
+        document.getElementById('pl-effect').innerHTML = pl.goal ? trEffect() : plEffect();
+        document.getElementById('pl-sum').innerHTML = pl.goal ? trSum() : plSum();
+        document.getElementById('pl-now').hidden = !(pl.goal ? tr : pl).bonus.nowOn;
+      }
+      else if (own) {
+        const [kind, tier] = own.split('|');
+        tr.camps[kind].own[tier] = e.target.value;
       }
       else return;
       savePlanner();
     });
     box.addEventListener('change', e => {
-      const { plUnit, plLevel } = e.target.dataset;
+      const { plUnit, plLevel, trLevel: level, trT11, trHelios } = e.target.dataset;
       if (plUnit) { pl.unit[plUnit] = e.target.value; savePlanner(); }
+      if (level || trT11 || trHelios) {
+        if (level) tr.camps[level].level = e.target.value;
+        else if (trT11) tr.camps[trT11].t11 = e.target.checked;
+        else tr.camps[trHelios].helios = +e.target.value;
+        plRefresh(e.target.id);
+      }
       if (!plLevel) return;
       if (e.target.value) pl.levels[plLevel] = e.target.value;
       else delete pl.levels[plLevel];
@@ -5051,7 +5607,7 @@
     box.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      const { plGo, plMode, plOne, plMany } = b.dataset;
+      const { plGo, plGoal, plMode, plOne, plMany, trMode } = b.dataset;
       if (b.id === 'pl-back') {
         pl.open = false;
         renderPlanner();
@@ -5067,8 +5623,13 @@
         });
         pl.many = null;
         plRefresh('pl-match');
-      } else if (plGo !== undefined) {
-        pl.step = +plGo;
+      } else if (trMode !== undefined) {
+        tr.mode = +trMode;
+        plRefresh();
+        box.querySelector(`[data-tr-mode="${trMode}"]`).focus({ preventScroll: true });
+      } else if (plGo !== undefined || plGoal !== undefined) {
+        if (plGoal !== undefined) pl.goal = +plGoal;
+        pl.step = plGoal !== undefined ? 1 : +plGo;
         plRefresh();
         scrollToCard(box);
       } else if (plMode !== undefined) {
