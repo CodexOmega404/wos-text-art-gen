@@ -1178,6 +1178,17 @@
     font: inherit; cursor: pointer;
   }
   [dir="rtl"] .mascot-bubble { padding: 6px 12px 6px 6px; }
+  /* A rare surprise: the mascots gather on a small stage between the header and the first card */
+  .team-stage { position: relative; height: 0; overflow: hidden; border-radius: var(--radius-lg); background: #4B74A6; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .team-scene { position: relative; overflow: hidden; transform-origin: 50% 88%; }
+  .team-scene canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .team-cast { position: absolute; inset: 0; direction: ltr; isolation: isolate; }
+  .team-actor { position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 50% 97%; }
+  .team-actor svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .team-close {
+    position: absolute; top: 0; inset-inline-end: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #FFF; font: inherit; font-size: 15px; font-weight: 700;
+    text-shadow: 0 1px 3px rgba(14, 22, 48, 0.8); cursor: pointer; pointer-events: auto;
+  }
   .source-line { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
   .source-line a { color: inherit; }
   .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
@@ -1593,6 +1604,7 @@
       turtlePrep: "SvS Prep Day {n}: OK, NOW you can spend! But only today's “{b}”.",
       turtleBattle: "It's SvS battle day! Thank you for saving!",
       mascotHi: "Hi! I'm just visiting.",
+      teamLucky: "You're the lucky visitor today!",
       mascotBye: "Send home",
       mascotGone: "Bye for now! The mascots are back tomorrow!",
       turtleLeave: "OK, OK, I'm going… slowly. I'll be back tomorrow!",
@@ -1727,6 +1739,7 @@
       turtlePrep: "SvS 준비 {n}일차: 이제 써도 돼요! 단, 오늘의 “{b}”만요.",
       turtleBattle: "오늘은 SvS 전투일! 아껴 줘서 고마워요!",
       mascotHi: "안녕! 잠깐 놀러 왔어요.",
+      teamLucky: "오늘의 행운의 방문자예요!",
       mascotBye: "집에 보내기",
       mascotGone: "잘 가요! 마스코트는 내일 다시 와요!",
       turtleLeave: "알았어요, 갈게요… 천천히. 내일 또 올게요!",
@@ -1861,6 +1874,7 @@
       turtlePrep: "SvS 准备第 {n} 天：现在可以花了！但只花今天的“{b}”。",
       turtleBattle: "今天是 SvS 战斗日！谢谢你攒了资源！",
       mascotHi: "嗨！我来串个门。",
+      teamLucky: "你是今天的幸运访客！",
       mascotBye: "送回家",
       mascotGone: "再见！吉祥物明天再来！",
       turtleLeave: "好啦好啦，我走……慢慢走。明天我还会来！",
@@ -1995,6 +2009,7 @@
       turtlePrep: "SvS準備{n}日目：さあ、使ってOK！ただし今日の「{b}」だけ。",
       turtleBattle: "今日はSvSの決戦日！温存してくれてありがとう！",
       mascotHi: "こんにちは！遊びに来ました。",
+      teamLucky: "今日のラッキーな訪問者はあなたです！",
       mascotBye: "おうちに帰す",
       mascotGone: "またね！マスコットは明日また来ます！",
       turtleLeave: "はいはい、帰ります…ゆっくりね。また明日来るよ！",
@@ -2129,6 +2144,7 @@
       turtlePrep: "Preparación de SvS, día {n}: ¡AHORA sí puedes gastar! Pero solo lo marcado “{b}” hoy.",
       turtleBattle: "¡Hoy es la batalla de SvS! ¡Gracias por ahorrar!",
       mascotHi: "¡Hola! Estoy de visita.",
+      teamLucky: "¡Hoy te tocó la visita con suerte!",
       mascotBye: "Enviar a casa",
       mascotGone: "¡Hasta luego! ¡Las mascotas vuelven mañana!",
       turtleLeave: "Está bien, ya me voy… despacito. ¡Mañana vuelvo!",
@@ -2263,6 +2279,7 @@
       turtlePrep: "Preparação do SvS, dia {n}: AGORA pode gastar! Mas só o que está como “{b}” hoje.",
       turtleBattle: "Hoje é a batalha do SvS! Obrigado por guardar!",
       mascotHi: "Oi! Estou de visita.",
+      teamLucky: "Você é o visitante sortudo de hoje!",
       mascotBye: "Mandar para casa",
       mascotGone: "Até logo! Os mascotes voltam amanhã!",
       turtleLeave: "Tá bom, já vou… devagarinho. Amanhã eu volto!",
@@ -2397,6 +2414,7 @@
       turtlePrep: "SvS Hazırlık {n}. Gün: ŞİMDİ harcayabilirsin! Ama yalnızca bugünün “{b}” olanlarını.",
       turtleBattle: "Bugün SvS savaş günü! Biriktirdiğin için teşekkürler!",
       mascotHi: "Merhaba! Ziyarete geldim.",
+      teamLucky: "Bugünün şanslı ziyaretçisi sensin!",
       mascotBye: "Eve gönder",
       mascotGone: "Hoşça kal! Maskotlar yarın geri geliyor!",
       turtleLeave: "Tamam, tamam, gidiyorum… yavaş yavaş. Yarın yine gelirim!",
@@ -2531,6 +2549,7 @@
       turtlePrep: "تحضير SvS، اليوم {n}: الآن يمكنك الإنفاق! لكن فقط ما هو “{b}” اليوم.",
       turtleBattle: "اليوم معركة SvS! شكرًا لأنك ادّخرت!",
       mascotHi: "مرحبًا! أنا هنا في زيارة.",
+      teamLucky: "أنت الزائر المحظوظ اليوم!",
       mascotBye: "إلى البيت",
       mascotGone: "إلى اللقاء! ستعود التمائم غدًا!",
       turtleLeave: "حسنًا، حسنًا، سأذهب… ببطء. سأعود غدًا!",
@@ -2665,6 +2684,7 @@
       turtlePrep: "Persiapan SvS Hari {n}: SEKARANG boleh dipakai! Tapi hanya yang “{b}” hari ini.",
       turtleBattle: "Hari ini pertempuran SvS! Terima kasih sudah menabung!",
       mascotHi: "Hai! Aku sedang berkunjung.",
+      teamLucky: "Kamu pengunjung beruntung hari ini!",
       mascotBye: "Suruh pulang",
       mascotGone: "Sampai jumpa! Para maskot kembali besok!",
       turtleLeave: "Oke, oke, aku pergi… pelan-pelan. Besok aku kembali!",
@@ -2799,6 +2819,7 @@
       turtlePrep: "SvS-Vorbereitung, Tag {n}: JETZT darfst du ausgeben! Aber nur, was heute „{b}“ ist.",
       turtleBattle: "Heute ist SvS-Kampftag! Danke fürs Sparen!",
       mascotHi: "Hallo! Ich bin zu Besuch.",
+      teamLucky: "Heute hast du das große Los gezogen!",
       mascotBye: "Nach Hause schicken",
       mascotGone: "Bis bald! Die Maskottchen sind morgen wieder da!",
       turtleLeave: "Ist ja gut, ich gehe … langsam. Morgen bin ich wieder da!",
@@ -2933,6 +2954,7 @@
       turtlePrep: "Préparation SvS, jour {n} : MAINTENANT, dépense ! Mais seulement l'« {b} » du jour.",
       turtleBattle: "C'est le jour de la bataille SvS ! Merci d'avoir économisé !",
       mascotHi: "Salut ! Je suis de passage.",
+      teamLucky: "C'est ton jour de chance !",
       mascotBye: "Renvoyer à la maison",
       mascotGone: "À bientôt ! Les mascottes reviennent demain !",
       turtleLeave: "D'accord, je m'en vais… lentement. Je reviens demain !",
@@ -3067,6 +3089,7 @@
       turtlePrep: "Preparazione SvS, giorno {n}: ORA puoi spendere! Ma solo ciò che oggi è “{b}”.",
       turtleBattle: "Oggi è il giorno della battaglia SvS! Grazie per aver risparmiato!",
       mascotHi: "Ciao! Sono in visita.",
+      teamLucky: "Oggi è il tuo giorno fortunato!",
       mascotBye: "Manda a casa",
       mascotGone: "A presto! Le mascotte tornano domani!",
       turtleLeave: "Va bene, me ne vado… piano piano. Domani torno!",
@@ -8915,6 +8938,1196 @@
     /* Coming back with the browser's Back button shows the kept page, so it needs a new mascot too */
     window.addEventListener('pageshow', e => { if (e.persisted && DATA) { pet.day = 0; renderMascot(); } });
     calm.addEventListener('change', () => { renderTurtle(); if (pet.el && !pet.gone && !pet.leaving) petRoam(); });
+    setupShow();
+  }
+
+  /* ---------- The team assembles ----------
+     A rare surprise. For a lucky visitor the header and the first card move apart, and a team of mascots gathers on a
+     small stage between them. Every show is put together from parts: who comes, how they gather, what they do together,
+     how they line up and how they leave. Nothing on the page is covered, taps outside the stage work as always, and the
+     ✕ ends it. It never comes when the mascots were sent home or when the visitor asked for less motion.
+     Everything runs from one clock, in stage units: x from the middle, z from 0 (back) to 1 (front), y up from the ground. */
+  const SHOW_CHANCE = 0.1; // one visitor in ten on any day, rolled once a day
+  const SHOW_KEY = 'wos_assemble_v1';
+  const SHOW_HIGH = 226; // the stage's height in units
+  const SHOW_SIZE = 78; // a mascot at the front, in units
+  const SHOW_WIDE = 376; // the least width in units, so the tricks at both ends fit
+  const SHOW_PARTS = {
+    gather: ['call', 'comets', 'charge', 'whirls'],
+    moment: ['orbit', 'turtle', 'wave', 'huddle'],
+    lineup: ['wedge', 'rows', 'crescent'],
+    leave: ['stars', 'run', 'whirls'],
+    sky: ['aurora', 'dawn', 'snow']
+  };
+  const SHOW_SKIES = {
+    aurora: { top: '#1B2F57', mid: '#3F6AA3', low: '#A9CDE6', far: '#6C93C0', near: '#4B74A6', pine: '#2C5170', glow: ['#7CF0C8', '#6FB7FF'], snow: 14 },
+    dawn: { top: '#3E3A78', mid: '#A8648F', low: '#FFD3A1', far: '#A583AE', near: '#7B6799', pine: '#4B4775', glow: ['#FFC27A', '#FF8FA0'], snow: 8 },
+    snow: { top: '#4E7196', mid: '#7FA5C4', low: '#D5E6F0', far: '#9DBBD2', near: '#7A9FBE', pine: '#4A7590', glow: ['#E4F3FF', '#BFE0FF'], snow: 46 }
+  };
+  /* Where everyone stands: x, z. The leader's place comes first and the outer places last. A phone has room for seven,
+     a wide screen for nine. */
+  const SHOW_LINEUPS = {
+    wedge: [[0, 1], [-34, 0.02], [34, 0.02], [-57, 0.62], [57, 0.62], [-119, 0.3], [119, 0.3]],
+    rows: [[0, 0.95], [-32, 0], [32, 0], [-62, 0.9], [62, 0.9], [-118, 0.12], [118, 0.12]],
+    crescent: [[0, 0.72], [-34, 0], [34, 0], [-63, 0.34], [63, 0.34], [-123, 0.95], [123, 0.95]]
+  };
+  const SHOW_LINEUPS_WIDE = {
+    wedge: [[0, 1], [-40, 0.02], [40, 0.02], [-76, 0.62], [76, 0.62], [-134, 0.3], [134, 0.3], [-192, 0.75], [192, 0.75]],
+    rows: [[0, 0.95], [-38, 0], [38, 0], [-76, 0.9], [76, 0.9], [-132, 0.12], [132, 0.12], [-188, 0.9], [188, 0.9]],
+    crescent: [[0, 0.72], [-40, 0], [40, 0], [-76, 0.34], [76, 0.34], [-138, 0.95], [138, 0.95], [-196, 0.5], [196, 0.5]]
+  };
+  /* The camera starts close and draws back when the name comes */
+  const SHOW_ZOOM = { call: 1.34, comets: 1.1, charge: 1, whirls: 1.1 };
+  let show = null;
+
+  /* The same seed always gives the same show */
+  function seeded(seed) {
+    let n = seed >>> 0;
+    return () => {
+      n = (n + 0x6D2B79F5) | 0;
+      let v = Math.imul(n ^ (n >>> 15), 1 | n);
+      v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v;
+      return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* Picks the team and its parts. The visitor's own mascot always comes, and leads unless its trick needs room beside it. */
+  function showPlan(seed, wish, count) {
+    const rand = seeded(seed);
+    const pick = list => list[Math.floor(rand() * list.length)];
+    const mix = list => list.map(m => [rand(), m]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    const plan = { seed, rand };
+    Object.entries(SHOW_PARTS).forEach(([part, all]) => { const got = pick(all); plan[part] = wish[part] || got; });
+    const own = MASCOTS.find(m => m.id === (wish.leader || (pet.who && pet.who.id))) || pick(MASCOTS);
+    const rest = mix(MASCOTS.filter(m => m !== own));
+    const team = [own];
+    const take = (list, n) => list.filter(m => !team.includes(m)).slice(0, Math.max(0, n)).forEach(m => team.push(m));
+    const flies = m => m.travel === 'fly';
+    take(rest.filter(m => flies(m) && !m.aims), 2); // the back row hovers, so everyone's face shows
+    take(rest.filter(m => m.aims), 2 - team.filter(m => m.aims).length); // one for each end
+    take(rest.filter(m => !m.aims && !flies(m)), count - team.length);
+    const lead = own.aims ? team.find(m => !m.aims && !flies(m)) : own;
+    /* Those that fly hover at the back, and those that shoot or swing stand on the outside */
+    const place = [lead];
+    const left = team.filter(m => m !== lead);
+    const put = (at, like) => { const i = left.findIndex(like); if (i >= 0) [place[at]] = left.splice(i, 1); };
+    put(count - 1, m => m.aims);
+    put(count - 2, m => m.aims);
+    put(1, flies);
+    put(2, flies);
+    for (let at = 1; at < count; at += 1) if (!place[at]) put(at, () => true);
+    return { ...plan, team: place };
+  }
+
+  function startShow(wish = {}) {
+    if (show || calm.matches || !pet.el || pet.gone || pet.leaving || pet.arriving || petHidden()) return false;
+    const plan = showPlan(wish.seed || Math.floor(Math.random() * 1e9), wish, document.querySelector('.masthead').offsetWidth > 760 ? 9 : 7);
+    const turtleHere = turtleAway !== today() && !turtleLeaving && !turtlePet.back;
+    if (plan.moment === 'turtle' && !turtleHere) plan.moment = 'wave';
+    const el = document.createElement('div');
+    el.className = 'team-stage';
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', `Avengers assemble! ${t('teamLucky')}`);
+    el.innerHTML = '<div class="team-scene"><canvas></canvas><div class="team-cast"></div><canvas></canvas></div><button type="button" class="team-close">✕</button>';
+    document.querySelector('.masthead').after(el);
+    const [back, front] = el.querySelectorAll('canvas');
+    const S = show = {
+      plan, el, back, front, scene: el.firstChild, castBox: el.querySelector('.team-cast'), close: el.lastChild,
+      b: back.getContext('2d'), f: front.getContext('2d'), rand: seeded(plan.seed + 1), t: 0, last: 0, slow: 0, tick: 0, drawn: 0,
+      cam: 0, turn: 0, camSpeed: 0, camWant: 0, zoom: SHOW_ZOOM[plan.gather], zoomWant: SHOW_ZOOM[plan.gather], shake: 0, dark: 0, darkWant: 0, title: 0, call: 0, note: 0,
+      bits: [], rings: [], trails: [], whirls: [], flare: 0, orbit: null, cast: [], turtle: null, todo: [], open: 0, ending: 0
+    };
+    S.close.title = t('closeBtn');
+    S.close.setAttribute('aria-label', t('closeBtn'));
+    S.close.addEventListener('click', () => { S.ending = S.ending || S.t; });
+    /* The visitor's mascot leaves the page to join the team */
+    petCloseBubble();
+    pet.run += 1;
+    petHalt();
+    pet.leaving = true; // nothing else moves it meanwhile
+    if (pet.spot && !pet.el.classList.contains('hidden')) petRise(false).then(() => { if (show === S) pet.el.classList.add('hidden'); });
+    showSize();
+    window.addEventListener('resize', showSize);
+    plan.team.forEach((who, i) => {
+      const home = (plan.team.length > 7 ? SHOW_LINEUPS_WIDE : SHOW_LINEUPS)[plan.lineup][i];
+      const beside = plan.moment === 'turtle' && (i === 1 || i === 2); // leaves room for the leader on the turtle
+      const inward = who.aims ? (home[1] > 0.5 ? 14 : 4) * Math.sign(home[0]) : 0; // room for the bow, the sword and the hose
+      S.cast.push(showActor(who, beside ? [Math.sign(home[0]) * 74, 0.02] : [home[0] - inward, home[1]], beside ? 24 : 13));
+    });
+    if (plan.moment === 'turtle') S.turtle = showActor({ ...TURTLE, turtle: true }, [0, 1.12]);
+    showScript(S);
+    S.frame = requestAnimationFrame(showFrame);
+    return true;
+  }
+
+  function showSize() {
+    const S = show;
+    if (!S) return;
+    const wide = S.el.offsetWidth;
+    S.k = Math.min(wide / SHOW_WIDE, wide > 700 ? 1.3 : 1.06);
+    S.wide = wide / S.k;
+    S.high = Math.round(SHOW_HIGH * S.k);
+    const sharp = S.plain ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    [S.back, S.front].forEach(c => {
+      S.open = -1; // sets the height again
+      c.width = Math.round(wide * sharp);
+      c.height = Math.round(S.high * sharp);
+    });
+    S.scale = S.k * sharp;
+    S.scene.style.height = `${S.high}px`;
+    S.cast.concat(S.turtle || []).forEach(a => showActorSize(S, a));
+    showScenery(S);
+  }
+
+  /* ---------- Who is on stage ---------- */
+  function showActor(who, home, hover = 0) {
+    const S = show;
+    const rig = makeRig(who);
+    const el = document.createElement('div');
+    el.className = 'team-actor';
+    el.append(rig.svg);
+    S.castBox.append(el);
+    const a = {
+      who, rig, el, home, x: 0, z: home[1], y: 0, up: 0, facing: 1, turn: 1, turnSpeed: 0, spin: 0, lean: 0, seen: 0, seenWant: 0,
+      state: { ...REST, t: S.rand() * 4, speed: {} }, want: {}, moves: [], since: 0, comet: null,
+      fly: who.travel === 'fly', side: Math.sign(home[0]) || 1
+    };
+    a.up = a.hoverUp = a.fly && home[1] < 0.35 ? (who.gait === 'float' ? hover * 0.9 : hover) : 0; // hovers in the back row
+    showActorSize(S, a);
+    return a;
+  }
+  function showActorSize(S, a) {
+    const size = SHOW_SIZE * S.k * (a.who.turtle ? 1.45 : 1);
+    a.el.style.width = `${size}px`;
+    a.el.style.height = `${a.who.turtle ? size * 72 / 154 : size}px`;
+    a.high = parseFloat(a.el.style.height);
+    a.wide = size;
+  }
+  const showDepth = z => 0.8 + 0.2 * z;
+  const showGround = z => SHOW_HIGH - 62 + 34 * z;
+
+  /* Moves wait in a line. Each gets the actor, the seconds since it began and the last step, and says when it is done. */
+  const showWait = seconds => (a, time) => time >= seconds;
+  const showDo = what => a => { what(a); return true; };
+  /* A leap: crouch, fly in an arc, land with a bounce and a puff of snow */
+  function showLeap(to, { time = 0.46, high = 42, crouch = 0.13, up, facing, hard = 0, keep = false } = {}) {
+    let from = null;
+    return (a, now) => {
+      if (!from) {
+        from = { x: a.x, y: a.y, z: a.z, up: up === undefined ? 0 : up };
+        if (!keep && Math.abs(to[0] - a.x) > 6) a.facing = Math.sign(to[0] - a.x);
+      }
+      a.want.stand = 1;
+      a.want.squash = now < crouch && a.y < 1 ? 0.9 : 0;
+      const p = Math.min(1, Math.max(0, (now - crouch) / time));
+      if (!p) return false;
+      a.want.air = 1;
+      a.want.rise = p > 0.82 ? 0 : 1 - 2 * p;
+      a.x = mix(from.x, to[0], p);
+      a.z = mix(from.z, to[1], p);
+      a.y = mix(from.y, from.up, p) + 4 * high * p * (1 - p);
+      if (p < 1) return false;
+      Object.assign(a.want, { rise: 0, air: from.up ? 1 : 0, stand: 0 });
+      if (!from.up) {
+        a.state.speed.squash = hard ? 30 : 20;
+        showPuff(a.x, a.z, hard ? 12 : 5, hard ? 1.6 : 1);
+      }
+      if (facing) a.facing = facing;
+      return true;
+    };
+  }
+  /* Several leaps in a row to a far place */
+  function showBounds(a, to, from, { each = 0.36, high = 26, facing, up } = {}) {
+    const n = Math.max(1, Math.min(4, Math.round(Math.abs(to[0] - from[0]) / 74)));
+    for (let i = 1; i <= n; i += 1) {
+      const last = i === n;
+      a.moves.push(showLeap([mix(from[0], to[0], i / n), mix(from[1], to[1], i / n)], { time: each, high: last ? high * 1.25 : high, crouch: i > 1 ? 0.05 : 0, facing: last ? facing : 0, up: last ? up : 0 }));
+    }
+  }
+  /* Flies in a bow through the air */
+  function showSwoop(to, { time = 1.05, bow = -26, up = 0, facing } = {}) {
+    let from = null;
+    return (a, now) => {
+      from = from || { x: a.x, y: a.y, z: a.z };
+      const p = Math.min(1, now / time);
+      const k = 1 - (1 - p) ** 2.2;
+      a.facing = Math.abs(to[0] - a.x) > 4 ? Math.sign(to[0] - a.x) : a.facing;
+      Object.assign(a.want, { air: 1, stand: 1, rise: from.y > up ? -0.7 * (1 - p) : 0.8 * (1 - p) });
+      a.x = mix(from.x, to[0], k);
+      a.z = mix(from.z, to[1], k);
+      a.y = mix(from.y, up, k) + bow * Math.sin(Math.PI * k);
+      if (p < 1) return false;
+      Object.assign(a.want, { rise: 0, air: up ? 1 : 0, stand: 0 });
+      if (!up) { a.state.speed.squash = 14; showPuff(a.x, a.z, 3, 0.8); }
+      if (facing) a.facing = facing;
+      return true;
+    };
+  }
+  /* Falls from the sky like a shooting star, lands in a crouch and stands up slowly */
+  function showFall(to, { big = 0, facing } = {}) {
+    return (a, now) => {
+      const p = Math.min(1, now / 0.42);
+      if (!a.landed) {
+        const slope = to[0] > 0 ? 1 : -1;
+        Object.assign(a, { x: to[0] + slope * 70 * (1 - p), z: to[1], y: 250 * (1 - p * p), seenWant: 1, seen: 1 });
+        Object.assign(a.want, { air: 1, stand: 1, rise: -0.5 });
+        a.facing = -slope;
+        if (!a.comet) {
+          a.comet = { from: [to[0] + slope * 70, showGround(to[1]) - 290], age: 0, landed: false };
+          show.trails.push(a.comet);
+        }
+        Object.assign(a.comet, { x: a.x, y: showGround(a.z) - a.y - 34 });
+        if (show.rand() < 0.6) show.bits.push({ x: a.x + show.rand() * 24 - 12, y: a.comet.y - 10, vx: 30 * slope, vy: -20, g: 60, age: 0, life: 0.45, size: 1.4 + 1.6 * show.rand(), color: '#FFF' });
+        if (p < 1) return false;
+        a.landed = now;
+        a.comet.landed = true;
+        a.comet = null;
+        a.y = 0;
+        Object.assign(a.want, { air: 0, rise: 0, stand: 0, squash: 1.5 });
+        show.rings.push({ x: a.x, z: a.z, age: 0, size: big ? 150 : 74, color: '#FFF' });
+        showPuff(a.x, a.z, big ? 26 : 12, big ? 2.2 : 1.6);
+        show.shake = Math.max(show.shake, big ? 1 : 0.4);
+      }
+      if (now - a.landed < (big ? 0.5 : 0.28)) return false;
+      a.want.squash = 0;
+      if (facing) a.facing = facing;
+      a.landed = 0;
+      return true;
+    };
+  }
+  /* Rises to where it hovers, or comes down from there */
+  function showLift(up, time = 0.55) {
+    let from = null;
+    return (a, now) => {
+      if (from === null) from = a.y;
+      const p = Math.min(1, now / time);
+      a.want.air = up || p < 0.8 ? 1 : 0;
+      a.y = mix(from, up, glide(p));
+      return p === 1;
+    };
+  }
+  /* Appears in a whirl of snow, turning round until it stands still */
+  function showWhirlIn(to, { facing } = {}) {
+    return (a, now) => {
+      if (!a.whirl) {
+        a.whirl = true;
+        Object.assign(a, { x: to[0], z: to[1], spin: 1 });
+        show.whirls.push({ x: to[0], z: to[1], age: 0, length: 1.15 });
+      }
+      if (now > 0.4) a.seenWant = 1;
+      const p = Math.min(1, now / 1.15);
+      a.spinAt = (1 - (1 - p) ** 2) * Math.PI * 6;
+      a.y = a.up * glide((now - 0.6) / 0.5);
+      if (a.up) a.want.air = now > 0.6 ? 1 : 0;
+      if (p < 1) return false;
+      Object.assign(a, { spin: 0, whirl: false, turn: 1, facing: facing || 1 });
+      return true;
+    };
+  }
+  function showWhirlOut() {
+    return (a, now) => {
+      if (!a.whirl) {
+        a.whirl = true;
+        a.spin = 1;
+        show.whirls.push({ x: a.x, z: a.z, age: 0, length: 1.1 });
+      }
+      a.spinAt = Math.acos(Math.max(-1, Math.min(1, a.facing))) + now * now * 14;
+      if (now > 0.5) a.seenWant = 0;
+      return now > 1.1;
+    };
+  }
+
+  /* ---------- Snow, light and scenery ---------- */
+  function showPuff(x, z, n, strong) {
+    const { rand, bits } = show;
+    for (let i = 0; i < n; i += 1) {
+      const side = rand() * 2 - 1;
+      bits.push({ front: z > 0.6 && i % 3 > 0, x: x + side * 14, y: showGround(z) - 2, vx: side * 90 * strong, vy: -(20 + 70 * rand()) * strong, g: 190, age: 0, life: 0.35 + 0.35 * rand(), size: (2 + 3.4 * rand()) * (0.8 + 0.2 * strong), color: '#FFF' });
+    }
+  }
+  function showConfetti(n) {
+    const { rand, bits, wide } = show;
+    for (let i = 0; i < n; i += 1) {
+      const side = i % 2 ? 1 : -1;
+      bits.push({
+        front: i % 3 > 0, x: side * (wide / 2 - 6), y: SHOW_HIGH - 40, vx: -side * (60 + 190 * rand()), vy: -(150 + 170 * rand()), g: 210, drag: 0.8, age: 0, life: 1.7 + 1.1 * rand(),
+        size: 3 + 2.4 * rand(), color: ['#FFC83D', '#FF7A59', '#5CC8FF', '#7CE0A8', '#FFF'][Math.floor(rand() * 5)], turn: rand() * 6, flip: 5 + 7 * rand()
+      });
+    }
+  }
+
+  /* The sky, mountains and trees are drawn once and then only moved. Each strip repeats, so it can go on for ever. */
+  function showScenery(S) {
+    const sky = SHOW_SKIES[S.plan.sky];
+    S.el.style.background = `linear-gradient(${sky.top} 20%, ${sky.mid} 60%, #C8DBE9 70%)`; // seen at the edges when the ground shakes
+    const make = (wide, high, draw) => {
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(wide * S.scale - 0.01);
+      c.height = Math.ceil(high * S.scale);
+      const g = c.getContext('2d');
+      g.scale(S.scale, S.scale);
+      draw(g, wide, high);
+      return c;
+    };
+    const rand = seeded(S.plan.seed + 7);
+    const horizon = SHOW_HIGH - 78;
+    S.strip = Math.ceil(Math.max(S.wide, 420) * 1.25 * S.scale) / S.scale; // whole pixels, so no seam shows
+    S.sky = make(S.wide, SHOW_HIGH, (g, w) => {
+      const fade = g.createLinearGradient(0, 0, 0, horizon + 8);
+      fade.addColorStop(0, sky.top);
+      fade.addColorStop(0.55, sky.mid);
+      fade.addColorStop(1, sky.low);
+      g.fillStyle = fade;
+      g.fillRect(0, 0, w, SHOW_HIGH);
+      g.fillStyle = '#FFF';
+      for (let i = 0; i < 46; i += 1) {
+        g.globalAlpha = 0.25 + 0.55 * rand();
+        g.beginPath();
+        g.arc(rand() * w, rand() * horizon * 0.62, 0.5 + 0.8 * rand(), 0, 7);
+        g.fill();
+      }
+    });
+    S.lights = document.createElement('canvas');
+    S.lights.width = Math.ceil(S.wide / 2);
+    S.lights.height = 60;
+    S.rays = sky.glow.map(color => make(4, 60, (g, w, h) => {
+      const ray = g.createLinearGradient(0, 0, 0, h);
+      ray.addColorStop(0, `${color}00`);
+      ray.addColorStop(0.8, `${color}B0`);
+      ray.addColorStop(1, `${color}00`);
+      g.fillStyle = ray;
+      g.fillRect(0, 0, w, h);
+    }));
+    S.beam = make(180, 150, (g, w, h) => {
+      const glow = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, h / 2);
+      glow.addColorStop(0, 'rgba(255,255,255,0.75)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
+    });
+    /* Peaks with snow on their sunny side */
+    const range = (color, shade, low, high, n) => make(S.strip, SHOW_HIGH, (g, w) => {
+      const step = w / n;
+      for (let i = 0; i < n; i += 1) {
+        const x = step * (i + 0.5);
+        const top = horizon - mix(low, high, rand());
+        const half = step * (0.75 + 0.25 * rand());
+        [0, -w, w].forEach(by => {
+          const line = (points, fill) => { g.fillStyle = fill; g.beginPath(); points.forEach(([px, py], j) => g[j ? 'lineTo' : 'moveTo'](px + by, py)); g.closePath(); g.fill(); };
+          const base = horizon + 14;
+          const at = (side, k) => [x + side * half * k, mix(top, base, k)];
+          line([[x, top], at(1, 1), at(-1, 1)], color);
+          line([[x, top], at(1, 1), [x + half * 0.1, base]], shade);
+          line([[x, top], at(1, 0.27), [x + half * 0.12, mix(top, base, 0.2)], [x + half * 0.02, mix(top, base, 0.3)], [x - half * 0.1, mix(top, base, 0.2)], at(-1, 0.3)], '#F3F9FD');
+        });
+      }
+    });
+    S.far = range(sky.far, sky.near, 34, 58, 6);
+    S.pines = make(S.strip, SHOW_HIGH, (g, w) => {
+      for (let i = 0; i < 26; i += 1) {
+        const x = rand() * w;
+        const tall = 13 + 17 * rand();
+        const foot = horizon + 11 + 4 * rand();
+        [0, -w, w].forEach(by => {
+          [0, 1, 2].forEach(level => {
+            const y = foot - tall * level * 0.29;
+            const half = tall * (0.34 - 0.08 * level);
+            g.fillStyle = sky.pine;
+            g.beginPath();
+            g.moveTo(x + by - half, y);
+            g.lineTo(x + by, y - tall * 0.46);
+            g.lineTo(x + by + half, y);
+            g.fill();
+            g.fillStyle = '#EAF4FA';
+            g.beginPath();
+            g.moveTo(x + by - half * 0.42, y - tall * 0.27);
+            g.lineTo(x + by, y - tall * 0.46);
+            g.lineTo(x + by + half * 0.42, y - tall * 0.27);
+            g.fill();
+          });
+        });
+      }
+    });
+    S.ground = make(S.strip, SHOW_HIGH, (g, w) => {
+      const top = x => horizon + 10 + 2.4 * Math.sin(x / w * Math.PI * 6) + 1.6 * Math.sin(x / w * Math.PI * 14 + 1);
+      const fade = g.createLinearGradient(0, horizon, 0, SHOW_HIGH);
+      fade.addColorStop(0, '#FFFFFF');
+      fade.addColorStop(0.35, '#E6F0F7');
+      fade.addColorStop(1, '#C8DBE9');
+      g.fillStyle = fade;
+      g.beginPath();
+      g.moveTo(0, SHOW_HIGH);
+      for (let x = 0; x < w + 8; x += 4) g.lineTo(x, top(x)); // past the end, so the strips meet without a gap
+      g.lineTo(w + 8, SHOW_HIGH);
+      g.fill();
+      g.strokeStyle = '#B3CBDD';
+      g.lineCap = 'round';
+      for (let i = 0; i < 44; i += 1) {
+        const y = horizon + 20 + 56 * rand();
+        const x = rand() * w;
+        const long = 5 + 13 * rand();
+        g.lineWidth = 0.9 + (y - horizon) / 60;
+        [0, -w].forEach(by => { g.beginPath(); g.moveTo(x + by, y); g.quadraticCurveTo(x + by + long / 2, y - 2.4, x + by + long, y); g.stroke(); });
+      }
+    });
+    S.flakes = Array.from({ length: sky.snow }, () => ({ x: rand(), y: rand(), size: 0.8 + 1.7 * rand(), fall: 14 + 24 * rand(), sway: rand() * 6 }));
+  }
+
+  /* Curtains of light: many narrow rays along two waving lines. They drift slowly, so a small picture of them, drawn on
+     every third frame, is enough. */
+  function showLights(S) {
+    const g = S.lights.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, S.lights.width, S.lights.height);
+    g.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    g.globalCompositeOperation = 'lighter';
+    for (let band = 0; band < 2; band += 1) {
+      for (let x = 0; x < S.wide; x += 4) {
+        const at = x + (S.cam + S.turn) * 0.05 + band * 260;
+        const foot = 66 + 26 * band + 11 * wave(at, 0.021, S.t * 0.35) + 6 * wave(at, 0.047, -S.t * 0.5);
+        const tall = 58 + 16 * wave(at, 0.033, S.t * 0.6) + 8 * wave(at, 0.19, S.t * 0.8);
+        g.globalAlpha = Math.max(0, 0.34 + 0.22 * wave(at, 0.018, 1.7 * band - S.t * 0.3) + 0.1 * wave(at, 0.23, S.t));
+        g.drawImage(S.rays[band], x, foot - tall, 4, tall);
+      }
+    }
+  }
+
+  function showBackdrop(S) {
+    const { b: g, wide, plan } = S;
+    const sky = SHOW_SKIES[plan.sky];
+    g.setTransform(S.scale, 0, 0, S.scale, 0, 0);
+    const lay = (img, by, high = SHOW_HIGH) => {
+      if (!by && img === S.sky) { g.drawImage(img, 0, 0, wide, high); return; }
+      let x = -Math.round((((by % S.strip) + S.strip) % S.strip) * S.scale) / S.scale;
+      for (; x < wide; x += S.strip) g.drawImage(img, x, 0, S.strip, high);
+    };
+    lay(S.sky, 0);
+    if (S.drawn++ % 3 === 0) showLights(S);
+    g.drawImage(S.lights, 0, 0, wide, 120);
+    lay(S.far, S.cam * 0.12 + S.turn);
+    lay(S.pines, S.cam * 0.4 + S.turn * 1.15);
+    lay(S.ground, S.cam + S.turn * 0.3);
+    /* A pool of light where the team stands */
+    if (S.light) { g.globalAlpha = 0.8 * S.light; g.drawImage(S.beam, wide / 2 - 170, SHOW_HIGH - 150, 340, 120); g.globalAlpha = 1; }
+    showFlare(S, g);
+    /* The night darkens behind everyone while the shooting stars fall */
+    if (S.dark > 0.01) { g.fillStyle = `rgba(14, 22, 48, ${num(0.55 * S.dark)})`; g.fillRect(0, 0, wide, SHOW_HIGH); }
+    S.rings.forEach(r => {
+      const p = r.age / 0.6;
+      g.strokeStyle = r.color;
+      g.globalAlpha = (1 - p) * 0.9;
+      g.lineWidth = 5 * (1 - p) + 0.6;
+      g.beginPath();
+      g.ellipse(wide / 2 + r.x, showGround(r.z), r.size * (1 - (1 - p) ** 3), r.size * 0.24 * (1 - (1 - p) ** 3), 0, 0, 7);
+      g.stroke();
+    });
+    g.globalAlpha = 1;
+    /* Falling snow, blown back when the team runs */
+    g.fillStyle = '#FFF';
+    S.flakes.forEach(s => {
+      const x = (((s.x * wide + 9 * wave(S.t, 1.1, s.sway) - S.cam * (0.5 + s.size * 0.25)) % wide) + wide) % wide;
+      g.globalAlpha = 0.75;
+      g.beginPath();
+      g.arc(x, (s.y * SHOW_HIGH + S.t * s.fall) % SHOW_HIGH, s.size, 0, 7);
+      g.fill();
+    });
+    g.globalAlpha = 1;
+    showBits(S, g, false);
+    S.cast.concat(S.turtle || []).forEach(a => {
+      if (a.seen < 0.02) return;
+      const x = wide / 2 + a.x;
+      const y = showGround(a.z);
+      const near = 1 / (1 + a.y / 40);
+      const size = (a.who.turtle ? 47 : 25) * showDepth(a.z);
+      g.fillStyle = `rgba(38, 62, 96, ${num(0.3 * near * a.seen)})`;
+      g.beginPath();
+      g.ellipse(x, y + 0.5, size * (0.7 + 0.3 * near), 5.2 * near, 0, 0, 7);
+      g.fill();
+    });
+    /* The tails of shooting stars: thin, brightest at the head, and gone a moment after the landing */
+    S.trails.forEach(({ from, x, y, age }) => {
+      const strong = 1 - glide(age / 0.3);
+      const far = [mix(x, from[0], 0.96), mix(y, from[1], 0.96)];
+      const across = [(y - far[1]), -(x - far[0])].map(v => v / (Math.hypot(x - far[0], y - far[1]) || 1));
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.9 * strong;
+      if (!age) g.drawImage(S.beam, wide / 2 + x - 62, y - 52, 124, 104);
+      [[13, sky.glow[1], '88'], [6, '#FFFFFF', 'EE']].forEach(([half, color, light]) => {
+        const tail = g.createLinearGradient(wide / 2 + x, y, wide / 2 + far[0], far[1]);
+        tail.addColorStop(0, color + light);
+        tail.addColorStop(1, `${color}00`);
+        g.fillStyle = tail;
+        g.beginPath();
+        g.moveTo(wide / 2 + x + across[0] * half, y + across[1] * half);
+        g.lineTo(wide / 2 + far[0], far[1]);
+        g.lineTo(wide / 2 + x - across[0] * half, y - across[1] * half);
+        g.quadraticCurveTo(wide / 2 + x + (x - far[0]) * 0.1, y + (y - far[1]) * 0.1, wide / 2 + x + across[0] * half, y + across[1] * half);
+        g.fill();
+      });
+      g.restore();
+    });
+  }
+
+  /* The leader's signal: a light climbs and opens into a great snowflake */
+  function showFlare(S, g) {
+    if (!S.flare) return;
+    const age = S.t - S.flare;
+    if (age > 3.4) { S.flare = 0; return; }
+    const p = Math.min(1, age / 0.6);
+    const x = S.wide / 2;
+    const y = mix(SHOW_HIGH - 90, 58, 1 - (1 - p) ** 2);
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    if (p < 1) {
+      const trail = g.createLinearGradient(0, y, 0, y + 56);
+      trail.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      trail.addColorStop(1, 'rgba(160, 220, 255, 0)');
+      g.fillStyle = trail;
+      g.beginPath();
+      g.moveTo(x - 4, y);
+      g.lineTo(x, y + 56);
+      g.lineTo(x + 4, y);
+      g.arc(x, y, 4, 0, Math.PI, true);
+      g.fill();
+      g.restore();
+      return;
+    }
+    const open = backOut(Math.min(1, (age - 0.6) / 0.5));
+    const gone = 1 - glide((age - 2.4) / 0.9);
+    g.globalAlpha = 0.7 * gone;
+    g.drawImage(S.beam, x - 100 * open, y - 62 * open, 200 * open, 124 * open);
+    g.globalAlpha = gone;
+    g.translate(x, y);
+    g.rotate(0.12 * (age - 0.6));
+    g.strokeStyle = '#F2FBFF';
+    g.lineCap = 'round';
+    const r = 36 * open;
+    for (let i = 0; i < 6; i += 1) {
+      g.rotate(Math.PI / 3);
+      g.lineWidth = 3.4;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -r);
+      g.moveTo(-r * 0.2, -r * 0.88);
+      g.lineTo(0, -r * 0.66);
+      g.lineTo(r * 0.2, -r * 0.88);
+      g.moveTo(-r * 0.22, -r * 0.55);
+      g.lineTo(0, -r * 0.34);
+      g.lineTo(r * 0.22, -r * 0.55);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  /* Snow thrown up and confetti, behind or in front of the team */
+  function showBits(S, g, front) {
+    const { wide } = S;
+    S.bits.forEach(p => {
+      if (front !== p.front) return;
+      g.globalAlpha = Math.min(1, 2.2 * (1 - p.age / p.life));
+      g.fillStyle = p.color;
+      if (p.flip) {
+        g.save();
+        g.translate(wide / 2 + p.x, p.y);
+        g.rotate(p.turn);
+        g.scale(1, Math.cos(p.age * p.flip));
+        g.fillRect(-p.size / 2, -p.size * 0.8, p.size, p.size * 1.6);
+        g.restore();
+        return;
+      }
+      g.beginPath();
+      g.arc(wide / 2 + p.x, p.y, p.size * (1 - 0.5 * p.age / p.life), 0, 7);
+      g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+
+  function showForeground(S) {
+    const { f: g, wide } = S;
+    g.setTransform(S.scale, 0, 0, S.scale, 0, 0);
+    g.clearRect(0, 0, wide, SHOW_HIGH);
+    /* Whirls of snow, wider at the top */
+    S.whirls.forEach(w => {
+      const p = w.age / w.length;
+      const strong = Math.min(1, p * 4) * (1 - glide((p - 0.6) / 0.4));
+      const y = showGround(w.z);
+      g.lineCap = 'round';
+      for (let i = 0; i < 13; i += 1) {
+        const k = i / 12;
+        const start = w.age * (13 - 4 * k) + i * 2.1;
+        g.globalAlpha = strong * (0.5 + 0.4 * wave(i, 5));
+        g.beginPath();
+        g.ellipse(wide / 2 + w.x + 4 * wave(w.age, 8, i * 0.5), y - 84 * k * Math.min(1, p * 3), 17 + 21 * k, 4.5 + 4 * k, 0, start, start + 2.6);
+        [['#7FA9CC', 3.4], ['#FFF', 1.4]].forEach(([color, w2]) => { g.strokeStyle = color; g.lineWidth = w2 + 2.6 * (1 - k); g.stroke(); });
+      }
+    });
+    showBits(S, g, true);
+    const rush = Math.min(1, Math.max(0, (S.camSpeed - 90) / 120));
+    if (rush && !S.orbit) {
+      g.strokeStyle = '#FFF';
+      for (let i = 0; i < 12; i += 1) {
+        const x = wide * 1.3 - ((S.t * (520 + 40 * (i % 5)) + i * 137) % (wide * 1.6));
+        g.globalAlpha = 0.45 * rush;
+        g.lineWidth = 1 + (i % 3) * 0.6;
+        g.beginPath();
+        g.moveTo(x, 14 + (i * 53) % (SHOW_HIGH - 30));
+        g.lineTo(x + 46 + 9 * (i % 4), 14 + (i * 53) % (SHOW_HIGH - 30));
+        g.stroke();
+      }
+    }
+    g.globalAlpha = 1;
+    showWords(S, g);
+  }
+
+  /* The team's name drops in letter by letter, then the call lands all at once */
+  function showWords(S, g) {
+    const { wide } = S;
+    if (S.note) {
+      const p = glide((S.t - S.note) / 0.4) * (1 - glide((S.t - S.noteOff) / 0.4));
+      g.globalAlpha = p;
+      g.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.direction = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+      const words = t('teamLucky');
+      const half = Math.min(wide / 2 - 8, g.measureText(words).width / 2 + 12);
+      g.fillStyle = 'rgba(31, 29, 26, 0.78)';
+      g.beginPath();
+      g.roundRect(wide / 2 - half, SHOW_HIGH - 21, half * 2, 17, 8.5);
+      g.fill();
+      g.fillStyle = '#FFF';
+      g.fillText(words, wide / 2, SHOW_HIGH - 12, wide - 34);
+    }
+    if (!S.title) { g.globalAlpha = 1; return; }
+    const off = 1 - glide((S.t - S.titleOff) / 0.35);
+    const age = S.t - S.title;
+    const letters = [...'AVENGERS'];
+    const size = 39;
+    g.direction = 'ltr';
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    g.lineJoin = 'round';
+    g.font = `700 ${size}px 'Fraunces', Georgia, serif`;
+    const widths = letters.map(l => g.measureText(l).width + 2.5);
+    let x = wide / 2 - widths.reduce((sum, w) => sum + w, 0) / 2;
+    const paint = (text, line) => {
+      g.strokeStyle = '#1F1D1A';
+      g.lineWidth = line;
+      g.strokeText(text, 0, 0);
+      const gold = g.createLinearGradient(0, -size * 0.75, 0, 0);
+      gold.addColorStop(0, '#FFF3B8');
+      gold.addColorStop(0.5, '#FFC83D');
+      gold.addColorStop(1, '#F08A1D');
+      g.fillStyle = gold;
+      g.fillText(text, 0, 0);
+    };
+    letters.forEach((letter, i) => {
+      const p = Math.min(1, Math.max(0, (age - i * 0.05) / 0.2));
+      const w = widths[i];
+      if (p) {
+        g.save();
+        g.globalAlpha = Math.min(1, p * 2) * off;
+        g.translate(x + w / 2, 49 - 3 * bump(S.t - S.call - i * 0.03, 0, 0.3) * (S.call ? 1 : 0));
+        const big = 1 + 1.3 * (1 - p) ** 2 - 0.1 * bump(age - i * 0.05, 0.2, 0.4);
+        g.scale(big, big);
+        paint(letter, 7);
+        g.restore();
+      }
+      x += w;
+    });
+    if (S.call) {
+      const p = Math.min(1, (S.t - S.call) / 0.16);
+      g.save();
+      g.globalAlpha = p * off;
+      g.translate(wide / 2, 73);
+      const big = 0.52 * (1 + 1.6 * (1 - p) ** 2);
+      g.scale(big, big);
+      paint('ASSEMBLE!', 9);
+      g.restore();
+    }
+    g.globalAlpha = 1;
+  }
+
+  /* ---------- What happens when ---------- */
+  function showScript(S) {
+    const { plan, cast, rand, wide } = S;
+    const at = (time, what) => S.todo.push({ time, what });
+    const edge = wide / 2 + 50;
+    const lead = cast[0];
+    const others = cast.slice(1);
+    const outward = a => (a === lead ? 1 : a.up || a.hoverUp ? -a.side : a.side); // those that hover look inward, so no beak hides behind a neighbour
+    /* For the turn of the camera everyone gathers in a ring, back to back */
+    const ring = plan.moment === 'orbit';
+    const goal = a => {
+      if (!ring) return a.home;
+      const i = cast.indexOf(a);
+      const steps = cast.length > 7 ? [160, 36, 118, 80] : [162, 34, 101]; // near its place in the line-up, so paths don't cross
+      a.angle = Math.PI / 2 + (i % 2 ? 1 : -1) * (i ? steps[Math.ceil(i / 2) - 1] : 0) * Math.PI / 180;
+      a.ring = cast.length > 7 ? 150 : 112;
+      return [a.ring * Math.cos(a.angle), 0.5 + 0.5 * Math.sin(a.angle)];
+    };
+    const goals = new Map(cast.map(a => [a, goal(a)]));
+    const faces = a => (!ring ? outward(a) : a === lead ? 1 : goals.get(a)[1] < 0.2 ? -a.side : a.side);
+    const hover = a => (ring ? 0 : a.up);
+    const land = [];
+    let time = 0.75;
+
+    if (plan.gather === 'call') {
+      const start = [-edge, 0.95];
+      const spot = goals.get(lead);
+      at(0.55, () => {
+        Object.assign(lead, { x: start[0], z: start[1], seen: 1, seenWant: 1 });
+        showBounds(lead, [spot[0] - 14, spot[1]], start, { each: 0.4, high: 30 });
+        lead.moves.push(showWait(0.3));
+        lead.moves.push(showLeap(spot, { high: 46, time: 0.52, crouch: 0.24, hard: 1, facing: faces(lead) }));
+      });
+      time = 0.55 + Math.max(1, Math.min(4, Math.round((edge - 14) / 74))) * 0.45 + 0.62;
+      at(time, () => { S.flare = S.t; S.zoomWant = 1.1; });
+      time += 0.75;
+      at(time, () => { S.shake = Math.max(S.shake, 0.35); S.light = 1; });
+      time += 0.1;
+      let n = 0;
+      [...others].sort((a, b) => b.fly - a.fly || Math.abs(goals.get(a)[0]) - Math.abs(goals.get(b)[0])).forEach((a, i) => { // the outer places last, so nobody jumps over anybody
+        const to = goals.get(a);
+        const side = Math.sign(to[0]) || (i % 2 ? 1 : -1);
+        at(time + n, () => {
+          if (a.fly) {
+            Object.assign(a, { x: side * edge, y: 150, z: to[1], seen: 1, seenWant: 1 });
+            a.moves.push(showSwoop(to, { up: hover(a), facing: faces(a) }));
+          } else {
+            const from = [side * edge, to[1]];
+            Object.assign(a, { x: from[0], z: from[1], seen: 1, seenWant: 1 });
+            showBounds(a, to, from, { facing: faces(a) });
+          }
+        });
+        const way = Math.abs(side * edge - to[0]);
+        land.push(time + n + (a.fly ? 1.1 : Math.max(1.1, 0.2 + 0.42 * Math.min(4, Math.round(way / 74)))));
+        n += 1.8 / others.length;
+      });
+    } else if (plan.gather === 'comets') {
+      at(0.3, () => { S.darkWant = 1; });
+      [...others].sort((a, b) => (goals.get(a)[1] - goals.get(b)[1])).forEach((a, i) => {
+        const when = 0.8 + i * 1.62 / others.length + 0.06 * rand();
+        at(when, () => {
+          a.moves.push(showFall(goals.get(a), { facing: faces(a) }));
+          if (hover(a)) a.moves.push(showLift(a.up));
+        });
+        land.push(when + 1.2);
+      });
+      at(2.85, () => lead.moves.push(showFall(goals.get(lead), { big: 1, facing: faces(lead) })));
+      at(3.3, () => { S.darkWant = 0; S.light = 1; });
+      land.push(4.3);
+      if (ring) cast.forEach(a => { a.up = 0; });
+    } else if (plan.gather === 'charge') {
+      /* They run through the snow with the camera beside them, then brake into their places */
+      const order = [...cast].sort((a, b) => goals.get(b)[0] - goals.get(a)[0] || b.z - a.z); // whoever stands on the right runs in front
+      const gap = Math.min(64, (wide - 112) / (cast.length - 1));
+      at(0, () => { S.camWant = 215; S.camSpeed = 215; });
+      cast.forEach(a => {
+        const slot = order.indexOf(a);
+        const from = [-edge - 40 - 34 * slot, [1, 0.05, 0.6][slot % 3]];
+        const to = [gap * ((cast.length - 1) / 2 - slot) - 14, from[1]];
+        const pace = 0.4 + 0.07 * rand();
+        at(0.35, () => {
+          Object.assign(a, { x: from[0], z: from[1], seen: 1, seenWant: 1, runPace: pace, runAt: rand(), runFrom: from, runTo: to, facing: 1 });
+          a.moves.push(showRun(2.7 + 0.05 * slot), showBrake(0.62));
+          a.moves.push(showWait(0.05 + 0.05 * slot), showLeap(goals.get(a), { high: a.up ? 16 : 24, time: 0.42, crouch: 0.1, hard: 1, up: hover(a), facing: faces(a), keep: true }));
+        });
+      });
+      at(3.2, () => { S.camWant = 0; });
+      at(3.75, () => { S.light = 1; S.shake = Math.max(S.shake, 0.3); });
+      land.push(4.75 + 0.1 * (cast.length - 7));
+    } else {
+      [...others, lead].forEach((a, i) => {
+        const when = a === lead ? 2.7 : 0.7 + i * 1.8 / others.length;
+        at(when, () => a.moves.push(showWhirlIn(goals.get(a), { facing: faces(a) })));
+        land.push(when + 1.2);
+      });
+      if (ring) cast.forEach(a => { a.up = 0; });
+      at(3.4, () => { S.light = 1; });
+    }
+    time = Math.max(...land) + (ring ? 0 : 0.25);
+
+    const lineUp = (when, high = 46) => cast.forEach(a => {
+      const up = a.hoverUp;
+      const outside = cast.length - 1 - cast.indexOf(a);
+      at(when + 0.05 * outside, () => a.moves.push(showLeap(a.home, { high: up ? high * 0.5 : high, time: 0.5, crouch: 0.16, hard: a === lead, up, facing: outward(a) })));
+    });
+
+    if (plan.moment === 'orbit') {
+      const long = 3.1;
+      at(time, () => { S.orbit = { from: S.t, long }; S.zoomWant = 1.16; cast.forEach(a => { a.want.stand = 1; }); });
+      at(time + long, () => { S.orbit = null; S.zoomWant = 1.08; });
+      time += long + 0.05;
+      lineUp(time);
+      time += 0.85 + 0.05 * cast.length;
+    } else if (plan.moment === 'turtle') {
+      /* Everyone looks round: someone is late. The turtle slides in inside its shell, pops out, and lifts the leader. */
+      const turtle = S.turtle;
+      at(time - 0.2, () => cast.forEach(a => { a.facing = -1; }));
+      at(time + 0.15, () => {
+        Object.assign(turtle, { x: -edge - 40, seen: 1, seenWant: 1, facing: 1 });
+        turtle.state.tuck = 1;
+        turtle.moves.push(showSlide(0));
+      });
+      at(time + 0.98, () => lead.moves.push(showLeap([0, 1.1], { high: 62, time: 0.72, crouch: 0.12, up: 41, facing: 1 })));
+      at(time + 1.1, () => others.forEach(a => { a.facing = a.home[0] > 0 ? -1 : 1; }));
+      at(time + 1.95, () => {
+        lead.want.air = 0;
+        lead.on = turtle;
+        lead.state.speed.squash = 20;
+        S.shake = 0.3;
+      });
+      at(time + 2.05, () => others.forEach((a, i) => { a.moves.push(showWait(i * 0.04), showLeap(a.home, { high: 26, time: 0.4, up: a.hoverUp, facing: outward(a) })); }));
+      time += 2.85;
+    } else if (plan.moment === 'wave') {
+      /* A wave runs through the team and back */
+      const sorted = [...cast].sort((a, b) => a.home[0] - b.home[0]);
+      sorted.forEach((a, i) => [i, cast.length * 2 - 1 - i].forEach(n => {
+        at(time + n * 0.13, () => a.moves.push(showLeap(a.home, { high: a.hoverUp ? 14 : 34, time: 0.42, crouch: 0.1, up: a.hoverUp, facing: outward(a) })));
+      }));
+      time += cast.length * 2 * 0.13 + 0.45;
+    } else {
+      /* They put their heads together, then burst apart into their places */
+      cast.forEach((a, i) => {
+        const close = [a === lead ? 0 : a.home[0] * (i < 3 ? 0.9 : 0.85), a.home[1]];
+        at(time + 0.03 * i, () => {
+          const look = a.who.aims ? a.side : -a.side; // nobody points a blade at a friend
+          a.facing = look;
+          a.moves.push(showLeap(close, { keep: true, high: 18, time: 0.36, crouch: 0.08, up: a.hoverUp ? a.hoverUp + 12 : 0, facing: look }));
+        });
+        [0.75, 1.1, 1.45].forEach(by => at(time + by, () => { a.want.squash = 0.7; }));
+        [0.92, 1.27, 1.62].forEach(by => at(time + by, () => { a.want.squash = 0; }));
+      });
+      at(time + 0.6, () => { S.zoomWant = 1.24; });
+      at(time + 1.66, () => { S.zoomWant = 1.06; S.shake = 0.7; S.rings.push({ x: 0, z: 0.5, age: 0, size: 190, color: '#FFE08A' }); });
+      lineUp(time + 1.6, 50);
+      time += 2.4 + 0.05 * cast.length;
+    }
+
+    /* The call: the name, a leap together, and everyone's trick at once */
+    at(time, () => { S.title = S.t; S.zoomWant = 1; });
+    at(time + 0.38, () => cast.forEach(a => {
+      if (a.on) { a.moves.push(showHop(0.5, 20)); return; }
+      a.moves.push(showLeap(a.home, { high: a.hoverUp ? 9 : 38, time: 0.5, crouch: 0.2, hard: 1, up: a.hoverUp, facing: outward(a) }));
+    }));
+    at(time + 1.08, () => {
+      Object.assign(S, { call: S.t, shake: 1, zoomWant: 1.03, light: 1 });
+      S.rings.push({ x: 0, z: 0.7, age: 0, size: 210, color: '#FFF' });
+      showConfetti(70);
+    });
+    /* After a short hold the tricks run through the team, from the leader outward, each once */
+    at(time + 1.45, () => { S.zoomWant = 1; }); // the camera steps back, so the tricks at both ends fit
+    cast.forEach((a, i) => {
+      const from = time + 1.5 + 0.16 * Math.ceil(i / 2);
+      at(from, () => {
+        a.state.room = Math.max(26, Math.min(60, (wide / 2 - Math.abs(a.x)) * 100 / SHOW_SIZE - 20));
+        a.want.act = 1;
+      });
+      at(from + (a.who.trickFor || 2.4) - 0.1, () => { a.want.act = 0; });
+    });
+    at(time + 1.5, () => { S.note = S.t; });
+    time += Math.max(5, 2.2 + Math.max(...cast.map(a => a.who.trickFor || 2.4)));
+    at(time, () => {
+      cast.forEach(a => { a.want.act = 0; });
+      Object.assign(S, { titleOff: S.t, noteOff: S.t, zoomWant: 1 });
+    });
+    time += 0.55;
+
+    /* And away again */
+    const away = [...others].sort((a, b) => Math.abs(b.home[0]) - Math.abs(a.home[0])).concat(lead);
+    away.forEach((a, i) => {
+      if (S.turtle && a === lead) return; // rides away on the turtle
+      const when = time + i * 0.09 + (a === lead ? 0.2 : 0);
+      at(when, () => {
+        if (plan.leave === 'whirls') a.moves.push(showWhirlOut());
+        else if (plan.leave === 'stars' || a.fly) a.moves.push(showLaunch());
+        else {
+          const side = a === lead ? 1 : a.side;
+          a.facing = side;
+          a.moves.push(showWait(0.14));
+          showBounds(a, [side * (edge + 20), a.home[1]], [a.x, a.home[1]], { each: 0.3, high: 24 });
+        }
+      });
+    });
+    if (S.turtle) at(time + 0.6, () => S.turtle.moves.push(showSlideOff(lead)));
+    time += Math.max(S.turtle ? 2.15 : plan.leave === 'run' ? 2 : 1.65, wide > 600 && plan.leave === 'run' ? 2.6 : 0);
+    at(time, () => { S.ending = S.ending || S.t; });
+    S.todo.sort((a, b) => a.time - b.time);
+  }
+
+  /* Runs beside the camera in long leaps */
+  function showRun(length) {
+    return (a, now) => {
+      const p = Math.min(1, now / 1.5);
+      const k = 1 - (1 - p) ** 2.4;
+      a.x = mix(a.runFrom[0], a.runTo[0], k) + 5 * wave(now, 1.7, a.runAt * 6);
+      const step = (now / a.runPace + a.runAt) % 1;
+      const up = Math.max(0, (step - 0.16) / 0.84);
+      a.want.stand = 1;
+      if (a.fly) {
+        a.y = 16 + 6 * wave(now, 3, a.runAt * 6);
+        Object.assign(a.want, { air: 1, rise: 0.1 });
+      } else {
+        a.y = 4 * 21 * up * (1 - up);
+        Object.assign(a.want, { air: 1, squash: up ? 0 : 0.5, rise: up ? 0.9 * (1 - 2 * up) : 0 });
+        if (step < a.runStep) showPuff(a.x - 14, a.z, 3, 1.1);
+        a.runStep = step;
+      }
+      return now >= length;
+    };
+  }
+  /* Brakes: comes down, leans back and skids to a stop in a spray of snow */
+  function showBrake(length) {
+    let from = null;
+    return (a, now) => {
+      if (!from) from = { x: a.x, y: a.y };
+      const p = Math.min(1, now / length);
+      const flies = a.fly && a.up;
+      a.y = mix(from.y, flies ? a.up : 0, glide(now / 0.14));
+      a.x = from.x + 26 * (1 - (1 - p) ** 2);
+      a.lean = -13 * glide(now / 0.12) * (1 - glide((p - 0.55) / 0.45));
+      Object.assign(a.want, { air: a.fly && p < 0.7 ? 1 : flies ? 1 : 0, rise: 0, stand: 1, squash: a.fly ? 0 : 0.7 * (1 - p) });
+      if (!a.fly && p < 0.7 && show.rand() < 0.8) showPuff(a.x + 16, a.z, 1, 1.3);
+      if (p < 1) return false;
+      a.lean = 0;
+      return true;
+    };
+  }
+  /* The turtle slides in on its shell, comes to rest and pops out */
+  function showSlide(to) {
+    let from = null;
+    return (a, now) => {
+      if (from === null) from = a.x;
+      const slid = 1 - Math.min(1, now / 1);
+      const s = a.state;
+      a.x = mix(to, from, slid ** 2.2);
+      const stopped = now - 0.9;
+      s.rock = stopped < 0 ? 1.5 * Math.sin(now * 26) * slid : -5 * Math.sin(stopped * 15) * Math.exp(-stopped * 7);
+      s.tuck = 1 - backOut(Math.min(1, Math.max(0, (now - 1.15) / 0.4)));
+      if (slid > 0.15 && show.rand() < 0.5) showPuff(a.x - 30, a.z, 1, 1.2);
+      if (now < 1.6) return false;
+      Object.assign(s, { tuck: 0, rock: 0 });
+      return true;
+    };
+  }
+  /* Pulls back a little, then shoots away with its rider */
+  function showSlideOff(rider) {
+    let from = null;
+    return (a, now) => {
+      if (from === null) from = a.x;
+      const s = a.state;
+      s.tuck = glide(now / 0.28);
+      const go = Math.max(0, now - 0.5);
+      s.rock = 1.5 * Math.sin(now * 26) * Math.min(1, go * 3);
+      a.x = from - 11 * glide((now - 0.15) / 0.35) + 420 * go * go;
+      rider.lean = 5 * bump(now, 0.15, 0.55) - 11 * glide(go / 0.2);
+      if (go && go < 0.9) showPuff(a.x - 40, a.z, 1, 1.4);
+      return a.x > show.wide / 2 + 90;
+    };
+  }
+  /* A small jump on the spot, for whoever stands on something */
+  function showHop(time, high) {
+    let from = null;
+    return (a, now) => {
+      if (from === null) from = a.y;
+      a.want.squash = now < 0.2 ? 0.9 : 0;
+      const p = Math.min(1, Math.max(0, (now - 0.2) / time));
+      a.y = from + 4 * high * p * (1 - p);
+      Object.assign(a.want, { air: p && p < 0.9 ? 1 : 0, rise: p && p < 0.82 ? 1 - 2 * p : 0 });
+      if (p < 1) return false;
+      a.y = from;
+      Object.assign(a.want, { air: 0, rise: 0 });
+      a.state.speed.squash = 24;
+      return true;
+    };
+  }
+  /* Shoots up into the sky */
+  function showLaunch() {
+    let from = null;
+    return (a, now) => {
+      if (from === null) from = { x: a.x, y: a.y };
+      a.want.stand = 1;
+      a.want.squash = now < 0.2 ? 1 : 0;
+      const p = Math.max(0, now - 0.2) / 0.6;
+      if (!p) return false;
+      Object.assign(a.want, { air: 1, rise: 1 });
+      if (!a.launched) { a.launched = true; showPuff(a.x, a.z, 8, 1.4); }
+      a.x = from.x + a.side * 34 * p;
+      a.y = from.y + 260 * p * (0.35 + 0.65 * p);
+      if (p > 1.05) a.seenWant = 0;
+      return p > 1.2;
+    };
+  }
+
+  /* ---------- One frame ---------- */
+  function showFrame(now) {
+    const S = show;
+    if (!S) return;
+    const passed = (now - (S.last || now)) / 1000;
+    S.last = now;
+    /* On a slow phone the poses are redrawn in turns, while everyone keeps moving on every frame. If that is not
+       enough, the scenery gets coarser. */
+    S.slow += ((passed > 0.026 ? 1 : 0) - S.slow) * 0.06;
+    if (S.slow > 0.8 && !S.plain) { S.plain = true; showSize(); }
+    /* A late frame is made up for in small steps, so the show never drags */
+    const steps = Math.max(1, Math.ceil(Math.min(0.3, passed) / 0.034));
+    let on = true;
+    for (let i = 1; on && i <= steps; i += 1) on = showStep(S, Math.max(0, Math.min(0.3, passed)) / steps, i === steps);
+    if (on) S.frame = requestAnimationFrame(showFrame);
+    else endShow();
+  }
+
+  function showStep(S, dt, draw = true) {
+    S.t += dt;
+    S.tick += 1;
+    if (pet.gone || calm.matches || !S.el.isConnected) S.ending = S.ending || S.t;
+    while (S.todo.length && S.todo[0].time <= S.t) S.todo.shift().what();
+    /* The stage opens and closes. Once it has been scrolled past it closes at once, and the page stays where it was. */
+    if (S.ending && S.el.getBoundingClientRect().bottom < siteTop) return false;
+    const open = S.ending ? 1 - glide((S.t - S.ending) / 0.55) : glide(S.t / 0.55);
+    if (S.open !== open) {
+      S.open = open;
+      S.el.style.height = `${num(S.high * open)}px`;
+      S.el.style.marginBottom = `${num(12 * open)}px`;
+      S.el.style.opacity = num(Math.min(1, open * 1.6));
+      const header = document.querySelector('#turtle-walker > svg');
+      if (S.turtle && header) header.style.opacity = num(1 - open); // there is only one turtle
+    }
+    if (S.ending && S.t - S.ending >= 0.55) return false;
+
+    S.camSpeed += (S.camWant - S.camSpeed) * (1 - Math.exp(-dt * 6));
+    S.cam += S.camSpeed * dt;
+    S.dark += (S.darkWant - S.dark) * (1 - Math.exp(-dt * 5));
+    S.zoom += (S.zoomWant - S.zoom) * (1 - Math.exp(-dt * 6));
+    S.shake *= Math.exp(-dt * 6);
+    if (S.orbit) {
+      const p = Math.min(1, (S.t - S.orbit.from) / S.orbit.long);
+      const turned = Math.PI * 2 * glide(p);
+      S.turn += (turned - (S.orbit.turned || 0)) * 120; // the far mountains pass by, the ground hardly moves
+      S.orbit.turned = turned;
+    }
+    S.cast.concat(S.turtle || []).forEach((a, i) => showActorStep(S, a, dt, draw && (S.slow < 0.4 || (S.tick + i) % 2 === 0)));
+    S.bits = S.bits.filter(p => {
+      p.age += dt;
+      p.vy += p.g * dt;
+      if (p.drag) { p.vx *= Math.exp(-dt * p.drag); p.vy = Math.min(p.vy, 62); }
+      p.x += (p.vx - (p.flip ? 0 : S.camSpeed)) * dt;
+      p.y += p.vy * dt;
+      return p.age < p.life;
+    });
+    S.trails = S.trails.filter(w => { if (w.landed) w.age += dt; return w.age < 0.3; });
+    S.rings = S.rings.filter(r => { r.age += dt; return r.age < 0.6; });
+    S.whirls = S.whirls.filter(w => { w.age += dt; return w.age < w.length; });
+    if (!draw) return true;
+    showBackdrop(S);
+    showForeground(S);
+    const bang = S.shake * 5 * S.k;
+    S.scene.style.transform = `translate(${num(bang * wave(S.t, 61))}px, ${num(bang * wave(S.t, 47, 1))}px) scale(${num((S.zoom + 0.03 * Math.min(1, S.shake * 3)) * 1000) / 1000})`;
+    return true;
+  }
+
+  function showActorStep(S, a, dt, draw) {
+    const { state: s, want } = a;
+    if (a.moves.length) {
+      a.since += dt;
+      if (a.moves[0](a, a.since, dt)) { a.moves.shift(); a.since = 0; }
+    } else a.since = 0;
+    if (S.orbit && a.angle !== undefined) {
+      const now = a.angle - (S.orbit.turned || 0);
+      a.x = a.ring * Math.cos(now);
+      a.z = 0.5 + 0.5 * Math.sin(now);
+      /* Looks outward in front and at the sides. Behind the others it keeps looking the way it came, and at the end inward. */
+      const side = Math.sign(Math.cos(now)) || 1;
+      if (a.z > 0.2) a.facing = side;
+      else if (S.t > S.orbit.from + S.orbit.long * 0.8) a.facing = -side;
+    }
+    if (a.spin) {
+      a.turn = Math.cos(a.spinAt || 0);
+    } else {
+      a.turnSpeed += (196 * (a.facing - a.turn) - 28 * a.turnSpeed) * dt;
+      a.turn += a.turnSpeed * dt;
+    }
+    a.seen += Math.sign(a.seenWant - a.seen) * Math.min(Math.abs(a.seenWant - a.seen), dt * 5);
+    if (a.seen < 0.01) { a.el.style.visibility = 'hidden'; return; }
+    easeMascot(a.who, s, want, dt, 0);
+    if (draw) a.rig.pose(s);
+    const bob = a.up && !a.moves.length && want.air ? 2.6 * wave(s.t, 3.2) : 0;
+    if (a.on) a.x = a.on.x - 7 * Math.max(0, a.on.state.tuck || 0);
+    const low = a.on ? 6 * Math.max(0, a.on.state.tuck || 0) : 0; // the shell sinks when the turtle pulls in its legs
+    const depth = showDepth(a.z);
+    const side = Math.min(1, Math.abs(a.turn));
+    const x = (S.wide / 2 + a.x) * S.k - a.wide / 2;
+    const y = (showGround(a.z) - a.y - bob + low) * S.k - a.high * (a.who.turtle ? 1 : 0.97);
+    const style = a.el.style;
+    style.visibility = 'visible';
+    style.opacity = num(a.seen);
+    style.zIndex = a.on ? 111 : Math.round(a.z * 100) + 1;
+    style.transform = `translate(${num(x)}px, ${num(y)}px) rotate(${num(a.lean)}deg) scale(${num((a.turn < 0 ? -1 : 1) * (0.45 + 0.55 * side) * depth * 1000) / 1000}, ${num(depth * 1000) / 1000})`;
+  }
+
+  /* Takes the stage away and gives the visitor's mascot back to the page */
+  function endShow() {
+    const S = show;
+    if (!S) return;
+    show = null;
+    cancelAnimationFrame(S.frame);
+    window.removeEventListener('resize', showSize);
+    const above = S.el.getBoundingClientRect().bottom < siteTop ? S.el.offsetHeight + parseFloat(S.el.style.marginBottom || 0) : 0;
+    const before = document.querySelector('.masthead').nextElementSibling === S.el ? S.el.nextElementSibling : null;
+    const was = above && before ? before.getBoundingClientRect().top : 0;
+    S.el.remove();
+    if (was) window.scrollBy(0, before.getBoundingClientRect().top - was);
+    const header = document.querySelector('#turtle-walker > svg');
+    if (header) header.style.opacity = '';
+    pet.leaving = false;
+    if (!pet.el) return;
+    pet.el.getAnimations({ subtree: true }).forEach(m => m.cancel());
+    pet.el.classList.add('hidden');
+    pet.spot = null;
+    if (!pet.gone) petRoam();
+  }
+
+  /* Decides once a day whether this visitor is lucky, and remembers when the show has been seen */
+  function showLuck() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(SHOW_KEY)); } catch (e) {}
+    if (saved && saved.day === today()) return saved.lucky;
+    const lucky = Math.random() < SHOW_CHANCE;
+    try { localStorage.setItem(SHOW_KEY, JSON.stringify({ day: today(), lucky })); } catch (e) {}
+    return lucky;
+  }
+
+  /* Waits for a quiet moment at the top of the page in the first minute of a visit, so nothing moves under a finger. Five
+     quick taps on the small line above the title call the team at any time. */
+  function setupShow() {
+    let quiet = Date.now();
+    ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'].forEach(name => window.addEventListener(name, () => { quiet = Date.now(); }, { passive: true }));
+    const started = Date.now();
+    const timer = setInterval(() => {
+      if (Date.now() - started > 60000) { clearInterval(timer); return; }
+      if (Date.now() - quiet < (SHOW_ASKED ? 600 : 3000) || !pet.el || pet.bubble || petHidden() || !showInView() || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+      if (!document.getElementById('guests-menu').classList.contains('hidden')) return;
+      if (pet.gone || calm.matches || !(SHOW_ASKED || showLuck())) { clearInterval(timer); return; }
+      if (!startShow()) return;
+      clearInterval(timer);
+      if (SHOW_ASKED) return;
+      try { localStorage.setItem(SHOW_KEY, JSON.stringify({ day: today(), lucky: false })); } catch (e) {}
+    }, 500);
+    let taps = [];
+    document.querySelector('.masthead .eyebrow').addEventListener('click', () => {
+      taps = taps.filter(at => Date.now() - at < 2500).concat(Date.now());
+      if (taps.length < 5) return;
+      taps = [];
+      startShow();
+    });
+  }
+  /* The guide's own address with ?assemble at the end always brings the team, to show it to someone */
+  const SHOW_ASKED = new URLSearchParams(window.location.search).has('assemble');
+  function showInView() {
+    const under = document.querySelector('.masthead').getBoundingClientRect().bottom;
+    return under > siteTop + 60 && under < window.innerHeight - coveredStrip() - 160;
   }
 
   function renderAll() {
