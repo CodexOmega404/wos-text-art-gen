@@ -76,8 +76,10 @@ The Refined Fire Crystal calculator's costs and odds are `RFC_STEPS` in `index.h
 
 The "AVG Event Guide Update" box in the Alliance Chat tab tells the alliance what is new. It is pasted into the game's Alliance Inbox, not its chat, so it has its own limits (alliance, 26 December 2026): 512 characters, 11 line breaks and no emojis or game pictures, with one update per line after a "•". `tools/check_page.js` checks them in every language.
 
-It comes from `update` in `data/events.json`: a `date` and up to 8 `items`, each in 12 languages. The page adds the title, the date and the link.
+It comes from `update` in `data/events.json`: a `date` and up to 5 `items`, each in 12 languages. The page adds the title, the date and the footer.
 
+- Every inbox announcement, for any tool, ends with the same footer (alliance, 26 December 2026): the link of the tool being updated, a blank line, "To visit all other tools of the alliance, go here:", and https://sites.google.com/view/avg-toolkit/.
+- Five items make 10 line breaks. The game's chat dropped the 11th in a test, so the message leaves it unused.
 - Rewrite it whenever something members will notice goes live, whether in the data or on the page. Fixes and internal changes don't count.
 - On a new day, replace all items and set `date`. On the same day (Philippine time), add to them, and merge or drop the least important ones to stay within the limits.
 - Say only what is new, in a few plain words. Members already know the tool.

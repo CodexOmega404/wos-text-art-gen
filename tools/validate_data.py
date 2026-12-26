@@ -164,8 +164,8 @@ def main():
     update = data.get('update')
     if update:
         check_run('update', update.get('date'), update.get('date'))
-        if not 1 <= len(update['items']) <= 8:
-            errors.append('update: needs 1 to 8 items, or the message passes 11 line breaks')
+        if not 1 <= len(update['items']) <= 5:
+            errors.append('update: needs 1 to 5 items, or the message gets too long')
         for i, line in enumerate(update['items']):
             check_text(f'update line {i + 1}', line, compare_numbers=True)
 
