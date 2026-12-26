@@ -5238,18 +5238,18 @@
   "date": "2026-12-26",
   "items": [
    {
-    "en": "SvS Points Planner: points your own resources can earn",
-    "ko": "SvS 포인트 플래너: 내 자원으로 얻을 점수 계산",
-    "zh": "SvS 积分规划器：算出你的资源能拿多少分",
-    "ja": "SvS ポイントプランナー：手持ち資源で取れる点数",
-    "es": "Planificador de puntos SvS: puntos con tus recursos",
-    "pt": "Planejador de pontos SvS: pontos com seus recursos",
-    "tr": "SvS Puan Planlayıcı: kaynaklarının puanı",
-    "ar": "مخطط نقاط SvS: ما تكسبه بمواردك",
-    "id": "Perencana Poin SvS: poin dari sumber dayamu",
-    "de": "SvS-Punkteplaner: Punkte mit deinen Rohstoffen",
-    "fr": "Planificateur de points SvS avec vos ressources",
-    "it": "Pianificatore punti SvS: punti con le tue risorse"
+    "en": "SvS Points Planner: points from buildings, now also from troops",
+    "ko": "SvS 포인트 플래너: 건물에 이어 병력 훈련 점수도 계산",
+    "zh": "SvS 积分规划器：除建筑外，现在也能算训练士兵的积分",
+    "ja": "SvS ポイントプランナー：建設に加え、兵士の訓練も計算",
+    "es": "Planificador SvS: puntos por edificios y ahora por tropas",
+    "pt": "Planejador SvS: pontos de edifícios e agora de tropas",
+    "tr": "SvS Puan Planlayıcı: binalar ve artık birlikler",
+    "ar": "مخطط نقاط SvS: نقاط المباني والآن تدريب القوات أيضًا",
+    "id": "Perencana Poin SvS: poin bangunan, kini juga pasukan",
+    "de": "SvS-Punkteplaner: Punkte für Gebäude und jetzt Truppen",
+    "fr": "Planificateur SvS : bâtiments et maintenant troupes",
+    "it": "Pianificatore SvS: punti da edifici e ora da truppe"
    },
    {
     "en": "New calculator: weeks to reach your Refined Fire Crystal target",

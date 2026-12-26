@@ -189,6 +189,10 @@ async function main() {
   await expect('Valeria', one({ level: '30' }, { speed: 100 }, { min: 1267 }, 10), 2, 'infantry|0|10|1000', 72000, { days: 45612 });
   /* No speedups: one batch of 1,000 that finishes by itself, 42 h 14 m */
   await expect('no speedups', one({ level: '30' }, { cap: 1000 }, { min: 0 }), 2, '', 0, { idle: 60000, text: '1d 18h 14m' });
+  /* Seen in the game: 1,491 T11 Marksmen at 289.70% take 19:07:48 (1,147.8 minutes) and 520,359 iron */
+  const seen = have => ({ camps: { marksman: { level: 'FC9', t11: true, helios: 0, own: {} } }, bonus: { ...NONE, speed: 289.7, cap: 1491 }, have: { ...plenty, ...have }, valeria: 0 });
+  await expect('the game\'s batch', seen({ min: 1148, iron: 520359 }), 2, 'marksman|0|11|1491', 111825, { text: 'Batches: 1' });
+  await expect('the game\'s batch by itself', seen({ min: 0 }), 2, '', 0, { idle: 111825, text: '19h 8m' });
   /* Three equal camps share the work */
   const camp = { level: 'FC10', t11: false, helios: 0, own: {} };
   await enter(page, { camps: { infantry: camp, lancer: camp, marksman: camp }, bonus: { ...NONE, speed: 52 }, have: { ...plenty, min: 5000 }, valeria: 0 });

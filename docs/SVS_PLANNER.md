@@ -88,7 +88,7 @@ Same four steps: what to do, what you have and the training bonuses, camps with 
 
 | Bonus | Value |
 | --- | --- |
-| Troops Bonus | typed by the player, Training Speed in the game's Bonus Overview |
+| Military Bonus | typed by the player, Training Speed under Military in the game's Bonus Overview (seen in the game, 26 December 2026) |
 | President Skill: Mobilize | +30% speed, 24 hours |
 | Chief Order: Advanced Training | +20% speed, 2 hours |
 | Vice President | +10% speed, +15% under a Supreme President |
@@ -99,11 +99,17 @@ A player holds one seat at a time. Speed bonuses add up. Mobilize, Advanced Trai
 
 **Data.** `tools/build_troops.py` writes `data/troops.json` from the same npm package. Checked on 26 December 2026: all 33 rows of cost, time and camp level equal WoS Guru's calculator (game version 1.34.19) after one correction, T10 Marksman meat, 1,743 instead of 1,740, which WoSTools confirms. Several values were also read on WoSTools' page in the user's browser.
 
+**Confirmed in the game** (alliance, 26 December 2026, FC 9 camps)
+
+- Training Speed and Training Capacity are under Military in Bonus Overview, and both already include the camp's own bonus: 10.6% + 279.1% = 289.7%, and 434 + 1,057 = 1,491. Nothing is added for the camp's level.
+- 1,491 T11 Marksmen at 289.7%: 3d 02:33:00 before bonuses (180 seconds each) and 19:07:48 after, which is the formula to the second.
+- The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research.
+
 **Not confirmed in the game**
 
-- Where Training Speed is in Bonus Overview: WoS Guru says Troops, WoSTools says Military.
 - That the number includes running buffs. It does for Construction and Research, seen in the game.
-- That it includes the camps' own speed bonus. Neither calculator adds it. The page shows the time of 1,000 T10, so players can compare.
+- What Bonus Overview shows when the camps have different levels. A camp's own part goes from 209 troops and 8% at level 30 to 459 and 11% at FC 10 (`whiteout-survival-data`; its FC 9 row, 434 and 10.6%, equals the game). The page uses one speed for all camps, which from level 30 up is at most about 3 percentage points off, and asks for the lowest capacity.
+- The Helios Training discount in the camp itself. The package and Out of Games both give 5% a level; the batch seen in the game was at full price.
 - That points count when the training finishes (one guide, FCCrazy).
 - Minister of Education in every language but English, and all new wording, are our own translations. Mobilize and Advanced Training stay in English.
 
