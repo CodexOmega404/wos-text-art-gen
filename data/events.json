@@ -5235,78 +5235,36 @@
   }
  ],
  "update": {
-  "date": "2026-12-26",
-  "items": [
-   {
-    "en": "SvS Points Planner: points from buildings, now also from troops",
-    "ko": "SvS 포인트 플래너: 건물에 이어 병력 훈련 점수도 계산",
-    "zh": "SvS 积分规划器：除建筑外，现在也能算训练士兵的积分",
-    "ja": "SvS ポイントプランナー：建設に加え、兵士の訓練も計算",
-    "es": "Planificador SvS: puntos por edificios y ahora por tropas",
-    "pt": "Planejador SvS: pontos de edifícios e agora de tropas",
-    "tr": "SvS Puan Planlayıcı: binalar ve artık birlikler",
-    "ar": "مخطط نقاط SvS: نقاط المباني والآن تدريب القوات أيضًا",
-    "id": "Perencana Poin SvS: poin bangunan, kini juga pasukan",
-    "de": "SvS-Punkteplaner: Punkte für Gebäude und jetzt Truppen",
-    "fr": "Planificateur SvS : bâtiments et maintenant troupes",
-    "it": "Pianificatore SvS: punti da edifici e ora da truppe"
-   },
-   {
-    "en": "New calculator: weeks to reach your Refined Fire Crystal target",
-    "ko": "새 계산기: 제련된 불의 수정 목표까지 몇 주",
-    "zh": "新计算器：几周能达到精炼火晶目标",
-    "ja": "新しい計算機：精錬火晶の目標まで何週間か",
-    "es": "Calculadora de Cristales de Fuego Refinados",
-    "pt": "Calculadora de Cristais de Fogo Refinados",
-    "tr": "Yeni Rafine Ateş Kristali Hesaplayıcı",
-    "ar": "حاسبة جديدة: كم أسبوعًا لهدف الكريستال الناري المكرر",
-    "id": "Kalkulator baru: berapa minggu ke target Kristal Api Murni",
-    "de": "Neuer Rechner: Wochen bis zu deinen Veredelten Feuerkristallen",
-    "fr": "Calcul des Cristaux Ardents Raffinés",
-    "it": "Calcolatore di Cristalli di Fuoco Raffinati"
-   },
-   {
-    "en": "Points added for Alliance Showdown and King of Icefield",
-    "ko": "연맹 대작전, 빙원의 왕 점수 추가",
-    "zh": "新增联盟大作战和冻土之王的积分",
-    "ja": "同盟大作戦と氷原支配者のポイントを追加",
-    "es": "Puntos de Enfrentamiento de alianzas y Rey del Campo de Hielo",
-    "pt": "Pontos de Confronto da Aliança e Rei Do Campo De Gelo",
-    "tr": "İttifak Hesaplaşması ve Buz Sahasının Kralı puanları eklendi",
-    "ar": "إضافة نقاط مواجهة التحالف وملك الحقل الجليدي",
-    "id": "Poin Alliance Showdown dan King of Icefield ditambahkan",
-    "de": "Punkte für Allianz-Showdown und König des Eisfelds",
-    "fr": "Points ajoutés : Duel d’Alliances et Roi de la Banquise",
-    "it": "Punti aggiunti: Resa dei conti tra Alleanze e Re del Campo di Ghiaccio"
-   },
-   {
-    "en": "Best and OK days count real event missions only",
-    "ko": "추천일은 실제 이벤트 임무만 기준으로 표시",
-    "zh": "推荐日期只按真实的活动任务计算",
-    "ja": "おすすめ日は実際のイベント任務だけで判定",
-    "es": "Los días recomendados solo cuentan misiones reales",
-    "pt": "Os dias recomendados só contam missões reais",
-    "tr": "Önerilen günler yalnızca gerçek görevlere dayanır",
-    "ar": "الأيام الموصى بها تعتمد على مهام الفعاليات الفعلية فقط",
-    "id": "Hari yang disarankan hanya dari misi event nyata",
-    "de": "Empfohlene Tage zählen nur echte Event-Missionen",
-    "fr": "Les jours conseillés ne comptent que les vraies missions",
-    "it": "I giorni consigliati contano solo missioni reali"
-   },
-   {
-    "en": "Turtle counts our days of saving for SvS, plus 18 mascots",
-    "ko": "SvS 절약 일수를 세는 거북이와 마스코트 18종",
-    "zh": "小乌龟数 SvS 攒资源天数，还有 18 个吉祥物",
-    "ja": "SvSの温存日数を数えるカメとマスコット18種",
-    "es": "Tortuga que cuenta los días de ahorro y 18 mascotas",
-    "pt": "Tartaruga que conta os dias de economia e 18 mascotes",
-    "tr": "SvS biriktirme günlerini sayan kaplumbağa ve 18 maskot",
-    "ar": "سلحفاة تعدّ أيام الادخار لـ SvS و18 شخصية مرحة",
-    "id": "Kura-kura penghitung hari menabung SvS dan 18 maskot",
-    "de": "Schildkröte zählt die SvS-Spartage, dazu 18 Maskottchen",
-    "fr": "Une tortue compte les jours d'économie, et 18 mascottes",
-    "it": "Tartaruga che conta i giorni di risparmio e 18 mascotte"
-   }
-  ]
+   "date": "2026-12-27",
+   "items": [
+     {
+       "en": "6 new mascots visit the guide, 24 in total. Tap one to see its trick",
+       "ko": "새 마스코트 6종 추가, 총 24종. 누르면 재주를 부려요",
+       "zh": "新增 6 个吉祥物，共 24 个。点一下就会表演",
+       "ja": "新マスコット6種を追加、全24種。タップすると芸をします",
+       "es": "6 mascotas nuevas, 24 en total. Toca una para ver su truco",
+       "pt": "6 novos mascotes, 24 no total. Toque em um para ver o truque",
+       "tr": "6 yeni maskot, toplam 24. Numarasını görmek için birine dokun",
+       "ar": "6 شخصيات مرحة جديدة، والمجموع 24. اضغط على إحداها لترى حركتها",
+       "id": "6 maskot baru, total 24. Ketuk salah satu untuk melihat aksinya",
+       "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
+       "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
+       "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
+     },
+     {
+       "en": "The white lion has a new mane and a star necklace",
+       "ko": "흰 사자에게 새 갈기와 별 목걸이가 생겼어요",
+       "zh": "白狮有了新鬃毛和星星项链",
+       "ja": "白いライオンに新しいたてがみと星のネックレス",
+       "es": "El león blanco estrena melena y un collar con una estrella",
+       "pt": "O leão branco ganhou juba nova e um colar de estrela",
+       "tr": "Beyaz aslanın yeni bir yelesi ve yıldızlı kolyesi var",
+       "ar": "للأسد الأبيض لبدة جديدة وقلادة عليها نجمة",
+       "id": "Singa putih punya surai baru dan kalung bintang",
+       "de": "Der weiße Löwe hat eine neue Mähne und eine Sternkette",
+       "fr": "Le lion blanc a une nouvelle crinière et un collier étoile",
+       "it": "Il leone bianco ha una nuova criniera e una collana con stella"
+     }
+   ]
  }
 }
