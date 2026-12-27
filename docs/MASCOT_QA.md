@@ -73,3 +73,4 @@ Build arms with the helpers in `index.html`: `jointed()` for a hand that stays o
 - Wolf-caller: hair and clothes have to match the character that was asked for.
 - Turkey: the outfit has to match the picture that was sent.
 - Paper towel archer: no paper coming out from under him.
+- Pea (27 December 2026): juggling with one hand up and the other down looked like the "6-7" meme. No mascot holds out both hands and bobs them up and down in turn, in tricks, dances or the team show.
