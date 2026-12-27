@@ -1,5 +1,5 @@
 /* Reads Whiteout Survival screenshots for the SvS Points Planner. Runs in the player's browser; nothing is sent anywhere.
-   It knows two screens: the Backpack (Fire Crystals) and its Resource & Speedup Summary (both tabs).
+   It knows two screens: the Backpack (Fire Crystals and shards) and its Resource & Speedup Summary (both tabs).
    Rows and items are found by their colours and icons and numbers by their digit shapes, so the words on screen don't matter.
    Whatever is not clearly readable comes back without a value. How it works and its limits: docs/SCREEN_READER.md.
    A picture is { data, width, height } with four bytes a pixel, as canvas getImageData gives it. */
@@ -11,7 +11,7 @@
   const ROWS = [[186, 205, 233], [200, 215, 237]]; // the two row colours of the Summary
   const ORANGE = [245, 156, 96]; // frame of the Fire Crystal items
   const MIN_LIST = 330; // the Summary's list in pixels; smaller text can't be told apart safely
-  const KINDS = { meat: 'res', wood: 'res', coal: 'res', iron: 'res', general: 'time', train: 'time', build: 'time', research: 'time', fc: 'count', rfc: 'count' };
+  const KINDS = { meat: 'res', wood: 'res', coal: 'res', iron: 'res', steel: 'res', general: 'time', train: 'time', build: 'time', research: 'time', learn: 'time', fc: 'count', rfc: 'count', fcs: 'count' };
 
   const near = (d, i, c, tol) => Math.abs(d[i] - c[0]) <= tol && Math.abs(d[i + 1] - c[1]) <= tol && Math.abs(d[i + 2] - c[2]) <= tol;
 

@@ -53,6 +53,35 @@ def check_run(where, start, end):
         errors.append(f'{where}: bad date {start} / {end}')
 
 
+def check_research(research):
+    """Do Research: every picture exists, every need can be met, and costs never fall below zero."""
+    nodes = {n['id']: n for n in research['nodes']}
+    for item in research['nodes'] + research['experts']:
+        if not (DATA.parent / item['image']).is_file():
+            errors.append(f'research {item["id"]}: no picture {item["image"]}')
+    for name, node in nodes.items():
+        size = 6 if 'slot' in node else 5
+        gate = 0
+        for i, (cost, seconds, power, level, needs) in enumerate(node['levels'], 1):
+            if len(cost) != size or min(cost) < 0 or not all(cost[:5]) or seconds <= 0 or power <= 0:
+                errors.append(f'research {name} {i}: bad cost, time or power')
+            if level < gate:
+                errors.append(f'research {name} {i}: needs a lower building level than the level before')
+            gate = level
+            for need, lv in needs:
+                if need not in nodes or not 1 <= lv <= len(nodes[need]['levels']):
+                    errors.append(f'research {name} {i}: unknown need {need} {lv}')
+                elif nodes[need]['levels'][lv - 1][3] > level:
+                    errors.append(f'research {name} {i}: {need} {lv} needs a higher building level')
+    for expert in research['experts']:
+        if len(expert['sigils']) != 10 or len(expert['skills']) != 4:
+            errors.append(f'expert {expert["id"]}: needs 10 sigil costs and 4 skills')
+        for skill in expert['skills']:
+            for a, b in zip(skill['levels'], skill['levels'][1:]):
+                if min(b[:2]) <= 0 or b[2] < a[2] or b[3] < a[3]:
+                    errors.append(f'expert {expert["id"]}, {skill["name"]}: bad level {b}')
+
+
 def check_buildings(buildings):
     known = {b['id']: [row[0] for row in b['levels']] for b in buildings}
     for b in buildings:
@@ -169,6 +198,7 @@ def main():
         for i, line in enumerate(update['items']):
             check_text(f'update line {i + 1}', line, compare_numbers=True)
 
+    check_research(json.loads((DATA / 'research.json').read_text(encoding='utf-8')))
     check_buildings(json.loads((DATA / 'buildings.json').read_text(encoding='utf-8'))['buildings'])
 
     for line in errors:

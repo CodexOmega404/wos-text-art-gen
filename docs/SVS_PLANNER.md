@@ -1,6 +1,6 @@
 # SvS Points Planner
 
-The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research is a placeholder marked "Coming soon". Train Troops has its own section at the end; everything before it is about buildings.
+The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Train Troops and Do Research (Beta) have their own sections at the end; everything before them is about buildings.
 
 "What you have" can be filled in from screenshots (Auto Mode) or by typing (Manual Mode). How screenshots are read: SCREEN_READER.md.
 
@@ -108,12 +108,12 @@ A player holds one seat at a time. Speed bonuses add up. Mobilize, Advanced Trai
 - Training Speed and Training Capacity are under Military in Bonus Overview, and both already include the camp's own bonus: 10.6% + 279.1% = 289.7%, and 434 + 1,057 = 1,491. Nothing is added for the camp's level.
 - Training Speed includes running buffs as plain percentage points, like Construction Speed: 289.70% with the Vice President seat, 279.70% after it ended (27 December 2026). So the page takes off the ones that were running, as in the building plan.
 - 1,491 T11 Marksmen at 289.7%: 3d 02:33:00 before bonuses (180 seconds each) and 19:07:48 after, which is the formula to the second.
-- The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research.
+- The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research. The player's Helios Marksman Training was at level 0, and the game shows 5.00% cost reduction for level 1, for Marksmen and Infantry alike (27 December 2026).
 
 **Not confirmed in the game**
 
 - What Bonus Overview shows when the camps have different levels. A camp's own part goes from 209 troops and 8% at level 30 to 459 and 11% at FC 10 (`whiteout-survival-data`; its FC 9 row, 434 and 10.6%, equals the game). The page uses one speed for all camps, which from level 30 up is at most about 3 percentage points off, and asks for the lowest capacity.
-- The Helios Training discount in the camp itself. The package and Out of Games both give 5% a level; the batch seen in the game was at full price.
+- Helios Training above level 1. The game shows 5% for level 1 (see above); 5% for each further level rests on the package and Out of Games.
 - That points count when the training finishes (one guide, FCCrazy).
 - Minister of Education in every language but English, and all new wording, are our own translations. Mobilize and Advanced Training stay in English.
 
@@ -122,3 +122,42 @@ T12 is left out: State 2931 can't have it before about April 2027 (WoS Guru: aro
     node tools/check_troops.js 40
 
 It adds up every plan again for random players, and checks examples worked out by hand and the layout in 12 languages. On 26 December 2026 120 of its plans were also compared with a separate solver (SciPy): none was more than 100 points below the best possible.
+
+## Do Research (Beta)
+
+Asked for by the alliance on 27 December 2026. Step 1 asks for the kind of research first, because each needs different things: War Academy, Research Center or Experts. It is marked Beta on the page until its order, wording and design are settled.
+
+**Points** come from `svsprep` in `data/events.json`: a Fire Crystal Shard 1,000 and a minute of research 30 on Days 1, 2 and 5; an Expert Sigil 6,000 and a Book of Knowledge 60 on Days 2 and 3; a minute of learning 30 on Days 1, 2, 3 and 5. The page names only the days on which everything in the plan scores.
+
+**How it decides.** The order is ours, not the game's. It is written on the page (`rules`), so change both. Within a group the lowest level (Research Center: the lowest tier) goes first, and what a level needs is added before it.
+
+- War Academy: Flame Squad for all three types, then one troop type at a time: Health and Lethality, Attack and Defense, Flame Legion, Helios, Helios Training, Healing and First Aid. The player picks the first type, or the one that needs the fewest shards comes first. WoS Guru advises buffs before Helios and one type at a time.
+- "Use the rest in the Research Center" plans a second list with the speedups and resources the War Academy leaves over. Both are added up in one total.
+- Research Center: Tool Enhancement, Tooling Up and Command Tactics, then Regimental Expansion, the rest of Battle, the rest of Growth, Economy.
+- Experts: sigils first, then the skill level with the least Learning XP.
+- An expert the player entered, or a research they picked, is in the plan or has its reason there.
+- A research that only lacks time can be started. The tip counts its shards and the speedups left, outside the total.
+
+**Formulas**
+
+- Minutes = base ÷ (1 + all speed), rounded up per level. The speed is Research Speed under Growth in Bonus Overview, with running buffs taken off as for construction, plus Research Advancement (President Skill, +10%, 24 hours) and Vice President (+10%, +15% under a Supreme President).
+- One minute of learning is 60 Learning XP. XP the player already has is used first and earns nothing. No speed bonus for learning was found.
+- An expert's level gives the relationship: 1 to 10 Stranger, 11 to 20 Acquaintance 1, and so on. At 10, 20, 30 the next one waits for sigils, so a plan holds at most one advancement per expert. A new relationship opens a skill at level 1.
+- Research tiers are not one after another: a tier often opens with level 1 of the tier before, so each tier is set by itself. Setting a level raises what it needs, and lowering one lowers what needed it.
+
+**Data.** `tools/build_research.py` writes `data/research.json` and the pictures from the npm package `whiteout-survival-data` 0.13.0 (MIT). Checked on 27 December 2026:
+
+- 984 research levels compared with WoS Guru (game version 1.34.19): after the corrections listed in the script, cost, time and building level are equal. Three levels name one need that another need already includes. Out of Games' totals confirm the corrected costs.
+- 500 expert skill levels: books, relationship and total skill level are equal. Learning XP differs in 19 levels by at most 480 (8 minutes).
+- In the game (alliance's screenshots): Helios Infantry and Marksman Training level 1 cost 102 shards, 30,000 steel, 2.5M meat, 2.5M wood, 500K coal and 120K iron and take 2d 02:00:00 before bonuses. All equal.
+
+**Not confirmed**
+
+- WoSTools' War Academy, Experts and Research calculators, the alliance's chosen source, block automated visitors. They were not compared.
+- What Lance Upgrade needs (Regimental Expansion) follows WoS Guru alone; the package says Survival Techniques.
+- Research and expert names stay in English in every language. The rest of the new wording is our own translation.
+- Left out: T12 research, raising an expert with gifts, and the research that opens at Intimate.
+
+    node tools/check_research.js 45
+
+It plays every plan again level by level for random players, checks examples worked out by hand, the menus, and the layout in 12 languages.

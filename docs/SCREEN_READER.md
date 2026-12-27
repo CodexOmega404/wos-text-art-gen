@@ -8,11 +8,11 @@ Screenshots are read in the player's browser by `screen-reader.js`. The page has
 
 | Screen | Numbers |
 | --- | --- |
-| Backpack, Resources tab | Fire Crystal, Refined Fire Crystal |
-| Resource & Speedup Summary, Resources tab | Meat, Wood, Coal, Iron: the Total Resources column |
-| Resource & Speedup Summary, Speedup tab | General, Troop Training, Construction, Research |
+| Backpack, Resources tab | Fire Crystal, Refined Fire Crystal, Fire Crystal Shard |
+| Resource & Speedup Summary, Resources tab | Meat, Wood, Coal, Iron, Steel: the Total Resources column |
+| Resource & Speedup Summary, Speedup tab | General, Troop Training, Construction, Research, Learning |
 
-Research speedups are read but not shown anywhere yet. To use them, add the field to `PL_FIELDS` and `PL_TIMES` in `index.html`.
+Each plan shows only the numbers it uses: `PL_FIELDS` and `RS_FIELDS` in `index.html`. Books of Knowledge, Learning XP and Expert Sigils are on none of these screens, so they are always typed. A new number needs its icon in `data/screen-reader.json`, its kind in `KINDS` (`screen-reader.js`) and a place in those lists. Fire Crystal Shards, Steel and Learning were added on 27 December 2026 and are tested on the samples and on drawn screens, not on a second player's screenshots.
 
 ## Samples and the way to each screen
 
