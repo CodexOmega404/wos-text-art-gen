@@ -115,6 +115,7 @@ async function read(page) {
 /* Types the player into the form, as a visitor would */
 async function enter(page, player) {
   await page.click('#planner .pl-steps [data-pl-go="1"]');
+  await page.click('[data-pl-way="manual"]');
   await page.evaluate(({ have, bonus }) => {
     const set = (sel, value) => {
       const el = document.querySelector(sel);
@@ -261,6 +262,7 @@ async function main() {
   if (!await page.isChecked('[data-pl-bonus="nowOn"]') || !(await sum()).endsWith('= 95.8%')) problems.push('a running buff saved earlier is not ticked');
   await page.click('#planner .pl-steps [data-pl-go="0"]');
   await page.click('#planner .pl-choice.active');
+  await page.click('[data-pl-way="manual"]');
   if (!await page.isVisible('#pl-meat')) problems.push('Upgrade Building does not lead to What you have');
 
   let seed = 2931;
