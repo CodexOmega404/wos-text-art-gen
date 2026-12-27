@@ -5370,20 +5370,6 @@
     "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
    },
    {
-    "en": "The white lion has a new mane and a star necklace",
-    "ko": "흰 사자에게 새 갈기와 별 목걸이가 생겼어요",
-    "zh": "白狮有了新鬃毛和星星项链",
-    "ja": "白いライオンに新しいたてがみと星のネックレス",
-    "es": "El león blanco estrena melena y un collar con una estrella",
-    "pt": "O leão branco ganhou juba nova e um colar de estrela",
-    "tr": "Beyaz aslanın yeni bir yelesi ve yıldızlı kolyesi var",
-    "ar": "للأسد الأبيض لبدة جديدة وقلادة عليها نجمة",
-    "id": "Singa putih punya surai baru dan kalung bintang",
-    "de": "Der weiße Löwe hat eine neue Mähne und eine Sternkette",
-    "fr": "Le lion blanc a une nouvelle crinière et un collier étoile",
-    "it": "Il leone bianco ha una nuova criniera e una collana con stella"
-   },
-   {
     "en": "A rare surprise from the mascots awaits lucky visitors",
     "ko": "운 좋은 방문자에게는 마스코트들의 깜짝 선물이!",
     "zh": "幸运访客会看到吉祥物带来的罕见惊喜",
@@ -5396,6 +5382,20 @@
     "de": "Seltene Überraschung der Maskottchen für Glückspilze",
     "fr": "Surprise rare des mascottes pour les visiteurs chanceux",
     "it": "Sorpresa rara delle mascotte per i visitatori fortunati"
+   },
+   {
+    "en": "On computers, a second mascot drops by now and then",
+    "ko": "컴퓨터에서는 가끔 두 번째 마스코트가 놀러 와요",
+    "zh": "在电脑上，偶尔会有第二个吉祥物来串门",
+    "ja": "パソコンでは、ときどき2体目のマスコットが遊びに来ます",
+    "es": "En computadora, a veces aparece una segunda mascota",
+    "pt": "No computador, às vezes aparece um segundo mascote",
+    "tr": "Bilgisayarda ara sıra ikinci bir maskot uğruyor",
+    "ar": "على الكمبيوتر، تزورنا شخصية ثانية من حين لآخر",
+    "id": "Di komputer, kadang maskot kedua ikut mampir",
+    "de": "Am Computer schaut ab und zu ein zweites Maskottchen vorbei",
+    "fr": "Sur ordinateur, une deuxième mascotte passe de temps en temps",
+    "it": "Al computer, ogni tanto passa una seconda mascotte"
    }
   ]
  }

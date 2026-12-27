@@ -6539,7 +6539,7 @@
     button.title = t('guests');
     button.setAttribute('aria-label', t('guests'));
     document.getElementById('guests-menu').setAttribute('aria-label', t('guests'));
-    [['turtle', 'guestTurtle', turtleAway !== today()], ['mascot', 'guestMascot', !pet.gone]].forEach(([id, label, here]) => {
+    [['turtle', 'guestTurtle', turtleAway !== today()], ['mascot', 'guestMascot', !mascotsGone]].forEach(([id, label, here]) => {
       const el = document.getElementById(`guest-${id}`);
       el.firstChild.textContent = t(label);
       el.setAttribute('aria-checked', here);
@@ -6564,7 +6564,7 @@
         setTimeout(open, 350, false);
       }
     });
-    document.getElementById('guest-mascot').addEventListener('click', () => (pet.gone ? bringPetBack() : petGoHome()));
+    document.getElementById('guest-mascot').addEventListener('click', () => (mascotsGone ? bringPetBack() : mascotsGoHome()));
     document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !button.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
@@ -7301,7 +7301,7 @@
           armA: armA.d, cuffA: armA.cuff(6.5), armB: armB.d, cuffB: armB.cuff(6.5)
         };
       } },
-    { id: 'wolfcaller', aims: true, trickFor: 4.7, gait: 'two', travel: 'leap', line: '#15161C', stride: 13, lift: 5, bob: 1.6, legs: {
+    { id: 'wolfcaller', added: '2026-12-27', aims: true, trickFor: 4.7, gait: 'two', travel: 'leap', line: '#15161C', stride: 13, lift: 5, bob: 1.6, legs: {
       far: { hip: [40, 80], x: 38, len: 7, w: 8.5, fill: '#38333A', boot: '#4F3A2C', bootTop: 0.4, bend: -1, at: 0.5, toe: 4, air: [-13, -4] },
       near: { hip: [55, 80], x: 56, len: 7, w: 8.5, fill: '#443E46', boot: '#654A37', bootTop: 0.4, bend: -1, at: 0, toe: 5, air: [12, -7] } }, svg: `
       <g data-g="body" data-p="47 92"><g data-g="cape" data-p="47 58"><path d="M29 58 Q17 70 12 92 Q18 96 24 93.6 Q30 97 36 94 H60 Q66 97 72 93.6 Q78 96 84 91 Q80 70 67 58Z" fill="#33353F"/><path d="M22 76 Q19 84 18.6 91 M75 76 Q77.6 84 77.6 90" fill="none" stroke="#50525F" stroke-width="2.2"/></g>
@@ -7404,7 +7404,7 @@
         Object.assign(part('song'), { x: 116, y: 36 - 3 * wave(s.t, 7), o: howl ? sing * (0.7 + 0.3 * wave(s.t, 7)) : 0, r: -12 });
         return { armNear: near.d, armNearOver: near.over, bracerNear: near.cuff(3.6, 3.6), armFar: far.d, armFarOver: far.over, bracerFar: far.cuff(3.6, 3.6), ...wolf };
       } },
-    { id: 'towelarcher', aims: true, trickFor: 4.2, gait: 'two', travel: 'leap', line: '#33372E', stride: 11, lift: 5, bob: 1.8, legs: {
+    { id: 'towelarcher', added: '2026-12-27', aims: true, trickFor: 4.2, gait: 'two', travel: 'leap', line: '#33372E', stride: 11, lift: 5, bob: 1.8, legs: {
       far: { hip: [38, 84], x: 36, len: 5, w: 8, fill: '#55713F', boot: '#6E4A2B', bootTop: 0.45, bend: -1, at: 0.5, toe: 4, air: [-12, -3] },
       near: { hip: [59, 84], x: 60, len: 5, w: 8, fill: '#66864B', boot: '#855B36', bootTop: 0.45, bend: -1, at: 0, toe: 5, air: [11, -5] } }, svg: `
       <g data-g="spill" data-p="112 96"><path d="M99 96.5 Q98 92.5 105 93 Q109 90.5 115 92.5 Q124 91.5 125 95 Q125 98 119 98 H104 Q99 98.5 99 96.5Z" fill="#6DB9E8" stroke="#2F75A8" stroke-width="2.2"/><path d="M106 94.6 H111" stroke="#D8F0FC" stroke-width="1.8"/></g>
@@ -7542,7 +7542,7 @@
           drawCuff: `M${at([cuffAt[0] - v[1] * 3.8, cuffAt[1] + v[0] * 3.8])}L${at([cuffAt[0] + v[1] * 3.8, cuffAt[1] - v[0] * 3.8])}`
         };
       } },
-    { id: 'samuraicat', aims: true, trickFor: 4, gait: 'two', travel: 'leap', line: '#2A2638', stride: 12, lift: 5, bob: 1.6, legs: {
+    { id: 'samuraicat', added: '2026-12-27', aims: true, trickFor: 4, gait: 'two', travel: 'leap', line: '#2A2638', stride: 12, lift: 5, bob: 1.6, legs: {
       far: { hip: [43, 82], x: 41, len: 6, w: 9, fill: '#A97B4B', boot: '#F2EDE2', bootTop: 0.55, bend: -1, at: 0.5, toe: 4, air: [-12, -4] },
       near: { hip: [58, 82], x: 59, len: 6, w: 9, fill: '#C29560', boot: '#FFFDF6', bootTop: 0.55, bend: -1, at: 0, toe: 5, air: [11, -6] } },
       tail: { p: [[36, 82], [24, 86], [13, 80], [8, 69], [10, 57]], w: 8, fill: '#C29560', boot: '#7C5230', rings: '5 7', swing: 8 }, svg: `
@@ -7646,7 +7646,7 @@
         const right = jointed([71, 62], far, [11.5, 12], [1, -0.2], [5.4, 5, 4.2], -1);
         return { slash, armFar: right.d, kote: right.cuff(6.5), armNear: left.d, koteNear: left.cuff(6.5) };
       } },
-    { id: 'turkey', aims: true, trickFor: 3.8, gait: 'two', travel: 'leap', line: '#33241F', stride: 12, lift: 6, bob: 1.8, legs: {
+    { id: 'turkey', added: '2026-12-27', aims: true, trickFor: 3.8, gait: 'two', travel: 'leap', line: '#33241F', stride: 12, lift: 6, bob: 1.8, legs: {
       far: { hip: [44, 82], x: 42, len: 7, w: 4, fill: '#D08A32', bend: 1, at: 0.5, toe: 7, heel: 4, air: [-12, -4] },
       near: { hip: [57, 82], x: 58, len: 7, w: 4, fill: '#EDA544', bend: 1, at: 0, toe: 7, heel: 4, air: [10, -6] } }, svg: `
       <g data-g="body" data-p="50 90"><g data-g="fan" data-p="46 70"><path d="M38.9 74.1 L13.5 87.2 Q0.8 90.2 -2.1 83.8 Q-3.0 76.8 9.3 72.6 L37.8 70.3Z" fill="#5F93B5"/><path d="M5.9 87.7 Q0.3 88.3 -0.5 83.3 Q-2.5 78.7 2.6 76.2 Q2.7 82.4 5.9 87.7Z" fill="#D3E8F4" stroke="none"/><path d="M13.4 85.2 Q9.5 80.5 10.3 74.4" fill="none" stroke="#3D6F92" stroke-width="3.2"/>
@@ -7751,7 +7751,7 @@
         Object.assign(part('handFar'), { x: 33.6, y: 80, r: 42 });
         return { ...shape, cloth: `M34 1 H48 V${num(20 + flap)} L41 ${num(17.4 + flap)} L34 ${num(20 + flap)}Z`, wingNear: near.d, cuffNear: near.cuff(1.6, 4.8), wingFar: far.d, cuffFar: far.cuff(1.6, 4.8) };
       } },
-    { id: 'halfwing', aims: true, trickFor: 4.2, gait: 'waddle', travel: 'fly', line: '#3A2730', stride: 9, lift: 5, bob: 1.6, feet: { footA: { at: 0 }, footB: { at: 0.5 } }, svg: `
+    { id: 'halfwing', added: '2026-12-27', aims: true, trickFor: 4.2, gait: 'waddle', travel: 'fly', line: '#3A2730', stride: 9, lift: 5, bob: 1.6, feet: { footA: { at: 0 }, footB: { at: 0.5 } }, svg: `
       <g data-g="body" data-p="50 92"><g data-g="tail" data-p="68 82"><path d="M66 82 Q80 92 87 81 Q91 74 86 69" fill="none" stroke-width="6.4"/><path d="M66 82 Q80 92 87 81 Q91 74 86 69" fill="none" stroke="#B83240" stroke-width="2.8"/><path d="M85.6 71 Q77 68 80 61 Q83.6 60 84.6 63 Q87 59.6 90 62 Q92 69 85.6 71Z" fill="#B83240" stroke-width="2.4"/></g>
         <g data-g="wingA" data-p="30 58"><path d="M32 52 C24 40 14 26 0 25 C-9 25 -12 34 -9 42 L-3 40 Q-9 50 -4 56 L2 52 Q-1 61 5 65 L10 60 Q10 69 17 71 L32 66Z" fill="#FFFDF6"/><path d="M-1 34 Q9 34 17 47 M4 46 Q12 47 19 55 M11 56 Q17 57 22 61" fill="none" stroke="#C9C2D4" stroke-width="2.2"/></g>
         <g data-g="wingB" data-p="70 58"><path d="M68 52 C74 38 84 26 98 20 L97 27 Q108 32 109 48 Q102 44 97 50 Q95 59 90 64 Q87 58 81 61 L70 66Z" fill="#B83240"/><path d="M97 27 Q82 38 74 56 M97 28 Q97 40 96.6 49 M96 29 Q88 44 88.6 60" fill="none" stroke="#6E1B2A" stroke-width="2.2"/></g></g>
@@ -7843,7 +7843,7 @@
         Object.assign(part('hold'), { x: handB[0] + 4, y: handB[1], r: 0, o: holding ? 1 : 0 });
         return { armA, armB };
       } },
-    { id: 'musicgirl', aims: true, trickFor: 5, gait: 'two', travel: 'leap', line: '#2A1E28', stride: 12, lift: 5, bob: 1.6, legs: Object.fromEntries([['', ['#3B3540', '#C9C2C6'], ['#4A4350', '#F4EFEA']], ['Fox', ['#2B2430', '#8E2229'], ['#352C3A', '#B32D33']]].flatMap(([look, far, near]) => [
+    { id: 'musicgirl', added: '2026-12-27', aims: true, trickFor: 5, gait: 'two', travel: 'leap', line: '#2A1E28', stride: 12, lift: 5, bob: 1.6, legs: Object.fromEntries([['', ['#3B3540', '#C9C2C6'], ['#4A4350', '#F4EFEA']], ['Fox', ['#2B2430', '#8E2229'], ['#352C3A', '#B32D33']]].flatMap(([look, far, near]) => [
       [`far${look}`, { hip: [46, 82], x: 45, len: 6, w: 8, fill: far[0], boot: far[1], bootTop: 0.72, bend: -1, at: 0.5, toe: 4, air: [-12, -4] }],
       [`near${look}`, { hip: [60, 82], x: 61, len: 6, w: 8, fill: near[0], boot: near[1], bootTop: 0.72, bend: -1, at: 0, toe: 5, air: [11, -6] }]])), svg: `
       <g data-g="behind"><g data-g="maskBack" data-p="0 0">${FOX_MASK}${MASK_THUMB}</g></g>
@@ -8523,36 +8523,71 @@
   /* Still picture of a mascot, as text */
   const mascotSvg = m => makeRig(m).svg.outerHTML;
 
-  /* A different mascot on every visit or refresh. The British girl is the most important one: she comes first on a
-     first visit and first in every round, then the rest follow in a shuffled order before she returns. Without saved
-     data every visit looks like the first, so the pick is random instead. */
-  const MASCOT_DECK = 'wos_mascot_deck_v3';
+  /* A different mascot on every visit or refresh. Those a visitor has not met yet come first, the newest ones before the
+     rest, so people who return see at once that somebody new is here. A mascot counts as met once it has stood on the
+     page. After that they come in shuffled rounds. The British girl is the most important one: she opens a first visit
+     and every round. Without saved data nobody can be remembered: then the newest ones get half of the visits for three
+     weeks, and the rest is chance. */
+  const MASCOT_DECK = 'wos_mascot_deck_v4'; // { met: ids, left: ids still to come in this round }
   const MASCOT_FIRST = 'britgirl';
-  function nextMascot() {
-    if (!canRemember()) return MASCOTS[Math.floor(Math.random() * MASCOTS.length)];
-    let left = [];
-    try {
-      const saved = JSON.parse(localStorage.getItem(MASCOT_DECK));
-      if (Array.isArray(saved)) left = saved.filter(id => MASCOTS.some(m => m.id === id));
-    } catch (e) {}
-    if (!left.length) {
-      left = MASCOTS.map(m => m.id).filter(id => id !== MASCOT_FIRST);
-      for (let i = left.length - 1; i > 0; i -= 1) {
-        const k = Math.floor(Math.random() * (i + 1));
-        [left[i], left[k]] = [left[k], left[i]];
-      }
-      left.unshift(MASCOT_FIRST);
+  const addedOn = m => m.added || '2026-12-26'; // the day the first 18 came
+  const newestOf = list => { const day = list.map(addedOn).sort().pop(); return list.filter(m => addedOn(m) === day); };
+  const anyOf = list => list[Math.floor(Math.random() * list.length)];
+  function mascotDeck() {
+    const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+    const saved = read(MASCOT_DECK);
+    if (saved && Array.isArray(saved.met) && Array.isArray(saved.left)) return saved;
+    /* Visitors from before 27 December 2026 have only the rest of their round saved: the last six are new to them */
+    const old = read('wos_mascot_deck_v3');
+    if (!Array.isArray(old)) return { met: [], left: [] };
+    const known = MASCOTS.filter(m => addedOn(m) < '2026-12-27').map(m => m.id);
+    return { met: known, left: old.filter(id => known.includes(id)) };
+  }
+  function saveDeck(deck) { try { localStorage.setItem(MASCOT_DECK, JSON.stringify(deck)); } catch (e) {} }
+  /* "but" is the one that is already on the page */
+  function nextMascot(but) {
+    const free = MASCOTS.filter(m => m !== but);
+    if (!canRemember()) {
+      const news = newestOf(MASCOTS);
+      const recent = Date.now() - Date.parse(addedOn(news[0])) < 21 * 864e5;
+      const some = news.filter(m => m !== but);
+      return anyOf(recent && some.length && Math.random() < 0.5 ? some : free);
     }
-    const id = left.shift();
-    try { localStorage.setItem(MASCOT_DECK, JSON.stringify(left)); } catch (e) {}
-    return MASCOTS.find(m => m.id === id);
+    const deck = mascotDeck();
+    if (!deck.met.length && !but) return MASCOTS.find(m => m.id === MASCOT_FIRST);
+    const unmet = free.filter(m => !deck.met.includes(m.id));
+    if (unmet.length) return anyOf(newestOf(unmet));
+    const waiting = () => deck.left.map(id => free.find(m => m.id === id)).find(Boolean);
+    if (!waiting()) {
+      deck.left = MASCOTS.map(m => m.id).filter(id => id !== MASCOT_FIRST);
+      for (let i = deck.left.length - 1; i > 0; i -= 1) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [deck.left[i], deck.left[k]] = [deck.left[k], deck.left[i]];
+      }
+      deck.left.unshift(MASCOT_FIRST);
+      saveDeck(deck);
+    }
+    return waiting();
+  }
+  function metMascot(who) {
+    const deck = mascotDeck();
+    if (!deck.met.includes(who.id)) deck.met.push(who.id);
+    deck.left = deck.left.filter(id => id !== who.id);
+    saveDeck(deck);
   }
 
   const MASCOT_KEY = 'wos_mascot_away_v1';
   const MASCOT_SIZE = 50;
   const MASCOT_HIDDEN = MASCOT_SIZE + 14; // this far down, even the tallest hat is behind the card
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const pet = { day: 0, who: null, rig: null, state: null, want: {}, go: null, el: null, btn: null, spot: null, x: 0, run: 0, bubble: null, frame: 0, last: 0, facing: 1, turn: 1, turnSpeed: 0, back: false, arriving: null, leaving: false };
+  /* The visitor's own mascot stays for the whole visit. On computers a second one drops by for a while (see callPal). */
+  const newPet = () => ({ who: null, rig: null, state: null, want: {}, go: null, el: null, btn: null, spot: null, next: null, x: 0, run: 0, bubble: null, frame: 0, last: 0, facing: 1, turn: 1, turnSpeed: 0, back: false, arriving: null, leaving: false });
+  const host = newPet();
+  const pal = newPet();
+  const pets = [host, pal];
+  let mascotDay = 0;
+  let mascotsGone = false; // sent home until tomorrow
+  const petShown = pet => pet.el && !pet.el.classList.contains('hidden');
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const between = (a, b) => a + Math.random() * (b - a);
   const petHidden = () => document.hidden || [...document.querySelectorAll('.modal-backdrop')].some(m => !m.classList.contains('hidden'));
@@ -8598,20 +8633,31 @@
     return spots;
   }
 
+  /* Two mascots keep apart: each has its stretch of edge to itself, with some air around it */
+  const petRooms = pet => pets.filter(o => o !== pet && petShown(o)).flatMap(o => [o.spot, o.next]).filter(Boolean)
+    .map(s => ({ left: s.from - 24, right: s.to + MASCOT_SIZE + 24, top: s.y - MASCOT_SIZE - 24, bottom: s.y + 24 }));
+  const petSpots = pet => mascotSpots().filter(s => petRooms(pet).every(r => s.to + MASCOT_SIZE < r.left || s.from > r.right || s.y < r.top || s.y - MASCOT_SIZE > r.bottom)
+    && (pet === host || (s.rise === MASCOT_SIZE && petShown(host)))); // the guest only takes places with plenty of room
+  /* Is the other one on its way to another card? Only one travels at a time. */
+  const petAway = pet => pets.some(o => o !== pet && petShown(o) && o.next);
+  /* Is the way free? "at" gives the feet's place along it, from 0 to 1. */
+  const petWayFree = (pet, at) => petRooms(pet).every(r => Array.from({ length: 13 }, (_, i) => at(i / 12)).every(([x, y]) => x + MASCOT_SIZE < r.left || x > r.right || y < r.top || y - MASCOT_SIZE > r.bottom));
+
   const petAt = (x, y) => `translate(${x}px, ${y - MASCOT_SIZE}px)`;
-  function petFace(right) { pet.facing = right ? 1 : -1; }
+  function petFace(pet, right) { pet.facing = right ? 1 : -1; }
   /* Tricks are drawn to the right. One that aims at something goes to the side with more room, clear of any words. */
-  const petFaceTrick = () => petFace(!pet.who.aims || pet.spot.to - pet.x >= pet.x - pet.spot.from);
+  const petFaceTrick = pet => petFace(pet, !pet.who.aims || pet.spot.to - pet.x >= pet.x - pet.spot.from);
   /* 'walk', 'air', 'act' for its trick, or '' to rest. Cats that sit get up for a walk or a leap. */
-  function petMood(name) {
+  function petMood(pet, name) {
+    if (!pet.el) return; // taken off the page meanwhile
     ['walk', 'air', 'act'].forEach(c => pet.el.classList.toggle(`is-${c}`, c === name));
     Object.assign(pet.want, { act: +(name === 'act'), air: +(name === 'air'), stand: +(name === 'walk' || name === 'air') });
-    petWake();
+    petWake(pet);
   }
   async function petPlay(el, frames, options) {
     try { await el.animate(frames, options).finished; } catch (e) { /* interrupted */ }
   }
-  function petPlace(spot, x) {
+  function petPlace(pet, spot, x) {
     pet.spot = spot;
     pet.x = Math.min(spot.to, Math.max(spot.from, x));
     pet.el.style.transform = petAt(pet.x, spot.y);
@@ -8621,16 +8667,17 @@
   }
 
   /* Draws the next frame: eases the pose, moves it along and turns it round */
-  function petFrame(now) {
+  function petFrame(pet, now) {
     pet.frame = 0;
     if (!pet.el || calm.matches) return;
     const dt = Math.min(0.04, Math.max(0, (now - (pet.last || now)) / 1000));
+    if (pet === host && pet.last) pace += 0.02 * (dt - pace);
     pet.last = now;
-    pet.frame = requestAnimationFrame(petFrame);
+    pet.frame = requestAnimationFrame(now => petFrame(pet, now));
     if (pet.el.classList.contains('hidden')) return;
     const { who, state: s, want } = pet;
     const from = pet.x;
-    if (pet.go) petStep(dt);
+    if (pet.go) petStep(pet, dt);
     easeMascot(who, s, want, dt, want.air || (pet.go && pet.go.slide) ? 0 : Math.abs(pet.x - from) * 100 / MASCOT_SIZE);
     pet.turnSpeed += (196 * (pet.facing - pet.turn) - 28 * pet.turnSpeed) * dt;
     pet.turn += pet.turnSpeed * dt;
@@ -8640,10 +8687,10 @@
     pet.btn.firstChild.style.transform = `translateY(${num(-lift * (1 - side * side))}px) scaleX(${num((pet.turn < 0 ? -1 : 1) * (0.35 + 0.65 * side))})`;
     pet.rig.pose(s);
   }
-  const petWake = () => { if (!pet.frame && !calm.matches) { pet.last = 0; pet.frame = requestAnimationFrame(petFrame); } };
+  const petWake = pet => { if (!pet.frame && !calm.matches) { pet.last = 0; pet.frame = requestAnimationFrame(now => petFrame(pet, now)); } };
 
   /* One frame of a walk, or of a leap or flight to another card */
-  function petStep(dt) {
+  function petStep(pet, dt) {
     const { go, who, state: s, want } = pet;
     const finish = done => { pet.go = null; want.walk = 0; go.done(done); };
     if (go.slide) {
@@ -8659,12 +8706,12 @@
       const p = Math.min(1, Math.max(0, (go.time - 0.16) / go.length));
       want.squash = go.time < 0.16 ? 0.9 : 0;
       if (!p) return;
-      petMood('air');
+      petMood(pet, 'air');
       const along = mix(p, glide(p), 0.6);
       pet.x = go.x + (go.toX - go.x) * along;
       pet.el.style.transform = petAt(pet.x, go.y + (go.to.y - go.y) * along - go.lift * along * (1 - along));
       want.rise = p > 0.85 ? 0 : 1 - 2 * p;
-      if (p === 1) { petMood(''); s.speed.squash = 22; finish(true); }
+      if (p === 1) { petMood(pet, ''); s.speed.squash = 22; finish(true); }
       return;
     }
     if ((who.sits && s.stand < 0.75) || Math.abs(pet.facing - pet.turn) > 0.15) return; // gets up and turns round first
@@ -8691,8 +8738,8 @@
     }
     pet.el.style.transform = petAt(pet.x, pet.spot.y);
   }
-  const petMove = go => new Promise(done => { petHalt(); pet.go = { ...go, x: pet.x, time: 0, speed: 0, done }; petWake(); });
-  function petHalt() {
+  const petMove = (pet, go) => new Promise(done => { petHalt(pet); pet.go = { ...go, x: pet.x, time: 0, speed: 0, done }; petWake(pet); });
+  function petHalt(pet) {
     const go = pet.go;
     pet.go = null;
     Object.assign(pet.want, { walk: 0, squash: 0, rise: 0 });
@@ -8700,7 +8747,7 @@
   }
 
   /* Comes up from behind the card, or goes back down */
-  function petRise(up) {
+  function petRise(pet, up) {
     const low = { translate: `0 ${MASCOT_HIDDEN}px` };
     const high = { translate: `0 ${MASCOT_SIZE - pet.spot.rise}px` };
     return petPlay(pet.btn.firstChild, up ? [low, high] : [high, low], { duration: 420, easing: 'ease-in-out', fill: up ? 'none' : 'forwards' });
@@ -8708,28 +8755,28 @@
 
   /* Comes back after being sent home. Those that fly swoop in, the frog and the pea leap out from behind the card, the
      penguin slides in on its belly, the firefighter climbs a ladder, and the rest peek over the edge, duck, and jump out a little further on. */
-  function petArrive(run) {
-    const entrance = petEntrance(() => run === pet.run || pet.gone).then(() => { if (pet.arriving === entrance) pet.arriving = null; });
+  function petArrive(pet, run) {
+    const entrance = petEntrance(pet, () => run === pet.run || mascotsGone).then(() => { if (pet.arriving === entrance) pet.arriving = null; });
     pet.arriving = entrance;
     return entrance;
   }
-  async function petEntrance(good) {
+  async function petEntrance(pet, good) {
     const { who, spot, state: s } = pet;
     const face = pet.btn.firstChild;
     const low = MASCOT_HIDDEN;
     const high = MASCOT_SIZE - spot.rise;
     const slide = (ys, duration, easing) => petPlay(face, ys.map(y => ({ translate: `0 ${y}px` })), { duration, easing, fill: 'forwards' });
-    const look = right => { petFace(right); Object.assign(pet, { turn: pet.facing, turnSpeed: 0 }); };
+    const look = right => { petFace(pet, right); Object.assign(pet, { turn: pet.facing, turnSpeed: 0 }); };
     const jump = async () => {
       pet.el.classList.add('is-rising'); // stays behind the card until it is out
-      petMood('air');
+      petMood(pet, 'air');
       pet.want.rise = 1;
       await slide([low, high - 9], 300, 'cubic-bezier(0.2, 0.7, 0.4, 1)');
       pet.el.classList.remove('is-rising');
       if (!good()) return;
       pet.want.rise = -0.6;
       await slide([high - 9, high], 150, 'ease-in');
-      petMood('');
+      petMood(pet, '');
       pet.want.rise = 0;
       s.speed.squash = 22;
     };
@@ -8739,14 +8786,14 @@
       const side = pet.x - window.scrollX > window.innerWidth / 2 ? 1 : -1;
       const at = petAt(pet.x, spot.y);
       look(side < 0);
-      petMood('air');
+      petMood(pet, 'air');
       pet.want.rise = -0.7;
       await petPlay(pet.el, [
         { transform: `${at} translate(${110 * side}px, -170px) scale(0.5)`, opacity: 0 },
         { transform: `${at} translate(${62 * side}px, -62px) scale(0.85)`, opacity: 1, offset: 0.5 },
         { transform: `${at} translate(${14 * side}px, -9px) scale(1)`, opacity: 1, offset: 0.82 },
         { transform: at, opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(0.3, 0.3, 0.4, 1)' });
-      petMood('');
+      petMood(pet, '');
       pet.want.rise = 0;
       s.speed.squash = 18;
     } else if (who.gait === 'hop' || who.id === 'penguin') {
@@ -8755,12 +8802,12 @@
       if (!good()) return;
       await wait(180);
       if (who.id === 'penguin') {
-        petMood('act');
-        await petMove({ toX: further(130, 14), slide: 1.35 });
+        petMood(pet, 'act');
+        await petMove(pet, { toX: further(130, 14), slide: 1.35 });
         await wait(700);
       } else {
-        petMood('walk');
-        await petMove({ toX: further(90) });
+        petMood(pet, 'walk');
+        await petMove(pet, { toX: further(90) });
       }
     } else if (who.climbs) {
       look(roomRight);
@@ -8802,8 +8849,8 @@
         await wait(420);
         await raise(high, low + 6, 380, 'ease-in');
         ladder.remove();
-        if (good()) petMood('walk');
-        if (good()) await petMove({ toX: further(26) });
+        if (good()) petMood(pet, 'walk');
+        if (good()) await petMove(pet, { toX: further(26) });
       }
       climber.remove();
       ladder.remove();
@@ -8813,7 +8860,7 @@
       await slide([low, peek], 380, 'ease-out');
       await wait(420);
       if (!good()) return;
-      petFace(!roomRight);
+      petFace(pet, !roomRight);
       await wait(620);
       if (!good()) return;
       await slide([peek, low], 200, 'ease-in');
@@ -8827,21 +8874,21 @@
     }
     if (!good()) return;
     face.getAnimations().forEach(a => a.cancel());
-    if (who.id === 'penguin') { petMood(''); return; }
+    if (who.id === 'penguin') { petMood(pet, ''); return; }
     await wait(250);
     if (!good()) return;
-    await petTrick(good);
-    if (good()) petMood('');
+    await petTrick(pet, good);
+    if (good()) petMood(pet, '');
   }
 
   /* Turns to the side with room, and starts the trick once it has turned round */
-  async function petTrick(good) {
-    petMood('');
-    petFaceTrick();
+  async function petTrick(pet, good) {
+    petMood(pet, '');
+    petFaceTrick(pet);
     if (Math.abs(pet.facing - pet.turn) > 0.1) await wait(480);
     if (!good()) return;
     pet.state.room = Math.max(0, pet.facing > 0 ? pet.spot.to - pet.x : pet.x - pet.spot.from) * 100 / MASCOT_SIZE;
-    petMood('act');
+    petMood(pet, 'act');
     await wait((pet.who.trickFor || 2.4) * 1000 - 60);
   }
 
@@ -8884,76 +8931,92 @@
       };
     } };
 
-  const stillGood = spot => mascotSpots().find(s => s.ledge === spot.ledge && Math.abs(s.y - spot.y) < 2 && s.rise === spot.rise && s.from <= pet.x + 1 && s.to >= pet.x - 1);
+  const stillGood = (pet, spot) => (pet === host ? mascotSpots() : petSpots(pet)).find(s => s.ledge === spot.ledge && Math.abs(s.y - spot.y) < 2 && s.rise === spot.rise && s.from <= pet.x + 1 && s.to >= pet.x - 1);
 
-  async function petRoam() {
+  async function petRoam(pet) {
     const run = ++pet.run;
     const mine = () => run === pet.run;
-    petHalt();
+    petHalt(pet);
+    pet.next = null;
     pet.el.getAnimations({ subtree: true }).forEach(a => a.cancel());
-    petMood('');
-    let spot = pet.spot && !pet.el.classList.contains('hidden') && stillGood(pet.spot);
+    petMood(pet, '');
+    let spot = pet.spot && !pet.el.classList.contains('hidden') && stillGood(pet, pet.spot);
     if (!spot) { pet.el.classList.add('hidden'); pet.state.trick = 0; }
     let steps = 0;
     while (mine()) {
       if (petHidden()) { await wait(1000); continue; }
+      if (pet === pal && palDone()) {
+        petMood(pet, '');
+        await wait(900); // stands still first, so the goodbye is seen
+        if (!mine()) return;
+        petLeave(pal).then(done => { if (done) palOut(); });
+        return;
+      }
       if (!spot) {
-        const spots = mascotSpots();
+        if (petAway(pet)) { await wait(300); continue; }
+        const spots = petSpots(pet);
         const best = spots.filter(s => s.rise === Math.max(...spots.map(o => o.rise)));
         spot = calm.matches ? best[0] : best[Math.floor(Math.random() * best.length)];
         if (!spot) { pet.el.classList.add('hidden'); await wait(3000); continue; }
-        petPlace(spot, calm.matches ? spot.to : between(spot.from, spot.to));
-        if (!calm.matches) await (pet.back ? petArrive(run) : petRise(true));
+        petPlace(pet, spot, calm.matches ? spot.to : between(spot.from, spot.to));
+        if (!calm.matches) await (pet.back ? petArrive(pet, run) : petRise(pet, true));
         pet.back = false;
         if (!mine()) return;
+        metMascot(pet.who);
       }
       if (calm.matches) { pet.rig.pose(REST); pet.btn.firstChild.style.transform = ''; return; } // sits still
-      petMood('');
+      petMood(pet, '');
       await wait(between(1200, 4200));
       if (!mine()) return;
       if (petHidden()) continue;
-      const now = stillGood(spot);
+      const now = stillGood(pet, spot);
       if (!now) { pet.el.classList.add('hidden'); spot = null; continue; }
       spot = now;
       steps += 1;
       if (steps % 3 === 0) {
-        await petTrick(mine);
+        await petTrick(pet, mine);
       } else if (steps % 7 === 0) {
-        const others = mascotSpots().filter(s => s.ledge !== spot.ledge || s.to < pet.x || s.from > pet.x);
+        const others = petSpots(pet).filter(s => s.ledge !== spot.ledge || s.to < pet.x || s.from > pet.x);
         const next = others[Math.floor(Math.random() * others.length)];
-        if (next) { await petTravel(next, mine); spot = next; }
+        if (next && !petAway(pet)) { await petTravel(pet, next, mine); spot = next; }
       } else {
         const x = between(spot.from, spot.to);
-        petFace(x > pet.x);
-        petMood('walk');
+        petFace(pet, x > pet.x);
+        petMood(pet, 'walk');
         const toX = pet.x + Math.sign(x - pet.x) * Math.min(Math.abs(x - pet.x), 220);
-        if (!(await petMove({ toX }))) return;
+        if (!(await petMove(pet, { toX }))) return;
       }
     }
   }
 
   /* Flies or leaps to another card in under a second, or ducks behind the card and comes up elsewhere when there is little room */
-  async function petTravel(next, mine) {
+  async function petTravel(pet, next, mine) {
     const x = between(next.from, next.to);
-    if (pet.spot.rise < MASCOT_SIZE || next.rise < MASCOT_SIZE) {
-      await petRise(false);
-      if (!mine()) return;
-      petPlace(next, x);
-      const rising = petRise(true);
-      pet.btn.firstChild.getAnimations().filter(a => a.playState === 'finished').forEach(a => a.cancel());
-      await rising;
-      return;
-    }
     const y = pet.spot.y;
     const peak = Math.min(y, next.y) - 46;
-    petFace(x > pet.x);
+    const lift = 4 * (Math.max(y, next.y) - peak) * 0.35;
+    const way = p => [mix(pet.x, x, p), mix(y, next.y, p) - lift * p * (1 - p)];
+    const free = petWayFree(pet, way); // asked before it claims its new place
+    pet.next = next;
+    if (pet.spot.rise < MASCOT_SIZE || next.rise < MASCOT_SIZE || !free) {
+      await petRise(pet, false);
+      if (!mine()) return;
+      petPlace(pet, next, x);
+      const rising = petRise(pet, true);
+      pet.btn.firstChild.getAnimations().filter(a => a.playState === 'finished').forEach(a => a.cancel());
+      await rising;
+      if (mine()) pet.next = null;
+      return;
+    }
+    petFace(pet, x > pet.x);
     pet.want.stand = 1;
-    const there = await petMove({ to: next, toX: x, y, lift: 4 * (Math.max(y, next.y) - peak) * 0.35, length: Math.min(0.95, 0.62 + Math.hypot(x - pet.x, next.y - y) / 1600) });
+    const there = await petMove(pet, { to: next, toX: x, y, lift, length: Math.min(0.95, 0.62 + Math.hypot(x - pet.x, next.y - y) / 1600) });
     if (!there) return;
-    petPlace(next, x);
+    pet.next = null;
+    petPlace(pet, next, x);
   }
 
-  function petCloseBubble() {
+  function petCloseBubble(pet) {
     if (!pet.bubble) return;
     clearTimeout(pet.bubble.timer);
     pet.bubble.remove();
@@ -8961,17 +9024,18 @@
   }
 
   /* A tap on the mascot opens its bubble, with the button that sends it home for the day */
-  function petGreet() {
+  function petGreet(pet) {
     if (pet.bubble || pet.arriving || pet.leaving) return;
+    pets.filter(o => o.bubble).forEach(o => { petCloseBubble(o); petRoam(o); }); // one bubble at a time
     pet.run += 1;
-    petHalt();
+    petHalt(pet);
     const box = pet.el.getBoundingClientRect();
     pet.el.getAnimations().forEach(a => a.cancel());
     pet.x = box.left + window.scrollX;
     pet.el.style.transform = petAt(pet.x, box.bottom + window.scrollY);
     const visit = pet.run;
-    if (pet.spot) petTrick(() => visit === pet.run).then(() => { if (visit === pet.run && pet.who.trickFor > 3) petMood(''); }); // long tricks play once, short ones repeat
-    else petMood('act');
+    if (pet.spot) petTrick(pet, () => visit === pet.run).then(() => { if (visit === pet.run && pet.who.trickFor > 3) petMood(pet, ''); }); // long tricks play once, short ones repeat
+    else petMood(pet, 'act');
     const bubble = document.createElement('div');
     bubble.className = 'mascot-bubble';
     const text = document.createElement('span');
@@ -8979,7 +9043,7 @@
     const bye = document.createElement('button');
     bye.type = 'button';
     bye.textContent = t('mascotBye');
-    bye.addEventListener('click', petGoHome);
+    bye.addEventListener('click', mascotsGoHome);
     bubble.append(text, bye);
     pet.el.after(bubble);
     const width = bubble.offsetWidth;
@@ -8989,79 +9053,75 @@
     pet.bubble = bubble;
     const close = () => {
       if (bubble.contains(document.activeElement)) { bubble.timer = setTimeout(close, 3000); return; }
-      petCloseBubble();
-      petRoam();
+      petCloseBubble(pet);
+      petRoam(pet);
     };
     bubble.timer = setTimeout(close, 6000);
     if (document.activeElement === pet.btn) bye.focus({ preventScroll: true });
   }
 
-  async function petGoHome() {
-    petCloseBubble();
-    pet.run += 1;
-    pet.gone = true;
-    try { localStorage.setItem(MASCOT_KEY, String(pet.day)); } catch (e) {}
+  function mascotsGoHome() {
+    mascotsGone = true;
+    try { localStorage.setItem(MASCOT_KEY, String(mascotDay)); } catch (e) {}
     showToast(t('mascotGone'));
     renderGuests();
-    if (pet.leaving) return;
+    petLeave(host).then(done => { if (done && !mascotsGone) petRoam(host); }); // called back meanwhile
+    if (pal.el) petLeave(pal).then(done => { if (done) palOut(); });
+  }
+  /* Says goodbye with two small jumps, then flies off or goes down behind the card. True once it is out of sight. */
+  async function petLeave(pet) {
+    petCloseBubble(pet);
+    pet.run += 1;
+    if (pet.leaving) return false;
     pet.leaving = true;
     const { el } = pet;
     /* Lands first, when it is just coming back or in the middle of a leap */
     if (pet.arriving) await pet.arriving;
     while (pet.go && pet.go.to) await wait(40);
-    petHalt();
+    petHalt(pet);
     /* Ends its trick first, so nothing it was playing with is left behind */
-    petMood('');
+    petMood(pet, '');
     for (let i = 0; i < 60 && pet.state.trick && !calm.matches && !el.classList.contains('hidden'); i += 1) await wait(40);
+    if (el !== pet.el) return false;
     if (!calm.matches && pet.spot && !el.classList.contains('hidden')) {
       const inner = pet.btn.firstChild;
       const jump = [{ transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }];
-      petFace(true);
+      petFace(pet, true);
       await petPlay(inner.firstChild, jump, { duration: 320, iterations: 2, easing: 'ease-out' });
-      if (pet.who.travel === 'fly') {
-        petMood('air');
+      await wait(300);
+      if (el !== pet.el) return false;
+      if (pet.who.travel === 'fly' && petWayFree(pet, p => [pet.x + 110 * p, pet.spot.y - 170 * p])) {
+        petMood(pet, 'air');
         const at = petAt(pet.x, pet.spot.y);
         await petPlay(el, [{ transform: at, opacity: 1 }, { transform: `${at} translate(110px, -170px) scale(0.5)`, opacity: 0 }], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
       } else {
-        petMood('');
-        await petRise(false);
+        petMood(pet, '');
+        await petRise(pet, false);
       }
     }
+    if (el !== pet.el) return false; // a new day began
     pet.leaving = false;
-    if (el !== pet.el) return; // a new day began
     el.classList.add('hidden');
     pet.spot = null;
-    if (!pet.gone) petRoam(); // called back meanwhile
+    return true;
   }
   function bringPetBack() {
-    pet.gone = false;
-    pet.back = true;
+    mascotsGone = false;
+    host.back = true;
     try { localStorage.removeItem(MASCOT_KEY); } catch (e) {}
-    if (!pet.el) { pet.day = 0; renderMascot(); } else if (!pet.leaving) petRoam();
+    if (!host.el) { mascotDay = 0; renderMascot(); } else if (!host.leaving) petRoam(host);
+    callPal();
     renderGuests();
   }
 
-  function renderMascot() {
-    if (pet.day === today()) {
-      if (pet.btn) pet.btn.setAttribute('aria-label', t('mascotHi'));
-      return;
-    }
-    pet.day = today();
-    petCloseBubble();
-    pet.run += 1;
-    petHalt();
-    if (pet.el) pet.el.remove();
-    pet.el = null;
-    pet.spot = null;
-    pet.gone = false;
-    try { pet.gone = localStorage.getItem(MASCOT_KEY) === String(pet.day); } catch (e) {}
-    renderGuests();
-    if (pet.gone) return;
-    pet.who = nextMascot();
+  /* Puts a mascot on the page, still out of sight */
+  function petEnter(pet, who) {
+    petOut(pet);
+    pet.who = who;
     pet.el = document.createElement('div');
     pet.el.className = 'mascot hidden';
-    pet.el.dataset.mascot = pet.who.id;
-    pet.rig = makeRig(pet.who);
+    pet.el.dataset.mascot = who.id;
+    pet.rig = makeRig(who);
     pet.state = { ...REST, t: Math.random() * 9, speed: {} };
     pet.want = {};
     pet.btn = document.createElement('button');
@@ -9070,47 +9130,102 @@
     pet.btn.setAttribute('aria-label', t('mascotHi'));
     pet.btn.innerHTML = '<span class="mascot-face"><span class="mascot-step"></span></span>';
     pet.btn.firstChild.firstChild.append(pet.rig.svg);
-    pet.btn.addEventListener('click', petGreet); // reached with the keyboard; taps arrive in setupMascot
+    pet.btn.addEventListener('click', () => petGreet(pet)); // reached with the keyboard; taps arrive in setupMascot
     pet.el.append(pet.btn);
     document.body.append(pet.el);
-    petRoam();
+    petRoam(pet);
+  }
+  function petOut(pet) {
+    petCloseBubble(pet);
+    pet.run += 1;
+    petHalt(pet);
+    if (pet.el) pet.el.remove();
+    Object.assign(pet, { el: null, spot: null, next: null, leaving: false });
+  }
+
+  function renderMascot() {
+    if (mascotDay === today()) {
+      pets.forEach(pet => { if (pet.btn) pet.btn.setAttribute('aria-label', t('mascotHi')); });
+      return;
+    }
+    mascotDay = today();
+    pets.forEach(petOut);
+    mascotsGone = false;
+    try { mascotsGone = localStorage.getItem(MASCOT_KEY) === String(mascotDay); } catch (e) {}
+    renderGuests();
+    if (mascotsGone) return;
+    petEnter(host, nextMascot());
+    callPal();
+  }
+
+  /* ---------- A second mascot, on computers ----------
+     Drops by a little after the first one is there, stays about a minute and a half, says goodbye, and some minutes later
+     another one comes. Never on phones or tablets, where one already fills the free room, nor for visitors who asked for
+     less motion. It only takes places with plenty of room, and it stays away or leaves when the page runs slowly. */
+  const PAL_SCREEN = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
+  const PAL_TIMES = { first: [9000, 15000], stay: [75000, 105000], again: [120000, 210000] };
+  const SLOW_FRAME = 0.028; // seconds: fewer than about 36 pictures a second
+  let palTimer = 0;
+  let palUntil = 0;
+  let pace = 0.016; // how long a frame of the first mascot takes, on average
+  const palWelcome = () => PAL_SCREEN.matches && !calm.matches && !mascotsGone;
+  const palDone = () => performance.now() > palUntil || pace > SLOW_FRAME || !palWelcome();
+  function callPal(times = PAL_TIMES.first) {
+    clearTimeout(palTimer);
+    palTimer = setTimeout(() => {
+      if (pal.el || !palWelcome()) return;
+      const ready = petShown(host) && !host.leaving && !host.arriving && !show && !petHidden() && pace < SLOW_FRAME && petSpots(pal).length;
+      if (!ready) { callPal([4000, 6000]); return; }
+      palUntil = performance.now() + between(...PAL_TIMES.stay);
+      petEnter(pal, nextMascot(host.who));
+    }, between(...times));
+  }
+  function palOut() {
+    petOut(pal);
+    callPal(PAL_TIMES.again);
   }
 
   function setupMascot() {
     let down = null;
     window.addEventListener('pointerdown', e => { down = e; });
     window.addEventListener('pointerup', e => {
-      if (pet.bubble && !pet.bubble.contains(e.target)) { petCloseBubble(); petRoam(); return; }
-      if (!pet.el || pet.gone || !down || Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 10) return;
-      const box = pet.el.getBoundingClientRect();
-      const on = box.width && e.clientX > box.left - 4 && e.clientX < box.right + 4 && e.clientY > box.top - 4 && e.clientY < box.bottom + 4;
+      const open = pets.find(pet => pet.bubble);
+      if (open && !open.bubble.contains(e.target)) { petCloseBubble(open); petRoam(open); return; }
+      if (mascotsGone || !down || Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 10) return;
+      const pet = pets.find(p => {
+        const box = p.el && p.el.getBoundingClientRect();
+        return box && box.width && e.clientX > box.left - 4 && e.clientX < box.right + 4 && e.clientY > box.top - 4 && e.clientY < box.bottom + 4;
+      });
       /* Anything the page itself reacts to comes first */
-      if (on && !e.target.closest('a, button, input, select, textarea, label') && getComputedStyle(e.target).cursor !== 'pointer') petGreet();
+      if (pet && !e.target.closest('a, button, input, select, textarea, label') && getComputedStyle(e.target).cursor !== 'pointer') petGreet(pet);
     });
     let timer = 0;
     const recheck = () => {
       clearTimeout(timer);
-      /* The card it stands on has moved or gone, for example after a tab change */
-      if (pet.spot && pet.el && !pet.el.classList.contains('hidden')) {
-        const edge = pet.spot.ledge.getBoundingClientRect();
-        const by = edge.top + window.scrollY - pet.spot.y;
-        if (edge.width && turtlePet.room) {
-          /* The header is making room for the turtle: stays on its card */
-          pet.spot.y += by;
-          if (pet.go && pet.go.to) { pet.go.y += by; pet.go.to.y += by; } else pet.el.style.transform = petAt(pet.x, pet.spot.y);
-        } else if (!edge.width || Math.abs(by) > 2) pet.el.classList.add('hidden');
-      }
-      timer = setTimeout(() => {
-        if (!pet.el || pet.gone || pet.bubble || pet.leaving) return;
-        if (!pet.spot || pet.el.classList.contains('hidden') || !stillGood(pet.spot)) petRoam();
-      }, 250);
+      pets.forEach(pet => {
+        /* The card it stands on has moved or gone, for example after a tab change */
+        if (pet.spot && pet.el && !pet.el.classList.contains('hidden')) {
+          const edge = pet.spot.ledge.getBoundingClientRect();
+          const by = edge.top + window.scrollY - pet.spot.y;
+          if (edge.width && turtlePet.room) {
+            /* The header is making room for the turtle: stays on its card */
+            pet.spot.y += by;
+            if (pet.go && pet.go.to) { pet.go.y += by; pet.go.to.y += by; } else pet.el.style.transform = petAt(pet.x, pet.spot.y);
+          } else if (!edge.width || Math.abs(by) > 2) pet.el.classList.add('hidden');
+        }
+      });
+      timer = setTimeout(() => pets.forEach(pet => {
+        if (!pet.el || mascotsGone || pet.bubble || pet.leaving) return;
+        if (!pet.spot || pet.el.classList.contains('hidden') || !stillGood(pet, pet.spot)) petRoam(pet);
+      }), 250);
     };
     window.addEventListener('scroll', () => { if (!calm.matches) recheck(); }, { passive: true });
     window.addEventListener('resize', recheck);
     if ('ResizeObserver' in window) new ResizeObserver(recheck).observe(document.querySelector('.container'));
     /* Coming back with the browser's Back button shows the kept page, so it needs a new mascot too */
-    window.addEventListener('pageshow', e => { if (e.persisted && DATA) { pet.day = 0; renderMascot(); } });
-    calm.addEventListener('change', () => { renderTurtle(); if (pet.el && !pet.gone && !pet.leaving) petRoam(); });
+    window.addEventListener('pageshow', e => { if (e.persisted && DATA) { mascotDay = 0; renderMascot(); } });
+    calm.addEventListener('change', () => { renderTurtle(); petOut(pal); if (host.el && !mascotsGone && !host.leaving) petRoam(host); callPal(); });
+    PAL_SCREEN.addEventListener('change', () => { petOut(pal); callPal(); });
     setupShow();
   }
 
@@ -9171,7 +9286,7 @@
     const mix = list => list.map(m => [rand(), m]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
     const plan = { seed, rand };
     Object.entries(SHOW_PARTS).forEach(([part, all]) => { const got = pick(all); plan[part] = wish[part] || got; });
-    const own = MASCOTS.find(m => m.id === (wish.leader || (pet.who && pet.who.id))) || pick(MASCOTS);
+    const own = MASCOTS.find(m => m.id === (wish.leader || (host.who && host.who.id))) || pick(MASCOTS);
     const rest = mix(MASCOTS.filter(m => m !== own));
     const team = [own];
     const take = (list, n) => list.filter(m => !team.includes(m)).slice(0, Math.max(0, n)).forEach(m => team.push(m));
@@ -9193,7 +9308,7 @@
   }
 
   function startShow(wish = {}) {
-    if (show || calm.matches || !pet.el || pet.gone || pet.leaving || pet.arriving || petHidden()) return false;
+    if (show || calm.matches || !host.el || mascotsGone || host.leaving || host.arriving || petHidden()) return false;
     const plan = showPlan(wish.seed || Math.floor(Math.random() * 1e9), wish, document.querySelector('.masthead').offsetWidth > 760 ? 9 : 7);
     const turtleHere = turtleAway !== today() && !turtleLeaving && !turtlePet.back;
     if (plan.moment === 'turtle' && !turtleHere) plan.moment = 'wave';
@@ -9214,11 +9329,21 @@
     S.close.setAttribute('aria-label', t('closeBtn'));
     S.close.addEventListener('click', () => { S.ending = S.ending || S.t; });
     /* The visitor's mascot leaves the page to join the team */
-    petCloseBubble();
-    pet.run += 1;
-    petHalt();
-    pet.leaving = true; // nothing else moves it meanwhile
-    if (pet.spot && !pet.el.classList.contains('hidden')) petRise(false).then(() => { if (show === S) pet.el.classList.add('hidden'); });
+    petCloseBubble(host);
+    host.run += 1;
+    petHalt(host);
+    host.leaving = true; // nothing else moves it meanwhile
+    if (host.spot && petShown(host)) petRise(host, false).then(() => { if (show === S) host.el.classList.add('hidden'); });
+    /* A second one goes down behind its card as well */
+    clearTimeout(palTimer);
+    if (pal.el) {
+      const { el: guest } = pal;
+      petCloseBubble(pal);
+      pal.run += 1;
+      petHalt(pal);
+      pal.leaving = true;
+      (pal.spot && petShown(pal) ? petRise(pal, false) : Promise.resolve()).then(() => { if (pal.el === guest) petOut(pal); });
+    }
     showSize();
     window.addEventListener('resize', showSize);
     plan.team.forEach((who, i) => {
@@ -10155,7 +10280,7 @@
   function showStep(S, dt, draw = true) {
     S.t += dt;
     S.tick += 1;
-    if (pet.gone || calm.matches || !S.el.isConnected) S.ending = S.ending || S.t;
+    if (mascotsGone || calm.matches || !S.el.isConnected) S.ending = S.ending || S.t;
     while (S.todo.length && S.todo[0].time <= S.t) S.todo.shift().what();
     /* The stage opens and closes. Once it has been scrolled past it closes at once, and the page stays where it was. */
     if (S.ending && S.el.getBoundingClientRect().bottom < siteTop) return false;
@@ -10254,12 +10379,13 @@
     if (was) window.scrollBy(0, before.getBoundingClientRect().top - was);
     const header = document.querySelector('#turtle-walker > svg');
     if (header) header.style.opacity = '';
-    pet.leaving = false;
-    if (!pet.el) return;
-    pet.el.getAnimations({ subtree: true }).forEach(m => m.cancel());
-    pet.el.classList.add('hidden');
-    pet.spot = null;
-    if (!pet.gone) petRoam();
+    host.leaving = false;
+    if (!host.el) return;
+    host.el.getAnimations({ subtree: true }).forEach(m => m.cancel());
+    host.el.classList.add('hidden');
+    host.spot = null;
+    if (!mascotsGone) petRoam(host);
+    callPal(PAL_TIMES.again);
   }
 
   /* Decides once a day whether this visitor is lucky, and remembers when the show has been seen */
@@ -10280,9 +10406,9 @@
     const started = Date.now();
     const timer = setInterval(() => {
       if (Date.now() - started > 60000) { clearInterval(timer); return; }
-      if (Date.now() - quiet < (SHOW_ASKED ? 600 : 3000) || !pet.el || pet.bubble || petHidden() || !showInView() || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+      if (Date.now() - quiet < (SHOW_ASKED ? 600 : 3000) || !host.el || host.bubble || petHidden() || !showInView() || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
       if (!document.getElementById('guests-menu').classList.contains('hidden')) return;
-      if (pet.gone || calm.matches || !(SHOW_ASKED || showLuck())) { clearInterval(timer); return; }
+      if (mascotsGone || calm.matches || !(SHOW_ASKED || showLuck())) { clearInterval(timer); return; }
       if (!startShow()) return;
       clearInterval(timer);
       if (SHOW_ASKED) return;
