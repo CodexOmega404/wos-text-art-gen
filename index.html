@@ -6904,7 +6904,6 @@
      One roams the page on each visit. Every drawing is 100 x 100, faces right and stands on y = 97. "gait" is how it gets
      around. A leg has its hip, the x its foot rests on, half its length, its width, and "at", its turn in the step. */
   const FOX_MASK = `<path d="M-20 -8 L-22 -29 L-8 -19 Q0 -21 8 -19 L22 -29 L20 -8 Q21 4 11 13 Q5 20 0 20 Q-5 20 -11 13 Q-21 4 -20 -8Z" fill="#FFFDF6"/><path d="M-18 -13 L-18.6 -22.6 L-11.6 -17.6Z M18 -13 L18.6 -22.6 L11.6 -17.6Z" fill="#C93A3F" stroke="none"/><path d="M-15 -3 Q-9 -9 -4 -1 Q-10 1.6 -15 -3Z M15 -3 Q9 -9 4 -1 Q10 1.6 15 -3Z" fill="#2A1E28" stroke="#C93A3F" stroke-width="2"/><path d="M0 -17 V-9 M-4 -15 L-3 -10 M4 -15 L3 -10" stroke="#C93A3F" stroke-width="2.4"/><path d="M-17 5 L-9 6 M-14 9.6 L-8 9 M17 5 L9 6 M14 9.6 L8 9" stroke="#C93A3F" stroke-width="2.2"/><path d="M-2.6 9.6 H2.6 L0 12.6Z" fill="#2A1E28" stroke-width="1.4"/><path d="M-4 15.4 Q-1.6 16.6 0 14 Q1.6 16.6 4 15.4" fill="none" stroke-width="1.8"/>`; // the girl's, drawn behind her back and in front of her
-  const MASK_THUMB = '<path d="M21 13 Q17 15.6 12.4 12.6 Q10 9.6 13 8 Q17 7.6 21.6 8" fill="#F8D9C4" stroke-width="2.6"/>';
   const MASCOTS = [
     { id: 'frog', gait: 'hop', hop: { time: 1.15, ground: 0.6 }, travel: 'leap', line: '#2C5A2E', stride: 72, bob: 13, svg: `
       <g fill="#5E9E42"><path data-s="footFar"/></g><path data-s="shinFar" fill="none" stroke-width="13"/><path data-s="shinFar" fill="none" stroke="#5E9E42" stroke-width="7"/><path data-s="thighFar" fill="none" stroke-width="19"/><path data-s="thighFar" fill="none" stroke="#5E9E42" stroke-width="13"/>
@@ -7388,15 +7387,15 @@
       pose(s, part, reach, c) {
         part('cloak').r = 5 * Math.sin(2 * c - 1) * s.walk + 7 * s.walk + 1.6 * wave(s.t, 1.6) + 22 * s.air;
         part('hair').r = 3.5 * Math.sin(2 * c - 0.8) * s.walk + 3 * s.walk + 1.2 * wave(s.t, 1.5) + 12 * s.air;
-        /* Lifts the sword over the shoulder, sweeps it down with the wrist last, and brings it back to rest. The sword
+        /* Lifts the sword beside the head, clear of the face, sweeps it down with the wrist last, and brings it back to rest. The sword
            is always placed by the hand that holds it. */
         const k = s.trick;
         const wind = glide(k / 0.45) * (1 - glide((k - 0.55) / 0.28));
         const sweep = glide((k - 0.55) / 0.28) * (1 - glide((k - 1.5) / 0.6));
         const wrist = glide((k - 0.6) / 0.3) * (1 - glide((k - 1.45) / 0.6));
         const swing = Math.sin(c + 0.5) * s.walk;
-        const hold = mixPoint(mixPoint([87 + 2 * swing, 74 + 0.6 * wave(s.t, 2) + swing], [89, 49.5], wind), [96, 66], sweep);
-        const angle = 20 + 4 * swing + 1.2 * wave(s.t, 2) - 30 * wind + 62 * wrist;
+        const hold = mixPoint(mixPoint([87 + 2 * swing, 74 + 0.6 * wave(s.t, 2) + swing], [93, 52], wind), [96, 66], sweep);
+        const angle = 20 + 4 * swing + 1.2 * wave(s.t, 2) - 10 * wind + 62 * wrist;
         Object.assign(part('sword'), { x: hold[0], y: hold[1], r: angle });
         Object.assign(part('frontHand'), { x: hold[0], y: hold[1], r: angle });
         const back = Math.max(sweep, 0.4 * wind);
@@ -7628,7 +7627,7 @@
           armA: armA.d, cuffA: armA.cuff(6.5), armB: armB.d, cuffB: armB.cuff(6.5)
         };
       } },
-    { id: 'wolfcaller', added: '2026-12-27', aims: true, trickFor: 4.7, gait: 'two', travel: 'leap', line: '#15161C', stride: 13, lift: 5, bob: 1.6, legs: {
+    { id: 'wolfcaller', added: '2026-12-27', aims: true, hip: true, trickFor: 4.7, gait: 'two', travel: 'leap', line: '#15161C', stride: 13, lift: 5, bob: 1.6, legs: {
       far: { hip: [40, 80], x: 38, len: 7, w: 8.5, fill: '#38333A', boot: '#4F3A2C', bootTop: 0.4, bend: -1, at: 0.5, toe: 4, air: [-13, -4] },
       near: { hip: [55, 80], x: 56, len: 7, w: 8.5, fill: '#443E46', boot: '#654A37', bootTop: 0.4, bend: -1, at: 0, toe: 5, air: [12, -7] } }, svg: `
       <g data-g="body" data-p="47 92"><g data-g="cape" data-p="47 58"><path d="M29 58 Q17 70 12 92 Q18 96 24 93.6 Q30 97 36 94 H60 Q66 97 72 93.6 Q78 96 84 91 Q80 70 67 58Z" fill="#33353F"/><path d="M22 76 Q19 84 18.6 91 M75 76 Q77.6 84 77.6 90" fill="none" stroke="#50525F" stroke-width="2.2"/></g>
@@ -7891,9 +7890,9 @@
         <g data-g="crest" data-p="54 18"><path d="M54 21 C40 20 31 9 34 -10 C37 2 44 9 54 10 C64 9 71 2 74 -10 C77 9 68 20 54 21Z" fill="#F6CB55" stroke="#7A5310" stroke-width="2.6"/><circle cx="54" cy="15.6" r="5.4" fill="#D2483E" stroke="#7A5310" stroke-width="2.2"/><path d="M54 17.2 h0.1 M51.6 14.4 h0.1 M54 13 h0.1 M56.4 14.4 h0.1" stroke="#FFFDF6" stroke-width="2"/></g></g>
       <path data-s="slash" fill="#CFEBFF" stroke="#7FB9DD" stroke-width="1.8"/>
       ${[0, 1, 2].map(i => `<g data-g="maki${i}" data-p="0 0"><g data-g="long${i}" data-p="0 0"><path d="M-5.4 -6.5 H5.4 V6.5 H-5.4Z" fill="#2F5B45" stroke-width="2.2"/><path d="M-2 -3.6 V-0.6 M2.4 1 V4" stroke="#4E8468" stroke-width="1.8"/></g><g data-g="cut${i}" data-p="0 0"><circle r="6.6" fill="#FFFDF6" stroke="#2F5B45" stroke-width="3.4"/><circle r="2.7" fill="#F28A5E" stroke="none"/><path d="M-0.6 -2.4 Q2.6 -2.6 2.6 0.4" fill="none" stroke="#7DB765" stroke-width="1.7"/></g></g>`).join('')}
-      <g data-g="body" data-p="50 92">${arm('armFar', '#6670AC')}<path data-s="kote" fill="none" stroke="#E3B24C" stroke-width="2.6" stroke-linecap="butt"/><g data-g="blade" data-p="0 0"><path d="M-2.6 -8 L-2.9 -46 Q0 -53 4 -55 Q2.4 -32 2.4 -8Z" fill="#E6EEF6" stroke-width="2.4"/><path d="M0.4 -11 Q0 -32 1.6 -46" fill="none" stroke="#9DB2C8" stroke-width="1.6"/><path d="M0 -6 V14" stroke-width="7"/><path d="M0 -6 V14" stroke="#D2483E" stroke-width="3.2"/><path d="M-6.5 -7.6 H6.5" stroke-width="6.4"/><path d="M-6.5 -7.6 H6.5" stroke="#E3B24C" stroke-width="2.6"/></g>
+      <g data-g="body" data-p="50 92">${arm('armFar', '#6670AC')}<path data-s="kote" fill="none" stroke="#E3B24C" stroke-width="2.6" stroke-linecap="butt"/><path d="M62 54 Q69 52 75.6 55 L77.6 64.6 Q70 66.4 61.6 62.6Z" fill="#3D4470"/><path d="M62 58.4 Q69 60.6 76.2 59.4" fill="none" stroke="#D2483E" stroke-width="2.6"/><path d="M61.8 61.6 Q70 65 77 63.4" fill="none" stroke="#E3B24C" stroke-width="2.6"/><g data-g="blade" data-p="0 0"><path d="M-2.6 -8 L-2.9 -46 Q0 -53 4 -55 Q2.4 -32 2.4 -8Z" fill="#E6EEF6" stroke-width="2.4"/><path d="M0.4 -11 Q0 -32 1.6 -46" fill="none" stroke="#9DB2C8" stroke-width="1.6"/><path d="M0 -6 V14" stroke-width="7"/><path d="M0 -6 V14" stroke="#D2483E" stroke-width="3.2"/><path d="M-6.5 -7.6 H6.5" stroke-width="6.4"/><path d="M-6.5 -7.6 H6.5" stroke="#E3B24C" stroke-width="2.6"/></g>
         ${fist('pawFar', '#FFFDF6')}${arm('armNear', '#6670AC')}<path data-s="koteNear" fill="none" stroke="#E3B24C" stroke-width="2.6" stroke-linecap="butt"/>${fist('pawNear', '#FFFDF6')}
-        <g data-g="plate" data-p="34 56"><path d="M28 55 Q34 52 41 54 L41.6 62.6 Q34 66.4 26 64.6Z" fill="#3D4470"/><path d="M27.4 59.4 Q34 60.6 41.2 58.4" fill="none" stroke="#D2483E" stroke-width="2.6"/><path d="M26.6 63.4 Q34 65 41.4 61.6" fill="none" stroke="#E3B24C" stroke-width="2.6"/></g><path d="M62 54 Q69 52 75.6 55 L77.6 64.6 Q70 66.4 61.6 62.6Z" fill="#3D4470"/><path d="M62 58.4 Q69 60.6 76.2 59.4" fill="none" stroke="#D2483E" stroke-width="2.6"/><path d="M61.8 61.6 Q70 65 77 63.4" fill="none" stroke="#E3B24C" stroke-width="2.6"/></g>
+        <g data-g="plate" data-p="34 56"><path d="M28 55 Q34 52 41 54 L41.6 62.6 Q34 66.4 26 64.6Z" fill="#3D4470"/><path d="M27.4 59.4 Q34 60.6 41.2 58.4" fill="none" stroke="#D2483E" stroke-width="2.6"/><path d="M26.6 63.4 Q34 65 41.4 61.6" fill="none" stroke="#E3B24C" stroke-width="2.6"/></g></g>
       <g data-g="moth" data-p="0 0"><g data-g="flutter" data-p="0 0"><path d="M0 0 C-3 -9 -12 -9 -10 -2 C-13 3 -5 6 0 1Z M0 0 C3 -9 12 -9 10 -2 C13 3 5 6 0 1Z" fill="#F29AB8" stroke="#8E3B5C" stroke-width="2.2"/></g><path d="M0 -4 V4" stroke="#4A2338" stroke-width="3"/><path d="M-0.4 -5 L-3 -9 M0.4 -5 L3 -9" fill="none" stroke="#4A2338" stroke-width="1.6"/></g>
       <g data-g="shine" data-p="112 74"><path d="M99 76 V82 M96 79 H102 M112 68 V76 M108 72 H116 M125 76 V82 M122 79 H128" fill="none" stroke="#E0A92B" stroke-width="2.8"/></g>`,
       pose(s, part, reach, c) {
@@ -7908,15 +7907,16 @@
         /* Three cuts: down, up and down again, all from the shoulders */
         const cuts = [0.95, 1.22, 1.49];
         const calmly = guest ? during(0.3, 3.6, 0.5) : 0;
-        const hold = k => { // the two-pawed grip and the turn of the sword at any moment
+        const hold = k => { // the two-pawed grip and the turn of the sword at any moment. The blade stays outside his shoulder and face.
           const ready = sushi ? glide((k - 0.2) / 0.62) * (1 - glide((k - 1.85) / 0.6)) : 0;
           const low = sushi ? cuts.reduce((v, t, i) => v + (i === 1 ? -1 : 1) * glide((k - t) / 0.16), 0) : 0;
-          return { ready, low, x: mix(mix(62, 68, ready), 64, calmly) + 17 * low * ready, y: mix(mix(74, 71, ready), 72, calmly) + 4 * low * ready, r: mix(mix(42, 28, ready), 34, calmly) + 74 * low * ready };
+          return { ready, low, x: mix(mix(66, 76, ready), 70, calmly) + 10 * low * ready, y: mix(mix(74, 69, ready), 74, calmly) + 6 * low * ready, r: mix(mix(62, 40, ready), 54, calmly) + 62 * low * ready };
         };
         const now = hold(k);
         const { ready, low } = now;
-        const at = [now.x, now.y + 0.6 * wave(s.t, 2) * (1 - ready) - 1.2 * Math.abs(swing)];
-        const angle = now.r + 3 * swing + 14 * s.air;
+        const carry = Math.max(s.walk, s.air) * (1 - ready); // upright beside him on the move, so it never reaches whoever walks ahead
+        const at = [mix(now.x, 81, carry), mix(now.y, 71, carry) + 0.6 * wave(s.t, 2) * (1 - ready) - 1.2 * Math.abs(swing)];
+        const angle = mix(now.r, 27 + 9 * s.air, carry) + 2 * swing;
         Object.assign(part('blade'), { x: at[0], y: at[1], r: angle });
         const onBlade = y => { const q = turn([0, y], [0, 0], angle); return [q[0] + at[0], q[1] + at[1]]; };
         const near = onBlade(8.5);
@@ -7967,7 +7967,7 @@
         Object.assign(part('look'), { x: 1.5 * gaze, y: -1.7 * gaze });
         part('head').r += -5 * gaze;
         /* Both arms start under the shoulder plates, and the left shoulder comes round with every cut */
-        const twist = ready * (3 + 11 * low);
+        const twist = ready * (9 + 5 * low) + 5 * calmly + 11 * carry;
         part('plate').x = twist;
         const left = jointed([34 + twist, 63], near, [14.5, 16.5], [-0.1, 1], [5.4, 5, 4.2], 1);
         const right = jointed([71, 62], far, [11.5, 12], [1, -0.2], [5.4, 5, 4.2], -1);
@@ -8173,7 +8173,7 @@
     { id: 'musicgirl', added: '2026-12-27', aims: true, trickFor: 5, gait: 'two', travel: 'leap', line: '#2A1E28', stride: 12, lift: 5, bob: 1.6, legs: Object.fromEntries([['', ['#3B3540', '#C9C2C6'], ['#4A4350', '#F4EFEA']], ['Fox', ['#2B2430', '#8E2229'], ['#352C3A', '#B32D33']]].flatMap(([look, far, near]) => [
       [`far${look}`, { hip: [46, 82], x: 45, len: 6, w: 8, fill: far[0], boot: far[1], bootTop: 0.72, bend: -1, at: 0.5, toe: 4, air: [-12, -4] }],
       [`near${look}`, { hip: [60, 82], x: 61, len: 6, w: 8, fill: near[0], boot: near[1], bootTop: 0.72, bend: -1, at: 0, toe: 5, air: [11, -6] }]])), svg: `
-      <g data-g="behind"><g data-g="maskBack" data-p="0 0">${FOX_MASK}${MASK_THUMB}</g></g>
+      <g data-g="behind"><g data-g="maskBack" data-p="0 0">${FOX_MASK}</g></g>
       <g data-g="casual"><g data-g="body" data-p="54 92"><g data-g="pack" data-p="34 60"><path d="M34 57 Q20 57 19 68 V79 Q20 86 34 85Z" fill="#4A4654"/><path d="M20 72 H31 M25 72 V77" fill="none" stroke="#8D879A" stroke-width="2.4"/></g></g>
       <path data-s="band" fill="none" stroke-width="8"/><path data-s="band" fill="none" stroke="#C93A3F" stroke-width="3.4"/></g>
       <g data-g="head" data-p="56 54"><g data-g="hair" data-p="54 24"><path d="M30 26 C24 40 25 58 22 73 Q28 71 31 75 Q36 71 41 76 Q47 72 54 74 Q62 72 68 76 Q73 71 78 75 Q80 71 86 72 C83 56 86 40 81 26Z" fill="#3A2B3C"/><path d="M29 48 Q29 60 27 68 M80 50 Q80 61 81 68" fill="none" stroke="#7A4258" stroke-width="2.4"/></g></g>
@@ -8194,9 +8194,9 @@
       <g data-g="casual"><g data-g="body" data-p="54 92">${arm('armA', '#DF5455')}${arm('armB', '#DF5455')}</g>
       <g data-g="cupA" data-p="0 0"><path d="M-5 -7 Q-6.6 0 -5 7 H2.4 Q5.6 5 5.6 0 Q5.6 -5 2.4 -7Z" fill="#C93A3F" stroke-width="2.6"/><path d="M2.6 -5.6 V5.6" stroke-width="3.4"/></g><g data-g="cupB" data-p="0 0"><path d="M5 -7 Q6.6 0 5 7 H-2.4 Q-5.6 5 -5.6 0 Q-5.6 -5 -2.4 -7Z" fill="#C93A3F" stroke-width="2.6"/><path d="M-2.6 -5.6 V5.6" stroke-width="3.4"/></g></g>
       <g data-g="fox"><g data-g="body" data-p="54 92">${arm('armA', '#4A3E52')}${arm('armB', '#4A3E52')}<path data-s="laceA" fill="none" stroke="#C93A3F" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="2 1.6"/><path data-s="laceB" fill="none" stroke="#C93A3F" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="2 1.6"/></g></g>
+      <g data-g="mask" data-p="0 0">${FOX_MASK}</g>
       <g data-g="body" data-p="54 92">${fist('handA', '#F8D9C4')}${fist('handB', '#F8D9C4')}</g>
       <g data-g="casual"><g data-g="body" data-p="54 92"><path d="M46 71.6 H64 Q66 78 72.6 81.6 L72 84.4 Q55 88.6 37 84.6 L37 81.6 Q44 78 46 71.6Z" fill="#D23B3E" stroke="none"/><path d="M37.4 81.6 Q44 78 46 71.6 H64 Q66 78 72.4 81.6" fill="none" stroke="#7C1B22" stroke-width="2.6"/></g></g>
-      <g data-g="mask" data-p="0 0">${FOX_MASK}${MASK_THUMB}</g>
       <g data-g="veil" data-p="54 104"><path d="M22 110 Q-2 106 8 80 Q-6 70 6 57 Q-4 42 12 34 Q8 14 28 12 Q36 -9 56 -3 Q78 -13 89 4 Q108 10 104 32 Q116 43 104 57 Q114 70 101 81 Q110 106 86 110Z" fill="#FFF3F1" stroke="#D79AA0" stroke-width="2.6"/><path d="M24 40 Q30 28 42 30 M66 24 Q78 24 82 36 M22 72 Q26 84 38 82 M70 78 Q84 80 88 66 M46 56 Q54 48 64 56" fill="none" stroke="#EBBFC2" stroke-width="2.6"/></g>
       <path data-s="petals" fill="#D8413F" stroke="#7C1B22" stroke-width="1.6"/>
       <g data-g="gum" data-p="0 0"><circle r="12" fill="#F7A6C4" stroke="#B24A78" stroke-width="2.4"/><path d="M-6 -4 Q-4.4 -7.4 -1 -8" fill="none" stroke="#FFF" stroke-width="2.4"/></g>
@@ -8260,14 +8260,14 @@
         const drawn = magic ? glide((k - 0.42) / 0.3) * (1 - glide((k - 4.2) / 0.3)) : 0; // out from behind her back
         const worn = magic ? Math.max(during(0.74, 2.2, 0.36), during(3, 4.18, 0.38)) : 0;
         const size = mix(0.42, 0.84, glide(drawn * 1.4)); // small behind her back
-        const place = mixPoint(mixPoint(onBody([73, 77]), [96, 50 + 1.2 * wave(k, 4)], drawn), onHead([59, 37]), worn);
-        const tilt = mix(mix(-29, 48, drawn) + 3 * wave(k, 4) * drawn, head.r, worn);
+        const tilt = mix(mix(-80, 14, drawn) + 3 * wave(k, 4) * drawn, head.r, worn);
+        const grip = turn([mix(1, 19, worn), mix(21, 11, worn)], [0, 0], tilt).map(v => v * size); // she holds it by the chin, and by the cheek on her face
+        const face = onHead([59, 37]);
+        const hold = mixPoint(mixPoint([83, 79], [98, 61 + 1.2 * wave(k, 4)], drawn), [face[0] + grip[0], face[1] + grip[1]], worn);
         const reached = magic ? glide((k - 0.26) / 0.16) * (1 - glide((k - 4.5) / 0.2)) : 0; // her hand goes round to her back for it
-        const behind = magic && worn === 0; // it slides out from behind her, her arm stays in front
-        Object.assign(part('mask'), { x: place[0], y: place[1], r: tilt, sx: size, sy: size, o: magic && drawn > 0.01 && !behind ? 1 : 0 });
-        Object.assign(part('maskBack'), { x: place[0], y: place[1], r: tilt, sx: size, sy: size, o: magic && drawn > 0.01 && behind ? 1 : 0 });
-        const rim = turn([20, 11], [0, 0], tilt).map(v => v * size); // fingers behind the cheek, thumb in front
-        handB = mixPoint(handB, mixPoint([84, 79], inBody([place[0] + rim[0] - 2, place[1] + rim[1] + 2]), reached), held);
+        const inside = inBody(hold);
+        const reachTo = Math.hypot(inside[0] - 80, inside[1] - 70) || 1; // the wrist is a little short of what the fingers hold
+        handB = mixPoint(handB, mixPoint([82, 77], [inside[0] - (inside[0] - 80) / reachTo * 4.6, inside[1] - (inside[1] - 70) / reachTo * 4.6], reached), held);
         const show = magic ? during(1.85, 3.25, 0.35) : 0;
         handA = mixPoint(handA, [27, 73], show); // hand on her hip
         head.r += 4 * show;
@@ -8310,7 +8310,13 @@
         [handA, handB] = [sleeveA.to, sleeveB.to];
         hand('handA', sleeveA.elbow, handA);
         hand('handB', sleeveB.elbow, handB);
-        part('behind').o = behind ? 1 : 0;
+        /* The mask goes wherever that hand is */
+        const fingers = onBody([part('handB').x, part('handB').y]);
+        const behind = drawn < 0.85; // it comes out from behind her back
+        const mask = { x: fingers[0] - grip[0], y: fingers[1] - grip[1], r: tilt, sx: size, sy: size };
+        Object.assign(part('mask'), { ...mask, o: drawn > 0.01 && !behind ? 1 : 0 });
+        Object.assign(part('maskBack'), mask);
+        part('behind').o = drawn > 0.01 && behind ? 1 : 0;
 
         ['noteA', 'noteB'].forEach((name, i) => {
           const p = ((k - 1) * 0.72 + i * 0.5) % 1;
@@ -9677,7 +9683,11 @@
       const home = (plan.team.length > 7 ? SHOW_LINEUPS_WIDE : SHOW_LINEUPS)[plan.lineup][i];
       const beside = plan.moment === 'turtle' && (i === 1 || i === 2); // leaves room for the leader on the turtle
       const inward = who.aims ? (home[1] > 0.5 ? 14 : 4) * Math.sign(home[0]) : 0; // room for the bow, the sword and the hose
-      S.cast.push(showActor(who, beside ? [Math.sign(home[0]) * 74, 0.02] : [home[0] - inward, home[1]], beside ? 24 : 13));
+      const beyond = plan.team.slice(1).findIndex((m, n) => m.hip && n % 2 === (i - 1) % 2) + 1; // stands further out on the same side with a sword at the hip
+      const roomy = i && beyond > i;
+      const near = plan.lineup === 'crescent' ? (i < 3 ? 6 : 10) : i < 3 ? 4 : 3; // in the crescent that mascot stands in front, so its head needs the room
+      const away = Math.sign(home[0]) * (who.hip ? (home[1] > 0.5 ? 0 : -5) : roomy ? near : 0); // so no nose covers that sword, and no head covers that nose
+      S.cast.push(showActor(who, beside ? [Math.sign(home[0]) * 74, 0.02] : [home[0] - inward - away, home[1]], beside ? 24 : roomy ? 23 : plan.lineup === 'crescent' ? 21 : 13)); // high enough for a face above the crown in front
     });
     if (plan.moment === 'turtle') S.turtle = showActor({ ...TURTLE, turtle: true }, [0, 1.12]);
     showScript(S);
@@ -10351,7 +10361,7 @@
       at(0, () => { S.camWant = 215; S.camSpeed = 215; });
       cast.forEach(a => {
         const slot = order.indexOf(a);
-        const from = [-edge - 40 - 34 * slot, [1, 0.05, 0.6][slot % 3]];
+        const from = [-edge - 40 - 34 * slot, a.who.aims && slot ? 0 : [1, 0.05, 0.6][slot % 3]]; // a sword or a hose passes behind whoever runs ahead
         const to = [gap * ((cast.length - 1) / 2 - slot) - 14, from[1]];
         const pace = 0.4 + 0.07 * rand();
         at(0.35, () => {

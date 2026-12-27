@@ -14,7 +14,7 @@ Every new or changed drawing or animation passes this review before anyone is as
 Give each item a pass or a fail for each mascot, and name the frame that shows it.
 
 1. **Anatomy.** The right number of limbs. Arms start at the shoulders and legs at the hips. Joints bend the natural way, matching limbs have matching lengths, and nothing is detached or looks like a tube stuck on.
-2. **Hands and paws.** Fully drawn, and really holding what they carry in every frame.
+2. **Hands and paws.** Fully drawn, and really holding what they carry in every frame. A held prop stays in the hand: never at the wrist, forearm or elbow, and never beside the hand. It never passes through the body either: a blade, bow or stick is clear of the body or plainly in front of it along its whole length, not in front at one end and behind a shoulder or a cheek further up. Check it standing, walking, leaping, in every trick, and in the team show too, where both faults below were easiest to see.
 3. **Silhouette.** No humps, doubled parts or floating pieces. Easy to recognize at 50 px, and easy to tell from the other mascots.
 4. **Construction.** Objects look properly built and attached, and move as one piece.
 5. **Movement.** True to how that animal or person moves, with weight, anticipation and follow-through. No sliding feet, jumps between frames or stiff parts.
@@ -84,3 +84,7 @@ Build arms with the helpers in `index.html`: `jointed()` for a hand that stays o
 - Turkey: the outfit has to match the picture that was sent.
 - Paper towel archer: no paper coming out from under him.
 - Pea (27 December 2026): juggling with one hand up and the other down looked like the "6-7" meme. No mascot holds out both hands and bobs them up and down in turn, in tricks, dances or the team show.
+- Samurai cat (27 December 2026): the sword left his hands in front of his chest, went behind his shoulder guard and came out beside his cheek, because the guard was drawn after the blade. The user saw it; our review had passed it.
+- Fox-mask girl (27 December 2026): the mask hung behind her forearm, at the elbow, with the hand past it. The user saw it in the team show; our review had passed it. The mask is now placed from the hand that holds it.
+- Elf hero (found while checking every other prop for the same faults): the lifted sword covered an eye.
+- Team show (found by the reviewer): the samurai's blade lay across the face of whoever ran ahead, and the golden lion's nose covered the sword at the wolf-caller's hip. Whoever carries something long now runs behind the next one, and a mascot with `hip: true` gets more room beside it.
