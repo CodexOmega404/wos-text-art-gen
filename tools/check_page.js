@@ -72,6 +72,21 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
             openAll('#matrix-tbody button', `matrix ${m}`);
           });
           openAll('#events-strip button', 'event strip');
+          /* On State-versus-State Preparation days, Next 5 Days must show the same ratings as the State-versus-State matrix */
+          const ratings = m => {
+            document.querySelector(`[data-matrix-mode="${m}"]`).click();
+            return new Map([...document.querySelectorAll('#matrix-tbody tr:not(.matrix-group-row)')].map(tr => [
+              tr.querySelector('.res-label-btn').innerText.replace(/^\s*\d+\.\s*/, '').trim(),
+              [...tr.querySelectorAll('.status-btn')].map(b => b.className)
+            ]));
+          };
+          const svsRatings = ratings('svs');
+          const weekRatings = ratings('week');
+          const prepDays = [...document.querySelectorAll('#matrix-thead th')].slice(2).map(th => +(th.innerText.match(/SvS (\d)/) || [])[1] || 0);
+          svsRatings.forEach((marks, name) => prepDays.forEach((n, i) => {
+            const shown = (weekRatings.get(name) || [])[i];
+            if (n && shown !== marks[n - 1]) bad.push(`${lang} matrix ${name}: SvS Day ${n} shows ${shown}, expected ${marks[n - 1]}`);
+          }));
         }
         if (tab === 'resources') {
           const select = document.getElementById('calc-mode');
