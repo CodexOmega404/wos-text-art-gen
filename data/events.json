@@ -48,7 +48,8 @@
     "de": "Schlacht in der Gießerei",
     "fr": "Bataille de la Fonderie",
     "it": "Battaglia della Fonderia"
-   }
+   },
+   "guide": "foundry"
   },
   "winter-festivities": {
    "name": {
@@ -2989,7 +2990,7 @@
   },
   "svs": {
    "url": "https://wosguru.com/svs",
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "summary": [
     {
      "en": "Each resource scores only on its listed days. Save it for one of those days.",
@@ -3085,7 +3086,7 @@
   },
   "fortress": {
    "url": "https://wosguru.com/facilities-fortresses",
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "summary": [
     {
      "en": "Fortress battles are fought every Friday in a 2-hour window.",
@@ -3456,6 +3457,54 @@
      "de": "Schicke alle freien Märsche zu den goldenen Ausbrüchen. Sie erscheinen 10, 11, 12, 20, 21 und 22 Minuten nach dem Start und geben 200 Orichalkum pro Sekunde.",
      "fr": "Envoyez toutes les marches libres vers les éruptions dorées. Elles apparaissent 10, 11, 12, 20, 21 et 22 minutes après le début et donnent 200 d’orichalque par seconde.",
      "it": "Invia tutte le marce libere alle eruzioni dorate. Compaiono 10, 11, 12, 20, 21 e 22 minuti dopo l’inizio e danno 200 di oricalco al secondo."
+    }
+   ]
+  },
+  "foundry": {
+   "url": "https://wosguru.com/foundry-battle",
+   "checked": "2026-12-27",
+   "summary": [
+    {
+     "en": "Two alliances fight for 60 minutes over 11 buildings. Every building you hold pays points each minute.",
+     "ko": "두 연맹이 60분 동안 건물 11개를 두고 싸웁니다. 점령한 건물은 매분 점수를 줍니다.",
+     "zh": "两个联盟在60分钟内争夺11座建筑。占领的每座建筑每分钟都会产出积分。",
+     "ja": "2つの同盟が60分間、11の建物を奪い合います。占領した建物は毎分ポイントを生みます。",
+     "es": "Dos alianzas luchan durante 60 minutos por 11 edificios. Cada edificio que controlas da puntos cada minuto.",
+     "pt": "Duas alianças lutam por 60 minutos por 11 edifícios. Cada edifício que você controla rende pontos por minuto.",
+     "tr": "İki ittifak 11 bina için 60 dakika savaşır. Elinizdeki her bina dakika başına puan verir.",
+     "ar": "يتقاتل تحالفان لمدة 60 دقيقة على 11 مبنى. كل مبنى تسيطر عليه يمنح نقاطًا كل دقيقة.",
+     "id": "Dua aliansi bertarung selama 60 menit memperebutkan 11 bangunan. Setiap bangunan yang dikuasai memberi poin tiap menit.",
+     "de": "Zwei Allianzen kämpfen 60 Minuten lang um 11 Gebäude. Jedes gehaltene Gebäude bringt jede Minute Punkte.",
+     "fr": "Deux alliances s’affrontent pendant 60 minutes pour 11 bâtiments. Chaque bâtiment tenu rapporte des points par minute.",
+     "it": "Due alleanze combattono per 60 minuti per 11 edifici. Ogni edificio che controlli dà punti ogni minuto."
+    },
+    {
+     "en": "Take the Boiler Room and the Transit Station first. They halve your capture time and your free teleport cooldown.",
+     "ko": "증기 보일러와 환승역을 먼저 점령하세요. 점령 시간과 무료 순간이동 대기 시간이 절반으로 줄어듭니다.",
+     "zh": "先占领蒸汽锅炉和中继站。它们会让占领时间和免费迁城的冷却时间减半。",
+     "ja": "まずスチームボイラーと中継所を占領しましょう。占領時間と無料テレポートのクールダウンが半分になります。",
+     "es": "Toma primero la Sala de Calderas y la Estación de Tránsito Central. Reducen a la mitad el tiempo de captura y la espera del teletransporte gratuito.",
+     "pt": "Tome primeiro a Sala da Caldeira e a Estação de Transporte Central. Elas cortam pela metade o tempo de captura e a espera do teletransporte grátis.",
+     "tr": "Önce Kazan Dairesi ile Transit İstasyonunu alın. Ele geçirme sürenizi ve ücretsiz ışınlanma beklemesini yarıya indirirler.",
+     "ar": "سيطر أولًا على غرفة المرجل ومحطة النقل المركزية. فهما تخفضان وقت السيطرة وانتظار الانتقال المجاني إلى النصف.",
+     "id": "Rebut Boiler Room dan Transit Station lebih dulu. Keduanya memangkas separuh waktu perebutan dan jeda teleport gratis.",
+     "de": "Nehmt zuerst den Kesselraum und die Zentrale Transitstation ein. Sie halbieren eure Eroberungszeit und die Abklingzeit des kostenlosen Teleports.",
+     "fr": "Prenez d’abord la Chaufferie et la Station de Transit Centrale. Elles réduisent de moitié le temps de capture et l’attente de la téléportation gratuite.",
+     "it": "Prendete prima la Sala Caldaie e la Stazione di Transito. Dimezzano il tempo di conquista e l’attesa del teletrasporto gratuito."
+    },
+    {
+     "en": "The Imperial Foundry opens at minute 15 and pays the most: 9,000 points at first capture, then 1,800 a minute. Troops are only injured, never killed.",
+     "ko": "왕립 무기공장은 15분에 열리며 점수가 가장 높습니다. 첫 점령 9,000점, 이후 분당 1,800점입니다. 병력은 부상만 입고 죽지 않습니다.",
+     "zh": "皇家兵工厂在第15分钟开放，积分最高：首次占领9,000，之后每分钟1,800。部队只会受伤，不会阵亡。",
+     "ja": "王室兵器工場は開始15分後に開き、最も高得点です。初回占領で9,000、その後は毎分1,800ポイント。兵士は負傷するだけで、死亡しません。",
+     "es": "La Fundición Imperial abre en el minuto 15 y es la que más da: 9.000 puntos en la primera captura y luego 1.800 por minuto. Las tropas solo quedan heridas, nunca mueren.",
+     "pt": "A Forja Imperial abre no minuto 15 e é a que mais rende: 9.000 pontos na primeira captura e depois 1.800 por minuto. As tropas só ficam feridas, nunca morrem.",
+     "tr": "İmparatorluk Dökümhanesi 15. dakikada açılır ve en çok puanı verir: ilk ele geçirmede 9.000, sonra dakikada 1.800. Birlikler yalnızca yaralanır, ölmez.",
+     "ar": "يُفتح مسبك الأسلحة الإمبراطوري عند الدقيقة 15 ويمنح أكبر عدد من النقاط: 9,000 عند أول سيطرة، ثم 1,800 كل دقيقة. القوات تُصاب فقط ولا تموت.",
+     "id": "Imperial Foundry terbuka pada menit ke-15 dan memberi poin terbanyak: 9.000 saat pertama direbut, lalu 1.800 per menit. Pasukan hanya terluka, tidak pernah mati.",
+     "de": "Die Kaiserliche Gießerei öffnet in Minute 15 und bringt am meisten: 9.000 Punkte bei der ersten Eroberung, danach 1.800 pro Minute. Truppen werden nur verletzt, nie getötet.",
+     "fr": "La Fonderie Impériale ouvre à la minute 15 et rapporte le plus : 9 000 points à la première capture, puis 1 800 par minute. Les troupes sont seulement blessées, jamais tuées.",
+     "it": "La Fonderia Imperiale apre al minuto 15 e rende di più: 9.000 punti alla prima conquista, poi 1.800 al minuto. Le truppe vengono solo ferite, mai uccise."
     }
    ]
   },
