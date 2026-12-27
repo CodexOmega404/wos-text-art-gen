@@ -135,11 +135,19 @@ async function draw(page, spec) {
   await upload([await sample('backpack'), await sample('resources'), await sample('speedup')]);
   same('samples', await boxes('shot'), { build: '69566m', general: '29130m', fc: '2365', rfc: '147', meat: '2.30B', wood: '1.94B', coal: '307.46M', iron: '85.92M' });
   await page.click('#sh-no');
+  /* The same samples hold what Do Research needs */
+  const research = async kind => { await page.click('#planner .pl-steps [data-pl-go="0"]'); await page.click('[data-pl-goal="2"]'); await page.click(`[data-rs-kind="${kind}"]`); };
+  await research('wa');
+  await upload([await sample('backpack'), await sample('resources'), await sample('speedup')]);
+  const seen = await boxes('shot');
+  if (seen.fcs !== '3908' || seen.research !== '14265m' || !seen.steel || seen.fc) problems.push(`samples for the War Academy: ${JSON.stringify(seen)}`);
+  await page.click('#sh-no');
+  await step2(0);
 
-  const times = await draw(page, { rows: [['general', '20 day(s)5 hr(s)30 min'], ['train', '13 day(s)14 hr(s)8 min'], ['build', '48 day(s)7 hr(s)26 min'], ['research', '9 day(s)21 hr(s)']] });
-  const stock = await draw(page, { rows: [['gems', '12.34K', '56.78K'], ['meat', '402.15M', '2.30B'], ['wood', '318.67M', '1.94B'], ['coal', '95.28M', '307.46M'], ['iron', '46.13M', '85.92M']] });
+  const times = await draw(page, { rows: [['general', '20 day(s)5 hr(s)30 min'], ['train', '13 day(s)14 hr(s)8 min'], ['build', '48 day(s)7 hr(s)26 min'], ['research', '9 day(s)21 hr(s)'], ['learn', '6 day(s)10 hr(s)15 min']] });
+  const stock = await draw(page, { rows: [['gems', '12.34K', '56.78K'], ['meat', '402.15M', '2.30B'], ['wood', '318.67M', '1.94B'], ['coal', '95.28M', '307.46M'], ['iron', '46.13M', '85.92M'], ['steel', '1.25M', '8.40M']] });
   const other = await draw(page, { rows: [['gems', '12.34K', '56.78K'], ['meat', '402.15M', '2.60B'], ['wood', '318.67M', '1.#4B'], ['coal', '795.28M', '307.46M']] });
-  const pack = await draw(page, { cells: [['fc', '2,365'], ['rfc', '147'], ['shard', '3,908']] });
+  const pack = await draw(page, { cells: [['fc', '2,365'], ['rfc', '147'], ['fcs', '3,908']] });
   const blurred = await draw(page, { cells: [['fc', '2,#65'], ['rfc', '147']] });
   const wrong = { name: 'note.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') };
 
@@ -162,6 +170,13 @@ async function draw(page, spec) {
   same('troops', (await boxes('shot')).train, '19568m');
   await page.click('#sh-yes');
   same('troops used', await boxes('pl'), { train: '19568m', general: '29130m', meat: '2.35B', wood: '1.94B', coal: '307.46M', iron: '85.92M' });
+  await research('ex');
+  same('experts', await boxes('shot'), { learn: '9255m' });
+  await page.click('#sh-yes');
+  same('experts used', await boxes('pl'), { book: '', learn: '9255m', general: '29130m', xp: '' });
+  await research('wa');
+  same('War Academy', await boxes('shot'), { fcs: '3908', research: '14220m', steel: '8.40M' });
+  await page.click('#sh-no');
   await step2(0);
 
   /* Different, blurred, impossible and useless pictures */

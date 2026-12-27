@@ -5328,6 +5328,20 @@
   "date": "2026-12-27",
   "items": [
    {
+    "en": "New: Do Research in the SvS planner (Beta)",
+    "ko": "신규: SvS 플래너 연구하기 (베타)",
+    "zh": "新增：SvS 规划“进行研究”（测试版）",
+    "ja": "新機能：SvSプランナーの研究（ベータ版）",
+    "es": "Nuevo: Investigar en el plan SvS (Beta)",
+    "pt": "Novo: Pesquisar no plano SvS (Beta)",
+    "tr": "Yeni: SvS planında Araştırma Yap (Beta)",
+    "ar": "جديد: إجراء بحث في مخطط SvS (تجريبي)",
+    "id": "Baru: Lakukan Riset di rencana SvS (Beta)",
+    "de": "Neu: Forschen im SvS-Planer (Beta)",
+    "fr": "Nouveau : Rechercher dans le plan SvS (bêta)",
+    "it": "Novità: Fai ricerca nel piano SvS (Beta)"
+   },
+   {
     "en": "SvS planner reads your stock from screenshots",
     "ko": "SvS 플래너: 스크린샷에서 보유 자원 읽기",
     "zh": "SvS 规划可从截图读取您的资源",
@@ -5382,20 +5396,6 @@
     "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
     "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
     "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
-   },
-   {
-    "en": "On computers, a second mascot drops by now and then",
-    "ko": "컴퓨터에서는 가끔 두 번째 마스코트가 놀러 와요",
-    "zh": "在电脑上，偶尔会有第二个吉祥物来串门",
-    "ja": "パソコンでは、ときどき2体目のマスコットが遊びに来ます",
-    "es": "En computadora, a veces aparece una segunda mascota",
-    "pt": "No computador, às vezes aparece um segundo mascote",
-    "tr": "Bilgisayarda ara sıra ikinci bir maskot uğruyor",
-    "ar": "على الكمبيوتر، تزورنا شخصية ثانية من حين لآخر",
-    "id": "Di komputer, kadang maskot kedua ikut mampir",
-    "de": "Am Computer schaut ab und zu ein zweites Maskottchen vorbei",
-    "fr": "Sur ordinateur, une deuxième mascotte passe de temps en temps",
-    "it": "Al computer, ogni tanto passa una seconda mascotte"
    }
   ]
  }

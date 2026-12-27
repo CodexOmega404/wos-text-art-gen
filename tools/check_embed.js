@@ -95,7 +95,13 @@ async function visit(browser, name, options) {
   }
   await guide.selectOption('#tr-l-infantry', 'FC9');
   await outer[0].evaluate(() => { window.moved = 0; });
-  for (const [step, selector] of [['unlock T11', '#tr-t11-infantry'], ['show the troop plan', '#planner .pl-foot .btn-green'], ['promote only', '[data-tr-mode="1"]'], ['train only', '[data-tr-mode="2"]'], ['back to the calculator', '#pl-back']]) {
+  for (const [step, selector] of [['unlock T11', '#tr-t11-infantry'], ['show the troop plan', '#planner .pl-foot .btn-green'], ['promote only', '[data-tr-mode="1"]'], ['train only', '[data-tr-mode="2"]'], ['step 1 again', '#planner .pl-steps [data-pl-go="0"]'], ['choose Do Research', '[data-pl-goal="2"]'], ['choose War Academy', '[data-rs-kind="wa"]'], ['on to the research levels', '#planner .pl-foot .btn-green']]) {
+    await down();
+    await click(step, selector, /btn-green|data-pl-go=|rs-kind/.test(selector));
+  }
+  await guide.selectOption('#rs-gate-wa', '9');
+  await outer[0].evaluate(() => { window.moved = 0; });
+  for (const [step, selector] of [['I have Helios', '[data-rs-helios]'], ['close a troop type', '.rs-block summary'], ['show the research plan', '#planner .pl-foot .btn-green'], ['choose myself', '[data-rs-mode="1"]'], ['tap a research', '[data-rs-pick]'], ['smart research', '[data-rs-mode="0"]'], ['back to the calculator', '#pl-back']]) {
     await down();
     await click(step, selector, /btn-green|pl-back/.test(selector));
   }

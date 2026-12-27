@@ -920,8 +920,6 @@
     background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; cursor: pointer;
   }
   .pl-choice.active { border-color: #B45309; background: var(--accent-amber-soft); }
-  .pl-choice:disabled { cursor: default; }
-  .pl-choice:disabled img, .pl-choice:disabled strong { opacity: 0.55; }
   .pl-choice .pl-pic { width: 72px; height: 72px; }
   .pl-pic { width: 46px; height: 46px; flex: none; object-fit: contain; }
   .pl-builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -976,6 +974,35 @@
   .pl-pick span { flex: 1 1 0; min-width: 0; }
   .pl-pick small { display: block; font-size: 12px; color: var(--ink-muted); }
   .pl-pick .pl-pic { width: 38px; height: 38px; }
+  .pl-steps button:disabled, .pl-foot .btn:disabled { opacity: 0.5; cursor: default; }
+  .rs-beta { margin-top: 0; }
+  .rs-block .chip-btn { margin-bottom: 8px; }
+  .rs-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+  .rs-kind small { font-size: 12.5px; font-weight: 400; color: var(--ink-muted); }
+  .rs-uses { display: flex; gap: 6px; }
+  .rs-first { margin-bottom: 10px; }
+  .rs-blocks { display: grid; gap: 8px; }
+  @media (min-width: 900px) { .rs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+  .rs-block { padding: 0 10px; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
+  .rs-block .rs-block { margin-bottom: 6px; background: var(--surface); }
+  .rs-block[open] { padding-bottom: 8px; }
+  .rs-block summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 0; cursor: pointer; }
+  .rs-block summary::after { content: '▾'; color: var(--ink-muted); }
+  .rs-block[open] > summary::after { content: '▴'; }
+  .rs-block summary strong { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .rs-block summary small { color: var(--ink-muted); }
+  .rs-block .pl-pic { width: 36px; height: 36px; }
+  .rs-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--border); font-size: 13px; }
+  .rs-row label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; flex: 1 1 0; min-width: 0; font-weight: 600; text-align: start; }
+  .rs-row label span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .rs-row label small { flex-basis: 100%; }
+  .rs-row select { flex: none; width: auto; min-width: 84px; max-width: none; margin: 0; padding: 8px 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; }
+  .rs-row.set select { border-color: #16A34A; }
+  .rs-skills { width: 100%; }
+  .rs-bond { font-size: 12.5px; color: var(--accent-green); }
+  .tr-camp input[data-rs-sigils] { width: 100%; max-width: 260px; padding: 8px 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; }
+  .rs-also { margin: 12px 0; }
+  .rs-go { margin-top: 8px; }
 
   .timeline-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
   .timeline-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.5px; }
@@ -3741,6 +3768,202 @@
     }
   };
 
+  /* Do Research wording. Research and expert names stay in English for now: their names in the game in other languages are unconfirmed. */
+  const RESEARCH_I18N = {
+    en: {
+      beta: 'Beta', betaNote: 'Do Research is a Beta. Its math, suggestions and design will still improve, so check the plan against the game before you spend anything.',
+      ask: 'What kind of research?', experts: 'Experts', types: ['Infantry', 'Lancer', 'Marksman'], cats: { growth: 'Growth', economy: 'Economy', battle: 'Battle' },
+      kindFx: ['The most points: every Fire Crystal Shard counts. Shards usually run out first, and the speedups you have left can go to the Research Center.', 'Growth, Economy and Battle. It needs no Fire Crystal Shards, so only speedups earn points.', 'Sigils, Books of Knowledge and Learning Speedups.'],
+      step3: ['Research levels', 'Expert levels'], steel: 'Steel', xp: 'Learning XP you have now',
+      bonus: 'Research bonuses (optional)', speed: 'City Growth Bonus: Research Speed (%)', find: 'In Bonus Overview, go to Growth and copy Research Speed.', fxSpeed: 'Research speed', sample: 'A 10-day research takes {t}.', noBonus: 'No bonuses chosen. Every research takes its full time.',
+      shards: 'Fire Crystal Shards are on the same Backpack page.', exNote: 'One minute of learning gives 60 Learning XP. No speed bonus is counted for learning.',
+      gate: '{b} level', gateFirst: 'Choose the {b} level first.', note: 'Choose the levels the game shows. When you raise one, the research it needs first is set too.', noteEx: 'Choose the level of each expert you want in the plan. If you will raise it with gifts first, choose the level you will reach.',
+      hasHelios: 'I have {h}', upTo: 'Everything done up to tier', firstType: 'Troop type to finish first', auto: 'Automatic: closest to done',
+      level: 'Expert level', advanced: 'Already advanced to {r}', sigils: 'Sigils of this expert (needs {n} for {r})', opens: 'Opens at {r}',
+      modes: ['Smart suggestion', 'Choose myself'], rules: ['Flame Squad for all three troop types first, because it is cheap. Then one troop type at a time: Health and Lethality, Attack and Defense, Flame Legion, Helios, Helios Training, then Healing and First Aid.', 'Research, construction and marches first: Tool Enhancement, Tooling Up and Command Tactics. Then Regimental Expansion, the rest of Battle, the rest of Growth, and Economy. The lowest tier goes first.', 'Sigils first, because they give the most points. Then the skill level that needs the least Learning XP, one level at a time.', 'Tap what you want. What it needs first is added.'],
+      order: 'Do this, in this order', nothing: 'What you entered can’t finish anything here yet.', withNeeds: 'This includes what it needs first.', needGate: '{b} needs {g} {n}.', needTotal: '{b} needs a total skill level of {n} first.', needLevel: '{b} needs expert level {n} first.',
+      start: 'You can also start {b} {l} with what is left, even if it does not finish. SvS counts what you use when you use it, so this adds about {n} points. They are not in the total above.',
+      also: 'Use the rest in the Research Center', alsoFx: '{t} of speedups are left: up to {n} more points.', alsoTitle: 'Research Center, with what is left', alsoSet: 'Set your Research Center levels in step 3.',
+      noLevels: 'Set your levels in step 3 first.', noPick: 'Tap at least one.', fine: 'The plan finishes everything at once with speedups. Costs are the rounded numbers the game shows, so small differences are possible. T12 research is not included.', fineEx: 'Raising an expert’s level with gifts and the research that opens at Intimate are not included.'
+    },
+    ko: {
+      beta: '베타', betaNote: '연구하기는 베타입니다. 계산, 추천, 디자인은 계속 개선됩니다. 자원을 쓰기 전에 게임에서 계획을 확인하세요.',
+      ask: '어떤 연구를 하나요?', experts: '전문가', types: ['방패병', '창병', '궁병'], cats: { growth: '성장', economy: '경제', battle: '전투' },
+      kindFx: ['포인트가 가장 많습니다. 불의 수정 조각마다 점수를 얻습니다. 보통 조각이 먼저 떨어지며, 남은 가속은 연구소에 쓸 수 있습니다.', '성장, 경제, 전투 연구입니다. 불의 수정 조각이 필요 없어서 가속만 점수가 됩니다.', '전문가 표식, 지식의 서, 학습 가속을 씁니다.'],
+      step3: ['연구 레벨', '전문가 레벨'], steel: '강철', xp: '현재 보유한 학습 경험치',
+      bonus: '연구 보너스 (선택)', speed: '도시 성장 보너스: 연구 속도 (%)', find: '보너스 보기의 성장 항목에서 연구 속도를 입력하세요.', fxSpeed: '연구 속도', sample: '10일 걸리는 연구가 {t} 걸립니다.', noBonus: '선택한 보너스가 없습니다. 모든 연구에 원래 시간이 걸립니다.',
+      shards: '불의 수정 조각은 배낭의 같은 화면에 있습니다.', exNote: '학습 1분은 학습 경험치 60입니다. 학습에는 속도 보너스를 계산하지 않습니다.',
+      gate: '{b} 레벨', gateFirst: '먼저 {b} 레벨을 선택하세요.', note: '게임에 표시된 레벨을 선택하세요. 레벨을 올리면 먼저 필요한 연구도 함께 설정됩니다.', noteEx: '계획에 넣을 전문가의 레벨을 선택하세요. 먼저 선물로 올릴 예정이라면 도달할 레벨을 선택하세요.',
+      hasHelios: '{h} 보유', upTo: '이 단계까지 모두 완료', firstType: '먼저 완성할 병종', auto: '자동: 완성에 가장 가까운 병종',
+      level: '전문가 레벨', advanced: '이미 {r}(으)로 승급함', sigils: '이 전문가의 표식 ({r}에 {n}개 필요)', opens: '{r}에서 열림',
+      modes: ['스마트 추천', '직접 선택'], rules: ['비용이 적은 세 병종의 Flame Squad가 먼저입니다. 그다음 한 병종씩 진행합니다: 생명력과 살상력, 공격력과 방어력, Flame Legion, Helios, Helios Training, Healing과 First Aid 순서입니다.', '연구, 건설, 행군이 먼저입니다: Tool Enhancement, Tooling Up, Command Tactics. 그다음 Regimental Expansion, 나머지 전투, 나머지 성장, 경제 순서이며 낮은 단계부터 합니다.', '포인트가 가장 많은 표식이 먼저입니다. 그다음 학습 경험치가 가장 적게 드는 스킬을 한 레벨씩 올립니다.', '원하는 것을 누르세요. 먼저 필요한 것은 자동으로 추가됩니다.'],
+      order: '이 순서로 진행하세요', nothing: '입력한 자원으로는 아직 완료할 수 있는 것이 없습니다.', withNeeds: '먼저 필요한 것도 포함됩니다.', needGate: '{b}: {g} {n} 필요.', needTotal: '{b}: 먼저 스킬 레벨 합계 {n} 필요.', needLevel: '{b}: 먼저 전문가 레벨 {n} 필요.',
+      start: '남은 것으로 {b} {l}을(를) 시작할 수도 있습니다. 완료되지 않아도 SvS는 사용할 때 점수를 주므로 약 {n}포인트가 추가됩니다. 위 합계에는 포함되지 않았습니다.',
+      also: '남은 가속을 연구소에 사용', alsoFx: '가속 {t}이(가) 남습니다. 최대 {n}포인트를 더 얻을 수 있습니다.', alsoTitle: '연구소, 남은 자원으로', alsoSet: '3단계에서 연구소 레벨을 설정하세요.',
+      noLevels: '먼저 3단계에서 레벨을 설정하세요.', noPick: '하나 이상 누르세요.', fine: '모두 가속으로 즉시 완료하는 계획입니다. 비용은 게임에 표시되는 반올림 수치라서 조금 다를 수 있습니다. T12 연구는 포함되지 않습니다.', fineEx: '선물로 전문가 레벨을 올리는 것과 Intimate에서 열리는 연구는 포함되지 않습니다.'
+    },
+    zh: {
+      beta: '测试版', betaNote: '“进行研究”是测试版，计算、建议和设计还会改进。花费资源前，请先在游戏中核对计划。',
+      ask: '要做哪种研究？', experts: '专家', types: ['盾兵', '矛兵', '射手'], cats: { growth: '成长', economy: '经济', battle: '战斗' },
+      kindFx: ['积分最多：每个火晶微粒都计分。微粒通常最先用完，剩下的加速可以用在科技研究所。', '成长、经济和战斗研究。不需要火晶微粒，因此只有加速计分。', '使用专家印记、知识之书和学习加速。'],
+      step3: ['研究等级', '专家等级'], steel: '钢材', xp: '现有的学习经验',
+      bonus: '研究加成（可选）', speed: '城市成长加成：研究速度 (%)', find: '在加成总览的“成长”中，填写研究速度。', fxSpeed: '研究速度', sample: '原本 10 天的研究需要 {t}。', noBonus: '未选择加成，每项研究都需要完整时间。',
+      shards: '火晶微粒在背包的同一页面。', exNote: '学习 1 分钟获得 60 学习经验。学习不计算速度加成。',
+      gate: '{b}等级', gateFirst: '请先选择{b}等级。', note: '请选择游戏中显示的等级。提高某项等级时，它所需的前置研究也会一起设置。', noteEx: '请为要列入计划的专家选择等级。如果会先送礼提升，请选择将达到的等级。',
+      hasHelios: '我有 {h}', upTo: '已全部完成到第几阶', firstType: '先完成的兵种', auto: '自动：最接近完成的兵种',
+      level: '专家等级', advanced: '已晋升到 {r}', sigils: '该专家的印记（{r} 需要 {n} 个）', opens: '{r} 时开启',
+      modes: ['智能建议', '自己选择'], rules: ['先做三个兵种的 Flame Squad，因为花费很少。然后一次专注一个兵种：生命和杀伤力、攻击和防御、Flame Legion、Helios、Helios Training，最后是 Healing 和 First Aid。', '先做研究、建造和行军：Tool Enhancement、Tooling Up 和 Command Tactics。然后是 Regimental Expansion、其余战斗、其余成长和经济。低阶优先。', '先用印记，因为积分最多。然后选择所需学习经验最少的技能，每次升一级。', '点按想要的项目，所需的前置项目会自动加入。'],
+      order: '按此顺序进行', nothing: '您输入的资源还不足以完成任何一项。', withNeeds: '已包含它的前置项目。', needGate: '{b}需要{g} {n}。', needTotal: '{b}需要技能总等级先达到 {n}。', needLevel: '{b}需要专家先达到 {n} 级。',
+      start: '您还可以用剩余资源开始 {b} {l}，即使无法完成。SvS 在您使用时计分，因此约可再得 {n} 积分。上面的总数未包含这部分。',
+      also: '把剩余的用在科技研究所', alsoFx: '还剩 {t} 加速，最多可再得 {n} 积分。', alsoTitle: '科技研究所：使用剩余资源', alsoSet: '请在第 3 步设置科技研究所的等级。',
+      noLevels: '请先在第 3 步设置等级。', noPick: '请至少点按一项。', fine: '此计划用加速立即完成所有项目。费用是游戏显示的取整数字，可能会有少量误差。不包含 T12 研究。', fineEx: '不包含用礼物提升专家等级，也不包含 Intimate 时开启的研究。'
+    },
+    ja: {
+      beta: 'ベータ版', betaNote: '「研究する」はベータ版です。計算、提案、デザインは今後も改善します。資源を使う前に、ゲームでプランを確認してください。',
+      ask: 'どの研究をしますか？', experts: '専門家', types: ['盾兵', '槍兵', '弓兵'], cats: { growth: '成長', economy: '経済', battle: '戦闘' },
+      kindFx: ['ポイントが最も多い研究です。火晶の欠片 1 個ごとに加算されます。たいてい欠片が先になくなり、残った加速は科学研究所に使えます。', '成長、経済、戦闘の研究です。火晶の欠片は不要で、加速だけがポイントになります。', '専門家の印、知識の書、学習加速を使います。'],
+      step3: ['研究レベル', '専門家レベル'], steel: '鋼材', xp: '手持ちの学習経験値',
+      bonus: '研究ボーナス（任意）', speed: '都市の成長ボーナス：研究速度 (%)', find: '強化一覧の「成長」にある研究速度を入力します。', fxSpeed: '研究速度', sample: '10 日かかる研究が {t} になります。', noBonus: 'ボーナスが選ばれていません。どの研究も通常の時間がかかります。',
+      shards: '火晶の欠片はバックパックの同じ画面にあります。', exNote: '学習 1 分で学習経験値 60 が得られます。学習には速度ボーナスを計算しません。',
+      gate: '{b}のレベル', gateFirst: '先に{b}のレベルを選んでください。', note: 'ゲームに表示されるレベルを選んでください。レベルを上げると、先に必要な研究も設定されます。', noteEx: 'プランに入れる専門家のレベルを選んでください。先に贈り物で上げる場合は、到達するレベルを選んでください。',
+      hasHelios: '{h} を持っている', upTo: 'すべて完了した段階', firstType: '先に完成させる兵種', auto: '自動：完成に最も近い兵種',
+      level: '専門家レベル', advanced: '{r} に昇格済み', sigils: 'この専門家の印（{r} に {n} 個必要）', opens: '{r} で解放',
+      modes: ['おすすめ', '自分で選ぶ'], rules: ['まず安く済む 3 兵種の Flame Squad。その後は 1 兵種ずつ、体力と殺傷力、攻撃力と防御力、Flame Legion、Helios、Helios Training、最後に Healing と First Aid の順です。', 'まず研究・建設・行軍の Tool Enhancement、Tooling Up、Command Tactics。次に Regimental Expansion、残りの戦闘、残りの成長、経済の順で、低い段階が先です。', 'ポイントが最も多い印が先です。次に、必要な学習経験値が最も少ないスキルを 1 レベルずつ上げます。', 'やりたいものをタップしてください。先に必要なものは自動で加わります。'],
+      order: 'この順番で進めます', nothing: '入力した資源では、まだ何も完了できません。', withNeeds: '先に必要なものも含みます。', needGate: '{b}には{g} {n} が必要です。', needTotal: '{b}には先にスキルレベル合計 {n} が必要です。', needLevel: '{b}には先に専門家レベル {n} が必要です。',
+      start: '残りで {b} {l} を開始することもできます。完了しなくても、SvS は使った時点で加算されるため、約 {n} ポイント増えます。上の合計には含まれていません。',
+      also: '残りを科学研究所に使う', alsoFx: '加速が {t} 残ります。最大で {n} ポイント増やせます。', alsoTitle: '科学研究所（残りを使用）', alsoSet: 'ステップ 3 で科学研究所のレベルを設定してください。',
+      noLevels: '先にステップ 3 でレベルを設定してください。', noPick: '1 つ以上タップしてください。', fine: 'すべて加速ですぐに完了するプランです。コストはゲームに表示される四捨五入の数字のため、少し違うことがあります。T12 の研究は含まれません。', fineEx: '贈り物による専門家レベルの上昇と、Intimate で解放される研究は含まれません。'
+    },
+    es: {
+      beta: 'Beta', betaNote: 'Investigar está en Beta. Sus cálculos, sugerencias y diseño aún van a mejorar: comprueba el plan en el juego antes de gastar nada.',
+      ask: '¿Qué tipo de investigación?', experts: 'Expertos', types: ['Infantería', 'Lanceros', 'Tiradores'], cats: { growth: 'Crecimiento', economy: 'Economía', battle: 'Batalla' },
+      kindFx: ['Lo que más puntos da: cada Fragmento de Cristal de Fuego cuenta. Suelen acabarse primero, y los aceleradores que sobren pueden ir al Centro de investigación.', 'Crecimiento, Economía y Batalla. No necesita Fragmentos de Cristal de Fuego, así que solo puntúan los aceleradores.', 'Emblemas, Libros del Saber y Aceleradores de Estudio.'],
+      step3: ['Niveles de investigación', 'Niveles de expertos'], steel: 'Acero', xp: 'EXP de estudio que tienes ahora',
+      bonus: 'Bonos de investigación (opcional)', speed: 'Bono de crecimiento de la ciudad: velocidad de investigación (%)', find: 'En Resumen de bonificaciones, ve a Crecimiento y copia la velocidad de investigación.', fxSpeed: 'Velocidad de investigación', sample: 'Una investigación de 10 días tarda {t}.', noBonus: 'Sin bonos elegidos. Cada investigación tarda su tiempo completo.',
+      shards: 'Los Fragmentos de Cristal de Fuego están en la misma página de la mochila.', exNote: 'Un minuto de estudio da 60 de EXP. No se cuenta ningún bono de velocidad para el estudio.',
+      gate: 'Nivel de {b}', gateFirst: 'Elige primero el nivel de {b}.', note: 'Elige los niveles que muestra el juego. Al subir uno, también se marca la investigación que necesita antes.', noteEx: 'Elige el nivel de cada experto que quieras en el plan. Si antes lo subirás con regalos, elige el nivel al que llegará.',
+      hasHelios: 'Tengo {h}', upTo: 'Todo completo hasta el rango', firstType: 'Tipo de tropa que terminar primero', auto: 'Automático: el más avanzado',
+      level: 'Nivel del experto', advanced: 'Ya ascendido a {r}', sigils: 'Emblemas de este experto ({r} necesita {n})', opens: 'Se abre en {r}',
+      modes: ['Sugerencia inteligente', 'Elijo yo'], rules: ['Primero Flame Squad en los tres tipos de tropa, porque es barato. Luego un tipo a la vez: Salud y Letalidad, Ataque y Defensa, Flame Legion, Helios, Helios Training y, al final, Healing y First Aid.', 'Primero investigación, construcción y marchas: Tool Enhancement, Tooling Up y Command Tactics. Luego Regimental Expansion, el resto de Batalla, el resto de Crecimiento y Economía. El rango más bajo va antes.', 'Primero los emblemas, porque dan más puntos. Luego el nivel de habilidad que pide menos EXP de estudio, de uno en uno.', 'Toca lo que quieras. Lo que necesite antes se añade solo.'],
+      order: 'Haz esto, en este orden', nothing: 'Con lo que has puesto aún no se puede terminar nada aquí.', withNeeds: 'Incluye lo que necesita antes.', needGate: '{b} necesita {g} {n}.', needTotal: '{b} necesita antes un nivel total de habilidades de {n}.', needLevel: '{b} necesita antes el nivel de experto {n}.',
+      start: 'También puedes iniciar {b} {l} con lo que queda, aunque no termine. SvS cuenta lo que usas al usarlo, así que suma unos {n} puntos. No están en el total de arriba.',
+      also: 'Usar lo que sobra en el Centro de investigación', alsoFx: 'Sobran {t} de aceleradores: hasta {n} puntos más.', alsoTitle: 'Centro de investigación, con lo que sobra', alsoSet: 'Pon los niveles del Centro de investigación en el paso 3.',
+      noLevels: 'Pon primero tus niveles en el paso 3.', noPick: 'Toca al menos uno.', fine: 'El plan termina todo al instante con aceleradores. Los costos son los números redondeados del juego, así que puede haber pequeñas diferencias. La investigación T12 no está incluida.', fineEx: 'No incluye subir el nivel del experto con regalos ni la investigación que se abre en Intimate.'
+    },
+    pt: {
+      beta: 'Beta', betaNote: 'Pesquisar está em Beta. Os cálculos, as sugestões e o visual ainda vão melhorar: confira o plano no jogo antes de gastar qualquer coisa.',
+      ask: 'Que tipo de pesquisa?', experts: 'Especialistas', types: ['Infantaria', 'Lanceiros', 'Atiradores'], cats: { growth: 'Crescimento', economy: 'Economia', battle: 'Batalha' },
+      kindFx: ['Rende mais pontos: cada Fragmento de Cristal de Fogo conta. Eles costumam acabar primeiro, e os aceleradores que sobrarem podem ir para o Centro de Pesquisa.', 'Crescimento, Economia e Batalha. Não precisa de Fragmentos de Cristal de Fogo, então só os aceleradores pontuam.', 'Sigilos, Livros do Saber e Aceleradores de Estudo.'],
+      step3: ['Níveis de pesquisa', 'Níveis dos especialistas'], steel: 'Aço', xp: 'EXP de estudo que você tem agora',
+      bonus: 'Bônus de pesquisa (opcional)', speed: 'Bônus de crescimento da cidade: velocidade de pesquisa (%)', find: 'Em Visão geral de bônus, vá a Crescimento e copie a velocidade de pesquisa.', fxSpeed: 'Velocidade de pesquisa', sample: 'Uma pesquisa de 10 dias leva {t}.', noBonus: 'Nenhum bônus escolhido. Cada pesquisa leva o tempo completo.',
+      shards: 'Os Fragmentos de Cristal de Fogo estão na mesma página da mochila.', exNote: 'Um minuto de estudo dá 60 de EXP. Nenhum bônus de velocidade é contado para o estudo.',
+      gate: 'Nível: {b}', gateFirst: 'Escolha primeiro o nível: {b}.', note: 'Escolha os níveis que o jogo mostra. Ao aumentar um, a pesquisa necessária antes também é marcada.', noteEx: 'Escolha o nível de cada especialista que quer no plano. Se for subir com presentes antes, escolha o nível que vai alcançar.',
+      hasHelios: 'Tenho {h}', upTo: 'Tudo concluído até o grau', firstType: 'Tipo de tropa para terminar primeiro', auto: 'Automático: o mais adiantado',
+      level: 'Nível do especialista', advanced: 'Já promovido a {r}', sigils: 'Sigilos deste especialista ({r} precisa de {n})', opens: 'Abre em {r}',
+      modes: ['Sugestão inteligente', 'Eu escolho'], rules: ['Primeiro Flame Squad nos três tipos de tropa, porque é barato. Depois um tipo por vez: Saúde e Letalidade, Ataque e Defesa, Flame Legion, Helios, Helios Training e, por fim, Healing e First Aid.', 'Primeiro pesquisa, construção e marchas: Tool Enhancement, Tooling Up e Command Tactics. Depois Regimental Expansion, o resto de Batalha, o resto de Crescimento e Economia. O grau mais baixo vai antes.', 'Primeiro os sigilos, porque rendem mais pontos. Depois o nível de habilidade que pede menos EXP de estudo, um por vez.', 'Toque no que você quer. O que for necessário antes é adicionado.'],
+      order: 'Faça isto, nesta ordem', nothing: 'O que você informou ainda não conclui nada aqui.', withNeeds: 'Inclui o que é necessário antes.', needGate: '{b} precisa de {g} {n}.', needTotal: '{b} precisa antes de um nível total de habilidades de {n}.', needLevel: '{b} precisa antes do nível de especialista {n}.',
+      start: 'Você também pode iniciar {b} {l} com o que sobra, mesmo sem terminar. O SvS conta o que você usa na hora do uso, então isso soma cerca de {n} pontos. Eles não estão no total acima.',
+      also: 'Usar o que sobra no Centro de Pesquisa', alsoFx: 'Sobram {t} de aceleradores: até {n} pontos a mais.', alsoTitle: 'Centro de Pesquisa, com o que sobra', alsoSet: 'Defina os níveis do Centro de Pesquisa na etapa 3.',
+      noLevels: 'Defina primeiro seus níveis na etapa 3.', noPick: 'Toque em pelo menos um.', fine: 'O plano conclui tudo na hora com aceleradores. Os custos são os números arredondados do jogo, então pequenas diferenças são possíveis. A pesquisa T12 não está incluída.', fineEx: 'Não inclui subir o nível do especialista com presentes nem a pesquisa que abre em Intimate.'
+    },
+    tr: {
+      beta: 'Beta', betaNote: 'Araştırma Yap beta sürümünde. Hesapları, önerileri ve tasarımı daha da gelişecek; bir şey harcamadan önce planı oyunda kontrol et.',
+      ask: 'Hangi tür araştırma?', experts: 'Uzmanlar', types: ['Piyade', 'Mızraklı', 'Nişancı'], cats: { growth: 'Gelişim', economy: 'Ekonomi', battle: 'Savaş' },
+      kindFx: ['En çok puan: her Ateş Kristali Parçası sayılır. Genelde önce parçalar biter, kalan hızlandırmalar Araştırma Merkezi’nde kullanılabilir.', 'Gelişim, Ekonomi ve Savaş. Ateş Kristali Parçası gerekmez, bu yüzden yalnızca hızlandırmalar puan verir.', 'Mühürler, Bilgi Kitapları ve Öğrenme Hızlandırmaları.'],
+      step3: ['Araştırma seviyeleri', 'Uzman seviyeleri'], steel: 'Çelik', xp: 'Şu anki öğrenme deneyimin',
+      bonus: 'Araştırma bonusları (isteğe bağlı)', speed: 'Şehir gelişim bonusu: araştırma hızı (%)', find: 'Bonus Özeti’nde Gelişim bölümündeki araştırma hızını yaz.', fxSpeed: 'Araştırma hızı', sample: '10 günlük bir araştırma {t} sürer.', noBonus: 'Bonus seçilmedi. Her araştırma tam süresini alır.',
+      shards: 'Ateş Kristali Parçaları sırt çantasının aynı sayfasında.', exNote: 'Bir dakika öğrenme 60 deneyim verir. Öğrenme için hız bonusu hesaplanmaz.',
+      gate: '{b} seviyesi', gateFirst: 'Önce {b} seviyesini seç.', note: 'Oyunun gösterdiği seviyeleri seç. Birini yükselttiğinde önce gereken araştırma da ayarlanır.', noteEx: 'Planda istediğin her uzmanın seviyesini seç. Önce hediyelerle yükselteceksen ulaşacağın seviyeyi seç.',
+      hasHelios: '{h} bende var', upTo: 'Bu kademeye kadar hepsi tamam', firstType: 'Önce bitirilecek birlik türü', auto: 'Otomatik: bitmeye en yakın olan',
+      level: 'Uzman seviyesi', advanced: '{r} aşamasına zaten geçtim', sigils: 'Bu uzmanın mühürleri ({r} için {n} gerekir)', opens: '{r} ile açılır',
+      modes: ['Akıllı öneri', 'Ben seçerim'], rules: ['Önce üç birlik türünde de Flame Squad, çünkü ucuz. Sonra her seferinde bir tür: Sağlık ve Ölümcüllük, Saldırı ve Savunma, Flame Legion, Helios, Helios Training, en son Healing ve First Aid.', 'Önce araştırma, inşaat ve yürüyüşler: Tool Enhancement, Tooling Up ve Command Tactics. Sonra Regimental Expansion, Savaş’ın kalanı, Gelişim’in kalanı ve Ekonomi. En düşük kademe önce gelir.', 'Önce mühürler, çünkü en çok puanı onlar verir. Sonra en az öğrenme deneyimi isteyen yetenek seviyesi, birer birer.', 'İstediklerine dokun. Önce gerekenler eklenir.'],
+      order: 'Bunları bu sırayla yap', nothing: 'Girdiklerinle burada henüz bir şey tamamlanamıyor.', withNeeds: 'Önce gerekenler dahildir.', needGate: '{b} için {g} {n} gerekir.', needTotal: '{b} için önce toplam yetenek seviyesi {n} olmalı.', needLevel: '{b} için önce uzman seviyesi {n} olmalı.',
+      start: 'Kalanlarla {b} {l} başlatabilirsin, bitmese bile. SvS kullandığını kullandığın anda saydığı için bu yaklaşık {n} puan ekler. Yukarıdaki toplama dahil değildir.',
+      also: 'Kalanı Araştırma Merkezi’nde kullan', alsoFx: '{t} hızlandırma kalıyor: en fazla {n} puan daha.', alsoTitle: 'Araştırma Merkezi, kalanlarla', alsoSet: 'Araştırma Merkezi seviyelerini 3. adımda ayarla.',
+      noLevels: 'Önce 3. adımda seviyelerini ayarla.', noPick: 'En az birine dokun.', fine: 'Plan her şeyi hızlandırmalarla hemen bitirir. Maliyetler oyunun gösterdiği yuvarlanmış sayılardır, küçük farklar olabilir. T12 araştırması dahil değildir.', fineEx: 'Uzman seviyesini hediyelerle yükseltmek ve Intimate ile açılan araştırma dahil değildir.'
+    },
+    ar: {
+      beta: 'تجريبي', betaNote: 'إجراء بحث نسخة تجريبية. ستتحسن حساباته واقتراحاته وتصميمه، لذا راجع الخطة في اللعبة قبل أن تنفق أي شيء.',
+      ask: 'أي نوع من البحث؟', experts: 'الخبراء', types: ['المشاة', 'رماة الرمح', 'الرماة'], cats: { growth: 'النمو', economy: 'الاقتصاد', battle: 'المعركة' },
+      kindFx: ['أكثر النقاط: كل شظية كريستال نار تُحتسب. تنفد الشظايا أولاً عادةً، ويمكن استخدام التسريعات المتبقية في مركز البحوث.', 'النمو والاقتصاد والمعركة. لا يحتاج إلى شظايا كريستال النار، لذا تُحتسب التسريعات فقط.', 'أختام الخبراء وكتب المعرفة وتسريعات التعلم.'],
+      step3: ['مستويات البحث', 'مستويات الخبراء'], steel: 'الفولاذ', xp: 'خبرة التعلم لديك الآن',
+      bonus: 'مكافآت البحث (اختياري)', speed: 'مكافأة نمو المدينة: سرعة البحث (%)', find: 'في نظرة عامة على المكافآت، اذهب إلى قسم النمو وانسخ سرعة البحث.', fxSpeed: 'سرعة البحث', sample: 'بحث مدته 10 أيام يستغرق {t}.', noBonus: 'لم تُختر أي مكافآت. كل بحث يستغرق وقته الكامل.',
+      shards: 'شظايا كريستال النار في صفحة الحقيبة نفسها.', exNote: 'دقيقة تعلم واحدة تعطي 60 خبرة. لا تُحتسب أي مكافأة سرعة للتعلم.',
+      gate: 'مستوى {b}', gateFirst: 'اختر مستوى {b} أولاً.', note: 'اختر المستويات التي تظهر في اللعبة. عند رفع أحدها يُضبط البحث المطلوب قبله أيضاً.', noteEx: 'اختر مستوى كل خبير تريده في الخطة. إن كنت سترفعه بالهدايا أولاً، فاختر المستوى الذي ستصل إليه.',
+      hasHelios: 'لدي {h}', upTo: 'اكتمل كل شيء حتى الدرجة', firstType: 'نوع القوات الذي يكتمل أولاً', auto: 'تلقائي: الأقرب إلى الاكتمال',
+      level: 'مستوى الخبير', advanced: 'تمت الترقية إلى {r}', sigils: 'أختام هذا الخبير ({r} يحتاج {n})', opens: 'يُفتح عند {r}',
+      modes: ['اقتراح ذكي', 'أختار بنفسي'], rules: ['أولاً Flame Squad لأنواع القوات الثلاثة لأنه رخيص. ثم نوع واحد في كل مرة: الصحة والفتك، الهجوم والدفاع، Flame Legion، Helios، Helios Training، ثم Healing و First Aid.', 'أولاً البحث والبناء والمسيرات: Tool Enhancement و Tooling Up و Command Tactics. ثم Regimental Expansion، وبقية المعركة، وبقية النمو، والاقتصاد. الدرجة الأدنى أولاً.', 'الأختام أولاً لأنها تعطي أكثر النقاط. ثم مستوى المهارة الذي يحتاج أقل خبرة تعلم، مستوى واحداً في كل مرة.', 'اضغط على ما تريده. يُضاف ما يلزم قبله تلقائياً.'],
+      order: 'نفّذ ما يلي بهذا الترتيب', nothing: 'ما أدخلته لا يكفي لإكمال أي شيء هنا بعد.', withNeeds: 'يشمل ما يلزم قبله.', needGate: '{b} يحتاج {g} {n}.', needTotal: '{b} يحتاج أولاً مجموع مستويات مهارات {n}.', needLevel: '{b} يحتاج أولاً مستوى خبير {n}.',
+      start: 'يمكنك أيضاً بدء {b} {l} بما تبقى حتى لو لم يكتمل. يحتسب SvS ما تستخدمه عند استخدامه، فيضيف ذلك نحو {n} نقطة. وهي غير مشمولة في المجموع أعلاه.',
+      also: 'استخدم الباقي في مركز البحوث', alsoFx: 'يتبقى {t} من التسريعات: حتى {n} نقطة إضافية.', alsoTitle: 'مركز البحوث، بما تبقى', alsoSet: 'اضبط مستويات مركز البحوث في الخطوة 3.',
+      noLevels: 'اضبط مستوياتك في الخطوة 3 أولاً.', noPick: 'اضغط على واحد على الأقل.', fine: 'تُكمل الخطة كل شيء فوراً بالتسريعات. التكاليف هي الأرقام المقرّبة التي تعرضها اللعبة، لذا قد توجد فروق صغيرة. بحث T12 غير مشمول.', fineEx: 'لا يشمل رفع مستوى الخبير بالهدايا ولا البحث الذي يُفتح عند Intimate.'
+    },
+    id: {
+      beta: 'Beta', betaNote: 'Lakukan Riset masih Beta. Perhitungan, saran, dan tampilannya akan terus diperbaiki, jadi cek rencananya di game sebelum memakai apa pun.',
+      ask: 'Riset jenis apa?', experts: 'Ahli', types: ['Infanteri', 'Lancer', 'Marksman'], cats: { growth: 'Pertumbuhan', economy: 'Ekonomi', battle: 'Pertempuran' },
+      kindFx: ['Poin terbanyak: setiap Pecahan Kristal Api dihitung. Pecahan biasanya habis lebih dulu, dan sisa percepatan bisa dipakai di Pusat Riset.', 'Pertumbuhan, Ekonomi, dan Pertempuran. Tidak butuh Pecahan Kristal Api, jadi hanya percepatan yang memberi poin.', 'Sigil, Buku Pengetahuan, dan Percepatan Belajar.'],
+      step3: ['Level riset', 'Level ahli'], steel: 'Baja', xp: 'EXP belajar yang kamu punya sekarang',
+      bonus: 'Bonus riset (opsional)', speed: 'Bonus pertumbuhan kota: kecepatan riset (%)', find: 'Di Ikhtisar Bonus, buka Pertumbuhan dan salin kecepatan riset.', fxSpeed: 'Kecepatan riset', sample: 'Riset 10 hari butuh {t}.', noBonus: 'Tidak ada bonus dipilih. Setiap riset butuh waktu penuh.',
+      shards: 'Pecahan Kristal Api ada di halaman tas yang sama.', exNote: 'Satu menit belajar memberi 60 EXP. Bonus kecepatan tidak dihitung untuk belajar.',
+      gate: 'Level {b}', gateFirst: 'Pilih level {b} dulu.', note: 'Pilih level yang tampil di game. Saat kamu menaikkan satu, riset yang dibutuhkan lebih dulu ikut diatur.', noteEx: 'Pilih level tiap ahli yang kamu mau dalam rencana. Jika akan dinaikkan dengan hadiah dulu, pilih level yang akan dicapai.',
+      hasHelios: 'Aku punya {h}', upTo: 'Semua selesai sampai tingkat', firstType: 'Jenis pasukan yang diselesaikan dulu', auto: 'Otomatis: yang paling dekat selesai',
+      level: 'Level ahli', advanced: 'Sudah naik ke {r}', sigils: 'Sigil ahli ini ({r} butuh {n})', opens: 'Terbuka di {r}',
+      modes: ['Saran cerdas', 'Pilih sendiri'], rules: ['Flame Squad untuk ketiga jenis pasukan dulu, karena murah. Lalu satu jenis pasukan setiap kali: Health dan Lethality, Attack dan Defense, Flame Legion, Helios, Helios Training, lalu Healing dan First Aid.', 'Riset, konstruksi, dan pawai dulu: Tool Enhancement, Tooling Up, dan Command Tactics. Lalu Regimental Expansion, sisa Pertempuran, sisa Pertumbuhan, dan Ekonomi. Tingkat terendah lebih dulu.', 'Sigil dulu, karena poinnya paling banyak. Lalu level skill yang butuh EXP belajar paling sedikit, satu level setiap kali.', 'Ketuk yang kamu mau. Yang dibutuhkan lebih dulu akan ditambahkan.'],
+      order: 'Lakukan ini, dengan urutan ini', nothing: 'Yang kamu isi belum bisa menyelesaikan apa pun di sini.', withNeeds: 'Termasuk yang dibutuhkan lebih dulu.', needGate: '{b} butuh {g} {n}.', needTotal: '{b} butuh total level skill {n} dulu.', needLevel: '{b} butuh level ahli {n} dulu.',
+      start: 'Kamu juga bisa memulai {b} {l} dengan sisanya, walau belum selesai. SvS menghitung yang kamu pakai saat dipakai, jadi ini menambah sekitar {n} poin. Belum termasuk dalam total di atas.',
+      also: 'Pakai sisanya di Pusat Riset', alsoFx: 'Sisa percepatan {t}: hingga {n} poin lagi.', alsoTitle: 'Pusat Riset, dengan sisanya', alsoSet: 'Atur level Pusat Riset di langkah 3.',
+      noLevels: 'Atur levelmu di langkah 3 dulu.', noPick: 'Ketuk setidaknya satu.', fine: 'Rencana ini menyelesaikan semuanya langsung dengan percepatan. Biaya adalah angka pembulatan di game, jadi bisa ada selisih kecil. Riset T12 tidak termasuk.', fineEx: 'Menaikkan level ahli dengan hadiah dan riset yang terbuka di Intimate tidak termasuk.'
+    },
+    de: {
+      beta: 'Beta', betaNote: 'Forschen ist eine Beta. Rechnung, Vorschläge und Gestaltung werden noch besser. Prüfe den Plan im Spiel, bevor du etwas ausgibst.',
+      ask: 'Welche Art von Forschung?', experts: 'Experten', types: ['Infanterie', 'Lanzenträger', 'Scharfschützen'], cats: { growth: 'Wachstum', economy: 'Wirtschaft', battle: 'Kampf' },
+      kindFx: ['Die meisten Punkte: Jeder Feuerkristall-Splitter zählt. Meist gehen die Splitter zuerst aus, und übrige Beschleunigungen passen ins Forschungszentrum.', 'Wachstum, Wirtschaft und Kampf. Braucht keine Feuerkristall-Splitter, deshalb bringen nur Beschleunigungen Punkte.', 'Siegel, Bücher des Wissens und Lern-Beschleunigungen.'],
+      step3: ['Forschungsstufen', 'Expertenstufen'], steel: 'Stahl', xp: 'Lern-EP, die du jetzt hast',
+      bonus: 'Forschungsboni (optional)', speed: 'Stadtwachstum-Bonus: Forschungsgeschwindigkeit (%)', find: 'Geh in der Bonusübersicht zu Wachstum und übernimm die Forschungsgeschwindigkeit.', fxSpeed: 'Forschungsgeschwindigkeit', sample: 'Eine 10-Tage-Forschung dauert {t}.', noBonus: 'Keine Boni gewählt. Jede Forschung dauert ihre volle Zeit.',
+      shards: 'Feuerkristall-Splitter sind auf derselben Seite im Rucksack.', exNote: 'Eine Minute Lernen gibt 60 EP. Für das Lernen wird kein Tempobonus gerechnet.',
+      gate: 'Stufe: {b}', gateFirst: 'Wähle zuerst die Stufe: {b}.', note: 'Wähle die Stufen, die das Spiel zeigt. Wenn du eine erhöhst, wird die nötige Forschung davor auch gesetzt.', noteEx: 'Wähle die Stufe jedes Experten für den Plan. Wenn du ihn vorher mit Geschenken erhöhst, wähle die Stufe, die du erreichst.',
+      hasHelios: 'Ich habe {h}', upTo: 'Alles fertig bis Rang', firstType: 'Zuerst fertige Truppenart', auto: 'Automatisch: am weitesten',
+      level: 'Expertenstufe', advanced: 'Schon aufgestiegen zu {r}', sigils: 'Siegel dieses Experten ({r} braucht {n})', opens: 'Öffnet bei {r}',
+      modes: ['Kluger Vorschlag', 'Selbst wählen'], rules: ['Zuerst Flame Squad für alle drei Truppenarten, weil es billig ist. Dann eine Truppenart nach der anderen: Leben und Letalität, Angriff und Verteidigung, Flame Legion, Helios, Helios Training, dann Healing und First Aid.', 'Zuerst Forschung, Bau und Märsche: Tool Enhancement, Tooling Up und Command Tactics. Dann Regimental Expansion, der Rest von Kampf, der Rest von Wachstum und Wirtschaft. Der niedrigste Rang kommt zuerst.', 'Zuerst Siegel, weil sie die meisten Punkte geben. Dann die Fähigkeitsstufe mit den wenigsten Lern-EP, eine nach der anderen.', 'Tippe an, was du willst. Was vorher nötig ist, kommt dazu.'],
+      order: 'Mach das in dieser Reihenfolge', nothing: 'Mit deinen Angaben wird hier noch nichts fertig.', withNeeds: 'Was vorher nötig ist, ist enthalten.', needGate: '{b} braucht {g} {n}.', needTotal: '{b} braucht zuerst insgesamt {n} Fähigkeitsstufen.', needLevel: '{b} braucht zuerst Expertenstufe {n}.',
+      start: 'Du kannst mit dem Rest auch {b} {l} starten, selbst wenn es nicht fertig wird. SvS zählt alles beim Einsatz, das bringt etwa {n} Punkte mehr. Sie sind oben nicht enthalten.',
+      also: 'Rest im Forschungszentrum nutzen', alsoFx: '{t} Beschleunigungen bleiben übrig: bis zu {n} Punkte mehr.', alsoTitle: 'Forschungszentrum, mit dem Rest', alsoSet: 'Stell in Schritt 3 die Stufen im Forschungszentrum ein.',
+      noLevels: 'Stell zuerst in Schritt 3 deine Stufen ein.', noPick: 'Tippe mindestens eins an.', fine: 'Der Plan beendet alles sofort mit Beschleunigungen. Die Kosten sind die gerundeten Zahlen aus dem Spiel, kleine Abweichungen sind möglich. T12-Forschung ist nicht enthalten.', fineEx: 'Expertenstufen durch Geschenke und die Forschung ab Intimate sind nicht enthalten.'
+    },
+    fr: {
+      beta: 'Bêta', betaNote: 'Rechercher est en bêta. Ses calculs, ses suggestions et son apparence vont encore s’améliorer : vérifiez le plan dans le jeu avant de dépenser quoi que ce soit.',
+      ask: 'Quel type de recherche ?', experts: 'Experts', types: ['Infanterie', 'Lanciers', 'Tireurs'], cats: { growth: 'Croissance', economy: 'Économie', battle: 'Combat' },
+      kindFx: ['Le plus de points : chaque Éclat de Cristal de Feu compte. Les éclats s’épuisent souvent en premier, et les accélérations restantes peuvent aller au Centre de Recherche.', 'Croissance, Économie et Combat. Aucun Éclat de Cristal de Feu nécessaire, donc seules les accélérations rapportent des points.', 'Emblèmes, Livres du Savoir et Accélérations Étude.'],
+      step3: ['Niveaux de recherche', 'Niveaux des experts'], steel: 'Acier', xp: 'EXP d’étude que vous avez',
+      bonus: 'Bonus de recherche (facultatif)', speed: 'Bonus de croissance de la ville : vitesse de recherche (%)', find: 'Dans Aperçu des bonus, allez à Croissance et copiez la vitesse de recherche.', fxSpeed: 'Vitesse de recherche', sample: 'Une recherche de 10 jours prend {t}.', noBonus: 'Aucun bonus choisi. Chaque recherche prend tout son temps.',
+      shards: 'Les Éclats de Cristal de Feu sont sur la même page du sac.', exNote: 'Une minute d’étude donne 60 EXP. Aucun bonus de vitesse n’est compté pour l’étude.',
+      gate: 'Niveau : {b}', gateFirst: 'Choisissez d’abord le niveau : {b}.', note: 'Choisissez les niveaux affichés dans le jeu. Quand vous en augmentez un, la recherche requise avant est aussi réglée.', noteEx: 'Choisissez le niveau de chaque expert voulu dans le plan. Si vous l’augmentez d’abord avec des cadeaux, choisissez le niveau que vous atteindrez.',
+      hasHelios: 'J’ai {h}', upTo: 'Tout terminé jusqu’au rang', firstType: 'Type de troupe à finir d’abord', auto: 'Automatique : le plus avancé',
+      level: 'Niveau de l’expert', advanced: 'Déjà promu à {r}', sigils: 'Emblèmes de cet expert ({r} en demande {n})', opens: 'S’ouvre à {r}',
+      modes: ['Suggestion intelligente', 'Je choisis'], rules: ['D’abord Flame Squad pour les trois types de troupes, car c’est peu cher. Puis un type à la fois : Santé et Létalité, Attaque et Défense, Flame Legion, Helios, Helios Training, puis Healing et First Aid.', 'D’abord la recherche, la construction et les marches : Tool Enhancement, Tooling Up et Command Tactics. Puis Regimental Expansion, le reste de Combat, le reste de Croissance et Économie. Le rang le plus bas passe en premier.', 'D’abord les emblèmes, car ils rapportent le plus. Puis le niveau de compétence qui demande le moins d’EXP d’étude, un à la fois.', 'Touchez ce que vous voulez. Ce qu’il faut avant est ajouté.'],
+      order: 'À faire, dans cet ordre', nothing: 'Ce que vous avez saisi ne permet encore de rien terminer ici.', withNeeds: 'Ce qu’il faut avant est compris.', needGate: '{b} demande {g} {n}.', needTotal: '{b} demande d’abord un niveau total de compétences de {n}.', needLevel: '{b} demande d’abord le niveau d’expert {n}.',
+      start: 'Vous pouvez aussi lancer {b} {l} avec ce qui reste, même sans le terminer. Le SvS compte ce que vous utilisez dès l’utilisation, soit environ {n} points de plus. Ils ne sont pas dans le total ci-dessus.',
+      also: 'Utiliser le reste au Centre de Recherche', alsoFx: 'Il reste {t} d’accélérations : jusqu’à {n} points de plus.', alsoTitle: 'Centre de Recherche, avec ce qui reste', alsoSet: 'Réglez les niveaux du Centre de Recherche à l’étape 3.',
+      noLevels: 'Réglez d’abord vos niveaux à l’étape 3.', noPick: 'Touchez au moins un élément.', fine: 'Le plan termine tout aussitôt avec des accélérations. Les coûts sont les nombres arrondis du jeu, de petits écarts sont possibles. La recherche T12 n’est pas incluse.', fineEx: 'Monter le niveau d’un expert avec des cadeaux et la recherche ouverte à Intimate ne sont pas inclus.'
+    },
+    it: {
+      beta: 'Beta', betaNote: 'Fai ricerca è in Beta. Calcoli, suggerimenti e grafica miglioreranno ancora: controlla il piano nel gioco prima di spendere qualcosa.',
+      ask: 'Che tipo di ricerca?', experts: 'Esperti', types: ['Fanteria', 'Lancieri', 'Tiratori'], cats: { growth: 'Crescita', economy: 'Economia', battle: 'Battaglia' },
+      kindFx: ['Dà più punti: ogni Frammento Cristallo di Fuoco conta. Di solito finiscono per primi, e gli acceleratori rimasti possono andare al Centro di Ricerca.', 'Crescita, Economia e Battaglia. Non servono Frammenti Cristallo di Fuoco, quindi danno punti solo gli acceleratori.', 'Sigilli, Libri della Conoscenza e Acceleratori Studio.'],
+      step3: ['Livelli di ricerca', 'Livelli degli esperti'], steel: 'Acciaio', xp: 'ESP di studio che hai ora',
+      bonus: 'Bonus di ricerca (facoltativi)', speed: 'Bonus di crescita della città: velocità di ricerca (%)', find: 'In Riepilogo bonus, vai a Crescita e copia la velocità di ricerca.', fxSpeed: 'Velocità di ricerca', sample: 'Una ricerca di 10 giorni richiede {t}.', noBonus: 'Nessun bonus scelto. Ogni ricerca richiede tutto il suo tempo.',
+      shards: 'I Frammenti Cristallo di Fuoco sono nella stessa pagina dello zaino.', exNote: 'Un minuto di studio dà 60 ESP. Per lo studio non si conta nessun bonus di velocità.',
+      gate: 'Livello: {b}', gateFirst: 'Scegli prima il livello: {b}.', note: 'Scegli i livelli mostrati nel gioco. Quando ne alzi uno, viene impostata anche la ricerca che serve prima.', noteEx: 'Scegli il livello di ogni esperto che vuoi nel piano. Se prima lo alzi con i regali, scegli il livello che raggiungerai.',
+      hasHelios: 'Ho {h}', upTo: 'Tutto completato fino al grado', firstType: 'Tipo di truppa da finire prima', auto: 'Automatico: il più avanti',
+      level: 'Livello dell’esperto', advanced: 'Già promosso a {r}', sigils: 'Sigilli di questo esperto ({r} ne chiede {n})', opens: 'Si apre a {r}',
+      modes: ['Suggerimento smart', 'Scelgo io'], rules: ['Prima Flame Squad per tutti e tre i tipi di truppa, perché costa poco. Poi un tipo alla volta: Salute e Letalità, Attacco e Difesa, Flame Legion, Helios, Helios Training, infine Healing e First Aid.', 'Prima ricerca, costruzione e marce: Tool Enhancement, Tooling Up e Command Tactics. Poi Regimental Expansion, il resto di Battaglia, il resto di Crescita ed Economia. Il grado più basso va prima.', 'Prima i sigilli, perché danno più punti. Poi il livello di abilità che chiede meno ESP di studio, uno alla volta.', 'Tocca ciò che vuoi. Quello che serve prima viene aggiunto.'],
+      order: 'Fai questo, in quest’ordine', nothing: 'Con ciò che hai inserito qui non si completa ancora nulla.', withNeeds: 'Comprende ciò che serve prima.', needGate: '{b} richiede {g} {n}.', needTotal: '{b} richiede prima un livello totale di abilità di {n}.', needLevel: '{b} richiede prima il livello esperto {n}.',
+      start: 'Puoi anche avviare {b} {l} con ciò che resta, anche se non finisce. SvS conta ciò che usi quando lo usi, quindi aggiunge circa {n} punti. Non sono nel totale qui sopra.',
+      also: 'Usa il resto nel Centro di Ricerca', alsoFx: 'Restano {t} di acceleratori: fino a {n} punti in più.', alsoTitle: 'Centro di Ricerca, con ciò che resta', alsoSet: 'Imposta i livelli del Centro di Ricerca nel passo 3.',
+      noLevels: 'Imposta prima i tuoi livelli nel passo 3.', noPick: 'Toccane almeno uno.', fine: 'Il piano completa tutto subito con gli acceleratori. I costi sono i numeri arrotondati del gioco, quindi sono possibili piccole differenze. La ricerca T12 non è inclusa.', fineEx: 'Alzare il livello di un esperto con i regali e la ricerca che si apre a Intimate non sono inclusi.'
+    }
+  };
+
   /* SvS Points Planner wording. Building names are in data/buildings.json. */
   const PLANNER_I18N = {
     en: {
@@ -3756,7 +3979,7 @@
       fx: ['Construction speed', 'Build time', 'Hours off each upgrade', 'Meat, Wood, Coal and Iron cost', 'SvS points'],
       effect: 'With these bonuses', tenDays: 'A 10-day upgrade takes {t}.', noBonus: 'No bonuses chosen. Every upgrade takes its full time.',
       window: 'Double Time and Builder’s Aide last 5 minutes. Start every upgrade in this plan within that time, or the later ones take longer.',
-      todo: ['Upgrade Building', 'Do Research', 'Train Troops'], soon: 'Coming soon',
+      todo: ['Upgrade Building', 'Do Research', 'Train Troops'],
       note3: 'Choose your Furnace level first, then the other buildings. FC 9-2 means two steps done after FC 9. Buildings without a level stay out of the plan.',
       pick: 'Choose level', match: 'Set all to the highest my Furnace allows', max: 'Max',
       modes: ['Smart suggestion', 'One building', 'Several buildings'],
@@ -3781,7 +4004,7 @@
       fx: ['건설 속도', '건설 시간', '업그레이드마다 줄어드는 시간', '생고기, 목재, 석탄, 철광 비용', 'SvS 포인트'],
       effect: '선택한 보너스 적용 시', tenDays: '10일 걸리는 업그레이드가 {t} 걸립니다.', noBonus: '선택한 보너스가 없습니다. 모든 업그레이드에 원래 시간이 걸립니다.',
       window: '건설 가속과 도시 건설 조수는 5분 동안만 적용됩니다. 이 계획의 모든 업그레이드를 그 안에 시작하세요. 늦게 시작하면 더 오래 걸립니다.',
-      todo: ['건물 업그레이드', '연구하기', '병력 훈련'], soon: '출시 예정',
+      todo: ['건물 업그레이드', '연구하기', '병력 훈련'],
       note3: '먼저 용광로 레벨을 고른 다음 다른 건물을 고르세요. FC 9-2는 FC 9 이후 두 단계를 마쳤다는 뜻입니다. 레벨을 고르지 않은 건물은 계획에서 빠집니다.',
       pick: '레벨 선택', match: '모두 용광로가 허용하는 최고 레벨로 설정', max: '최대',
       modes: ['스마트 추천', '건물 하나', '건물 여러 개'],
@@ -3806,7 +4029,7 @@
       fx: ['建造速度', '建造时间', '每次升级减少的小时数', '生肉、木材、煤炭和铁矿费用', 'SvS 积分'],
       effect: '使用这些加成后', tenDays: '原本 10 天的升级需要 {t}。', noBonus: '未选择加成，每次升级都需要完整时间。',
       window: '加速建造和建设助手只持续 5 分钟。请在此时间内开始计划中的所有升级，否则之后的升级会更久。',
-      todo: ['升级建筑', '进行研究', '训练士兵'], soon: '即将推出',
+      todo: ['升级建筑', '进行研究', '训练士兵'],
       note3: '先选择熔炉等级，再选择其他建筑。FC 9-2 表示 FC 9 之后已完成两个阶段。未选择等级的建筑不会列入计划。',
       pick: '选择等级', match: '全部设为熔炉允许的最高等级', max: '最高',
       modes: ['智能建议', '单个建筑', '多个建筑'],
@@ -3831,7 +4054,7 @@
       fx: ['建設速度', '建設時間', '強化ごとに短縮する時間', '生肉・木材・石炭・鉄鉱のコスト', 'SvS ポイント'],
       effect: '選んだボーナスの効果', tenDays: '10日かかる強化が {t} になります。', noBonus: 'ボーナス未選択です。どの強化も本来の時間がかかります。',
       window: '建造加速と建築支援の効果は5分間です。プランの強化はすべてその間に始めてください。遅れた分は時間が長くなります。',
-      todo: ['建物を強化', '研究する', '兵士を訓練'], soon: '近日公開',
+      todo: ['建物を強化', '研究する', '兵士を訓練'],
       note3: 'まず大溶鉱炉のレベルを選び、次に他の建物を選んでください。FC 9-2 は FC 9 の後に 2 段階進んだ状態です。レベルを選んでいない建物はプランに入りません。',
       pick: 'レベルを選択', match: 'すべて大溶鉱炉が許す最高レベルにする', max: '最大',
       modes: ['おすすめ', '建物を 1 つ', '複数の建物'],
@@ -3856,7 +4079,7 @@
       fx: ['Velocidad de construcción', 'Tiempo de construcción', 'Horas menos en cada mejora', 'Costo de carne, madera, carbón y hierro', 'Puntos SvS'],
       effect: 'Con estos bonos', tenDays: 'Una mejora de 10 días tarda {t}.', noBonus: 'Sin bonos elegidos. Cada mejora tarda su tiempo completo.',
       window: 'Tiempo Doble y Ayudante de Construcción duran 5 minutos. Empieza todas las mejoras del plan en ese tiempo o las siguientes tardarán más.',
-      todo: ['Mejorar edificio', 'Investigar', 'Entrenar tropas'], soon: 'Próximamente',
+      todo: ['Mejorar edificio', 'Investigar', 'Entrenar tropas'],
       note3: 'Elige primero el nivel de tu Calefactor y luego los demás edificios. FC 9-2 significa dos pasos hechos después de FC 9. Los edificios sin nivel quedan fuera del plan.',
       pick: 'Elegir nivel', match: 'Poner todos al máximo que permite mi Calefactor', max: 'Máx.',
       modes: ['Sugerencia inteligente', 'Un edificio', 'Varios edificios'],
@@ -3881,7 +4104,7 @@
       fx: ['Velocidade de construção', 'Tempo de construção', 'Horas a menos em cada melhoria', 'Custo de carne, madeira, carvão e ferro', 'Pontos SvS'],
       effect: 'Com esses bônus', tenDays: 'Uma melhoria de 10 dias leva {t}.', noBonus: 'Nenhum bônus escolhido. Cada melhoria leva o tempo completo.',
       window: 'Horário Dobrado e Ajudante de Construtor duram 5 minutos. Comece todas as melhorias do plano nesse tempo, ou as seguintes vão demorar mais.',
-      todo: ['Melhorar construção', 'Pesquisar', 'Treinar tropas'], soon: 'Em breve',
+      todo: ['Melhorar construção', 'Pesquisar', 'Treinar tropas'],
       note3: 'Escolha primeiro o nível da Fornalha e depois as outras construções. FC 9-2 significa duas etapas feitas depois do FC 9. Construções sem nível ficam fora do plano.',
       pick: 'Escolher nível', match: 'Colocar todas no máximo que minha Fornalha permite', max: 'Máx.',
       modes: ['Sugestão inteligente', 'Uma construção', 'Várias construções'],
@@ -3906,7 +4129,7 @@
       fx: ['İnşaat hızı', 'İnşaat süresi', 'Her yükseltmede azalan saat', 'Et, odun, kömür ve demir maliyeti', 'SvS puanı'],
       effect: 'Bu bonuslarla', tenDays: '10 günlük bir yükseltme {t} sürer.', noBonus: 'Bonus seçilmedi. Her yükseltme tam süresini alır.',
       window: 'Double Time ve Builder’s Aide 5 dakika sürer. Plandaki tüm yükseltmeleri bu süre içinde başlat, yoksa sonrakiler daha uzun sürer.',
-      todo: ['Bina Yükselt', 'Araştırma Yap', 'Asker Eğit'], soon: 'Yakında',
+      todo: ['Bina Yükselt', 'Araştırma Yap', 'Asker Eğit'],
       note3: 'Önce Fırın seviyeni, sonra diğer binaları seç. FC 9-2, FC 9’dan sonra iki adımın bittiği anlamına gelir. Seviyesi seçilmeyen binalar plana girmez.',
       pick: 'Seviye seç', match: 'Hepsini Fırınımın izin verdiği en yüksek seviyeye ayarla', max: 'Maks.',
       modes: ['Akıllı öneri', 'Tek bina', 'Birkaç bina'],
@@ -3931,7 +4154,7 @@
       fx: ['سرعة البناء', 'وقت البناء', 'ساعات أقل لكل ترقية', 'تكلفة اللحوم والخشب والفحم والحديد', 'نقاط SvS'],
       effect: 'مع هذه المكافآت', tenDays: 'ترقية مدتها 10 أيام تستغرق {t}.', noBonus: 'لم تختر أي مكافأة. تستغرق كل ترقية وقتها الكامل.',
       window: 'يستمر وقت إضافي ومساعد البنّاء 5 دقائق. ابدأ كل ترقيات الخطة خلال هذه المدة، وإلا ستستغرق الترقيات اللاحقة وقتاً أطول.',
-      todo: ['ترقية مبنى', 'إجراء بحث', 'تدريب القوات'], soon: 'قريباً',
+      todo: ['ترقية مبنى', 'إجراء بحث', 'تدريب القوات'],
       note3: 'اختر مستوى حجرة الاحتراق أولاً، ثم المباني الأخرى. FC 9-2 يعني إتمام خطوتين بعد FC 9. المباني بلا مستوى تبقى خارج الخطة.',
       pick: 'اختر المستوى', match: 'اضبط الكل على أعلى مستوى تسمح به حجرة الاحتراق', max: 'الأقصى',
       modes: ['اقتراح ذكي', 'مبنى واحد', 'عدة مبانٍ'],
@@ -3956,7 +4179,7 @@
       fx: ['Kecepatan konstruksi', 'Waktu konstruksi', 'Jam lebih singkat tiap peningkatan', 'Biaya daging, kayu, batu bara, dan besi', 'Poin SvS'],
       effect: 'Dengan bonus ini', tenDays: 'Peningkatan 10 hari butuh {t}.', noBonus: 'Belum ada bonus dipilih. Setiap peningkatan butuh waktu penuh.',
       window: 'Double Time dan Builder’s Aide berlaku 5 menit. Mulai semua peningkatan di rencana ini dalam waktu itu, atau yang berikutnya akan lebih lama.',
-      todo: ['Tingkatkan Bangunan', 'Lakukan Riset', 'Latih Pasukan'], soon: 'Segera hadir',
+      todo: ['Tingkatkan Bangunan', 'Lakukan Riset', 'Latih Pasukan'],
       note3: 'Pilih level Tungku dulu, lalu bangunan lain. FC 9-2 berarti dua langkah selesai setelah FC 9. Bangunan tanpa level tidak masuk rencana.',
       pick: 'Pilih level', match: 'Atur semua ke level tertinggi yang diizinkan Tungku', max: 'Maks',
       modes: ['Saran cerdas', 'Satu bangunan', 'Beberapa bangunan'],
@@ -3981,7 +4204,7 @@
       fx: ['Baugeschwindigkeit', 'Bauzeit', 'Stunden weniger pro Ausbau', 'Kosten für Fleisch, Holz, Kohle und Eisen', 'SvS-Punkte'],
       effect: 'Mit diesen Boni', tenDays: 'Ein Ausbau von 10 Tagen dauert {t}.', noBonus: 'Keine Boni gewählt. Jeder Ausbau dauert die volle Zeit.',
       window: 'Doppeltes Tempo und Bauhelfer gelten 5 Minuten. Starte alle Ausbauten dieses Plans in dieser Zeit, sonst dauern die späteren länger.',
-      todo: ['Gebäude ausbauen', 'Forschen', 'Truppen ausbilden'], soon: 'Kommt bald',
+      todo: ['Gebäude ausbauen', 'Forschen', 'Truppen ausbilden'],
       note3: 'Wähle zuerst die Stufe deines Ofens, dann die anderen Gebäude. FC 9-2 heißt: zwei Schritte nach FC 9 sind fertig. Gebäude ohne Stufe bleiben außen vor.',
       pick: 'Stufe wählen', match: 'Alle auf das Maximum setzen, das mein Ofen erlaubt', max: 'Max.',
       modes: ['Kluger Vorschlag', 'Ein Gebäude', 'Mehrere Gebäude'],
@@ -4006,7 +4229,7 @@
       fx: ['Vitesse de construction', 'Temps de construction', 'Heures en moins par amélioration', 'Coût en viande, bois, charbon et fer', 'Points SvS'],
       effect: 'Avec ces bonus', tenDays: 'Une amélioration de 10 jours prend {t}.', noBonus: 'Aucun bonus choisi. Chaque amélioration prend tout son temps.',
       window: 'Bouchées Doubles et Aide constructeur durent 5 minutes. Lancez toutes les améliorations du plan pendant ce temps, sinon les suivantes seront plus longues.',
-      todo: ['Améliorer un bâtiment', 'Rechercher', 'Entraîner des troupes'], soon: 'Bientôt',
+      todo: ['Améliorer un bâtiment', 'Rechercher', 'Entraîner des troupes'],
       note3: 'Choisissez d’abord le niveau de votre Chaudière, puis les autres bâtiments. FC 9-2 signifie deux étapes faites après FC 9. Les bâtiments sans niveau restent hors du plan.',
       pick: 'Choisir le niveau', match: 'Tout mettre au maximum permis par ma Chaudière', max: 'Max.',
       modes: ['Suggestion intelligente', 'Un bâtiment', 'Plusieurs bâtiments'],
@@ -4031,7 +4254,7 @@
       fx: ['Velocità di costruzione', 'Tempo di costruzione', 'Ore in meno per potenziamento', 'Costo di carne, legno, carbone e ferro', 'Punti SvS'],
       effect: 'Con questi bonus', tenDays: 'Un potenziamento di 10 giorni richiede {t}.', noBonus: 'Nessun bonus scelto. Ogni potenziamento richiede tutto il suo tempo.',
       window: 'Double Time e Builder’s Aide durano 5 minuti. Avvia tutti i potenziamenti del piano in quel tempo, altrimenti i successivi dureranno di più.',
-      todo: ['Potenzia edificio', 'Fai ricerca', 'Addestra truppe'], soon: 'In arrivo',
+      todo: ['Potenzia edificio', 'Fai ricerca', 'Addestra truppe'],
       note3: 'Scegli prima il livello della Fornace, poi gli altri edifici. FC 9-2 significa due passaggi completati dopo FC 9. Gli edifici senza livello restano fuori dal piano.',
       pick: 'Scegli livello', match: 'Imposta tutti al massimo consentito dalla mia Fornace', max: 'Max',
       modes: ['Suggerimento smart', 'Un edificio', 'Più edifici'],
@@ -5054,9 +5277,9 @@
   const PL_UNIT_RES = { K: 1e3, M: 1e6, B: 1e9 };
   let BUILD = null; // buildings by id, once loaded
   const pl = {
-    open: false, goal: 0, step: 0, mode: 0, one: '', many: null, failed: false,
+    open: false, goal: 0 /* 0 building, 1 troops, 2 research */, step: 0, mode: 0, one: '', many: null, failed: false,
     way: '', // how "What you have" is filled in: 'auto' from screenshots, 'manual' by typing, '' not chosen yet
-    have: {}, unit: { build: 'd', train: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
+    have: {}, unit: { build: 'd', train: 'd', research: 'd', learn: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M', steel: 'K' },
     bonus: { speed: '', nowOn: false, nowMerc: false, nowPet: 0, nowVp: 0, merc: false, double: false, pet: 0, vp: 0, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
   };
   const pt = (key, vars) => {
@@ -5076,6 +5299,10 @@
         tr.noOwn = !!saved.troops.noOwn;
         TR_KINDS.forEach(k => Object.assign(tr.camps[k], saved.troops.camps[k]));
       }
+      if (saved.research) {
+        ['bonus', 'gate', 'at', 'experts', 'picks'].forEach(k => Object.assign(rs[k], saved.research[k]));
+        ['kind', 'first', 'also'].forEach(k => { rs[k] = saved.research[k] || rs[k]; });
+      }
       /* Saved before the checkbox existed: a marked buff means it was on */
       if (saved.bonus && !('nowOn' in saved.bonus)) pl.bonus.nowOn = !!(pl.bonus.nowVp || pl.bonus.nowPet || pl.bonus.nowMerc);
     } catch (e) {}
@@ -5083,7 +5310,8 @@
 
   function savePlanner() {
     const { way, have, unit, bonus, levels } = pl;
-    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ way, have, unit, bonus, levels, troops: { bonus: tr.bonus, camps: tr.camps, noOwn: tr.noOwn } })); } catch (e) {}
+    const { mode, shown, ...research } = rs;
+    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ way, have, unit, bonus, levels, troops: { bonus: tr.bonus, camps: tr.camps, noOwn: tr.noOwn }, research })); } catch (e) {}
   }
 
   /* "800M", "1.2b" and "1,234,567" all work. A lone separator before three digits groups thousands,
@@ -5264,11 +5492,15 @@
     return ((up ? Math.ceil(v * f - 1e-9) : Math.floor(v * f + 1e-9)) / f).toLocaleString(tx('locale')) + unit;
   }
   const plTime = min => [[Math.floor(min / 1440), 'd'], [Math.floor(min / 60) % 24, 'h'], [min % 60, 'm']].filter(x => x[0]).map(x => fmtNum(x[0]) + x[1]).join(' ') || '0m';
-  const plAmount = (k, n, up) => (k === 'min' || k === 'build' || k === 'train' || k === 'general' ? plTime(n) : k === 'fc' || k === 'rfc' ? fmtNum(n) : plShort(n, up));
+  const PL_TIMES = ['build', 'train', 'research', 'learn', 'general'];
+  const PL_ROWS = ['build', 'train', 'research', 'learn', 'fc', 'rfc', 'fcs', 'sigil', 'book']; // named and pictured like the rows of the matrix
+  const plAmount = (k, n, up) => (k === 'min' || PL_TIMES.includes(k) ? plTime(n) : PL_ROWS.includes(k) || k === 'xp' ? fmtNum(n) : plShort(n, up));
   const plRow = id => DATA.rows.find(r => r.id === id);
-  const plLabelOf = k => (k === 'min' || k === 'build' ? loc(plRow(pl.goal ? 'train' : 'build').name) : k === 'train' ? loc(plRow(k).name) : k === 'general' ? pt('general') : k === 'fc' || k === 'rfc' ? loc(plRow(k).name) : pt('res')[PL_RES.indexOf(k)]);
-  const plIcon = k => `<img class="res-icon" src="${esc(k === 'min' || k === 'build' ? plRow(pl.goal ? 'train' : 'build').image : k === 'train' ? plRow(k).image : k === 'general' ? 'images/general-speedup.png' : k === 'fc' || k === 'rfc' ? plRow(k).image : `images/${k}.png`)}" alt="">`;
-  const plChips = (cost, up) => `<span class="pl-chips">${['min', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].filter(k => cost[k]).map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}<bdi dir="ltr">${esc(plAmount(k, cost[k], up))}</bdi></span>`).join('')}</span>`;
+  /* "min" is the speedup of what is being planned */
+  const plKey = k => (k === 'min' ? ['build', 'train', rs.kind === 'ex' ? 'learn' : 'research'][pl.goal] : k);
+  const plLabelOf = key => { const k = plKey(key); return PL_ROWS.includes(k) ? loc(plRow(k).name) : k === 'general' ? pt('general') : k === 'steel' || k === 'xp' ? rt(k) : pt('res')[PL_RES.indexOf(k)]; };
+  const plIcon = key => { const k = plKey(key); return `<img class="res-icon" src="${esc(PL_ROWS.includes(k) ? plRow(k).image : k === 'xp' ? plRow('learn').image : k === 'general' ? 'images/general-speedup.png' : k === 'steel' ? 'images/research/steel.webp' : `images/${k}.png`)}" alt="">`; };
+  const plChips = (cost, up) => `<span class="pl-chips">${['sigil', 'book', 'min', 'fc', 'rfc', 'fcs', 'meat', 'wood', 'coal', 'iron', 'steel'].filter(k => cost[k]).map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}<bdi dir="ltr">${esc(plAmount(k, cost[k], up))}</bdi></span>`).join('')}</span>`;
   const plPic = id => `<img class="pl-pic" src="${esc(BUILD[id].image)}" alt="" loading="lazy">`;
   const plLevelHtml = label => `<bdi dir="ltr">${esc(plLabel(label))}</bdi>`;
 
@@ -5293,7 +5525,6 @@
     return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${on.map((v, i) => (v ? `<li>${esc(pt('fx')[i])} <b><bdi dir="ltr">${v}</bdi></b></li>` : '')).join('')}</ul>${on[0] || on[1] || on[2] ? esc(pt('tenDays', { t: plTime(plMinutes(864000)) })) : ''}</div>`;
   }
 
-  const PL_TIMES = ['build', 'train', 'general'];
   /* Minutes and hours are hard to picture, so "29,130 minutes" also reads "20d 5h 30m" */
   function plLong(k, value, unit) {
     const min = PL_TIMES.includes(k) && unit !== 'd' ? Math.floor(plNumber(value, PL_UNIT_MIN[unit]) + 1e-6) : 0;
@@ -5312,8 +5543,10 @@
 
   /* ---------- Numbers from screenshots ----------
      screen-reader.js finds the numbers on the player's own device. They wait here until the player confirms them. */
-  const PL_FIELDS = [['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'], ['train', 'general', 'meat', 'wood', 'coal', 'iron']]; // by goal
-  const plFields = () => PL_FIELDS[pl.goal];
+  const PL_FIELDS = [['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'], ['train', 'general', 'meat', 'wood', 'coal', 'iron']]; // building, troops
+  const RS_FIELDS = { wa: ['fcs', 'research', 'general', 'meat', 'wood', 'coal', 'iron', 'steel'], rc: ['research', 'general', 'meat', 'wood', 'coal', 'iron', 'steel'], ex: ['book', 'learn', 'general', 'xp'] };
+  const plFields = () => (pl.goal === 2 ? RS_FIELDS[rs.kind] : PL_FIELDS[pl.goal]);
+  const SHOT_NEVER = ['book', 'xp']; // on no screen the reader knows
   /* items: what was found, by name: { have, unit, known, cut, item, ask, used }. `used` once the player confirmed it. seen: the screens found so far. */
   const shot = { items: {}, seen: {}, bad: 0, busy: false, failed: false, nag: false };
   let reader = null; // the reading code and its reference shapes, once loaded
@@ -5380,7 +5613,7 @@
           const { screen, items } = window.ScreenReader.read(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height), reader);
           if (!items.length) shot.bad += 1;
           items.forEach(({ id, value, unit, crop }) => {
-            if (!(id in pl.unit) && id !== 'fc' && id !== 'rfc') return;
+            if (!(id in pl.unit) && !['fc', 'rfc', 'fcs'].includes(id)) return;
             shot.seen[screen === 'backpack' ? 0 : PL_TIMES.includes(id) ? 2 : 1] = true;
             const known = value !== undefined;
             const before = fresh[id];
@@ -5416,17 +5649,17 @@
     const fields = plFields();
     const found = fields.filter(shotOpen);
     const waiting = shotWaiting();
-    const missing = fields.filter(k => !shot.items[k]);
+    const missing = fields.filter(k => !shot.items[k] && !SHOT_NEVER.includes(k));
     const pick = (text, green) => `<label class="btn sh-pick${green ? ' btn-green' : ''}">📷 ${esc(text)}<input type="file" id="sh-file" accept="image/*" multiple${shot.busy ? ' disabled' : ''}></label>`;
     const notes = `${shot.failed ? `<p class="pl-note">${esc(st('failed'))}</p>` : ''}${shot.bad ? `<p class="pl-note" id="sh-bad">${esc(st('bad', { n: fmtNum(shot.bad) }))}</p>` : ''}`;
     if (shot.busy) return `<div class="sh-box" id="sh-panel" role="status">⏳ ${esc(st('busy'))}</div>`;
-    /* Troops need no Fire Crystals, so the Backpack page itself is left out */
-    const first = pl.goal === 0 ? 0 : 1;
-    const screens = `<ol class="sh-screens">${st('screens').map((text, i) => (i < first ? '' : `<li class="${shot.seen[i] ? 'done' : ''}"><div class="sh-name"><span>${shot.seen[i] ? '✓' : i + 1 - first}</span><div>${esc(text)}</div></div>
-        <figure><figcaption>${esc(st('sample'))}</figcaption><img src="images/${SHOT_SAMPLES[i]}.webp" alt="" loading="lazy"></figure></li>`)).join('')}</ol>
+    /* Only the screens this plan needs: the Backpack page for Fire Crystals and shards, the Resources tab, the Speedup tab */
+    const needed = [0, 1, 2].filter(i => i === 2 || fields.includes(['fc', 'meat'][i]) || (!i && fields.includes('fcs')));
+    const screens = `<ol class="sh-screens">${needed.map((i, at) => `<li class="${shot.seen[i] ? 'done' : ''}"><div class="sh-name"><span>${shot.seen[i] ? '✓' : at + 1}</span><div>${esc(st('screens')[i])}</div></div>
+        <figure><figcaption>${esc(st('sample'))}</figcaption><img src="images/${SHOT_SAMPLES[i]}.webp" alt="" loading="lazy"></figure></li>`).join('')}</ol>${fields.includes('fcs') ? `<p>${esc(rt('shards'))}</p>` : ''}
       <details class="pl-where" id="sh-where"><summary>${esc(st('where'))}</summary><ol>${st('way').map((text, i) => {
         const [name, ratio, ring] = SHOT_WAY[i];
-        if (first && i === 1) return '';
+        if (i === 1 && !needed.includes(0)) return '';
         return `<li>${esc(text)}<div class="sh-look" style="aspect-ratio: ${ratio}" dir="ltr"><img src="images/${name}.webp" alt="" loading="lazy">${ring ? `<i style="left: ${ring[0]}%; top: ${ring[1]}%; width: ${ring[2]}%; height: ${ring[3]}%"></i>` : ''}</div></li>`;
       }).join('')}</ol></details>`;
     if (!waiting) {
@@ -5449,8 +5682,10 @@
   /* The top of "What you have": the two ways, then the screenshots or the boxes */
   function plAmounts() {
     const ways = `<div class="pl-ways">${['auto', 'manual'].map((way, i) => `<button type="button" class="pl-way${pl.way === way ? ' active' : ''}" aria-pressed="${pl.way === way}" data-pl-way="${way}"><span aria-hidden="true">${i ? '✍️' : '📷'}</span><span><strong>${esc(st('ways')[i])}</strong><small>${esc(st('waysFx')[i])}</small></span></button>`).join('')}</div>`;
-    const boxes = `<div class="pl-grid">${plFields().map(plField).join('')}</div>`;
-    if (pl.way === 'auto') return `${ways}${shotPanel()}${!shotWaiting() && plFields().some(k => shot.items[k] || pl.have[k]) ? boxes : ''}`; // numbers the plan uses are never hidden
+    const boxesOf = list => (list.length ? `<div class="pl-grid">${list.map(plField).join('')}</div>` : '');
+    const boxes = boxesOf(plFields());
+    /* Numbers the plan uses are never hidden, and what no screenshot shows can always be typed */
+    if (pl.way === 'auto') return `${ways}${shotPanel()}${shotWaiting() ? '' : plFields().some(k => shot.items[k] || pl.have[k]) ? boxes : boxesOf(plFields().filter(k => SHOT_NEVER.includes(k)))}`;
     return pl.way ? `${ways}<p class="card-desc">${esc(pt('note1'))}</p>${boxes}` : ways;
   }
 
@@ -5485,7 +5720,8 @@
 
   function plStepDo() {
     const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="">`];
-    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${i === (pl.goal ? 2 : 0) ? ' active' : ''}"${i === 1 ? ' disabled' : ` data-pl-goal="${i / 2}"`}>${icons[i]}<strong>${esc(name)}</strong>${i === 1 ? `<span class="pill-badge amber">${esc(pt('soon'))}</span>` : ''}</button>`).join('')}</div>`;
+    const goals = [0, 2, 1]; // the order on screen: building, research, troops
+    return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${goals[i] === pl.goal ? ' active' : ''}" data-pl-goal="${goals[i]}">${icons[i]}<strong>${esc(name)}</strong>${i === 1 ? `<span class="pill-badge amber">${esc(rt('beta'))}</span>` : ''}</button>`).join('')}</div>${pl.goal === 2 ? rsStepKind() : ''}`;
   }
 
   function plStepLevels() {
@@ -5908,6 +6144,511 @@
       <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoSTools', 'https://wostools.net/troop-training-calculator'), link('WoS Guru', 'https://wosguru.com/troop-calculator')].join(', '))}</p>`;
   }
 
+  /* ---------- Do Research (Beta), inside the SvS Points Planner ----------
+     Works out which research and expert skills the player's own shards, speedups and resources can finish, and their SvS points.
+     Kinds: wa War Academy, rc Research Center, ex Experts. Data: data/research.json. Sources and how it decides: docs/SVS_PLANNER.md. */
+  const RS_KINDS = ['wa', 'rc', 'ex'];
+  const RS_RES = ['meat', 'wood', 'coal', 'iron', 'steel', 'fcs'];
+  const RS_TYPES = ['infantry', 'lancer', 'marksman'];
+  const RS_CATS = ['growth', 'economy', 'battle'];
+  const RS_BUILDING = { wa: 'war-academy', rc: 'research-center' };
+  const RS_TOP = { wa: 10, rc: 30 }; // Fire Crystal level of the War Academy, level of the Research Center
+  const RS_ADV = 10; // % research speed from Research Advancement
+  const RS_XP = 60; // Learning XP from one minute
+  const RS_FIRST = ['tool-enhancement', 'tooling-up', 'command-tactics'];
+  const RS_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  /* What scores, by kind: [amount, action in data/events.json] */
+  const RS_SCORES = { wa: [['fcs', 'fcs'], ['min', 'spd_research']], rc: [['min', 'spd_research']], ex: [['sigil', 'sigil'], ['book', 'book'], ['min', 'spd_learn']] };
+  let STUDY = null; // data/research.json, once loaded, with its researches by id in `by`
+  const rs = {
+    kind: '', mode: 0, first: '', also: false, // also: the War Academy plan's leftovers go to the Research Center
+    gate: {}, at: {}, // building levels, and the level of each research
+    experts: {}, // by id: { level, advanced, sigils, skills: [4 levels] }
+    bonus: { speed: '', nowOn: false, nowVp: 0, nowAdv: false, vp: 0, adv: false },
+    picks: { wa: [], rc: [], ex: [] }, shown: {} // shown: the lists opened on screen
+  };
+  const rt = (key, vars) => {
+    const text = (RESEARCH_I18N[currentLang] || RESEARCH_I18N.en)[key];
+    return vars ? text.replace(/\{(\w)\}/g, (m, k) => vars[k]) : text;
+  };
+
+  const rsKindName = kind => (kind === 'ex' ? rt('experts') : plName(RS_BUILDING[kind]));
+  /* The building level set here, or the one from the building plan */
+  function rsGate(kind) {
+    if (rs.gate[kind]) return rs.gate[kind];
+    const planned = pl.levels[RS_BUILDING[kind]];
+    if (!planned) return 0;
+    const full = plFull(plRank(planned));
+    return kind === 'wa' ? Math.max(0, full - 30) : Math.min(30, full);
+  }
+  const rsNodes = kind => STUDY.nodes.filter(n => !!n.slot === (kind === 'wa'));
+
+  /* The highest level the player's building allows */
+  function rsMax(id) {
+    const node = STUDY.by[id];
+    const gate = rsGate(node.slot ? 'wa' : 'rc');
+    let max = 0;
+    while (max < node.levels.length && node.levels[max][3] <= gate) max += 1;
+    return max;
+  }
+  /* Sets a level the way the game allows it: what it needs goes up with it, and what needed more goes down */
+  function rsSet(id, level) {
+    const raise = (b, to) => {
+      for (let i = 0; i < to; i += 1) STUDY.by[b].levels[i][4].forEach(([need, lv]) => raise(need, lv));
+      if ((rs.at[b] || 0) < to) rs.at[b] = to;
+    };
+    const lower = (b, to) => {
+      if ((rs.at[b] || 0) <= to) return;
+      rs.at[b] = to;
+      STUDY.nodes.forEach(n => n.levels.slice(0, rs.at[n.id] || 0).some((row, i) => row[4].some(([need, lv]) => need === b && lv > to) && (lower(n.id, i), true)));
+    };
+    lower(id, level);
+    raise(id, level);
+  }
+  /* A lower building level than before takes the levels it can't have with it */
+  const rsClamp = () => STUDY.nodes.forEach(n => { if (rs.at[n.id] && rsGate(n.slot ? 'wa' : 'rc') && rs.at[n.id] > rsMax(n.id)) rsSet(n.id, rsMax(n.id)); });
+
+  /* An expert's relationship, 0 Stranger to 10 Intimate. The level gives it away, except at 10, 20, 30 and so on, where the next step may still be waiting. */
+  const rsBond = x => (x.level ? Math.floor((x.level - 1) / 10) + (x.level % 10 === 0 && x.advanced ? 1 : 0) : 0);
+  const rsSkillCap = (skill, bond) => skill.levels.filter(row => row[2] <= bond).length;
+  const rsUsedExperts = () => STUDY.experts.filter(e => (rs.experts[e.id] || {}).level);
+  const rsSkillLevel = (e, i) => {
+    const x = rs.experts[e.id];
+    const cap = rsSkillCap(e.skills[i], rsBond(x));
+    return Math.min(cap, Math.max(cap ? 1 : 0, x.skills[i] || 0));
+  };
+
+  /* As with construction: buffs that were running are inside the game's number, so they come off first */
+  const rsNow = () => (!rs.bonus.nowOn ? [] : [[pt('vp'), PL_VP[rs.bonus.nowVp]], ['Research Advancement', rs.bonus.nowAdv ? RS_ADV : 0]].filter(x => x[1]));
+  const rsPermanent = () => plNumber(rs.bonus.speed) - rsNow().reduce((sum, x) => sum + x[1], 0);
+  const rsSpeed = () => Math.max(rsPermanent(), 0) + PL_VP[rs.bonus.vp] + (rs.bonus.adv ? RS_ADV : 0);
+  const rsMinutes = seconds => Math.ceil(seconds / 60 * 100 / (100 + rsSpeed()) - 1e-6);
+
+  /* ----- The plan -----
+     Things to do have an id: a research ("lancer-health"), a skill ("agnes|2") or an expert's next relationship ("agnes|r"). */
+  function rsLevels(kind) {
+    if (kind !== 'ex') return Object.fromEntries(rsNodes(kind).map(n => [n.id, rs.at[n.id] || 0]));
+    return Object.fromEntries(rsUsedExperts().flatMap(e => [[`${e.id}|r`, rsBond(rs.experts[e.id])], ...e.skills.map((_, i) => [`${e.id}|${i}`, rsSkillLevel(e, i)])]));
+  }
+  const rsExpert = id => { const [e, part] = id.split('|'); return [STUDY.experts.find(x => x.id === e), part]; };
+  const rsLength = id => {
+    if (!id.includes('|')) return STUDY.by[id].levels.length;
+    const [e, part] = rsExpert(id);
+    return part === 'r' ? e.sigils.length : e.skills[part].levels.length;
+  };
+  /* One level: its cost, what it needs, and `lock` for what only the player can change */
+  function rsRow(id, i, at) {
+    if (!id.includes('|')) {
+      const node = STUDY.by[id];
+      const [res, seconds, power, gate, needs] = node.levels[i];
+      const cost = { min: rsMinutes(seconds) };
+      res.forEach((n, k) => { cost[RS_RES[k]] = n; });
+      return { cost, power, needs, lock: gate > rsGate(node.slot ? 'wa' : 'rc') ? { why: 'needGate', n: gate } : null };
+    }
+    const [e, part] = rsExpert(id);
+    if (part === 'r') {
+      const level = 10 * (i + 1);
+      return { cost: { [`sigil:${e.id}`]: e.sigils[i] }, power: 0, needs: [], lock: level > rs.experts[e.id].level ? { why: 'needLevel', n: level } : null };
+    }
+    const [book, xp, bond, total] = e.skills[part].levels[i];
+    const have = e.skills.reduce((sum, _, k) => sum + at[`${e.id}|${k}`], 0);
+    return { cost: { book, xp }, power: 0, needs: bond ? [[`${e.id}|r`, bond]] : [], lock: have < total ? { why: 'needTotal', n: total } : null };
+  }
+
+  /* The next level of one thing, with everything it needs first. Null at the highest level. */
+  function rsNext(id, at) {
+    if (at[id] >= rsLength(id)) return null;
+    const sim = Object.create(at);
+    const steps = [];
+    let lock = null;
+    const raise = (b, to, by) => {
+      while (!lock && sim[b] < to) {
+        const i = sim[b];
+        const row = rsRow(b, i, sim);
+        row.needs.forEach(([need, lv]) => raise(need, lv, b));
+        if (row.lock && !lock) lock = { ...row.lock, id: b, i };
+        if (lock) return;
+        if (sim[b] > i) continue; // a new relationship opened this skill
+        steps.push({ id: b, i, for: by, cost: row.cost, power: row.power });
+        rsReach(sim, b, i + 1);
+      }
+    };
+    raise(id, at[id] + 1, null);
+    const cost = {};
+    steps.forEach(s => Object.keys(s.cost).forEach(k => { cost[k] = (cost[k] || 0) + s.cost[k]; }));
+    return { id, i: at[id], steps, cost, lock };
+  }
+  /* A new relationship opens skills, and an opened skill starts at level 1 */
+  function rsReach(at, id, level) {
+    at[id] = level;
+    if (!id.endsWith('|r')) return;
+    const [e] = rsExpert(id);
+    e.skills.forEach((skill, i) => { if (!at[`${e.id}|${i}`] && skill.levels[0][2] <= level) at[`${e.id}|${i}`] = 1; });
+  }
+
+  function rsStock(kind) {
+    const amount = k => Math.floor(plNumber(pl.have[k], k in pl.unit ? (PL_TIMES.includes(k) ? PL_UNIT_MIN : PL_UNIT_RES)[pl.unit[k]] : 1, !(k in pl.unit)) + 1e-6);
+    const own = amount(kind === 'ex' ? 'learn' : 'research');
+    const stock = { own, min: own + amount('general') };
+    if (kind !== 'ex') RS_RES.forEach(k => { stock[k] = amount(k); });
+    else {
+      stock.bank = amount('xp');
+      stock.book = amount('book');
+      stock.xp = stock.bank + RS_XP * stock.min;
+      rsUsedExperts().forEach(e => { stock[`sigil:${e.id}`] = Math.floor(plNumber(rs.experts[e.id].sigils, 1, true)); });
+    }
+    return stock;
+  }
+
+  /* groups: lists of ids, each used up before the next one starts. The lowest `rank` of a list goes first. */
+  function rsPlan(kind, groups, stock) {
+    const left = { ...stock };
+    const at = rsLevels(kind);
+    const steps = [];
+    const rank = id => {
+      if (kind === 'wa') return at[id];
+      if (kind === 'rc') return STUDY.by[id].tier * 100 + at[id];
+      return id.endsWith('|r') || at[id] >= rsLength(id) ? 0 : rsRow(id, at[id], at).cost.xp;
+    };
+    const firsts = []; // for each group: the first thing that is short of something
+    groups.forEach(group => {
+      for (;;) {
+        const order = group.map(id => [rank(id), id]).sort((a, b) => a[0] - b[0]);
+        let go = null;
+        let first = null;
+        for (let k = 0; k < order.length && !go; k += 1) {
+          const next = rsNext(order[k][1], at);
+          if (!next) continue;
+          if (next.lock) continue;
+          if (plCovers(left, next.cost)) go = next;
+          else first = first || next;
+        }
+        if (!go) { if (first) firsts.push(first.id); break; }
+        go.steps.forEach(s => {
+          Object.keys(s.cost).forEach(k => { left[k] -= s.cost[k]; });
+          rsReach(at, s.id, s.i + 1);
+          steps.push(s);
+        });
+      }
+    });
+    const used = { min: 0, power: 0 };
+    const count = s => Object.keys(s.cost).forEach(k => { const name = k.split(':')[0]; used[name] = (used[name] || 0) + s.cost[k]; });
+    steps.forEach(s => { count(s); used.power += s.power; });
+    if (kind === 'ex') {
+      used.min = Math.ceil(Math.max(0, (used.xp || 0) - stock.bank) / RS_XP);
+      left.min = stock.min - used.min;
+      left.bank = Math.max(0, stock.bank - (used.xp || 0));
+    }
+    /* Counted against what is left after the whole plan */
+    const short = id => {
+      const next = rsNext(id, at);
+      if (!next) return null;
+      next.short = {};
+      Object.keys(next.cost).forEach(k => { if (next.cost[k] > left[k]) next.short[k] = next.cost[k] - left[k]; });
+      return next;
+    };
+    const all = groups.flat();
+    const stop = firsts.length ? short(firsts[0]) : null;
+    const start = rsStart(kind, all, at, left);
+    return { kind, ids: all, steps, used, left, at, short, stop, start, bank: stock.bank || 0, points: rsPoints(kind, used) };
+  }
+  /* What only lacks time can still be started: it scores what it uses, when it is used */
+  function rsStart(kind, ids, at, left) {
+    const time = kind === 'ex' ? 'xp' : 'min';
+    for (const id of ids) {
+      const next = rsNext(id, at);
+      if (!next || next.lock || next.steps.length > 1 || !(next.cost[time] > left[time]) || !plCovers({ ...left, [time]: Infinity }, next.cost)) continue;
+      /* Books are spent when the skill goes up, so only the learning counts */
+      const use = kind === 'ex' ? { min: left.min } : { ...next.cost, min: left.min };
+      if (rsPoints(kind, use)) return { ...next, use };
+    }
+    return null;
+  }
+  const rsWorth = action => DATA.events.svsprep.scoring.find(s => s.action === action);
+  const rsRaw = (kind, used) => RS_SCORES[kind].reduce((sum, [k, action]) => sum + (used[k] || 0) * rsWorth(action).points, 0);
+  const rsPoints = (kind, used) => trWithValeria(rsRaw(kind, used));
+  /* The days on which everything of this kind scores */
+  const rsDays = kind => DATA.events.svsprep.stages.map((_, i) => i + 1).filter(d => RS_SCORES[kind].every(([, action]) => rsWorth(action).stages.includes(d)));
+
+  /* Fire Crystal Shards a troop type still needs */
+  const rsToGo = type => RS_TYPES.includes(type) && STUDY.nodes.filter(n => n.group === type).reduce((sum, n) => sum + n.levels.slice(rs.at[n.id] || 0).reduce((a, row) => a + row[0][5], 0), 0);
+  /* The order of the smart suggestion. It is written on the page too (`rules`), so change both. */
+  function rsGroups(kind) {
+    if (kind === 'wa') {
+      const types = RS_TYPES.slice().sort((a, b) => (b === rs.first) - (a === rs.first) || rsToGo(a) - rsToGo(b));
+      return [RS_TYPES.map(t0 => `${t0}-squad`), ...types.flatMap(t0 => [['health', 'lethality'], ['attack', 'defense'], ['legion'], ['helios'], ['training'], ['healing', 'firstaid']].map(g => g.map(slot => `${t0}-${slot}`)))];
+    }
+    if (kind === 'rc') {
+      const list = rsNodes('rc');
+      const take = test => list.filter(test).map(n => n.id);
+      const early = n => RS_FIRST.includes(n.study);
+      const march = n => n.study === 'regimental-expansion';
+      return [take(early), take(march), take(n => n.group === 'battle' && !march(n)), take(n => n.group === 'growth' && !early(n)), take(n => n.group === 'economy')];
+    }
+    return [rsUsedExperts().map(e => `${e.id}|r`), rsUsedExperts().flatMap(e => e.skills.map((_, i) => `${e.id}|${i}`))];
+  }
+  /* What the player can tap in "Choose myself": [key, ids]. In the Research Center one tap takes all tiers of a research. */
+  function rsChoices(kind) {
+    const at = rsLevels(kind);
+    const open = ids => ids.some(id => at[id] < rsLength(id));
+    if (kind === 'rc') return [...new Set(rsNodes('rc').map(n => n.study))].map(s => [s, rsNodes('rc').filter(n => n.study === s).map(n => n.id)]).filter(x => open(x[1]));
+    return Object.keys(at).filter(id => open([id])).map(id => [id, [id]]);
+  }
+
+  /* ----- Words and pictures ----- */
+  function rsName(id) {
+    if (!id.includes('|')) {
+      const n = STUDY.by[id];
+      return n.slot ? `${n.name}${/squad|legion/.test(n.slot) ? ` (${rt('types')[RS_TYPES.indexOf(n.group)]})` : ''}` : `${n.name} ${RS_ROMAN[n.tier]}`;
+    }
+    const [e, part] = rsExpert(id);
+    return part === 'r' ? e.name : `${e.name}: ${e.skills[part].name}`;
+  }
+  const rsPic = id => `<img class="pl-pic" src="${esc(id.includes('|') ? rsExpert(id)[0].image : (STUDY.by[id] || STUDY.nodes.find(n => n.study === id)).image)}" alt="" loading="lazy">`;
+  const rsLevelText = (id, level) => (id.endsWith('|r') ? STUDY.bonds[level] : pt('lv', { n: level }));
+  const rsLevelSpan = (id, from, to) => (id.endsWith('|r')
+    ? `<bdi dir="ltr">${esc(STUDY.bonds[from])} <i class="pl-arrow">→</i> ${esc(STUDY.bonds[to])}</bdi>`
+    : `<bdi dir="ltr">${from} <i class="pl-arrow">→</i> ${to} / ${rsLength(id)}</bdi>`);
+  /* Sigils belong to one expert, and learning is shown as time */
+  function rsChips(cost, up) {
+    const shown = {};
+    Object.keys(cost).forEach(k => { const name = k.split(':')[0]; if (name === 'xp') shown.min = Math.ceil(cost[k] / RS_XP); else shown[name] = (shown[name] || 0) + cost[k]; });
+    return plChips(shown, up);
+  }
+
+  /* "Your permanent bonus: 105.8% − 10% Vice President = 95.8%" */
+  function rsSum() {
+    const now = rsNow();
+    if (!now.length || !plNumber(rs.bonus.speed)) return '';
+    if (rsPermanent() < 0) return `<p class="pl-low">${esc(pt('low'))}</p>`;
+    return `<p>${esc(pt('perm'))}: <span dir="ltr">${fmtNum(plNumber(rs.bonus.speed))}%${now.map(([name, v]) => ` − ${v}% <bdi>${esc(name)}</bdi>`).join('')} = <b>${fmtNum(+rsPermanent().toFixed(2))}%</b></span></p>`;
+  }
+  function rsEffect() {
+    const speed = rs.kind === 'ex' ? 0 : rsSpeed();
+    const { valeria } = pl.bonus;
+    if (!speed && !valeria) return rs.kind === 'ex' ? '' : `<p class="pl-note">${esc(rt('noBonus'))}</p>`;
+    return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${speed ? `<li>${esc(rt('fxSpeed'))} <b><bdi dir="ltr">+${fmtNum(+speed.toFixed(2))}%</bdi></b></li>` : ''}${valeria ? `<li>${esc(pt('fx')[4])} <b><bdi dir="ltr">+${2 * valeria}%</bdi></b></li>` : ''}</ul>${speed ? esc(rt('sample', { t: plTime(rsMinutes(864000)) })) : ''}</div>`;
+  }
+
+  /* ----- The steps ----- */
+  function rsStepKind() {
+    const icons = { wa: plPic('war-academy'), rc: plPic('research-center'), ex: `<img class="pl-pic" src="${esc(STUDY.experts.find(e => e.id === 'agnes').image)}" alt="">` };
+    const uses = { wa: ['fcs', 'research', 'steel'], rc: ['research', 'steel', 'meat'], ex: ['sigil', 'book', 'learn'] };
+    return `<h3 id="rs-ask">${esc(rt('ask'))}</h3><div class="rs-kinds">${RS_KINDS.map((kind, i) => `<button type="button" class="pl-choice rs-kind${rs.kind === kind ? ' active' : ''}" aria-pressed="${rs.kind === kind}" data-rs-kind="${kind}">${icons[kind]}<strong>${esc(rsKindName(kind))}</strong>
+        <span class="rs-uses">${uses[kind].map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}</span>`).join('')}</span><small>${esc(rt('kindFx')[i])}</small></button>`).join('')}</div>`;
+  }
+
+  function rsStepHave() {
+    const { bonus } = rs;
+    const valeria = plLevelMenu('valeria', 10, n => `+${2 * n}%`, 4);
+    if (rs.kind === 'ex') return `${plAmounts()}<p class="card-desc">${esc(rt('exNote'))}</p><div class="pl-grid">${valeria}</div><div id="pl-effect" aria-live="polite">${rsEffect()}</div>`;
+    const seats = [[0, '–'], [1, plLtr(`+${PL_VP[1]}%`)], [2, pt('supreme', { v: plLtr(`+${PL_VP[2]}%`) })]];
+    return `${plAmounts()}
+      <h3>${esc(rt('bonus'))}</h3>
+      <div class="pl-grid">
+        <div class="field-box pl-wide"><label for="rs-speed">${esc(rt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="rs-speed" data-rs-bonus="speed" value="${esc(bonus.speed)}" placeholder="0">
+          <label class="pl-now-on"><input type="checkbox" data-rs-bonus="nowOn" aria-controls="pl-now"${bonus.nowOn ? ' checked' : ''}> <span>${esc(pt('nowOn'))}</span></label>
+          <div id="pl-now"${bonus.nowOn ? '' : ' hidden'}><small>${esc(pt('speedHint'))}</small>
+            <div class="pl-now"><label><span>${esc(plShortName('vp'))}</span><select id="rs-b-nowVp" data-rs-bonus="nowVp">${plOptions(seats, bonus.nowVp)}</select></label>
+              <label><span>Research Advancement <bdi dir="ltr">+${RS_ADV}%</bdi></span><input type="checkbox" data-rs-bonus="nowAdv"${bonus.nowAdv ? ' checked' : ''}></label></div>
+            <div id="pl-sum" aria-live="polite">${rsSum()}</div></div>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" loading="lazy"></li><li>${esc(rt('find'))}</li></ol></details></div>
+        <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
+        <label class="field-box pl-check"><input type="checkbox" data-rs-bonus="adv"${bonus.adv ? ' checked' : ''}> <span>${esc(trSkill('merc', 'Research Advancement'))} <b><bdi dir="ltr">+${RS_ADV}%</bdi></b><small>${esc(rt('fxSpeed'))}</small></span></label>
+        <div class="field-box"><label for="rs-b-vp">${esc(pt('vp'))}</label><select id="rs-b-vp" data-rs-bonus="vp">${plOptions(seats, bonus.vp)}</select><small>${esc(rt('fxSpeed'))}</small></div>
+        ${valeria}
+      </div>
+      <div id="pl-effect" aria-live="polite">${rsEffect()}</div>`;
+  }
+
+  const rsRowHtml = (id, name) => {
+    const max = rsMax(id);
+    const length = rsLength(id);
+    const level = rs.at[id] || 0;
+    const options = Array.from({ length: max + 1 }, (_, n) => [n, `${n} / ${length}`]);
+    return `<div class="rs-row${level ? ' set' : ''}"><label for="rs-${id}">${name}</label><select id="rs-${id}" data-rs-level="${id}"${max ? '' : ' disabled'} dir="ltr">${plOptions(options, level)}</select></div>`;
+  };
+  const rsBlock = (key, head, body, open) => `<details class="rs-block" data-rs-shown="${key}"${(key in rs.shown ? rs.shown[key] : open) ? ' open' : ''}><summary>${head}</summary>${body}</details>`;
+  const rsDone = nodes => `<small><bdi dir="ltr">${fmtNum(nodes.reduce((sum, n) => sum + (rs.at[n.id] || 0), 0))} / ${fmtNum(nodes.reduce((sum, n) => sum + n.levels.length, 0))}</bdi></small>`;
+
+  function rsBuildingLevels(kind) {
+    const gate = rsGate(kind);
+    const levels = Array.from({ length: RS_TOP[kind] }, (_, i) => RS_TOP[kind] - i).map(n => [n, kind === 'wa' ? `FC ${n}` : n === 30 ? '30+' : n]);
+    const top = `<div class="pl-build pl-main${gate ? ' set' : ''}">${plPic(RS_BUILDING[kind])}<label for="rs-gate-${kind}">${esc(rt('gate', { b: rsKindName(kind) }))}</label>
+      <select id="rs-gate-${kind}" data-rs-gate="${kind}">${plOptions([['', pt('pick')], ...levels], gate || '')}</select></div>`;
+    if (!gate) return `<div class="pl-builds">${top}</div><p class="pl-note">${esc(rt('gateFirst', { b: rsKindName(kind) }))}</p>`;
+    const nodes = rsNodes(kind);
+    let blocks = '';
+    if (kind === 'wa') {
+      blocks = RS_TYPES.map((type, i) => {
+        const mine = nodes.filter(n => n.group === type);
+        const helios = mine.find(n => n.slot === 'helios');
+        const quick = rsMax(helios.id) && !rs.at[helios.id] ? `<button type="button" class="chip-btn" data-rs-helios="${helios.id}">✓ ${esc(rt('hasHelios', { h: helios.name }))}</button>` : '';
+        return rsBlock(type, `${plPic(TR_CAMP[type])}<strong>${esc(rt('types')[i])}</strong>${rsDone(mine)}`, `${quick}${mine.map(n => rsRowHtml(n.id, `${rsPic(n.id)}<span>${esc(n.name)}</span>`)).join('')}`, true);
+      }).join('');
+    } else {
+      blocks = RS_CATS.map(cat => {
+        const mine = nodes.filter(n => n.group === cat);
+        const tiers = Math.max(...mine.map(n => n.tier));
+        const fill = `<div class="rs-row rs-fill"><label for="rs-fill-${cat}">${esc(rt('upTo'))}</label><select id="rs-fill-${cat}" data-rs-fill="${cat}">${plOptions([['', '–'], ...Array.from({ length: tiers }, (_, i) => [i + 1, RS_ROMAN[i + 1]])], '')}</select></div>`;
+        const studies = [...new Set(mine.map(n => n.study))].map(study => {
+          const list = mine.filter(n => n.study === study);
+          const last = list.filter(n => rs.at[n.id]).pop();
+          const open = list.filter(n => rs.at[n.id] && rs.at[n.id] < n.levels.length).concat(last || []);
+          const now = [...new Set(open)].map(n => `${RS_ROMAN[n.tier]} ${rs.at[n.id]}/${n.levels.length}`).join(', ') || '–';
+          return rsBlock(study, `${rsPic(study)}<strong>${esc(list[0].name)}</strong><small><bdi dir="ltr">${now}</bdi></small>`, list.map(n => rsRowHtml(n.id, `<span dir="ltr">${esc(n.name)} ${RS_ROMAN[n.tier]}</span>`)).join(''), false);
+        }).join('');
+        return rsBlock(cat, `<strong>${esc(rt('cats')[cat])}</strong>${rsDone(mine)}`, `${fill}${studies}`, true);
+      }).join('');
+    }
+    const first = kind === 'wa' ? `<div class="field-box rs-first"><label for="rs-first">${esc(rt('firstType'))}</label><select id="rs-first" data-rs-first="1">${plOptions([['', rt('auto')], ...RS_TYPES.map((type, i) => [type, rt('types')[i]])], rs.first)}</select></div>` : '';
+    return `<div class="pl-builds">${top}</div>${first}<div class="rs-blocks${kind === 'wa' ? ' rs-three' : ''}">${blocks}</div>`;
+  }
+
+  function rsExpertCard(e) {
+    const x = rs.experts[e.id] || { skills: [] };
+    const bond = rsBond(x);
+    let more = '';
+    if (x.level) {
+      const waiting = x.level % 10 === 0;
+      const next = STUDY.bonds[x.level / 10];
+      const step = waiting ? `<label class="tr-t11"><input type="checkbox" id="rs-adv-${e.id}" data-rs-advanced="${e.id}"${x.advanced ? ' checked' : ''}> <span>${esc(rt('advanced', { r: next }))}</span></label>
+        ${x.advanced ? '' : `<label class="tr-field" for="rs-sig-${e.id}">${esc(rt('sigils', { n: e.sigils[x.level / 10 - 1], r: next }))}</label><input type="text" inputmode="numeric" autocomplete="off" id="rs-sig-${e.id}" data-rs-sigils="${e.id}" value="${esc(x.sigils || '')}" placeholder="0">`}` : '';
+      more = `<b class="rs-bond" dir="ltr">${esc(STUDY.bonds[bond])}</b>${step}<div class="rs-skills">${e.skills.map((s, i) => {
+        const cap = rsSkillCap(s, bond);
+        const list = Array.from({ length: cap }, (_, n) => [n + 1, `${n + 1} / ${s.levels.length}`]);
+        return `<div class="rs-row"><label for="rs-s-${e.id}-${i}"><span>${esc(s.name)}</span>${cap ? '' : `<small>${esc(rt('opens', { r: STUDY.bonds[s.levels[0][2]] }))}</small>`}</label><select id="rs-s-${e.id}-${i}" data-rs-skill="${e.id}|${i}" dir="ltr"${cap ? '' : ' disabled'}>${plOptions(cap ? list : [[0, '–']], rsSkillLevel(e, i))}</select></div>`;
+      }).join('')}</div>`;
+    }
+    return `<div class="pl-build tr-camp${x.level ? ' set' : ''}"><img class="pl-pic" src="${esc(e.image)}" alt="" loading="lazy"><strong>${esc(e.name)}</strong><label for="rs-x-${e.id}">${esc(rt('level'))}</label>
+      <select id="rs-x-${e.id}" data-rs-expert="${e.id}">${plOptions([['', '–'], ...Array.from({ length: 100 }, (_, i) => [100 - i, 100 - i])], x.level || '')}</select>${more}</div>`;
+  }
+
+  function rsStepLevels() {
+    if (rs.kind === 'ex') return `<p class="card-desc">${esc(rt('noteEx'))}</p><div class="pl-builds tr-camps">${STUDY.experts.map(rsExpertCard).join('')}</div>`;
+    return `<p class="card-desc">${esc(rt('note'))}</p>${rsBuildingLevels(rs.kind)}
+      ${rs.kind === 'wa' && rs.also ? `<h3>${esc(rt('alsoTitle'))}</h3>${rsBuildingLevels('rc')}` : ''}`;
+  }
+
+  /* Levels of one thing in a row become one line */
+  function rsLines(plan) {
+    const lines = [];
+    plan.steps.forEach(s => {
+      const last = lines[lines.length - 1];
+      if (last && last.id === s.id && last.needs === s.for) {
+        last.to = s.i + 1;
+        Object.keys(s.cost).forEach(k => { last.cost[k] += s.cost[k]; });
+      } else lines.push({ id: s.id, from: s.i, to: s.i + 1, needs: s.for, cost: { ...s.cost } });
+    });
+    return `<ol class="pl-list">${lines.map(line => {
+      const used = {};
+      Object.keys(line.cost).forEach(k => { used[k.split(':')[0]] = line.cost[k]; });
+      if (used.xp) used.min = used.xp / RS_XP;
+      /* Learning XP from before earns nothing, and it can't be said which skill it goes to, so experts' lines carry no points of their own */
+      const points = line.cost.xp && plan.bank ? '' : `<b class="pl-pts"><bdi dir="ltr">+${fmtNum(rsPoints(plan.kind, used))}</bdi></b>`;
+      return `<li data-rs-line="${esc(`${line.id};${line.from};${line.to}`)}">${rsPic(line.id)}<div><strong>${esc(rsName(line.id))}</strong>
+        <span class="pl-level">${rsLevelSpan(line.id, line.from, line.to)}</span>
+        ${line.needs ? `<small>${esc(pt('need', { b: rsName(line.needs) }))}</small>` : ''}${rsChips(line.cost, true)}</div>${points}</li>`;
+    }).join('')}</ol>`;
+  }
+
+  /* Why the plan stops, and what can still be started */
+  function rsStops(plan, picked = rs.mode) {
+    const { kind, ids, stop, start } = plan;
+    const lockText = ({ lock }) => {
+      const { slot } = STUDY.by[lock.id] || {};
+      const building = lock.why === 'needGate' ? { g: rsKindName(slot ? 'wa' : 'rc'), n: slot ? `FC ${lock.n}` : lock.n } : { n: lock.n };
+      return rt(lock.why, { b: `${rsName(lock.id)} ${rsLevelText(lock.id, lock.i + 1)}`, ...building });
+    };
+    const shortHtml = next => `<div class="pl-note" data-rs-short="${esc(next.id)}|${esc(Object.keys(next.short).join(' '))}"><strong>${esc(pt('short', { b: rsName(next.id), l: rsLevelText(next.id, next.i + 1) }))}</strong>${rsChips(next.short, true)}${next.steps.length > 1 ? `<small>${esc(rt('withNeeds'))}</small>` : ''}</div>`;
+    const lockHtml = next => `<p class="pl-note" data-rs-lock="${esc(next.lock.id)}|${next.lock.why}|${next.lock.n}">🔒 ${esc(lockText(next))}</p>`;
+    let out = stop ? shortHtml(stop) : '';
+    /* Every expert the player entered, and everything they picked themselves, is in the plan or has its reason here.
+       For the smart research order the first few reasons are enough. */
+    const owner = kind === 'ex' && !picked ? id => id.split('|')[0] : kind === 'rc' && picked ? id => STUDY.by[id].study : id => id;
+    if (kind === 'ex' || picked) {
+      const busy = new Set([...plan.steps.map(s => owner(s.id)), stop && owner(stop.id)]);
+      [...new Set(ids.map(owner))].filter(key => !busy.has(key)).forEach(key => {
+        const nexts = ids.filter(id => owner(id) === key).map(plan.short).filter(Boolean);
+        const next = nexts.find(n => !n.lock) || nexts[0];
+        const name = kind === 'ex' ? rsExpert(key)[0].name : rsName(key);
+        out += !next ? `<p class="pl-note">${esc(name)}: ${esc(pt('max'))}</p>` : next.lock ? lockHtml(next) : shortHtml(next);
+      });
+    }
+    const nexts = ids.map(plan.short).filter(Boolean);
+    if (kind !== 'ex' && (!picked || !stop)) {
+      const locks = {};
+      nexts.filter(n => n.lock).forEach(n => { const key = `${n.lock.id}${n.lock.n}`; locks[key] = locks[key] || n; });
+      Object.values(locks).slice(0, 3).forEach(n => { const html = lockHtml(n); if (!out.includes(html)) out += html; });
+    }
+    if (!nexts.length) out += `<p class="pl-note">${esc(pt('topAll'))}</p>`;
+    if (start) out += `<p class="pl-note tip" data-rs-start="${rsPoints(kind, start.use)}" data-rs-start-id="${esc(start.id)}">💡 ${esc(rt('start', { b: rsName(start.id), l: rsLevelText(start.id, start.i + 1), n: fmtNum(rsPoints(kind, start.use)) }))}</p>`;
+    return out;
+  }
+
+  function rsStepPlan() {
+    const { kind } = rs;
+    const ready = kind === 'ex' ? rsUsedExperts().length : rsGate(kind);
+    if (!ready) return `<p class="pl-note"><strong>${esc(rt('noLevels'))}</strong></p>`;
+    const stock = rsStock(kind);
+    const choices = rsChoices(kind);
+    const picked = choices.filter(c => rs.picks[kind].includes(c[0]));
+    const plan = rsPlan(kind, rs.mode ? [picked.flatMap(c => c[1])] : rsGroups(kind), stock);
+    const tabs = `<div class="filter-bar" role="group">${rt('modes').map((name, i) => `<button type="button" class="chip-btn${rs.mode === i ? ' active' : ''}" aria-pressed="${rs.mode === i}" data-rs-mode="${i}">${esc(name)}</button>`).join('')}</div>
+      <p class="card-desc">${esc(rt('rules')[rs.mode ? 3 : RS_KINDS.indexOf(kind)])}</p>`;
+    const levelNow = ids => (kind === 'rc' ? ids.filter(id => rs.at[id]).slice(-1).map(id => `${RS_ROMAN[STUDY.by[id].tier]} ${rs.at[id]}/${rsLength(id)}`)[0] || '–' : rsLevelText(ids[0], rsLevels(kind)[ids[0]]));
+    const picks = rs.mode ? `<div class="pl-picks">${choices.map(([key, ids]) => {
+      const on = rs.picks[kind].includes(key);
+      return `<button type="button" class="pl-pick${on ? ' active' : ''}" aria-pressed="${on}" data-rs-pick="${esc(key)}">${rsPic(key)}<span><strong>${esc(kind === 'rc' ? STUDY.by[ids[0]].name : rsName(key))}</strong><small><bdi dir="ltr">${esc(levelNow(ids))}</bdi></small></span></button>`;
+    }).join('')}</div>` : '';
+    if (rs.mode && !picked.length) return `${tabs}${picks}<p class="pl-note">${esc(choices.length ? rt('noPick') : pt('topAll'))}</p>`;
+
+    /* What the War Academy leaves over, used in the Research Center */
+    const rest = kind === 'wa' && rs.also && rsGate('rc') ? rsPlan('rc', rsGroups('rc'), { ...plan.left, own: Math.max(0, stock.own - plan.used.min) }) : null;
+    const used = { ...plan.used };
+    if (rest) Object.keys(rest.used).forEach(k => { used[k] = (used[k] || 0) + rest.used[k]; });
+    const left = rest ? rest.left : plan.left;
+    const points = rsPoints(kind, used);
+    const ev = DATA.events.svsprep;
+    const timeKey = kind === 'ex' ? 'learn' : 'research';
+    const parts = RS_SCORES[kind].filter(([k]) => used[k]).map(([k, action]) => {
+      const { points: each } = rsWorth(action);
+      return `<li>${plIcon(k)} <bdi dir="ltr">${esc(plAmount(k, used[k]))}${k === 'min' ? ` (${fmtNum(used.min)}m)` : ''} × ${fmtNum(each)}</bdi> <b>${fmtNum(used[k] * each)}</b></li>`;
+    });
+    if (pl.bonus.valeria && points) parts.push(`<li>${esc(pt('valeria'))} <b>+${2 * pl.bonus.valeria}%</b></li>`);
+    const goals = rsDays(kind).map(d => `<div class="pl-goals"><span>${esc(dayName(d))}</span>${ev.targets[d - 1].map(n => `<span class="pill-badge ${points >= n ? 'green' : ''}">${points >= n ? '✓ ' : ''}${fmtNum(n)}</span>`).join('')}</div>`).join('');
+    /* Research or learning speedups go first, because general ones also work elsewhere */
+    const own = Math.min(used.min, stock.own);
+    const row = (k, u, l) => `<tr><th>${plIcon(k)} ${esc(plLabelOf(k))}</th><td><bdi dir="ltr">${esc(plAmount(k, u, true))}</bdi></td><td><bdi dir="ltr">${esc(plAmount(k, l))}</bdi></td></tr>`;
+    const others = kind === 'ex' ? ['book'] : kind === 'wa' ? ['fcs', ...RS_RES.slice(0, 5)] : RS_RES.slice(0, 5);
+    const table = row(timeKey, own, stock.own - own) + row('general', used.min - own, left.min - stock.own + own)
+      + others.map(k => row(k, used[k] || 0, (k === 'fcs' ? plan.left : left)[k])).join('')
+      + (kind === 'ex' && stock.bank ? row('xp', stock.bank - left.bank, left.bank) : '')
+      + (used.sigil ? row('sigil', used.sigil, Object.keys(left).filter(k => k.startsWith('sigil:')).reduce((sum, k) => sum + left[k], 0)) : '');
+    const done = plan.steps.length || (rest && rest.steps.length);
+    /* What is left after both plans can start one thing, and a War Academy research comes first because its shards score */
+    const start = rest ? rsStart(kind, plan.ids, plan.at, rest.left) : plan.start;
+    const main = { ...plan, start };
+    let also = '';
+    if (kind === 'wa' && (plan.left.min || rs.also)) {
+      also = `<label class="field-box pl-check rs-also"><input type="checkbox" id="rs-also"${rs.also ? ' checked' : ''}> <span>${esc(rt('also'))}<small>${esc(rt('alsoFx', { t: plTime(plan.left.min), n: fmtNum(trWithValeria(plan.left.min * rsWorth('spd_research').points)) }))}</small></span></label>`;
+      if (rs.also && !rest) also += `<div class="pl-note"><strong>${esc(rt('alsoSet'))}</strong><br><button type="button" class="btn rs-go" data-pl-go="2">${esc(rt('step3')[0])}</button></div>`;
+      if (rest) also += `<h3>${esc(rt('alsoTitle'))}</h3>${rest.steps.length ? rsLines(rest) : `<p class="pl-note"><strong>${esc(rt('nothing'))}</strong></p>`}${rsStops(start ? { ...rest, start: null } : rest, 0)}`;
+    }
+    const link = (name, url) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+    return `${tabs}${picks}
+      <div class="calc-summary pl-total"><div class="pl-can">${esc(pt('can'))}</div><div class="pl-big" id="pl-points" data-points="${points}">${fmtNum(points)}</div>
+        ${parts.length ? `<ul class="pl-parts">${parts.join('')}</ul>` : ''}
+        <p>${esc(pt('days', { d: rsDays(kind).map(dayName).join(', ') }))}</p>
+        <div class="pl-can">${esc(t('milestones'))}</div>${goals}</div>
+      ${plan.steps.length ? `<h3>${esc(rt('order'))}</h3>${rsLines(plan)}` : `<p class="pl-note"><strong>${esc(rt('nothing'))}</strong></p>`}
+      ${rsStops(main)}${also}
+      ${rsEffect()}
+      ${done ? `<table class="pl-table"><thead><tr><td></td><th>${esc(pt('use'))}</th><th>${esc(pt('left'))}</th></tr></thead><tbody>${table}</tbody></table>` : ''}
+      <p class="rec-fine">${esc(rt('fine'))}${kind === 'ex' ? ` ${esc(rt('fineEx'))}` : ''}</p>
+      <p class="source-line">${esc(t('source')).replace('WoS Guru', [link('whiteout-survival-data', 'https://www.npmjs.com/package/whiteout-survival-data'), link('WoS Guru', `https://wosguru.com/${{ wa: 'war-academy', rc: 'research', ex: 'expert' }[kind]}-calculator`)].join(', '))}</p>`;
+  }
+
   /* Only one of the event calculator, the planner and the Refined Fire Crystal calculator is on screen */
   function showTool() {
     document.getElementById('calc-card').classList.toggle('hidden', pl.open || rfcView.open);
@@ -5921,17 +6662,23 @@
     document.getElementById('pl-open-lead').textContent = tt('lead');
     showTool();
     if (!pl.open || !DATA) return;
-    if (!BUILD || !TROOPS) {
+    if (!BUILD || !TROOPS || !STUDY) {
       box.innerHTML = `<button type="button" class="btn" id="pl-back">‹ ${esc(pt('back'))}</button>${pl.failed ? `<p class="pl-note">${esc(t('loadErr'))}</p>` : ''}`;
       return;
     }
     plClamp();
+    rsClamp();
     const last = pl.step === 3;
+    const locked = pl.goal === 2 && !rs.kind; // the kind of research comes first
+    if (locked) pl.step = 0;
+    const names = pt('steps').map((name, i) => (i !== 2 || !pl.goal ? name : pl.goal === 1 ? tt('step3') : rt('step3')[rs.kind === 'ex' ? 1 : 0]));
+    const steps = [[plStepDo, plStepHave, plStepLevels, plStepPlan], [plStepDo, trStepHave, trStepCamps, trStepPlan], [plStepDo, rsStepHave, rsStepLevels, rsStepPlan]][pl.goal];
     box.innerHTML = `<div class="pl-head"><h2 class="card-title">${esc(pt('btn'))}</h2><button type="button" class="btn" id="pl-back"><i class="pl-arrow">‹</i> ${esc(pt('back'))}</button></div>
-      <div class="pl-steps">${pt('steps').map((name, i) => (pl.goal && i === 2 ? tt('step3') : name)).map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
-      <div class="pl-body">${(pl.goal ? [plStepDo, trStepHave, trStepCamps, trStepPlan] : [plStepDo, plStepHave, plStepLevels, plStepPlan])[pl.step]()}</div>
+      <div class="pl-steps">${names.map((name, i) => `<button type="button" class="${i === pl.step ? 'active' : i < pl.step ? 'done' : ''}"${i === pl.step ? ' aria-current="step"' : ''}${locked && i ? ' disabled' : ''} data-pl-go="${i}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
+      ${pl.goal === 2 && !(pl.step % 3) ? `<p class="pl-note tip rs-beta"><span class="pill-badge amber">${esc(rt('beta'))}</span> ${esc(rt('betaNote'))}</p>` : ''}
+      <div class="pl-body">${steps[pl.step]()}</div>
       <div class="pl-foot">${pl.step ? `<button type="button" class="btn" data-pl-go="${pl.step - 1}">${esc(pt('prev'))}</button>` : '<span></span>'}
-        ${last ? '' : `<button type="button" class="btn btn-green" data-pl-go="${pl.step + 1}">${esc(pt(pl.step === 2 ? 'show' : 'next'))}</button>`}</div>`;
+        ${last ? '' : `<button type="button" class="btn btn-green"${locked ? ' disabled' : ''} data-pl-go="${pl.step + 1}">${esc(pt(pl.step === 2 ? 'show' : 'next'))}</button>`}</div>`;
   }
 
   function plRefresh(focusId) {
@@ -5946,24 +6693,42 @@
     pl.failed = false;
     renderPlanner();
     scrollToCard(document.getElementById('planner'));
-    if (BUILD && TROOPS) return;
+    if (BUILD && TROOPS && STUDY) return;
     try {
       const load = async name => {
         const res = await fetch(`data/${name}.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`);
         if (!res.ok) throw new Error(`${name}: ${res.status}`);
         return res.json();
       };
-      const [{ buildings }, troops] = await Promise.all([load('buildings'), load('troops')]);
+      const [{ buildings }, troops, research] = await Promise.all([load('buildings'), load('troops'), load('research')]);
       TROOPS = troops;
+      STUDY = { ...research, by: Object.fromEntries(research.nodes.map(n => [n.id, n])) };
+      Object.keys(rs.at).forEach(id => { if (!STUDY.by[id]) delete rs.at[id]; });
       BUILD = Object.fromEntries(buildings.map(b => [b.id, { ...b, at: Object.fromEntries(b.levels.map((r, i) => [r[0], i])) }]));
     } catch (e) { pl.failed = true; }
     renderPlanner();
     if (pl.open) scrollToCard(document.getElementById('planner')); // the page was too short to scroll before the data came
   }
 
+  /* A menu or checkbox of Do Research. True when it was one. */
+  function rsChange(el) {
+    const { rsGate: gate, rsFirst, rsLevel, rsFill, rsExpert: expert, rsAdvanced, rsSkill } = el.dataset;
+    if (gate) rs.gate[gate] = +el.value || 0;
+    else if (rsFirst) rs.first = el.value;
+    else if (rsLevel) rsSet(rsLevel, +el.value);
+    else if (rsFill) rsNodes('rc').filter(n => n.group === rsFill && n.tier <= +el.value).forEach(n => { if ((rs.at[n.id] || 0) < rsMax(n.id)) rsSet(n.id, rsMax(n.id)); });
+    else if (expert) Object.assign(rs.experts[expert] = rs.experts[expert] || { sigils: '', skills: [] }, { level: +el.value || 0, advanced: false });
+    else if (rsAdvanced) rs.experts[rsAdvanced].advanced = el.checked;
+    else if (rsSkill) { const [id, i] = rsSkill.split('|'); rs.experts[id].skills[i] = +el.value; }
+    else if (el.id === 'rs-also') rs.also = el.checked;
+    else return false;
+    return true;
+  }
+
   function setupPlanner() {
     loadPlanner();
     const box = document.getElementById('planner');
+    box.addEventListener('toggle', e => { if (e.target.dataset.rsShown) rs.shown[e.target.dataset.rsShown] = e.target.open; }, true);
     document.getElementById('pl-open').addEventListener('click', openPlanner);
     const showLong = (at, k, value, unit) => {
       const line = box.querySelector(`[data-${at}-long="${k}"] bdi`);
@@ -5976,7 +6741,7 @@
       readShots(files);
     });
     box.addEventListener('input', e => {
-      const { plHave, shotHave, plBonus, trBonus, trOwn: own } = e.target.dataset;
+      const { plHave, shotHave, plBonus, trBonus, trOwn: own, rsBonus, rsSigils } = e.target.dataset;
       if (shotHave) {
         const found = shot.items[shotHave];
         found.have = e.target.value;
@@ -5995,13 +6760,16 @@
         }
         showLong('pl', plHave, pl.have[plHave], pl.unit[plHave]);
       }
-      else if (plBonus || trBonus) {
-        const bonus = plBonus ? pl.bonus : tr.bonus;
-        bonus[plBonus || trBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
-        document.getElementById('pl-effect').innerHTML = pl.goal ? trEffect() : plEffect();
-        document.getElementById('pl-sum').innerHTML = pl.goal ? trSum() : plSum();
-        document.getElementById('pl-now').hidden = !(pl.goal ? tr : pl).bonus.nowOn;
+      else if (plBonus || trBonus || rsBonus) {
+        const bonus = plBonus ? pl.bonus : trBonus ? tr.bonus : rs.bonus;
+        bonus[plBonus || trBonus || rsBonus] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? +e.target.value : e.target.value;
+        document.getElementById('pl-effect').innerHTML = [plEffect, trEffect, rsEffect][pl.goal]();
+        if (document.getElementById('pl-sum')) { // learning has no speed box
+          document.getElementById('pl-sum').innerHTML = [plSum, trSum, rsSum][pl.goal]();
+          document.getElementById('pl-now').hidden = ![pl, tr, rs][pl.goal].bonus.nowOn;
+        }
       }
+      else if (rsSigils) rs.experts[rsSigils].sigils = e.target.value;
       else if (own) {
         const [kind, tier] = own.split('|');
         tr.camps[kind].own[tier] = e.target.value;
@@ -6029,6 +6797,7 @@
         else tr.camps[trHelios].helios = +e.target.value;
         plRefresh(e.target.id);
       }
+      if (rsChange(e.target)) { plRefresh(e.target.id); return; }
       if (!plLevel) return;
       if (e.target.value) pl.levels[plLevel] = e.target.value;
       else delete pl.levels[plLevel];
@@ -6038,7 +6807,7 @@
     box.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      const { plGo, plGoal, plMode, plOne, plMany, trMode, plWay } = b.dataset;
+      const { plGo, plGoal, plMode, plOne, plMany, trMode, plWay, rsKind, rsMode, rsPick, rsHelios } = b.dataset;
       if (b.id === 'pl-back') {
         pl.open = false;
         renderPlanner();
@@ -6076,9 +6845,30 @@
         tr.mode = +trMode;
         plRefresh();
         box.querySelector(`[data-tr-mode="${trMode}"]`).focus({ preventScroll: true });
-      } else if (plGo !== undefined || plGoal !== undefined) {
+      } else if (rsMode !== undefined) {
+        rs.mode = +rsMode;
+        plRefresh();
+        box.querySelector(`[data-rs-mode="${rsMode}"]`).focus({ preventScroll: true });
+      } else if (rsPick) {
+        const picks = rs.picks[rs.kind];
+        rs.picks[rs.kind] = picks.includes(rsPick) ? picks.filter(id => id !== rsPick) : [...picks, rsPick];
+        plRefresh();
+        const again = box.querySelector(`[data-rs-pick="${rsPick}"]`);
+        if (again) again.focus({ preventScroll: true });
+      } else if (rsHelios) {
+        rsSet(rsHelios, 1);
+        plRefresh(`rs-${rsHelios}`);
+      } else if (plGoal === '2') {
+        /* Research has one more question before "What you have": which kind */
+        pl.goal = 2;
+        plRefresh();
+        box.querySelector('[data-pl-goal="2"]').focus({ preventScroll: true });
+        const cards = box.querySelector('.rs-kinds').getBoundingClientRect();
+        if (cards.bottom > window.innerHeight - coveredStrip()) window.scrollTo({ top: window.scrollY + document.getElementById('rs-ask').getBoundingClientRect().top - 90 });
+      } else if (plGo !== undefined || plGoal !== undefined || rsKind) {
         if (plGoal !== undefined) pl.goal = +plGoal;
-        pl.step = plGoal !== undefined ? 1 : +plGo;
+        if (rsKind) rs.kind = rsKind;
+        pl.step = plGo === undefined ? 1 : +plGo;
         plRefresh();
         scrollToCard(box);
       } else if (plMode !== undefined) {
