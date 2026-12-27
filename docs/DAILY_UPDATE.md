@@ -25,7 +25,7 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
 4. Run `python3 tools/validate_data.py`. Fix every error.
 5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It must report 0 problems.
 6. Commit to `main` and push.
-7. About two minutes later, confirm that `https://codexomega404.github.io/2931-wos-event-resource-guide/data/calendar.json` shows today's `checked` date.
+7. About two minutes later, confirm that `https://guide.oxpro.stream/data/calendar.json` shows today's `checked` date.
 
 Open pages notice the new version within five minutes and offer a refresh. They compare their own contents with the live files, so nothing needs a version number.
 
