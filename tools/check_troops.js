@@ -106,6 +106,7 @@ const read = page => page.evaluate(() => {
 
 async function enter(page, player) {
   await page.click('#planner .pl-steps [data-pl-go="1"]');
+  await page.click('[data-pl-way="manual"]');
   await page.evaluate(({ have, bonus, valeria }) => {
     const set = (sel, value) => {
       const el = document.querySelector(sel);
@@ -175,6 +176,7 @@ async function main() {
   };
   const page = await open();
   await page.click('[data-pl-goal="1"]');
+  await page.click('[data-pl-way="manual"]');
   if (!await page.isVisible('#pl-train')) problems.push('Train Troops does not lead to What you have');
 
   const plenty = { min: 1e6, meat: 1e10, wood: 1e10, coal: 1e10, iron: 1e10 };

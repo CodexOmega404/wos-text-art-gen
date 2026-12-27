@@ -2,6 +2,8 @@
 
 The button on the Points Calculator opens a planner: choose what to do, enter resources and bonuses, set building levels, and it lists the upgrades that can be finished and their SvS Prep points. Research is a placeholder marked "Coming soon". Train Troops has its own section at the end; everything before it is about buildings.
 
+"What you have" can be filled in from screenshots (Auto Mode) or by typing (Manual Mode). How screenshots are read: SCREEN_READER.md.
+
 ## Points
 
 Read from `svsprep` in `data/events.json`, so they are kept in one place: Fire Crystal 2,000, Refined Fire Crystal 30,000, one minute of speedup 30. They are the same on Days 1, 2 and 5. Power gained by building earns no SvS points. Daily targets come from the same event's `targets`.

@@ -81,6 +81,8 @@ async function visit(browser, name, options) {
     await click(step, selector, true);
   }
   await click('back to step 2', '#planner .pl-steps [data-pl-go="1"]', true);
+  await click('choose Auto Mode', '[data-pl-way="auto"]');
+  await click('choose Manual Mode', '[data-pl-way="manual"]');
   await click('turn on Mercantilism', '[data-pl-bonus="merc"]');
   await click('open the pictures', '.pl-where summary');
   await click('on to step 3', '#planner .pl-steps [data-pl-go="2"]', true);

@@ -872,6 +872,35 @@
   #pl-sum .pl-low { color: var(--accent-red); font-weight: 600; }
   .field-box.pl-check { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .field-box.pl-check input { width: 20px; height: 20px; flex: none; }
+  .pl-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .pl-way {
+    display: flex; align-items: center; gap: 10px; padding: 12px; border: 2px solid var(--border); border-radius: var(--radius-md); text-align: start;
+    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; cursor: pointer;
+  }
+  .pl-way.active { border-color: #B45309; background: var(--accent-amber-soft); }
+  .pl-way > span:first-child { font-size: 26px; line-height: 1; }
+  .pl-way > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .pl-way small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-muted); }
+  @media (max-width: 480px) { .pl-way { flex-direction: column; text-align: center; } }
+  .sh-box { margin-bottom: 14px; padding: 14px; border: 2px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg); font-size: 14px; }
+  .sh-box p { margin: 0 0 10px; }
+  .sh-screens { list-style: none; margin: 0 0 12px; padding: 0; }
+  .sh-screens li { display: flex; gap: 8px; padding: 4px 0; font-weight: 600; }
+  .sh-screens span { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--border); color: var(--ink); font-size: 12px; line-height: 22px; text-align: center; }
+  .sh-screens .done span { background: var(--accent-green); color: #FFFFFF; }
+  .sh-pick { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .sh-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .sh-pick:focus-within { outline: 3px solid var(--accent-blue); outline-offset: 2px; }
+  .sh-box .sh-fine { margin: 10px 0 0; font-size: 12px; color: var(--ink-muted); }
+  .sh-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; margin: 10px 0; }
+  .sh-list .field-box { background: var(--surface); }
+  .sh-list .sh-ask { border-color: #D97706; background: var(--accent-amber-soft); }
+  .sh-list .sh-ask small { color: var(--accent-amber); font-weight: 600; }
+  .sh-cut { display: block; max-width: 100%; height: 44px; width: auto; margin: 6px 0; border-radius: 6px; object-fit: contain; object-position: left; }
+  .sh-cut.sh-item { height: 84px; }
+  .sh-do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .field-box .pl-long { font-weight: 600; }
+  .pl-long:empty { display: none; }
   .pl-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .pl-foot .btn { min-width: 110px; }
   .pl-todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
@@ -3575,6 +3604,108 @@
     }
   };
 
+  /* Wording for reading numbers from screenshots, in the SvS Points Planner */
+  const SHOT_I18N = {
+    en: {
+      ways: ['Auto Mode', 'Manual Mode'], waysFx: ['Upload screenshots, then confirm the numbers', 'Type the numbers yourself'], ask: 'Take screenshots of these screens in the game, then choose them all at once.',
+      screens: ['Backpack: the page with Fire Crystals and Refined Fire Crystals', 'Backpack, chart button at the top right: Resources tab', 'The same window: Speedup tab'], pick: 'Choose screenshots', more: 'Add screenshots', again: 'Upload new screenshots',
+      safe: 'Your screenshots stay on this device. They are read in your browser and never uploaded.', paste: 'On a computer you can also press Ctrl+V to paste a screenshot.', busy: 'Reading your screenshots…', check: 'Are these numbers correct?',
+      hint: 'Compare each number with the piece of your screenshot above it. Fix anything that is wrong, then confirm.', cut: 'Piece of your screenshot', unclear: 'This could not be read clearly. Please type it.',
+      differ: 'Your screenshots show different numbers. Keep the right one.', missing: 'Not found in your screenshots: {l}. Add a screenshot, or type it after you confirm.',
+      bad: 'Pictures with nothing readable in them: {n}. Use full screenshots in their original size.', failed: 'The screenshot reader could not load. Try again, or use Manual Mode.', yes: 'Yes, use these numbers', no: 'Cancel',
+      first: 'Confirm or cancel these numbers first.', done: 'These numbers come from your screenshots. You can still change them below.'
+    },
+    ko: {
+      ways: ['자동 모드', '수동 모드'], waysFx: ['스크린샷을 올리고 숫자를 확인하세요', '숫자를 직접 입력하세요'], ask: '게임에서 아래 화면을 스크린샷으로 찍은 다음 한 번에 모두 선택하세요.', screens: ['배낭: 불의 수정과 제련된 불의 수정이 보이는 화면', '배낭 오른쪽 위 차트 버튼: 자원 탭', '같은 창: 가속 탭'], pick: '스크린샷 선택', more: '스크린샷 추가',
+      again: '새 스크린샷 올리기', safe: '스크린샷은 이 기기에만 있습니다. 브라우저 안에서 읽으며 어디에도 업로드하지 않습니다.', paste: '컴퓨터에서는 Ctrl+V로 스크린샷을 붙여넣을 수도 있습니다.', busy: '스크린샷을 읽는 중…', check: '이 숫자가 맞나요?', hint: '각 숫자를 위에 있는 스크린샷 조각과 비교하세요. 틀린 것은 고친 뒤 확인하세요.', cut: '스크린샷 조각',
+      unclear: '선명하게 읽지 못했습니다. 직접 입력하세요.', differ: '스크린샷마다 숫자가 다릅니다. 맞는 숫자를 남기세요.', missing: '스크린샷에서 찾지 못함: {l}. 스크린샷을 추가하거나 확인한 뒤 직접 입력하세요.', bad: '읽을 내용이 없는 이미지: {n}. 원본 크기의 전체 스크린샷을 사용하세요.', failed: '스크린샷 판독기를 불러오지 못했습니다. 다시 시도하거나 수동 모드를 사용하세요.',
+      yes: '네, 이 숫자를 사용합니다', no: '취소', first: '먼저 이 숫자를 확인하거나 취소하세요.', done: '이 숫자는 스크린샷에서 가져왔습니다. 아래에서 바꿀 수 있습니다.'
+    },
+    zh: {
+      ways: ['自动模式', '手动模式'], waysFx: ['上传截图，然后确认数字', '自己输入数字'], ask: '请在游戏中截取以下画面，然后一次全部选中。', screens: ['背包：能看到火晶和精炼火晶的页面', '背包右上角的图表按钮：资源标签页', '同一窗口：加速标签页'], pick: '选择截图', more: '添加截图', again: '上传新截图', safe: '截图只留在此设备上，在浏览器中读取，绝不会上传。',
+      paste: '在电脑上也可以按 Ctrl+V 粘贴截图。', busy: '正在读取截图…', check: '这些数字正确吗？', hint: '请将每个数字与上方的截图片段对比。有错就改，然后确认。', cut: '截图片段', unclear: '无法清楚读取，请自行输入。', differ: '您的截图显示了不同的数字，请保留正确的。', missing: '截图中没有找到：{l}。请添加截图，或在确认后自行输入。', bad: '没有可读内容的图片：{n}。请使用原始尺寸的完整截图。',
+      failed: '无法加载截图读取工具。请重试，或使用手动模式。', yes: '正确，使用这些数字', no: '取消', first: '请先确认或取消这些数字。', done: '这些数字来自您的截图，您仍可在下方修改。'
+    },
+    ja: {
+      ways: ['自動モード', '手動モード'], waysFx: ['スクリーンショットを選んで数字を確認', '数字を自分で入力'], ask: 'ゲームで次の画面のスクリーンショットを撮り、まとめて選んでください。', screens: ['バックパック：火晶と精錬火晶が見える画面', 'バックパック右上のグラフボタン：資源タブ', '同じウィンドウ：加速タブ'], pick: 'スクリーンショットを選ぶ', more: 'スクリーンショットを追加',
+      again: '新しいスクリーンショットを選ぶ', safe: 'スクリーンショットはこの端末から出ません。ブラウザ内で読み取り、アップロードはしません。', paste: 'パソコンでは Ctrl+V でスクリーンショットを貼り付けることもできます。', busy: 'スクリーンショットを読み取り中…', check: 'この数字で合っていますか？', hint: 'それぞれの数字を、上にあるスクリーンショットの一部と比べてください。違うものは直してから確定してください。',
+      cut: 'スクリーンショットの一部', unclear: 'はっきり読み取れませんでした。入力してください。', differ: 'スクリーンショットによって数字が違います。正しいほうを残してください。', missing: 'スクリーンショットに見つからないもの：{l}。スクリーンショットを追加するか、確定後に入力してください。', bad: '読み取れるものがない画像：{n}。元のサイズの、切り抜いていないスクリーンショットを使ってください。',
+      failed: '読み取り機能を読み込めませんでした。もう一度試すか、手動モードを使ってください。', yes: 'はい、この数字を使う', no: 'キャンセル', first: '先にこの数字を確定するか、キャンセルしてください。', done: 'この数字はスクリーンショットから読み取りました。下で変更できます。'
+    },
+    es: {
+      ways: ['Modo automático', 'Modo manual'], waysFx: ['Sube capturas y confirma los números', 'Escribe tú los números'], ask: 'Haz capturas de estas pantallas del juego y elígelas todas a la vez.',
+      screens: ['Mochila: la página con los Cristales de Fuego y los Refinados', 'Mochila, botón de gráfico arriba a la derecha: pestaña de recursos', 'La misma ventana: pestaña de aceleradores'], pick: 'Elegir capturas', more: 'Añadir capturas',
+      again: 'Subir capturas nuevas', safe: 'Tus capturas se quedan en este dispositivo. Se leen en tu navegador y nunca se suben.', paste: 'En una computadora también puedes pegar una captura con Ctrl+V.', busy: 'Leyendo tus capturas…',
+      check: '¿Son correctos estos números?', hint: 'Compara cada número con el trozo de tu captura que tiene encima. Corrige lo que esté mal y confirma.', cut: 'Trozo de tu captura', unclear: 'No se pudo leer con claridad. Escríbelo tú.',
+      differ: 'Tus capturas muestran números distintos. Deja el correcto.', missing: 'No está en tus capturas: {l}. Añade una captura o escríbelo después de confirmar.', bad: 'Imágenes sin nada legible: {n}. Usa capturas completas en su tamaño original.',
+      failed: 'No se pudo cargar el lector de capturas. Inténtalo de nuevo o usa el modo manual.', yes: 'Sí, usar estos números', no: 'Cancelar', first: 'Primero confirma o cancela estos números.',
+      done: 'Estos números vienen de tus capturas. Puedes cambiarlos abajo.'
+    },
+    pt: {
+      ways: ['Modo automático', 'Modo manual'], waysFx: ['Envie capturas e confirme os números', 'Digite os números você mesmo'], ask: 'Faça capturas destas telas do jogo e escolha todas de uma vez.',
+      screens: ['Mochila: a página com os Cristais de Fogo e os refinados', 'Mochila, botão de gráfico no canto superior direito: aba de recursos', 'A mesma janela: aba de aceleradores'], pick: 'Escolher capturas', more: 'Adicionar capturas',
+      again: 'Enviar novas capturas', safe: 'Suas capturas ficam neste aparelho. Elas são lidas no seu navegador e nunca são enviadas.', paste: 'No computador, você também pode colar uma captura com Ctrl+V.', busy: 'Lendo suas capturas…',
+      check: 'Estes números estão corretos?', hint: 'Compare cada número com o pedaço da sua captura acima dele. Corrija o que estiver errado e confirme.', cut: 'Pedaço da sua captura', unclear: 'Não foi possível ler com clareza. Digite o número.',
+      differ: 'Suas capturas mostram números diferentes. Deixe o correto.', missing: 'Não encontrado nas suas capturas: {l}. Adicione uma captura ou digite depois de confirmar.',
+      bad: 'Imagens sem nada legível: {n}. Use capturas completas no tamanho original.', failed: 'Não foi possível carregar o leitor de capturas. Tente de novo ou use o modo manual.', yes: 'Sim, usar estes números', no: 'Cancelar',
+      first: 'Primeiro confirme ou cancele estes números.', done: 'Estes números vêm das suas capturas. Você ainda pode mudá-los abaixo.'
+    },
+    tr: {
+      ways: ['Otomatik Mod', 'Manuel Mod'], waysFx: ['Ekran görüntüsü yükle, sayıları onayla', 'Sayıları kendin yaz'], ask: 'Oyunda şu ekranların görüntüsünü al, sonra hepsini birden seç.',
+      screens: ['Çanta: Ateş Kristali ve Rafine Ateş Kristali görünen sayfa', 'Çanta, sağ üstteki grafik düğmesi: kaynak sekmesi', 'Aynı pencere: hızlandırma sekmesi'], pick: 'Ekran görüntüsü seç', more: 'Ekran görüntüsü ekle',
+      again: 'Yeni ekran görüntüsü yükle', safe: 'Ekran görüntülerin bu cihazda kalır. Tarayıcında okunur ve hiçbir yere yüklenmez.', paste: 'Bilgisayarda Ctrl+V ile de ekran görüntüsü yapıştırabilirsin.', busy: 'Ekran görüntülerin okunuyor…',
+      check: 'Bu sayılar doğru mu?', hint: 'Her sayıyı üstündeki ekran görüntüsü parçasıyla karşılaştır. Yanlış olanı düzelt, sonra onayla.', cut: 'Ekran görüntüsünden bir parça', unclear: 'Net okunamadı. Lütfen kendin yaz.',
+      differ: 'Ekran görüntülerin farklı sayılar gösteriyor. Doğru olanı bırak.', missing: 'Ekran görüntülerinde bulunamadı: {l}. Bir görüntü ekle ya da onayladıktan sonra yaz.',
+      bad: 'Okunabilir bir şey olmayan resimler: {n}. Orijinal boyutta, tam ekran görüntüleri kullan.', failed: 'Ekran görüntüsü okuyucu yüklenemedi. Yeniden dene ya da Manuel Modu kullan.', yes: 'Evet, bu sayıları kullan', no: 'İptal',
+      first: 'Önce bu sayıları onayla ya da iptal et.', done: 'Bu sayılar ekran görüntülerinden geliyor. Aşağıda değiştirebilirsin.'
+    },
+    ar: {
+      ways: ['الوضع التلقائي', 'الوضع اليدوي'], waysFx: ['ارفع لقطات الشاشة ثم أكّد الأرقام', 'اكتب الأرقام بنفسك'], ask: 'التقط صوراً لهذه الشاشات في اللعبة، ثم اخترها كلها مرة واحدة.',
+      screens: ['الحقيبة: الصفحة التي يظهر فيها الكريستال الناري والكريستال الناري المكرر', 'الحقيبة، زر الرسم البياني في أعلى اليمين: تبويب الموارد', 'النافذة نفسها: تبويب التسريع'], pick: 'اختيار لقطات الشاشة', more: 'إضافة لقطات', again: 'رفع لقطات جديدة',
+      safe: 'تبقى لقطاتك على هذا الجهاز. تُقرأ داخل متصفحك ولا تُرسل إلى أي مكان.', paste: 'على الكمبيوتر يمكنك أيضاً لصق لقطة بالضغط على Ctrl+V.', busy: 'جارٍ قراءة لقطاتك…', check: 'هل هذه الأرقام صحيحة؟',
+      hint: 'قارن كل رقم بالجزء المقتطع من لقطتك فوقه. صحّح أي خطأ ثم أكّد.', cut: 'جزء من لقطة الشاشة', unclear: 'تعذرت قراءته بوضوح. اكتبه بنفسك.', differ: 'تُظهر لقطاتك أرقاماً مختلفة. أبقِ الرقم الصحيح.',
+      missing: 'غير موجود في لقطاتك: {l}. أضف لقطة، أو اكتبه بعد التأكيد.', bad: 'صور لا يوجد فيها ما يُقرأ: {n}. استخدم لقطات كاملة بحجمها الأصلي.', failed: 'تعذر تحميل قارئ اللقطات. حاول مجدداً أو استخدم الوضع اليدوي.', yes: 'نعم، استخدم هذه الأرقام',
+      no: 'إلغاء', first: 'أكّد هذه الأرقام أو ألغها أولاً.', done: 'هذه الأرقام من لقطاتك. لا يزال بإمكانك تغييرها أدناه.'
+    },
+    id: {
+      ways: ['Mode Otomatis', 'Mode Manual'], waysFx: ['Unggah tangkapan layar, lalu konfirmasi angkanya', 'Ketik angkanya sendiri'], ask: 'Ambil tangkapan layar dari layar berikut di game, lalu pilih semuanya sekaligus.',
+      screens: ['Tas: halaman yang menampilkan Kristal Api dan Kristal Api Murni', 'Tas, tombol grafik di kanan atas: tab sumber daya', 'Jendela yang sama: tab percepatan'], pick: 'Pilih tangkapan layar', more: 'Tambah tangkapan layar',
+      again: 'Unggah tangkapan layar baru', safe: 'Tangkapan layarmu tetap di perangkat ini. Dibaca di browser dan tidak pernah dikirim.', paste: 'Di komputer, kamu juga bisa menempel tangkapan layar dengan Ctrl+V.', busy: 'Membaca tangkapan layarmu…',
+      check: 'Apakah angka-angka ini benar?', hint: 'Bandingkan setiap angka dengan potongan tangkapan layar di atasnya. Perbaiki yang salah, lalu konfirmasi.', cut: 'Potongan tangkapan layarmu', unclear: 'Tidak terbaca dengan jelas. Silakan ketik sendiri.',
+      differ: 'Tangkapan layarmu menunjukkan angka yang berbeda. Simpan yang benar.', missing: 'Tidak ditemukan di tangkapan layarmu: {l}. Tambahkan tangkapan layar, atau ketik setelah konfirmasi.',
+      bad: 'Gambar tanpa isi yang bisa dibaca: {n}. Gunakan tangkapan layar penuh dengan ukuran asli.', failed: 'Pembaca tangkapan layar gagal dimuat. Coba lagi, atau gunakan Mode Manual.', yes: 'Ya, gunakan angka ini', no: 'Batal',
+      first: 'Konfirmasi atau batalkan angka ini dulu.', done: 'Angka ini berasal dari tangkapan layarmu. Kamu masih bisa mengubahnya di bawah.'
+    },
+    de: {
+      ways: ['Automatik', 'Manuell'], waysFx: ['Screenshots hochladen, dann Zahlen bestätigen', 'Zahlen selbst eintippen'], ask: 'Mach im Spiel Screenshots von diesen Ansichten und wähle sie alle auf einmal aus.',
+      screens: ['Rucksack: die Seite mit Feuerkristallen und Veredelten Feuerkristallen', 'Rucksack, Diagramm-Knopf oben rechts: Reiter Ressourcen', 'Dasselbe Fenster: Reiter Beschleunigung'], pick: 'Screenshots auswählen', more: 'Screenshots hinzufügen',
+      again: 'Neue Screenshots hochladen', safe: 'Deine Screenshots bleiben auf diesem Gerät. Sie werden in deinem Browser gelesen und nie verschickt.', paste: 'Am Computer kannst du einen Screenshot auch mit Strg+V einfügen.',
+      busy: 'Deine Screenshots werden gelesen…', check: 'Stimmen diese Zahlen?', hint: 'Vergleiche jede Zahl mit dem Ausschnitt deines Screenshots darüber. Korrigiere Fehler und bestätige dann.', cut: 'Ausschnitt deines Screenshots',
+      unclear: 'Das war nicht klar lesbar. Bitte selbst eintippen.', differ: 'Deine Screenshots zeigen verschiedene Zahlen. Behalte die richtige.',
+      missing: 'Nicht in deinen Screenshots gefunden: {l}. Füge einen Screenshot hinzu oder tippe es nach dem Bestätigen ein.', bad: 'Bilder ohne lesbaren Inhalt: {n}. Nimm vollständige Screenshots in Originalgröße.',
+      failed: 'Der Screenshot-Leser konnte nicht geladen werden. Versuche es noch einmal oder nutze „Manuell“.', yes: 'Ja, diese Zahlen verwenden', no: 'Abbrechen', first: 'Bestätige diese Zahlen zuerst oder brich ab.',
+      done: 'Diese Zahlen stammen aus deinen Screenshots. Du kannst sie unten noch ändern.'
+    },
+    fr: {
+      ways: ['Mode auto', 'Mode manuel'], waysFx: ['Ajoutez des captures, puis confirmez les nombres', 'Saisissez les nombres vous-même'], ask: 'Faites des captures de ces écrans du jeu, puis choisissez-les toutes en une fois.',
+      screens: ['Sac : la page avec les Cristaux Ardents et les Cristaux Ardents Raffinés', 'Sac, bouton graphique en haut à droite : onglet des ressources', 'La même fenêtre : onglet des accélérations'], pick: 'Choisir des captures',
+      more: 'Ajouter des captures', again: 'Choisir de nouvelles captures', safe: 'Vos captures restent sur cet appareil. Elles sont lues dans votre navigateur et jamais envoyées.', paste: 'Sur ordinateur, vous pouvez aussi coller une capture avec Ctrl+V.',
+      busy: 'Lecture de vos captures…', check: 'Ces nombres sont-ils corrects ?', hint: 'Comparez chaque nombre avec le morceau de votre capture au-dessus. Corrigez les erreurs, puis confirmez.', cut: 'Morceau de votre capture',
+      unclear: 'Impossible de le lire clairement. Saisissez-le.', differ: 'Vos captures montrent des nombres différents. Gardez le bon.', missing: 'Introuvable dans vos captures : {l}. Ajoutez une capture, ou saisissez-le après avoir confirmé.',
+      bad: 'Images sans rien de lisible : {n}. Utilisez des captures entières à leur taille d’origine.', failed: 'Le lecteur de captures n’a pas pu être chargé. Réessayez ou utilisez le mode manuel.', yes: 'Oui, utiliser ces nombres', no: 'Annuler',
+      first: 'Confirmez ou annulez d’abord ces nombres.', done: 'Ces nombres viennent de vos captures. Vous pouvez encore les modifier ci-dessous.'
+    },
+    it: {
+      ways: ['Modalità automatica', 'Modalità manuale'], waysFx: ['Carica gli screenshot e conferma i numeri', 'Scrivi tu i numeri'], ask: 'Fai gli screenshot di queste schermate del gioco, poi sceglili tutti insieme.',
+      screens: ['Zaino: la pagina con i Cristalli di Fuoco e quelli raffinati', 'Zaino, pulsante del grafico in alto a destra: scheda risorse', 'La stessa finestra: scheda acceleratori'], pick: 'Scegli gli screenshot', more: 'Aggiungi screenshot',
+      again: 'Carica nuovi screenshot', safe: 'I tuoi screenshot restano su questo dispositivo. Vengono letti nel browser e mai inviati.', paste: 'Al computer puoi anche incollare uno screenshot con Ctrl+V.', busy: 'Lettura degli screenshot…',
+      check: 'Questi numeri sono corretti?', hint: 'Confronta ogni numero con il pezzo di screenshot che ha sopra. Correggi gli errori, poi conferma.', cut: 'Pezzo del tuo screenshot', unclear: 'Non si legge con chiarezza. Scrivilo tu.',
+      differ: 'I tuoi screenshot mostrano numeri diversi. Tieni quello giusto.', missing: 'Non trovato nei tuoi screenshot: {l}. Aggiungi uno screenshot, oppure scrivilo dopo la conferma.',
+      bad: 'Immagini senza nulla di leggibile: {n}. Usa screenshot interi nella dimensione originale.', failed: 'Impossibile caricare il lettore di screenshot. Riprova o usa la modalità manuale.', yes: 'Sì, usa questi numeri', no: 'Annulla',
+      first: 'Prima conferma o annulla questi numeri.', done: 'Questi numeri vengono dai tuoi screenshot. Puoi ancora cambiarli qui sotto.'
+    }
+  };
+
   /* SvS Points Planner wording. Building names are in data/buildings.json. */
   const PLANNER_I18N = {
     en: {
@@ -4889,6 +5020,7 @@
   let BUILD = null; // buildings by id, once loaded
   const pl = {
     open: false, goal: 0, step: 0, mode: 0, one: '', many: null, failed: false,
+    way: '', // how "What you have" is filled in: 'auto' from screenshots, 'manual' by typing, '' not chosen yet
     have: {}, unit: { build: 'd', train: 'd', general: 'd', meat: 'M', wood: 'M', coal: 'M', iron: 'M' },
     bonus: { speed: '', nowOn: false, nowMerc: false, nowPet: 0, nowVp: 0, merc: false, double: false, pet: 0, vp: 0, agnes: 0, zinman: 0, valeria: 0 }, levels: {}
   };
@@ -4901,7 +5033,9 @@
     try {
       const saved = JSON.parse(localStorage.getItem(PLANNER_KEY)) || {};
       ['have', 'unit', 'bonus', 'levels'].forEach(k => Object.assign(pl[k], saved[k]));
-      Object.keys(pl.have).forEach(plMoveUnit);
+      Object.keys(pl.have).forEach(k => plMoveUnit(k));
+      /* Players who typed their numbers before there was a choice keep their boxes */
+      pl.way = saved.way || (Object.values(pl.have).some(Boolean) ? 'manual' : '');
       if (saved.troops) {
         Object.assign(tr.bonus, saved.troops.bonus);
         tr.noOwn = !!saved.troops.noOwn;
@@ -4913,8 +5047,8 @@
   }
 
   function savePlanner() {
-    const { have, unit, bonus, levels } = pl;
-    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ have, unit, bonus, levels, troops: { bonus: tr.bonus, camps: tr.camps, noOwn: tr.noOwn } })); } catch (e) {}
+    const { way, have, unit, bonus, levels } = pl;
+    try { localStorage.setItem(PLANNER_KEY, JSON.stringify({ way, have, unit, bonus, levels, troops: { bonus: tr.bonus, camps: tr.camps, noOwn: tr.noOwn } })); } catch (e) {}
   }
 
   /* "800M", "1.2b" and "1,234,567" all work. A lone separator before three digits groups thousands,
@@ -4935,11 +5069,13 @@
   }
 
   /* "1.11B" becomes 1.11 with B in the menu, so the box and the menu never disagree */
-  function plMoveUnit(k) {
-    const typed = pl.unit[k] in PL_UNIT_RES && String(pl.have[k] || '').match(/^(.*\d.*?)\s*([kmb])\s*$/i);
+  function plMoveUnit(k, waiting) {
+    const from = waiting ? waiting.have : pl.have[k];
+    const typed = pl.unit[k] in PL_UNIT_RES && String(from || '').match(/^(.*\d.*?)\s*([kmb])\s*$/i);
     if (!typed) return false;
-    pl.have[k] = typed[1].trim();
-    pl.unit[k] = typed[2].toUpperCase();
+    const [have, unit] = [typed[1].trim(), typed[2].toUpperCase()];
+    if (waiting) Object.assign(waiting, { have, unit });
+    else { pl.have[k] = have; pl.unit[k] = unit; }
     return true;
   }
 
@@ -5122,13 +5258,157 @@
     return `<div class="pl-note tip"><strong>${esc(pt('effect'))}</strong><ul class="pl-fx">${on.map((v, i) => (v ? `<li>${esc(pt('fx')[i])} <b><bdi dir="ltr">${v}</bdi></b></li>` : '')).join('')}</ul>${on[0] || on[1] || on[2] ? esc(pt('tenDays', { t: plTime(plMinutes(864000)) })) : ''}</div>`;
   }
 
-  /* A box for what the player has, with its unit menu */
-  function plField(k) {
-    const units = ['build', 'train', 'general'].includes(k) ? Object.keys(PL_UNIT_MIN).map((u, i) => [u, pt('units')[i]]) : k in pl.unit ? Object.keys(PL_UNIT_RES).map(u => [u, u]) : null;
-    return `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label><div class="pl-pair">
-      <input type="text" inputmode="decimal" autocomplete="off" id="pl-${k}" data-pl-have="${k}" value="${esc(pl.have[k] || '')}" placeholder="0">
-      ${units ? `<select data-pl-unit="${k}" aria-label="${esc(plLabelOf(k))}">${plOptions(units, pl.unit[k])}</select>` : ''}</div></div>`;
+  const PL_TIMES = ['build', 'train', 'general'];
+  /* Minutes and hours are hard to picture, so "29,130 minutes" also reads "20d 5h 30m" */
+  function plLong(k, value, unit) {
+    const min = PL_TIMES.includes(k) && unit !== 'd' ? Math.floor(plNumber(value, PL_UNIT_MIN[unit]) + 1e-6) : 0;
+    return min >= (unit === 'h' ? 1440 : 60) ? `= ${plTime(min)}` : '';
   }
+  /* An amount box with its unit menu. `at` starts the names of its attributes: "pl" for the saved numbers, "shot" for those waiting to be confirmed. */
+  function plBox(k, at, value, unit) {
+    const units = PL_TIMES.includes(k) ? Object.keys(PL_UNIT_MIN).map((u, i) => [u, pt('units')[i]]) : k in pl.unit ? Object.keys(PL_UNIT_RES).map(u => [u, u]) : null;
+    return `<div class="pl-pair">
+      <input type="text" inputmode="decimal" autocomplete="off" id="${at}-${k}" data-${at}-have="${k}" value="${esc(value || '')}" placeholder="0">
+      ${units ? `<select data-${at}-unit="${k}" aria-label="${esc(plLabelOf(k))}">${plOptions(units, unit)}</select>` : ''}</div>
+      ${PL_TIMES.includes(k) ? `<small class="pl-long" data-${at}-long="${k}"><bdi dir="ltr">${esc(plLong(k, value, unit))}</bdi></small>` : ''}`;
+  }
+  /* A box for what the player has */
+  const plField = k => `<div class="field-box"><label for="pl-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label>${plBox(k, 'pl', pl.have[k], pl.unit[k])}</div>`;
+
+  /* ---------- Numbers from screenshots ----------
+     screen-reader.js finds the numbers on the player's own device. They wait here until the player confirms them. */
+  const PL_FIELDS = [['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'], ['train', 'general', 'meat', 'wood', 'coal', 'iron']]; // by goal
+  const plFields = () => PL_FIELDS[pl.goal];
+  /* items: what was found, by name: { have, unit, known, cut, item, ask, used }. `used` once the player confirmed it. seen: the screens found so far. */
+  const shot = { items: {}, seen: {}, bad: 0, busy: false, failed: false, nag: false };
+  let reader = null; // the reading code and its reference shapes, once loaded
+  const st = (key, vars) => {
+    const text = (SHOT_I18N[currentLang] || SHOT_I18N.en)[key];
+    return vars ? text.replace(/\{(\w)\}/g, (m, k) => vars[k]) : text;
+  };
+  const shotOpen = k => shot.items[k] && !shot.items[k].used;
+  const shotWaiting = () => plFields().some(shotOpen);
+
+  async function loadReader() {
+    if (reader) return;
+    const stamp = `?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`;
+    const [json] = await Promise.all([
+      fetch(`data/screen-reader.json${stamp}`).then(res => { if (!res.ok) throw new Error(res.status); return res.json(); }),
+      window.ScreenReader || new Promise((resolve, reject) => {
+        const tag = document.createElement('script');
+        tag.src = `screen-reader.js${stamp}`;
+        tag.onload = resolve;
+        tag.onerror = () => { tag.remove(); reject(new Error('screen-reader.js')); };
+        document.head.appendChild(tag);
+      })
+    ]);
+    reader = window.ScreenReader.prepare(json);
+  }
+
+  /* A picture file as a canvas. Very large ones are made smaller, because phones limit the size of a canvas. */
+  async function shotCanvas(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const scale = Math.min(1, Math.sqrt(8e6 / (img.naturalWidth * img.naturalHeight)));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas;
+    } finally { URL.revokeObjectURL(url); }
+  }
+  function shotCut(canvas, box) {
+    const cut = document.createElement('canvas');
+    cut.width = box.w;
+    cut.height = box.h;
+    cut.getContext('2d').drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+    return cut.toDataURL('image/png');
+  }
+
+  async function readShots(files) {
+    const pictures = [...files].filter(f => f.type.startsWith('image/'));
+    if (shot.busy || !files.length) return;
+    Object.assign(shot, { bad: files.length - pictures.length, busy: true, failed: false, nag: false });
+    renderPlanner();
+    const fresh = {};
+    try {
+      await loadReader();
+      for (const file of pictures) {
+        try {
+          const canvas = await shotCanvas(file);
+          const { screen, items } = window.ScreenReader.read(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height), reader);
+          if (!items.length) shot.bad += 1;
+          items.forEach(({ id, value, unit, crop }) => {
+            if (!(id in pl.unit) && id !== 'fc' && id !== 'rfc') return;
+            shot.seen[screen === 'backpack' ? 0 : PL_TIMES.includes(id) ? 2 : 1] = true;
+            const known = value !== undefined;
+            const before = fresh[id];
+            if (before && !known) return; // another screenshot already shows it
+            const differs = before && before.known && (before.have !== value || before.unit !== unit);
+            fresh[id] = { known, have: known ? value : '', unit: known ? unit : pl.unit[id], item: screen === 'backpack', cut: shotCut(canvas, crop), ask: !known ? 'unclear' : differs || (before && before.ask === 'differ') ? 'differ' : '' };
+            if (known && !unit && screen === 'summary') Object.assign(fresh[id], { have: String(+value / 1000), unit: 'K' });
+          });
+        } catch (e) { shot.bad += 1; }
+      }
+      /* An unclear new picture doesn't replace a number that was read before */
+      Object.keys(fresh).forEach(k => { if (fresh[k].known || !shotOpen(k) || !shot.items[k].known) shot.items[k] = fresh[k]; });
+    } catch (e) { shot.failed = true; }
+    shot.busy = false;
+    renderPlanner();
+    const list = document.getElementById('sh-check');
+    if (list) list.focus({ preventScroll: true });
+  }
+
+  function useShots() {
+    plFields().forEach(k => {
+      const found = shot.items[k];
+      if (!shotOpen(k)) return;
+      found.used = true;
+      if (!String(found.have).trim()) return; // left empty: the number from before stays
+      pl.have[k] = found.have;
+      if (k in pl.unit) pl.unit[k] = found.unit;
+    });
+    Object.assign(shot, { nag: false, bad: 0 });
+  }
+
+  function shotPanel() {
+    const fields = plFields();
+    const found = fields.filter(shotOpen);
+    const waiting = shotWaiting();
+    const missing = fields.filter(k => !shot.items[k]);
+    const pick = (text, green) => `<label class="btn sh-pick${green ? ' btn-green' : ''}">📷 ${esc(text)}<input type="file" id="sh-file" accept="image/*" multiple${shot.busy ? ' disabled' : ''}></label>`;
+    const notes = `${shot.failed ? `<p class="pl-note">${esc(st('failed'))}</p>` : ''}${shot.bad ? `<p class="pl-note" id="sh-bad">${esc(st('bad', { n: fmtNum(shot.bad) }))}</p>` : ''}`;
+    if (shot.busy) return `<div class="sh-box" id="sh-panel" role="status">⏳ ${esc(st('busy'))}</div>`;
+    const screens = `<ol class="sh-screens">${st('screens').map((text, i) => (i || pl.goal === 0 ? `<li class="${shot.seen[i] ? 'done' : ''}"><span>${shot.seen[i] ? '✓' : i + (pl.goal === 0 ? 1 : 0)}</span>${esc(text)}</li>` : '')).join('')}</ol>`;
+    if (!waiting && fields.some(k => shot.items[k])) return `<div class="sh-box" id="sh-panel"><p>✅ <strong>${esc(st('done'))}</strong></p>${missing.length ? `<p id="sh-missing">${esc(st('missing', { l: missing.map(plLabelOf).join(', ') }))}</p>` : ''}${notes}${pick(st('again'))}</div>`;
+    if (!waiting) {
+      return `<div class="sh-box" id="sh-panel"><p>${esc(st('ask'))}</p>${screens}${notes}${pick(st('pick'), true)}
+        <p class="sh-fine">🔒 ${esc(st('safe'))}</p><p class="sh-fine">${esc(st('paste'))}</p></div>`;
+    }
+    const card = k => {
+      const { have, unit, cut, item, ask } = shot.items[k];
+      return `<div class="field-box${ask ? ' sh-ask' : ''}" data-shot-card="${k}"><label for="shot-${k}">${plIcon(k)} ${esc(plLabelOf(k))}</label>
+        <img class="sh-cut${item ? ' sh-item' : ''}" src="${cut}" alt="${esc(st('cut'))}">
+        ${plBox(k, 'shot', have, unit)}${ask ? `<small>⚠️ ${esc(st(ask))}</small>` : ''}</div>`;
+    };
+    return `<div class="sh-box" id="sh-panel"><h3 id="sh-check" tabindex="-1">${esc(st('check'))}</h3><p>${esc(st('hint'))}</p>
+      ${notes}<div class="sh-list">${found.map(card).join('')}</div>
+      ${missing.length ? `<p class="pl-note" id="sh-missing">${esc(st('missing', { l: missing.map(plLabelOf).join(', ') }))}</p>${screens}` : ''}
+      ${shot.nag ? `<p class="pl-note" role="alert"><strong>${esc(st('first'))}</strong></p>` : ''}
+      <div class="sh-do"><button type="button" class="btn btn-green" id="sh-yes">✓ ${esc(st('yes'))}</button>${pick(st('more'))}<button type="button" class="btn" id="sh-no">${esc(st('no'))}</button></div></div>`;
+  }
+
+  /* The top of "What you have": the two ways, then the screenshots or the boxes */
+  function plAmounts() {
+    const ways = `<div class="pl-ways">${['auto', 'manual'].map((way, i) => `<button type="button" class="pl-way${pl.way === way ? ' active' : ''}" aria-pressed="${pl.way === way}" data-pl-way="${way}"><span aria-hidden="true">${i ? '✍️' : '📷'}</span><span><strong>${esc(st('ways')[i])}</strong><small>${esc(st('waysFx')[i])}</small></span></button>`).join('')}</div>`;
+    const boxes = `<div class="pl-grid">${plFields().map(plField).join('')}</div>`;
+    if (pl.way === 'auto') return `${ways}${shotPanel()}${!shotWaiting() && plFields().some(k => shot.items[k] || pl.have[k]) ? boxes : ''}`; // numbers the plan uses are never hidden
+    return pl.way ? `${ways}<p class="card-desc">${esc(pt('note1'))}</p>${boxes}` : ways;
+  }
+
   const plLtr = text => `\u2066${text}\u2069`; // keeps "+10%" in order in Arabic, where a menu can't hold a <bdi>
   const plLevels = (top, text) => Array.from({ length: top + 1 }, (_, n) => [n, n ? `${pt('lv', { n })} (${plLtr(text(n))})` : '–']);
   const plMenu = (k, options, fx) => `<div class="field-box"><label for="pl-b-${k}">${esc(pt(k))}</label><select id="pl-b-${k}" data-pl-bonus="${k}">${plOptions(options, pl.bonus[k])}</select><small>${esc(pt('fx')[fx])}</small></div>`;
@@ -5139,8 +5419,7 @@
     const seats = [[0, '–'], [1, plLtr(`+${PL_VP[1]}%`)], [2, pt('supreme', { v: plLtr(`+${PL_VP[2]}%`) })]];
     const petText = n => `+${PL_PET[n]}%`;
     const now = (k, key, options) => `<label><span>${esc(plShortName(k))}</span><select id="pl-b-${key}" data-pl-bonus="${key}">${plOptions(options, pl.bonus[key])}</select></label>`;
-    return `<p class="card-desc">${esc(pt('note1'))}</p>
-      <div class="pl-grid">${['build', 'general', 'fc', 'rfc', 'meat', 'wood', 'coal', 'iron'].map(plField).join('')}</div>
+    return `${plAmounts()}
       <h3>${esc(pt('bonus'))}</h3>
       <div class="pl-grid">
         <div class="field-box pl-wide"><label for="pl-speed">${esc(pt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="pl-speed" data-pl-bonus="speed" value="${esc(pl.bonus.speed)}" placeholder="0">
@@ -5443,8 +5722,7 @@
     });
     const toggle = (k, name, v) => `<label class="field-box pl-check"><input type="checkbox" data-tr-bonus="${k}"${bonus[k] ? ' checked' : ''}> <span>${esc(name)} <b><bdi dir="ltr">+${v}%</bdi></b><small>${esc(tt('fxSpeed'))}</small></span></label>`;
     const now = (k, name, v) => `<label><span>${name} <bdi dir="ltr">+${v}%</bdi></span><input type="checkbox" data-tr-bonus="${k}"${bonus[k] ? ' checked' : ''}></label>`;
-    return `<p class="card-desc">${esc(pt('note1'))}</p>
-      <div class="pl-grid">${plField('train')}${plField('general')}${TR_RES.map(plField).join('')}</div>
+    return `${plAmounts()}
       <h3>${esc(tt('bonus'))}</h3>
       <div class="pl-grid">
         <div class="field-box pl-wide"><label for="tr-speed">${esc(tt('speed'))}</label><input type="text" inputmode="decimal" autocomplete="off" id="tr-speed" data-tr-bonus="speed" value="${esc(bonus.speed)}" placeholder="0">
@@ -5642,14 +5920,35 @@
     loadPlanner();
     const box = document.getElementById('planner');
     document.getElementById('pl-open').addEventListener('click', openPlanner);
+    const showLong = (at, k, value, unit) => {
+      const line = box.querySelector(`[data-${at}-long="${k}"] bdi`);
+      if (line) line.textContent = plLong(k, value, unit);
+    };
+    document.addEventListener('paste', e => {
+      const files = [...((e.clipboardData && e.clipboardData.files) || [])];
+      if (!files.length || !box.offsetHeight || pl.step !== 1 || pl.way !== 'auto') return;
+      e.preventDefault();
+      readShots(files);
+    });
     box.addEventListener('input', e => {
-      const { plHave, plBonus, trBonus, trOwn: own } = e.target.dataset;
+      const { plHave, shotHave, plBonus, trBonus, trOwn: own } = e.target.dataset;
+      if (shotHave) {
+        const found = shot.items[shotHave];
+        found.have = e.target.value;
+        if (plMoveUnit(shotHave, found)) {
+          e.target.value = found.have;
+          box.querySelector(`[data-shot-unit="${shotHave}"]`).value = found.unit;
+        }
+        showLong('shot', shotHave, found.have, found.unit);
+        return;
+      }
       if (plHave) {
         pl.have[plHave] = e.target.value;
         if (plMoveUnit(plHave)) {
           e.target.value = pl.have[plHave];
           box.querySelector(`[data-pl-unit="${plHave}"]`).value = pl.unit[plHave];
         }
+        showLong('pl', plHave, pl.have[plHave], pl.unit[plHave]);
       }
       else if (plBonus || trBonus) {
         const bonus = plBonus ? pl.bonus : tr.bonus;
@@ -5666,8 +5965,18 @@
       savePlanner();
     });
     box.addEventListener('change', e => {
-      const { plUnit, plLevel, trLevel: level, trT11, trHelios } = e.target.dataset;
-      if (plUnit) { pl.unit[plUnit] = e.target.value; savePlanner(); }
+      const { plUnit, shotUnit, plLevel, trLevel: level, trT11, trHelios } = e.target.dataset;
+      if (e.target.id === 'sh-file') { readShots(e.target.files); return; }
+      if (shotUnit) {
+        shot.items[shotUnit].unit = e.target.value;
+        showLong('shot', shotUnit, shot.items[shotUnit].have, e.target.value);
+        return;
+      }
+      if (plUnit) {
+        pl.unit[plUnit] = e.target.value;
+        showLong('pl', plUnit, pl.have[plUnit], e.target.value);
+        savePlanner();
+      }
       if (e.target.id === 'tr-none') { tr.noOwn = e.target.checked; plRefresh('tr-none'); }
       if (level || trT11 || trHelios) {
         if (level) tr.camps[level].level = e.target.value;
@@ -5684,7 +5993,7 @@
     box.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      const { plGo, plGoal, plMode, plOne, plMany, trMode } = b.dataset;
+      const { plGo, plGoal, plMode, plOne, plMany, trMode, plWay } = b.dataset;
       if (b.id === 'pl-back') {
         pl.open = false;
         renderPlanner();
@@ -5700,6 +6009,24 @@
         });
         pl.many = null;
         plRefresh('pl-match');
+      } else if (plWay) {
+        pl.way = plWay;
+        plRefresh();
+        box.querySelector(`[data-pl-way="${plWay}"]`).focus({ preventScroll: true });
+      } else if (b.id === 'sh-yes') {
+        useShots();
+        plRefresh();
+        scrollToCard(box);
+      } else if (b.id === 'sh-no') {
+        Object.keys(shot.items).filter(shotOpen).forEach(k => { delete shot.items[k]; });
+        Object.assign(shot, { seen: {}, bad: 0, nag: false });
+        plRefresh();
+      } else if (pl.step === 1 && pl.way === 'auto' && +plGo > 1 && shotWaiting()) {
+        /* Numbers that wait for a yes must not get lost without a word */
+        shot.nag = true;
+        plRefresh('sh-yes');
+        const yes = document.getElementById('sh-yes').getBoundingClientRect();
+        if (yes.top < 120 || yes.bottom > window.innerHeight - coveredStrip()) window.scrollTo({ top: window.scrollY + yes.top - window.innerHeight / 2 });
       } else if (trMode !== undefined) {
         tr.mode = +trMode;
         plRefresh();

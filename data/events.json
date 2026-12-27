@@ -5328,6 +5328,20 @@
   "date": "2026-12-27",
   "items": [
    {
+    "en": "SvS planner reads your stock from screenshots",
+    "ko": "SvS 플래너: 스크린샷에서 보유 자원 읽기",
+    "zh": "SvS 规划可从截图读取您的资源",
+    "ja": "SvSプランナーがスクショから資源を読み取り",
+    "es": "El plan SvS lee tus recursos de capturas",
+    "pt": "O plano SvS lê seus recursos de capturas",
+    "tr": "SvS planı kaynaklarını ekran görüntüsünden okur",
+    "ar": "مخطط SvS يقرأ مواردك من لقطات الشاشة",
+    "id": "Rencana SvS membaca stokmu dari tangkapan layar",
+    "de": "SvS-Planer liest deinen Vorrat aus Screenshots",
+    "fr": "Le plan SvS lit vos ressources sur captures",
+    "it": "Il piano SvS legge le risorse dagli screenshot"
+   },
+   {
     "en": "Officer Project now shows its points and targets",
     "ko": "사관의 계획 점수와 목표 추가",
     "zh": "士官计划现已显示积分和目标",
@@ -5368,20 +5382,6 @@
     "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
     "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
     "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
-   },
-   {
-    "en": "The white lion has a new mane and a star necklace",
-    "ko": "흰 사자에게 새 갈기와 별 목걸이가 생겼어요",
-    "zh": "白狮有了新鬃毛和星星项链",
-    "ja": "白いライオンに新しいたてがみと星のネックレス",
-    "es": "El león blanco estrena melena y un collar con una estrella",
-    "pt": "O leão branco ganhou juba nova e um colar de estrela",
-    "tr": "Beyaz aslanın yeni bir yelesi ve yıldızlı kolyesi var",
-    "ar": "للأسد الأبيض لبدة جديدة وقلادة عليها نجمة",
-    "id": "Singa putih punya surai baru dan kalung bintang",
-    "de": "Der weiße Löwe hat eine neue Mähne und eine Sternkette",
-    "fr": "Le lion blanc a une nouvelle crinière et un collier étoile",
-    "it": "Il leone bianco ha una nuova criniera e una collana con stella"
    },
    {
     "en": "A rare surprise from the mascots awaits lucky visitors",
