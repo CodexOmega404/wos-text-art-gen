@@ -63,6 +63,21 @@ function check(name, player, mode, result) {
   });
   if (left.seconds < -1e-3 || left.res.some(v => v < 0)) problems.push(`${name}: spends too much: ${JSON.stringify(left)}`);
   points = Math.floor(points * (100 + 2 * player.valeria) / 100);
+  /* Every camp of step 3 is in the list, or the reason it isn't. One day of speedups or 1M of a resource must really give less there. */
+  const each = (kind, from, to, k) => { const b = bill(player, kind, from, to, 1e6); return Math.floor(b.points * (k === 'min' ? 86400 / b.seconds : 1e6 / b.res[RES.indexOf(k)]) * (100 + 2 * player.valeria) / 100 + 1e-6); };
+  const used = new Set(result.lines.map(l => l.split('|')[0]));
+  const out = result.lines.length ? Object.keys(player.camps).filter(k => !used.has(k)) : [];
+  if (result.skip.map(s => s.split('|')[0]).join() !== KINDS.filter(k => out.includes(k)).join()) problems.push(`${name}: explains ${result.skip}, but ${out} is left out`);
+  result.skip.forEach(s => {
+    const [kind, k, x, y] = s.split('|');
+    const top = topOf(player.camps[kind]);
+    if ((k === 'own') !== (mode === 1 && !Object.entries(own[kind]).some(([t, n]) => t < top && n > 0))) problems.push(`${name}: ${s} is the wrong reason`);
+    if (!x) return;
+    const mine = Array.from({ length: top }, (_, from) => from).filter(from => (from ? mode !== 2 && own[kind][from] > 0 : mode !== 1)).map(from => each(kind, from, top, k));
+    if (!mode && top > 1) mine.push(each(kind, 0, top - 1, k));
+    const theirs = result.lines.map(l => { const [a, from, to] = l.split('|'); return each(a, Number(from), Number(to), k); });
+    if (Math.abs(Math.max(...mine) - x) > 1 || Math.abs(Math.min(...theirs) - y) > 1 || Number(x) >= Number(y)) problems.push(`${name}: ${s}, should be ${Math.max(...mine)} and ${Math.min(...theirs)}`);
+  });
   if (points !== result.points) problems.push(`${name}: shows ${result.points} points, should be ${points}`);
   /* A minute of slack: the page counts whole minutes of speedups */
   Object.keys(player.camps).forEach(kind => {
@@ -82,6 +97,7 @@ const read = page => page.evaluate(() => {
   return {
     points: Number(document.getElementById('pl-points').dataset.points),
     lines: [...document.querySelectorAll('[data-tr-line]')].map(li => li.dataset.trLine),
+    skip: [...document.querySelectorAll('[data-tr-skip]')].map(el => el.dataset.trSkip),
     stop: [...document.querySelectorAll('[data-tr-stop]')].map(el => el.dataset.trStop).join(' '),
     days: Number(number('[data-tr-days]', 'trDays')), idle: Number(number('[data-tr-idle]', 'trIdle')),
     text: document.getElementById('planner').innerText.replace(/[\u2066-\u2069]/g, '')
@@ -210,6 +226,36 @@ async function main() {
   const kept = await page.evaluate(() => ['[data-tr-level="infantry"]', '[data-tr-helios="infantry"]', '[data-tr-own="infantry|10"]', '[data-tr-own="infantry|3"]'].map(s => document.querySelector(s).value).join(' ') + document.querySelector('#tr-t11-infantry').checked);
   if (kept !== 'FC10 4 1234 77true') problems.push(`after a reload: ${kept}`);
 
+  /* One day at 100% speed: 960 T11 (72,000 points) or 1,136.8 T10 (68,210). A camp without T11 is left out, whatever its level. */
+  const high = { level: 'FC9', t11: true, helios: 0, own: {} };
+  for (const level of ['FC8', 'FC10']) {
+    await enter(page, { camps: { infantry: high, lancer: { ...high, level, t11: false }, marksman: high }, bonus: { ...NONE, speed: 100, cap: 1000 }, have: { ...plenty, min: 14400 }, valeria: 0 });
+    await page.click('[data-tr-mode="0"]');
+    const r = await read(page);
+    if (r.skip.join() !== 'lancer|min|68210|72000' || !r.text.includes('gives 68,210 points with T10 here, and at least 72,000') || !r.text.includes('It can still run one batch')) problems.push(`left-out camp: ${r.skip} ${r.lines}`);
+  }
+
+  /* "No troops to promote" hides the boxes, ignores what was typed, survives a reload, and gives the numbers back */
+  const own = { level: 'FC10', own: { 9: 8000 } };
+  await enter(page, one(own, { speed: 100 }, { min: 1267 }));
+  await page.click('[data-tr-mode="1"]');
+  await page.click('.pl-steps [data-pl-go="2"]');
+  await page.click('#tr-none');
+  if (await page.$('[data-tr-own]')) problems.push('no troops to promote: the boxes are still there');
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#calc-mode option'));
+  await page.click('#pl-open');
+  await page.click('[data-pl-goal="1"]');
+  await page.click('.pl-steps [data-pl-go="3"]');
+  const none = await read(page);
+  if (none.lines.join() !== 'infantry|0|10|1000' || none.points !== 60000 || await page.$('[data-tr-mode="1"]')) problems.push(`no troops to promote: ${none.lines.join()}, ${none.points} points`);
+  await page.click('.pl-steps [data-pl-go="2"]');
+  await page.click('#tr-none');
+  if (await page.inputValue('[data-tr-own="infantry|9"]') !== '8000') problems.push('no troops to promote: the typed number is lost');
+  await page.click('.pl-steps [data-pl-go="3"]');
+  await page.click('[data-tr-mode="1"]');
+  if ((await read(page)).lines.join() !== 'infantry|9|10|7240') problems.push(`promoting again: ${(await read(page)).lines.join()}`);
+
   let seed = 2931;
   const random = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
   for (let n = 0; n < RUNS; n += 1) {
@@ -228,6 +274,7 @@ async function main() {
   /* Wording and layout in every language, on a phone and a small phone */
   const all = { level: 'FC10', t11: true, helios: 10, own: { 10: 12000, 9: 45000, 8: 3000, 4: 100 } };
   const full = { camps: { infantry: all, lancer: all, marksman: { ...all, t11: false } }, bonus: { speed: 185.5, cap: 2100, nowOn: true, nowSeat: 4, nowMob: true, nowAdv: true, seat: 4, mob: true, adv: true }, valeria: 10, have: { min: 90000, meat: 9.3e8, wood: 9.3e8, coal: 2e8, iron: 7e7 } };
+  full.camps.lancer = { ...all, level: '30', t11: false, own: {} }; // left out of the plan, so its reason is on screen too
   await enter(page, full);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
@@ -236,8 +283,9 @@ async function main() {
         document.getElementById('btn-lang-picker').click();
         [...document.querySelectorAll('.lang-option-card')].find(c => c.querySelector('.lang-sub').textContent === n).click();
       }, LANGS[lang]);
-      for (const view of ['0', '1', '2', '3', 'm1', 'm2', 'm0']) {
-        await page.click(view[0] === 'm' ? `[data-tr-mode="${view[1]}"]` : `.pl-steps [data-pl-go="${view}"]`);
+      for (const view of ['0', '1', '2', '3', 'm1', 'm2', 'm0', 'none', '3']) {
+        if (view === 'none') { await page.click('.pl-steps [data-pl-go="2"]'); await page.click('#tr-none'); }
+        else await page.click(view[0] === 'm' ? `[data-tr-mode="${view[1]}"]` : `.pl-steps [data-pl-go="${view}"]`);
         if (view === '1') await page.click('.pl-where summary');
         const bad = await page.evaluate(() => {
           const box = document.getElementById('planner');
@@ -248,6 +296,8 @@ async function main() {
         });
         if (bad[0] !== lang || bad.length > 1) problems.push(`${lang} ${width}px view ${view}: ${bad.join(', ')}`);
       }
+      await page.click('.pl-steps [data-pl-go="2"]');
+      await page.click('#tr-none');
     }
   }
   await browser.close();
