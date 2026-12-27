@@ -6021,11 +6021,37 @@
   }
 
   /* One day: what to spend, what to save, what ends. One item per line, and items share a line only when the day has
-     more than the game's 10 line breaks allow. Resources with a game picture look as they do in the State-versus-State message. */
+     more than the game's limits allow. Resources with a game picture look as they do in the State-versus-State message. */
   const CHAT_LINES = 11;
   const CHAT_WIDTH = 26; // letters that fit beside a mark; Chinese, Japanese and Korean letters count double, a game picture triple
   const PICTURED = ['fc', 'fcs', 'train', 'build', 'research', 'shard'];
-  function dailyMessage(day, preview) {
+
+  /* The game keeps 10 line breaks but wraps long text at a space, as the State-versus-State message does. So when a message
+     has more lines than that, the lines that need the least filling end in wide spaces instead of a line break: the next
+     line's first word no longer fits beside them and moves down. Sizes are pixels in a 561-pixel-wide game window, measured
+     on the alliance's screenshots of 26 December 2026. Only for Latin letters: the others were never measured. */
+  const GAME_LINE = 316;
+  const GAME_WIDE_SPACE = 17.5;
+  const GAME_LETTERS = { 5: " ',.Iijl", 6: '()-:;`f', 7: '!J[]rt{}', 8: 'Lcsz', 9: '"/?FS\\vxy', 10: '#$*+0123456789<=>CETYZ^_ek|~', 11: 'BKPRXabdghnopqu', 12: 'AV', 13: 'DGHNOU', 14: '&Q', 15: '%w', 16: 'm', 18: '@MW' };
+  const LETTER_WIDTH = Object.fromEntries(Object.entries(GAME_LETTERS).flatMap(([w, list]) => [...list].map(c => [c, +w])));
+  const gameWidth = s => [...s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')].reduce((sum, c) => sum + (LETTER_WIDTH[c] || (c.codePointAt(0) > 0x2000 ? 19 : 11)), 0);
+
+  /* The rows as one message, or nothing when they can't fit the game's limits */
+  function joinRows(rows) {
+    const extra = rows.length - CHAT_LINES;
+    const gaps = rows.slice(0, -1).map((row, i) => {
+      const next = gameWidth(rows[i + 1].split(' ')[0]);
+      const wide = Math.max(0, Math.round((GAME_LINE - next / 2 - gameWidth(row)) / GAME_WIDE_SPACE));
+      /* A row about as wide as the line may wrap by itself, so nobody knows where it ends */
+      return { i, wide: gameWidth(row) < GAME_LINE - 16 ? wide : Infinity };
+    });
+    const wrapped = new Map([...gaps].sort((a, b) => a.wide - b.wide).slice(0, Math.max(0, extra)).map(g => [g.i, g.wide]));
+    if (extra > 0 && (['ko', 'zh', 'ja', 'ar'].includes(currentLang) || [...wrapped.values()].includes(Infinity) || wrapped.size < extra)) return '';
+    const text = rows.map((row, i) => row + (i === rows.length - 1 ? '' : wrapped.has(i) ? `${'\u3000'.repeat(wrapped.get(i))} ` : '\n')).join('');
+    return text.length <= CHAT_LIMIT ? text : '';
+  }
+
+  function dailyMessage(day) {
     const wide = c => (c >= '\uE000' && c <= '\uF8FF' ? 3 : c.codePointAt(0) > 0x2E80 ? 2 : 1);
     const width = s => [...s].reduce((sum, c) => sum + wide(c), 0);
     const pack = (items, wrap = s => s) => items.reduce((lines, item) => {
@@ -6061,25 +6087,29 @@
     const ends = [...new Set(RUNS.filter(r => r.end === day).map(r => loc((DATA.events[r.ev.during] || r.ev).name)))];
     const endLine = e => fill('chatEnding', { e });
 
-    const room = CHAT_LINES - 1 - Math.min(save.length, 2) - label.length;
-    const count = () => best.length + ok.length + ends.length;
-    for (const part of [ok, best, ends]) {
-      if (count() > room) part.splice(0, part.length, ...pack(part, part === ends ? endLine : undefined));
+    const head = `📅${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC📅`;
+    const rowsOf = (bests, oks, saved, ending) => {
+      const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
+      return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...saved, ...label]), ...lines('🚨', ending.map(endLine))];
+    };
+    /* One item per line, wrapping lines by width where the 10 line breaks run out. Items share a line only when that is not enough. */
+    let rows = [[best, ok], [best, pack(ok)], [pack(best), pack(ok)]].map(([b, o]) => rowsOf(b, o, save, ends))
+      .find(list => joinRows(list));
+    if (!rows) {
+      const room = CHAT_LINES - 1 - Math.min(save.length, 2) - label.length;
+      const count = () => best.length + ok.length + ends.length;
+      for (const part of [ok, best, ends]) {
+        if (count() > room) part.splice(0, part.length, ...pack(part, part === ends ? endLine : undefined));
+      }
+      /* Still too long: the matrix has the rest, so the least urgent lines go first */
+      for (const part of [ok, ends, best]) {
+        while (count() > room && part.length) part.pop();
+      }
+      rows = rowsOf(best, ok, save.slice(0, CHAT_LINES - 1 - label.length - count()), ends);
     }
-    /* Still too long: the matrix has the rest, so the least urgent lines go first */
-    for (const part of [ok, ends, best]) {
-      while (count() > room && part.length) part.pop();
-    }
-    const saved = save.slice(0, CHAT_LINES - 1 - label.length - count());
-    const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
-    const head = `${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC`;
-    const text = [`📅${head}📅`,
-      ...lines('✅', best),
-      ...lines('🆗', ok),
-      ...lines('🔒', [...saved, ...label]),
-      ...lines('🚨', ends.map(endLine))].join('\n');
     /* In the preview, a name beside its own picture needs no second name in brackets */
-    return preview ? pictures.filter(r => PICTURED.includes(r.row)).reduce((s, r) => s.split(chatLabel(r)).join(chatLabel(r, true)), text) : text;
+    const shown = pictures.filter(r => PICTURED.includes(r.row)).reduce((all, r) => all.split(chatLabel(r)).join(chatLabel(r, true)), rows.join('\n'));
+    return withIcons(joinRows(rows) || rows.join('\n'), shown);
   }
 
   function chatMessages() {
@@ -6087,7 +6117,7 @@
     const first = today();
     const messages = [first, first + DAY].map(day => ({
       title: `${namedDay(day, true)} — ${t('chatDaily')}`,
-      ...withIcons(dailyMessage(day), dailyMessage(day, true))
+      ...dailyMessage(day)
     }));
 
     const mark = { best: '✅', ok: '🆗', hold: '🚫' };
