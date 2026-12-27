@@ -36,7 +36,7 @@ The Bonus Overview number includes buffs that are running, as plain percentage p
 
 Sources, 26 December 2026: values from `whiteout-survival-data` and WoS Guru's calculator, which agree on all of them. Second opinions: Heaven Guardian (Builder's Aide, Double Time, Zinman, Vice President 10% and 15%), TGA's calculator (Mercantilism, Agnes, Builder's Aide, Double Time), Whiteout Survival Wiki (Vice President 10% and 15%). The formula is WoS Guru's. Heaven Guardian confirms the division and that Double Time is separate. Taking Agnes's hours off last rests on WoS Guru alone.
 
-`images/find-power.png` and `images/find-speed.png` are cropped from the alliance's screenshots. The player's picture and power number are replaced.
+`images/find-power.png` and `images/find-speed.png` are cropped from the alliance's screenshots. The player's picture and power number are replaced. `images/find-training.png` is too; its title bar is moved down to the Military heading, and the numbers of the other rows are painted over.
 
 ## Where the numbers come from
 
@@ -102,12 +102,12 @@ A player holds one seat at a time. Speed bonuses add up. Mobilize, Advanced Trai
 **Confirmed in the game** (alliance, 26 December 2026, FC 9 camps)
 
 - Training Speed and Training Capacity are under Military in Bonus Overview, and both already include the camp's own bonus: 10.6% + 279.1% = 289.7%, and 434 + 1,057 = 1,491. Nothing is added for the camp's level.
+- Training Speed includes running buffs as plain percentage points, like Construction Speed: 289.70% with the Vice President seat, 279.70% after it ended (27 December 2026). So the page takes off the ones that were running, as in the building plan.
 - 1,491 T11 Marksmen at 289.7%: 3d 02:33:00 before bonuses (180 seconds each) and 19:07:48 after, which is the formula to the second.
 - The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research.
 
 **Not confirmed in the game**
 
-- That the number includes running buffs. It does for Construction and Research, seen in the game.
 - What Bonus Overview shows when the camps have different levels. A camp's own part goes from 209 troops and 8% at level 30 to 459 and 11% at FC 10 (`whiteout-survival-data`; its FC 9 row, 434 and 10.6%, equals the game). The page uses one speed for all camps, which from level 30 up is at most about 3 percentage points off, and asks for the lowest capacity.
 - The Helios Training discount in the camp itself. The package and Out of Games both give 5% a level; the batch seen in the game was at full price.
 - That points count when the training finishes (one guide, FCCrazy).
