@@ -14,6 +14,7 @@ const TYPES = { '.html': 'text/html', '.json': 'application/json' };
 const DAY = 86400000;
 const GAME_ICONS = '\uE010\uE013\uE014\uE015\uE016\uE017\uE019'; // the game's own pictures, tested in its chat
 const GAME_EMOJIS = GAME_ICONS + fs.readFileSync(path.join(__dirname, 'in_game_emojis.txt'), 'utf8').replace(/\s/g, '');
+const KEYS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/events.json'), 'utf8')).rows.find(r => r.id === 'ekey').name;
 const problems = [];
 
 const server = http.createServer((req, res) => {
@@ -33,7 +34,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
   await page.addInitScript(m => localStorage.setItem('wos_resource_matrix_v3', JSON.stringify({ timeMode: m })), mode);
   await page.goto(base);
   await page.waitForSelector('#matrix-tbody tr', { state: 'attached', timeout: 10000 });
-  const found = await page.evaluate(([langs, gameEmojis]) => {
+  const found = await page.evaluate(([langs, gameEmojis, keys]) => {
     const allowed = new Set(gameEmojis);
     const bad = [];
     const broken = /undefined|\[object|NaN|Invalid Date|\{[a-z]\}/;
@@ -72,7 +73,8 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
             openAll('#matrix-tbody button', `matrix ${m}`);
           });
           openAll('#events-strip button', 'event strip');
-          /* On State-versus-State Preparation days, Next 5 Days must show the same ratings as the State-versus-State matrix */
+          /* On State-versus-State Preparation days, Next 5 Days must show the same ratings as the State-versus-State matrix.
+             Epic Recruitment Keys may be OK instead, for the daily 2-key mission */
           const ratings = m => {
             document.querySelector(`[data-matrix-mode="${m}"]`).click();
             return new Map([...document.querySelectorAll('#matrix-tbody tr:not(.matrix-group-row)')].map(tr => [
@@ -85,7 +87,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
           const prepDays = [...document.querySelectorAll('#matrix-thead th')].slice(2).map(th => +(th.innerText.match(/SvS (\d)/) || [])[1] || 0);
           svsRatings.forEach((marks, name) => prepDays.forEach((n, i) => {
             const shown = (weekRatings.get(name) || [])[i];
-            if (n && shown !== marks[n - 1]) bad.push(`${lang} matrix ${name}: SvS Day ${n} shows ${shown}, expected ${marks[n - 1]}`);
+            if (n && shown !== marks[n - 1] && !(name === keys[lang] && shown === 'status-btn status-ok')) bad.push(`${lang} matrix ${name}: SvS Day ${n} shows ${shown}, expected ${marks[n - 1]}`);
           }));
         }
         if (tab === 'resources') {
@@ -141,7 +143,7 @@ async function checkScenario(browser, base, { offset, zone, mode, width }) {
     });
     langs.forEach(l => { if (!native[l]) bad.push(`language ${l} did not load`); });
     return bad;
-  }, [LANGS, GAME_EMOJIS]);
+  }, [LANGS, GAME_EMOJIS, KEYS]);
   found.forEach(f => problems.push(`${label}: ${f}`));
   await context.close();
 }

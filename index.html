@@ -4153,9 +4153,10 @@
   function statusFor(row, day) {
     const entries = entriesFor(row, day);
     if (row.event) return entries.length ? (entries.some(e => e.run.end === day) ? 'best' : 'ok') : 'hold';
-    /* On State-versus-State Preparation days its own rating always wins, whatever other events ask for */
+    /* On State-versus-State Preparation days its own rating wins, whatever other events ask for.
+       Epic Recruitment Keys are the one exception: they never score there, so the daily 2-key mission costs nothing */
     const svs = svsOn(day);
-    if (svs) return row.svs[Math.round((day - svs.start) / DAY)];
+    if (svs) return row.id === 'ekey' && entries.some(e => e.daily) ? 'ok' : row.svs[Math.round((day - svs.start) / DAY)];
     /* Chief Stamina: regular stamina covers daily missions, so saved items are for events with their own beast or Polar Terror mission */
     if (row.regular) {
       if (entries.some(e => e.items.length)) return 'best';
