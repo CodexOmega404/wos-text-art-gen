@@ -23,6 +23,16 @@ Give each item a pass or a fail for each mascot, and name the frame that shows i
 8. **On the page.** Looks right at phone and computer size, never covers text while it stands, walks or does its trick, and stands properly on the card's edge.
 9. **Request and style.** Matches what was asked and the reference, and has the same line weight, proportions and finish as the other mascots.
 
+## A new mascot
+
+- Give it `added: 'YYYY-MM-DD'` in `MASCOTS`. Visitors who have not met it yet then see it before all others.
+- After any new or changed drawing, add or correct its line in `tools/build_mascot_page.js`, run `node tools/build_mascot_page.js <empty folder>`, and publish the folder over the "Mascot designs" page, so that page never falls behind the sites (alliance, 27 December 2026).
+- Copy it to AVG Toolkit with that repository's `tools/sync_from_guide.js`.
+
+## Two mascots at once
+
+On computers a second mascot drops by for about a minute and a half. Phones and tablets keep one. The two never share a stretch of edge, leap at the same time or cross. A trick that reaches far outside its drawing needs `aims: true`.
+
 ## The team show
 
 A new or changed mascot also joins the "Avengers assemble" show, so look at it there too.
