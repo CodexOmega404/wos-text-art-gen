@@ -1,7 +1,7 @@
 {
  "state": "2931",
  "source": "https://wosguru.com/events",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "weeks": [
   "2026-12-21",
   "2026-12-28",
@@ -224,9 +224,9 @@
  "guideHashes": {
   "/alliance-championship": "af7c73575fd137c1",
   "/alliance-mobilization": "500ae1e2187b87f7",
-  "/facilities-fortresses": "d1c7b056069895f0",
+  "/facilities-fortresses": "bc0a0e25633bf2eb",
   "/frostdragon-tyrant": "fe0d1187e1470a68",
-  "/svs": "95ffdae1df0bf609",
+  "/svs": "3555a2e47de3e114",
   "/winter-festivities": "76e9adcee728ca48",
   "/alliance-showdown": "e233b8ed874f6be4",
   "/king-of-icefield": "d2727d238f002eb2",
