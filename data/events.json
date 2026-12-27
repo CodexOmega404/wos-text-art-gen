@@ -626,16 +626,57 @@
     "fr": "Projet d’Officier",
     "it": "Progetto Ufficiali"
    },
-   "counts": {
-    "note": "countsNote",
-    "rows": [
-     "build",
-     "research",
-     "train",
-     "cgear"
+   "pointsBy": "alliance",
+   "targets": [
+    [
+     19800,
+     110000,
+     226000,
+     453000
     ]
-   },
-   "pointsBy": "alliance"
+   ],
+   "scoring": [
+    {
+     "action": "amber",
+     "points": 21600
+    },
+    {
+     "action": "plan",
+     "points": 2160
+    },
+    {
+     "action": "polish",
+     "points": 432
+    },
+    {
+     "action": "alloy50",
+     "points": 216
+    },
+    {
+     "action": "shard_r",
+     "points": 350
+    },
+    {
+     "action": "shard_e",
+     "points": 1220
+    },
+    {
+     "action": "shard_m",
+     "points": 3040
+    },
+    {
+     "action": "essence",
+     "points": 6000
+    },
+    {
+     "action": "widget",
+     "points": 12000
+    },
+    {
+     "action": "mithril",
+     "points": 216000
+    }
+   ]
   },
   "expedition-arena": {
    "name": {
@@ -5284,50 +5325,64 @@
   }
  ],
  "update": {
-   "date": "2026-12-27",
-   "items": [
-     {
-       "en": "6 new mascots visit the guide, 24 in total. Tap one to see its trick",
-       "ko": "새 마스코트 6종 추가, 총 24종. 누르면 재주를 부려요",
-       "zh": "新增 6 个吉祥物，共 24 个。点一下就会表演",
-       "ja": "新マスコット6種を追加、全24種。タップすると芸をします",
-       "es": "6 mascotas nuevas, 24 en total. Toca una para ver su truco",
-       "pt": "6 novos mascotes, 24 no total. Toque em um para ver o truque",
-       "tr": "6 yeni maskot, toplam 24. Numarasını görmek için birine dokun",
-       "ar": "6 شخصيات مرحة جديدة، والمجموع 24. اضغط على إحداها لترى حركتها",
-       "id": "6 maskot baru, total 24. Ketuk salah satu untuk melihat aksinya",
-       "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
-       "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
-       "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
-     },
-     {
-       "en": "The white lion has a new mane and a star necklace",
-       "ko": "흰 사자에게 새 갈기와 별 목걸이가 생겼어요",
-       "zh": "白狮有了新鬃毛和星星项链",
-       "ja": "白いライオンに新しいたてがみと星のネックレス",
-       "es": "El león blanco estrena melena y un collar con una estrella",
-       "pt": "O leão branco ganhou juba nova e um colar de estrela",
-       "tr": "Beyaz aslanın yeni bir yelesi ve yıldızlı kolyesi var",
-       "ar": "للأسد الأبيض لبدة جديدة وقلادة عليها نجمة",
-       "id": "Singa putih punya surai baru dan kalung bintang",
-       "de": "Der weiße Löwe hat eine neue Mähne und eine Sternkette",
-       "fr": "Le lion blanc a une nouvelle crinière et un collier étoile",
-       "it": "Il leone bianco ha una nuova criniera e una collana con stella"
-     },
-     {
-       "en": "A rare surprise from the mascots awaits lucky visitors",
-       "ko": "운 좋은 방문자에게는 마스코트들의 깜짝 선물이!",
-       "zh": "幸运访客会看到吉祥物带来的罕见惊喜",
-       "ja": "運が良ければ、マスコットたちのサプライズが見られます",
-       "es": "Sorpresa rara de las mascotas para visitantes con suerte",
-       "pt": "Surpresa rara dos mascotes para visitantes sortudos",
-       "tr": "Şanslı ziyaretçilere maskotlardan nadir bir sürpriz",
-       "ar": "مفاجأة نادرة من التمائم للزوار المحظوظين",
-       "id": "Kejutan langka dari para maskot untuk yang beruntung",
-       "de": "Seltene Überraschung der Maskottchen für Glückspilze",
-       "fr": "Surprise rare des mascottes pour les visiteurs chanceux",
-       "it": "Sorpresa rara delle mascotte per i visitatori fortunati"
-     }
-   ]
+  "date": "2026-12-27",
+  "items": [
+   {
+    "en": "Officer Project now shows its points and targets",
+    "ko": "사관의 계획 점수와 목표 추가",
+    "zh": "士官计划现已显示积分和目标",
+    "ja": "士官計画のポイントと目標を追加",
+    "es": "Proyecto de oficial ya muestra puntos y metas",
+    "pt": "Projeto de Oficial agora mostra pontos e metas",
+    "tr": "Subay Projesi artık puanları ve hedefleri gösteriyor",
+    "ar": "مسؤول المشروع: أُضيفت النقاط والأهداف",
+    "id": "Officer Project kini menampilkan poin dan target",
+    "de": "Offiziersprojekt zeigt jetzt Punkte und Ziele",
+    "fr": "Projet d’Officier affiche ses points et paliers",
+    "it": "Progetto Ufficiali ora mostra punti e traguardi"
+   },
+   {
+    "en": "6 new mascots visit the guide, 24 in total. Tap one to see its trick",
+    "ko": "새 마스코트 6종 추가, 총 24종. 누르면 재주를 부려요",
+    "zh": "新增 6 个吉祥物，共 24 个。点一下就会表演",
+    "ja": "新マスコット6種を追加、全24種。タップすると芸をします",
+    "es": "6 mascotas nuevas, 24 en total. Toca una para ver su truco",
+    "pt": "6 novos mascotes, 24 no total. Toque em um para ver o truque",
+    "tr": "6 yeni maskot, toplam 24. Numarasını görmek için birine dokun",
+    "ar": "6 شخصيات مرحة جديدة، والمجموع 24. اضغط على إحداها لترى حركتها",
+    "id": "6 maskot baru, total 24. Ketuk salah satu untuk melihat aksinya",
+    "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
+    "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
+    "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
+   },
+   {
+    "en": "The white lion has a new mane and a star necklace",
+    "ko": "흰 사자에게 새 갈기와 별 목걸이가 생겼어요",
+    "zh": "白狮有了新鬃毛和星星项链",
+    "ja": "白いライオンに新しいたてがみと星のネックレス",
+    "es": "El león blanco estrena melena y un collar con una estrella",
+    "pt": "O leão branco ganhou juba nova e um colar de estrela",
+    "tr": "Beyaz aslanın yeni bir yelesi ve yıldızlı kolyesi var",
+    "ar": "للأسد الأبيض لبدة جديدة وقلادة عليها نجمة",
+    "id": "Singa putih punya surai baru dan kalung bintang",
+    "de": "Der weiße Löwe hat eine neue Mähne und eine Sternkette",
+    "fr": "Le lion blanc a une nouvelle crinière et un collier étoile",
+    "it": "Il leone bianco ha una nuova criniera e una collana con stella"
+   },
+   {
+    "en": "A rare surprise from the mascots awaits lucky visitors",
+    "ko": "운 좋은 방문자에게는 마스코트들의 깜짝 선물이!",
+    "zh": "幸运访客会看到吉祥物带来的罕见惊喜",
+    "ja": "運が良ければ、マスコットたちのサプライズが見られます",
+    "es": "Sorpresa rara de las mascotas para visitantes con suerte",
+    "pt": "Surpresa rara dos mascotes para visitantes sortudos",
+    "tr": "Şanslı ziyaretçilere maskotlardan nadir bir sürpriz",
+    "ar": "مفاجأة نادرة من التمائم للزوار المحظوظين",
+    "id": "Kejutan langka dari para maskot untuk yang beruntung",
+    "de": "Seltene Überraschung der Maskottchen für Glückspilze",
+    "fr": "Surprise rare des mascottes pour les visiteurs chanceux",
+    "it": "Sorpresa rara delle mascotte per i visitatori fortunati"
+   }
+  ]
  }
 }
