@@ -14,6 +14,10 @@ Screenshots are read in the player's browser by `screen-reader.js`. The page has
 
 Research speedups are read but not shown anywhere yet. To use them, add the field to `PL_FIELDS` and `PL_TIMES` in `index.html`.
 
+## Samples and the way to each screen
+
+The upload step shows a sample of each screen, and "Where do I find these screens?" shows the way with a red ring around what to tap (alliance, 27 December 2026). `images/sample-*.webp` are the alliance's own screens with every number replaced by a made-up one. `images/find-backpack.webp` is only the game's bottom menu. The rings are drawn by the page (`SHOT_WAY`), so the samples stay clean, and `tools/check_screens.js` checks that the reader reads them.
+
 ## How
 
 - The Summary is found by its two row colours and Backpack items by the orange frame. Icons say which row or item it is, not words.

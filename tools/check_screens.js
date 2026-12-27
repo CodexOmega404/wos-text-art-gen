@@ -117,6 +117,25 @@ async function draw(page, spec) {
   if (await page.isVisible('[data-pl-have]') || await page.isVisible('#sh-panel')) problems.push('boxes or the upload show before a way is chosen');
   await page.click('[data-pl-way="auto"]');
 
+  /* The samples on the page are screens with made-up numbers, so the reader has to read them */
+  const sample = async name => {
+    const url = await page.evaluate(async n => {
+      const img = new Image();
+      img.src = `images/sample-${n}.webp`;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/png');
+    }, name);
+    return { name: `${name}.png`, mimeType: 'image/png', buffer: Buffer.from(url.split(',')[1], 'base64') };
+  };
+  await page.click('#sh-where summary');
+  await upload([await sample('backpack'), await sample('resources'), await sample('speedup')]);
+  same('samples', await boxes('shot'), { build: '69566m', general: '29130m', fc: '2365', rfc: '147', meat: '2.30B', wood: '1.94B', coal: '307.46M', iron: '85.92M' });
+  await page.click('#sh-no');
+
   const times = await draw(page, { rows: [['general', '20 day(s)5 hr(s)30 min'], ['train', '13 day(s)14 hr(s)8 min'], ['build', '48 day(s)7 hr(s)26 min'], ['research', '9 day(s)21 hr(s)']] });
   const stock = await draw(page, { rows: [['gems', '12.34K', '56.78K'], ['meat', '402.15M', '2.30B'], ['wood', '318.67M', '1.94B'], ['coal', '95.28M', '307.46M'], ['iron', '46.13M', '85.92M']] });
   const other = await draw(page, { rows: [['gems', '12.34K', '56.78K'], ['meat', '402.15M', '2.60B'], ['wood', '318.67M', '1.#4B'], ['coal', '795.28M', '307.46M']] });
