@@ -32,6 +32,22 @@ A new or changed mascot also joins the "Avengers assemble" show, so look at it t
 - Set `aims: true` on a mascot whose trick reaches outside its own drawing. It then stands on the outside of the group, facing away from the others.
 - In the group, check that no face stays hidden in a held pose, nobody touches the lettering or is cut by the edge, and paths don't cross in group moves.
 
+## Arms: the most common failure
+
+Unnatural arms are the alliance's biggest and most repeated complaint (27 December 2026), and an earlier review passed them. Check every mascot that has arms against this list, standing, walking, leaping and in **every frame** of every trick and of the team show. One miss fails the mascot. When in doubt, it fails.
+
+1. **Shoulder.** The arm grows out of the body's outer edge at shoulder height. It never starts on the chest, neck, scarf or face, and its upper end never shows as a rounded tube or an open stub lying on the body.
+2. **Two segments.** An upper arm and a forearm with a visible elbow. No noodles, and no single straight bar unless the arm is really stretched out.
+3. **Elbow.** Bends the way a real one does: outward or back with the hand down, downward with the hand up, level behind the string hand when drawing a bow.
+4. **Length.** Both arms are equally long, and keep that length while they move. A hand never goes where the arm can't reach. Move the prop or turn the body instead.
+5. **Wrist and hand.** The hand continues the forearm. It closes around what it holds, and both hands sit on a prop where a person would hold it.
+6. **Pose.** Try it yourself. If you can't hold the pose comfortably, neither can the mascot.
+7. **Movement.** The shoulder stays put, the elbow travels in an arc and leads the hand. No popping elbows, stretching or layer changes in view.
+
+In every frame, both the upper arm and the forearm can be seen, or the hidden part is clearly behind something. An arm that vanishes behind a collar, bow or cup leaves a loose hand.
+
+Build arms with the helpers in `index.html`: `jointed()` for a hand that stays on something, `posedArm()` and `mixArm()` for an arm that swings. They keep the lengths and the elbow right. Moving a hand in a straight line past its own shoulder makes the elbow jump, so swing it round. Don't draw an arm as one curved line.
+
 ## Rules
 
 - Fix every fail, render the frames again, and repeat the whole review for that mascot until all nine items pass.
@@ -53,3 +69,7 @@ A new or changed mascot also joins the "Avengers assemble" show, so look at it t
 - Wolf-caller (found by the reviewer): the whistle sat behind his sleeve, and his tall hat still showed over the card's edge while he was hidden.
 - Half angel, half demon (found by the reviewer): a foot sank into the card when it leaned over, and a hand shrank to a spike when it turned round.
 - Long tricks (found by the reviewer): one ran on while the mascot left. A trick ends before the mascot walks off.
+- Wolf-caller, paper towel archer and samurai cat (27 December 2026): unnatural arms, the biggest issue in both the drawing and the animation. This led to the arm list above and new arms on every mascot that has them.
+- Wolf-caller: hair and clothes have to match the character that was asked for.
+- Turkey: the outfit has to match the picture that was sent.
+- Paper towel archer: no paper coming out from under him.
