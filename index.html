@@ -6772,18 +6772,20 @@
         Object.assign(part('flakes'), { o: high * hold, x: -3, y: -22 * high });
         part('head').r += -9 * high * hold;
       } },
-    { id: 'pea', gait: 'hop', travel: 'leap', line: '#3E6B1F', stride: 40, bob: 15, svg: `
+    { id: 'pea', trickFor: 3.9, gait: 'hop', travel: 'leap', line: '#3E6B1F', stride: 40, bob: 15, svg: `
       <g data-g="footA" data-p="40 86"><path d="M40 82 V94" stroke-width="5"/><path d="M34 97 Q34 91 41 91 Q46 92 46 97Z" fill="#B9793C" stroke="#5E3813"/></g>
       <g data-g="footB" data-p="58 86"><path d="M58 82 V94" stroke-width="5"/><path d="M53 97 Q53 91 60 91 Q66 92 66 97Z" fill="#B9793C" stroke="#5E3813"/></g>
-      <g data-g="body" data-p="50 90"><g data-g="armA" data-p="26 58"><path d="M27 58 Q14 60 10 50" fill="none"/></g><g data-g="armB" data-p="75 58"><path d="M74 58 Q86 60 90 49" fill="none"/></g>
+      <g data-g="body" data-p="50 90">${['armA', 'armB'].map(name => `<path data-s="${name}" fill="none" stroke-width="7.6"/><path data-s="${name}" fill="none" stroke="#8CC34B" stroke-width="3.2"/>`).join('')}${['handA', 'handB'].map(name => `<g data-g="${name}" data-p="0 0"><path d="M-3.6 -1 Q-3.8 -6 0 -8.4 Q3.8 -6 3.6 -1 Q2.6 2.4 0 2.4 Q-2.6 2.4 -3.6 -1Z" fill="#A6D65C" stroke-width="2.2"/></g>`).join('')}
       <path d="M50 10 C26 22 18 44 24 66 C28 80 38 89 50 90 C62 89 72 80 76 66 C82 44 74 22 50 10Z" fill="#5E9E33"/>
-      <path d="M52 14 C38 24 32 44 35 64 C38 76 44 83 51 84 C60 83 66 76 68 64 C71 44 66 24 52 14Z" fill="#CFE8A0" stroke-width="2.2"/>
+      <clipPath id="{id}"><path d="M50 10 C26 22 18 44 24 66 C28 80 38 89 50 90 C62 89 72 80 76 66 C82 44 74 22 50 10Z"/></clipPath><g clip-path="url(#{id})"><g data-g="back" data-p="50 50"><path d="M50 13 Q46 48 50 87" fill="none" stroke-width="2.6"/><path d="M37 30 Q29 48 34 68" fill="none" stroke="#86BE4F" stroke-width="3"/></g>
+      <g data-g="front" data-p="50 50"><path d="M52 14 C38 24 32 44 35 64 C38 76 44 83 51 84 C60 83 66 76 68 64 C71 44 66 24 52 14Z" fill="#CFE8A0" stroke-width="2.2"/>
       <g data-g="small" data-p="51 74"><circle cx="51.5" cy="74" r="9" fill="#A6D65C" stroke-width="2.4"/><ellipse cx="48.5" cy="71" rx="2.6" ry="1.8" fill="#E9F7C6" stroke="none"/></g>
       <g data-g="head" data-p="52 48"><circle cx="52" cy="46" r="20.5" fill="#A6D65C"/><ellipse cx="42" cy="34" rx="5" ry="3" transform="rotate(-38 42 34)" fill="#E9F7C6" stroke="none"/>
         <g class="m-ey" data-g="eyes" data-p="60 45" stroke="none"><ellipse cx="48" cy="45" rx="3.6" ry="4.6" fill="#1F1D1A"/><ellipse cx="63" cy="45" rx="3.6" ry="4.6" fill="#1F1D1A"/><circle cx="49.3" cy="43.2" r="1.4" fill="#FFF"/><circle cx="64.3" cy="43.2" r="1.4" fill="#FFF"/></g>
-        <path d="M51 53 Q55.5 58 60 53" fill="none" stroke-width="2.4"/><g fill="#F2A08F" stroke="none"><ellipse cx="41.5" cy="52" rx="3.6" ry="2.4"/><ellipse cx="68" cy="52" rx="2.8" ry="2.2"/></g></g>
-      <g data-g="sprout" data-p="50 12"><path d="M50 11 Q48 3 40 3 M50 11 Q58 0 67 5 Q73 11 66 14 Q61 14 63 9" fill="none"/><path d="M50 12 Q36 14 31 6 Q42 1 50 12Z" fill="#5E9E33"/></g></g>
-      <g data-g="peaA" data-p="9 40"><circle cx="9" cy="40" r="6" fill="#A6D65C" stroke-width="2.4"/></g><g data-g="peaB" data-p="92 40"><circle cx="92" cy="40" r="6" fill="#A6D65C" stroke-width="2.4"/></g>`,
+        <path d="M51 53 Q55.5 58 60 53" fill="none" stroke-width="2.4"/><g fill="#F2A08F" stroke="none"><ellipse cx="41.5" cy="52" rx="3.6" ry="2.4"/><ellipse cx="68" cy="52" rx="2.8" ry="2.2"/></g></g></g></g><path d="M50 10 C26 22 18 44 24 66 C28 80 38 89 50 90 C62 89 72 80 76 66 C82 44 74 22 50 10Z" fill="none"/>
+      <g data-g="sprout" data-p="50 12"><path d="M50 11 Q48 3 40 3 M50 11 Q58 0 67 5 Q73 11 66 14 Q61 14 63 9" fill="none"/><path d="M50 12 Q36 14 31 6 Q42 1 50 12Z" fill="#5E9E33"/>
+        <g data-g="bloom" data-p="49 10"><g fill="#FFE3EE" stroke="#C4608A" stroke-width="2">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="49" cy="4.4" rx="3.9" ry="4.8" transform="rotate(${a} 49 10)"/>`).join('')}</g><circle cx="49" cy="10" r="2.8" fill="#F7C948" stroke="#8A5F0C" stroke-width="1.4"/></g></g></g>
+      <path data-s="petals" fill="#FFD3E3" stroke="#C4608A" stroke-width="1.4"/>`,
       pose(s, part) {
         const up = Math.max(s.up || 0, s.air);
         part('footA').r = 26 * up;
@@ -6791,14 +6793,69 @@
         part('sprout').r = 5 * wave(s.t, 2) - 20 * up + 14 * (s.walk - up) * Math.sin(s.step * 6.28);
         part('head').y = 0.8 * wave(s.t, 2.1) + 2.4 * up;
         part('small').y = 0.6 * wave(s.t, 2.1, 1) - 2.5 * up;
-        /* Juggles two peas, one after the other */
-        const throwA = Math.abs(wave(s.trick, 5.236));
-        const throwB = Math.abs(wave(s.trick, 5.236, Math.PI / 2));
-        Object.assign(part('peaA'), { o: s.act, y: -30 * throwA, sx: s.act || 0.01, sy: s.act || 0.01 });
-        Object.assign(part('peaB'), { o: s.act, y: -30 * throwB, sx: s.act || 0.01, sy: s.act || 0.01 });
-        part('armA').r = 34 * up + 4 * wave(s.t, 1.9) + 16 * (1 - 2 * throwA) * s.act * -1;
-        part('armB').r = -34 * up - 4 * wave(s.t, 1.9) + 16 * (1 - 2 * throwB) * s.act;
-        part('head').r += 5 * wave(s.trick, 5.236) * s.act;
+        /* A little ballet: she bends her knees, rises on her toes with her arms in a ring over her head, turns round twice
+           while a flower opens on her sprout, and ends in a curtsy. Both arms always move together: hands going up and
+           down in turn look like the "6-7" meme. */
+        const k = s.trick;
+        const during = (from, to, ease) => glide((k - from) / ease) * (1 - glide((k - to + ease) / ease));
+        const dip = bump(k, 0, 0.5) + 0.7 * bump(k, 1.98, 2.4);
+        const toes = during(0.3, 2.2, 0.35);
+        const spin = 720 * mix(glide((k - 0.62) / 1.38), Math.min(1, Math.max(0, (k - 0.62) / 1.38)), 0.4);
+        const curtsy = during(2.2, 3.6, 0.45);
+        const body = part('body');
+        const face = Math.cos(spin * Math.PI / 180);
+        body.sx = (body.sx === undefined ? 1 : body.sx) * mix(0.84, 1, Math.abs(face)) * (1 + 0.04 * dip);
+        body.sy = (body.sy === undefined ? 1 : body.sy) * (1 - 0.07 * dip - 0.12 * curtsy);
+        body.y = (body.y || 0) - 5 * toes;
+        body.r = (body.r || 0) + 4 * curtsy;
+        /* She is round, so her open side slides out of view past one edge while her back comes in from the other */
+        const aside = 21 * Math.sin(spin * Math.PI / 180);
+        Object.assign(part('front'), { o: face < 0 ? 0 : 1, x: aside, sx: Math.max(0.03, face) });
+        Object.assign(part('back'), { o: face < 0 ? 1 : 0, x: -aside, sx: Math.max(0.03, -face) });
+        part('sprout').sx = face < 0 ? Math.min(-0.2, face) : Math.max(0.2, face);
+        /* On her toes with one foot tucked up, then one foot behind the other */
+        Object.assign(part('footA'), { x: 7 * toes + 3 * curtsy, y: -1.5 * toes });
+        part('footA').r += 20 * toes;
+        Object.assign(part('footB'), { x: -5 * toes - 7 * curtsy, y: -9 * toes - 1.5 * curtsy });
+        part('footB').r += 24 * toes;
+        part('head').r += 7 * curtsy;
+        part('eyes').sy = (part('eyes').sy === undefined ? 1 : part('eyes').sy) * (1 - 0.88 * during(2.55, 3.15, 0.18)); // eyes closed as she bows
+        part('head').y += 2.4 * curtsy;
+        part('sprout').r += 8 * curtsy;
+        const open = during(0.75, 3.75, 0.5);
+        Object.assign(part('bloom'), { o: open > 0.02 ? 1 : 0, sx: Math.max(0.01, open), sy: Math.max(0.01, open), r: 30 * open });
+
+        /* Arms: a soft low ring, a ring overhead, or held out to both sides */
+        const breath = 2.5 * wave(s.t, 1.9);
+        const ring = during(0.22, 2.6, 0.5);
+        const out = during(1.72, 3.7, 0.5);
+        let pose = [124 + breath, 58 + breath];
+        pose = mixArm(pose, [165, 128], up);
+        pose = mixArm(pose, [214, 288], ring);
+        pose = mixArm(pose, [152, 138], out);
+        const shape = {};
+        const across = x => 50.5 + (x - 50.5) * Math.max(0.3, Math.abs(face));
+        [['armA', 'handA', 1], ['armB', 'handB', -1]].forEach(([name, hand, side]) => {
+          const at = ([x, y]) => `${num(across(side > 0 ? x : 101 - x))} ${num(y)}`;
+          const go = (q, far, deg) => [q[0] + far * Math.cos(deg * Math.PI / 180), q[1] + far * Math.sin(deg * Math.PI / 180)];
+          const shoulder = [27, 55];
+          const elbow = go(shoulder, 15, pose[0]);
+          const wrist = go(elbow, 14, pose[1]);
+          shape[name] = `M${at(shoulder)}L${at(mixPoint(shoulder, elbow, 0.55))}Q${at(elbow)} ${at(mixPoint(elbow, wrist, 0.45))}L${at(wrist)}`;
+          Object.assign(part(hand), { x: across(side > 0 ? wrist[0] : 101 - wrist[0]), y: wrist[1], r: side * (pose[1] + 90) });
+        });
+
+        /* A few petals float down around her */
+        let petals = '';
+        for (let i = 0; i < 7; i += 1) {
+          const p = (k - 1 - i * 0.17) / 1.7;
+          if (p <= 0 || p >= 1) continue;
+          const at = [50 + (i % 2 ? 1 : -1) * (12 + 30 * glide(p * 1.6) + 3 * i % 8) + 3 * wave(k, 5, i), 6 + 84 * p * (0.7 + 0.3 * p)];
+          const big = 3.6 * bump(p, 0, 1) ** 0.4;
+          const q = (x, y) => turn([at[0] + x * big, at[1] + y * big], at, 70 * i + 160 * p).map(num).join(' ');
+          petals += `M${q(-1, 0)}Q${q(-0.3, -0.9)} ${q(1, -0.1)}Q${q(0.3, 0.9)} ${q(-1, 0)}Z`;
+        }
+        return { ...shape, petals: petals || 'M0 0' };
       } },
     { id: 'cat', gait: 'four', travel: 'leap', line: '#8A5A2C', stride: 16, lift: 7, bob: 1.7, legs: fourLegs([25, 74], [57, 74], 8, 9, 9, '#F8C98B', '#E9B26F', '#FFF8EC'),
       tail: { p: [[20, 68], [10, 64], [6, 53], [9, 41], [17, 35]], w: 7.5, fill: '#F8C98B', swing: 9, lift: -4 }, svg: `
@@ -7775,11 +7832,8 @@
         const free = Math.max(lift, groove);
         const pocketA = [44, 78];
         const pocketB = [68, 78];
-        const up = (side) => 7 * side * beat;
-        let handA = mixPoint(pocketA, [23, 60 + up(1)], groove);
-        let handB = mixPoint(pocketB, [87, 60 + up(-1)], groove);
-        handA = mixPoint(handA, inBody([cupA[0] - 3, cupA[1] + 4]), lift);
-        handB = mixPoint(handB, inBody([cupB[0] + 3, cupB[1] + 4]), lift);
+        let handA = pocketA;
+        let handB = pocketB;
         const shoulderA = [36, 63.6];
         const shoulderB = [75, 63.6];
         /* The mask comes out from behind her back and up to her face. Everything vanishes in a cloud of petals, and she lowers
@@ -7828,16 +7882,15 @@
         };
         const girth = fox ? [5, 4.8, 5.2] : [5.8, 5.2, 4.6];
         const ARM = [12.5, 13];
-        /* The hands come out of the pocket, hold the ear cups on their way up, and then dance. With the mask they follow what they hold. */
+        /* The hands come out of the pocket, and hold the ear cups while she dances. Hands bobbing up and down in turn look like the "6-7" meme. With the mask they follow what they hold. */
         const swingArm = (from, side, cup) => {
           const away = during(0.04, 4.62, 0.34);
-          const loose = during(1.02, 3.62, 0.36);
           const rest = jointed(from, side > 0 ? pocketA : pocketB, ARM, [-side, 0.35], girth, side);
-          const beating = posedArm(from, [164 - 9 * side * beat, -112 - 12 * side * beat].map(a => side > 0 ? a : 180 - a), ARM, girth, side);
           const ear = mixPoint([from[0] - 17 * side, 48], inBody([cup[0] - side, cup[1] + 3.4]), glide(on * 2)); // up beside her, then on the cups
-          const elbow = mixPoint([from[0] - 13 * side, 66], [from[0] - 12 * side, 57], on);
+          const cupAt = inBody(cup);
+          const elbow = mixPoint([from[0] - 13 * side, 66], [from[0] - 12 * side + 0.7 * (cupAt[0] - (side > 0 ? 29 : 84.5)), cupAt[1] + 20], on); // goes along when she sways
           const wrist = mixPoint(ear, elbow, 4.6 / Math.hypot(ear[0] - elbow[0], ear[1] - elbow[1]));
-          return wholeArm(from, mixPoint(rest.elbow, mixPoint(elbow, beating.elbow, loose), away), mixPoint(rest.to, mixPoint(wrist, beating.to, loose), away), girth, side);
+          return wholeArm(from, mixPoint(rest.elbow, elbow, away), mixPoint(rest.to, wrist, away), girth, side);
         };
         const sleeveA = dance ? swingArm(shoulderA, 1, cupA) : jointed(shoulderA, handA, ARM, [-1, 0.35], girth, 1);
         const sleeveB = dance ? swingArm(shoulderB, -1, cupB) : jointed(shoulderB, handB, ARM, [1 - busy * 0.6, 0.35 + busy * 0.6], girth, -1);
