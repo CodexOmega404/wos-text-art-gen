@@ -106,12 +106,12 @@ A player holds one seat at a time. Speed bonuses add up. Mobilize, Advanced Trai
 - Training Speed and Training Capacity are under Military in Bonus Overview, and both already include the camp's own bonus: 10.6% + 279.1% = 289.7%, and 434 + 1,057 = 1,491. Nothing is added for the camp's level.
 - Training Speed includes running buffs as plain percentage points, like Construction Speed: 289.70% with the Vice President seat, 279.70% after it ended (27 December 2026). So the page takes off the ones that were running, as in the building plan.
 - 1,491 T11 Marksmen at 289.7%: 3d 02:33:00 before bonuses (180 seconds each) and 19:07:48 after, which is the formula to the second.
-- The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research.
+- The same batch costs 6.4M meat, 9.6M wood, 1.6M coal and 520,359 iron, which are this page's costs without Helios Training research. The player's Helios Marksman Training was at level 0, and the game shows 5.00% cost reduction for level 1, for Marksmen and Infantry alike (27 December 2026).
 
 **Not confirmed in the game**
 
 - What Bonus Overview shows when the camps have different levels. A camp's own part goes from 209 troops and 8% at level 30 to 459 and 11% at FC 10 (`whiteout-survival-data`; its FC 9 row, 434 and 10.6%, equals the game). The page uses one speed for all camps, which from level 30 up is at most about 3 percentage points off, and asks for the lowest capacity.
-- The Helios Training discount in the camp itself. The package and Out of Games both give 5% a level; the batch seen in the game was at full price.
+- Helios Training above level 1. The game shows 5% for level 1 (see above); 5% for each further level rests on the package and Out of Games.
 - That points count when the training finishes (one guide, FCCrazy).
 - Minister of Education in every language but English, and all new wording, are our own translations. Mobilize and Advanced Training stay in English.
 
