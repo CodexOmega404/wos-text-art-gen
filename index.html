@@ -4153,20 +4153,17 @@
   function statusFor(row, day) {
     const entries = entriesFor(row, day);
     if (row.event) return entries.length ? (entries.some(e => e.run.end === day) ? 'best' : 'ok') : 'hold';
+    /* On State-versus-State Preparation days its own rating always wins, whatever other events ask for */
+    const svs = svsOn(day);
+    if (svs) return row.svs[Math.round((day - svs.start) / DAY)];
     /* Chief Stamina: regular stamina covers daily missions, so saved items are for events with their own beast or Polar Terror mission */
     if (row.regular) {
       if (entries.some(e => e.items.length)) return 'best';
       const later = nextSvsBest(row, day);
       if (entries.some(e => e.run.ev.counts && e.run.ev.counts.rows.join() === row.id)) return later ? 'ok' : 'best';
-      return entries.length && later && !svsOn(day) ? 'wait' : 'hold';
+      return entries.length && later ? 'wait' : 'hold';
     }
     const scoring = d => entriesFor(row, d).filter(e => e.items.length).length;
-    const svs = svsOn(day);
-    if (svs) {
-      const cell = row.svs[Math.round((day - svs.start) / DAY)];
-      if (cell !== 'hold') return cell;
-      return entries.some(e => e.run !== svs) ? 'ok' : 'hold';
-    }
     if (!entries.length) return 'hold';
     /* Gathering cannot be saved up, so it never waits for a better day */
     if (row.renews) return scoring(day) ? 'best' : 'ok';
