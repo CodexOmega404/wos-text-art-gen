@@ -4426,18 +4426,18 @@
     "it": "Acceleratore Guarigione"
    },
    "chat": {
-    "en": "1,000 Min Healing Speedup",
-    "ko": "치료 가속 1,000분",
-    "zh": "治疗加速 1,000分钟",
-    "ja": "治療加速 1,000分",
-    "es": "1,000 min Acel. Curación",
-    "pt": "1.000 min Acel. de Cura",
-    "tr": "İyileştirme: 1.000 dk",
-    "ar": "تسريع الشفاء 1,000 دقيقة",
-    "id": "Penyembuhan 1.000 menit",
-    "de": "1.000 Min. Heilung",
-    "fr": "1 000 min Accél. Soins",
-    "it": "1.000 min Acc. Guarigione"
+    "en": "1,000 Min Healing Speedup or other speedup",
+    "ko": "치료 가속 또는 다른 가속 1,000분",
+    "zh": "治疗加速或其他加速 1,000分钟",
+    "ja": "治療加速または他の加速 1,000分",
+    "es": "1,000 min Acel. Curación u otro acelerador",
+    "pt": "1.000 min Acel. de Cura ou outro acelerador",
+    "tr": "İyileştirme veya başka hızlandırma: 1.000 dk",
+    "ar": "تسريع الشفاء أو تسريع آخر 1,000 دقيقة",
+    "id": "Percepatan Penyembuhan atau lainnya 1.000 menit",
+    "de": "1.000 Min. Heilung oder andere Beschleunigung",
+    "fr": "1 000 min Accél. Soins ou autre accélération",
+    "it": "1.000 min Acc. Guarigione o altro acceleratore"
    },
    "svs": [
     "hold",
