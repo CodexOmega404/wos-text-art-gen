@@ -5730,6 +5730,21 @@
     "fr": "Ajout de Gemmes - Roue de la Chance aux matrices SvS et 5 jours",
     "it": "Aggiunto Gemme - Ruota della Fortuna alle matrici SvS e 5 giorni",
     "ru": "В матрицы SvS и 5 дней добавлены «Самоцветы - Колесо удачи»"
+   },
+   {
+    "en": "SvS matrix now highlights today, sorts best to spend first, and hides non-SvS items",
+    "ko": "SvS 매트릭스가 오늘을 강조하고 추천순 정렬과 비SvS 자원 숨김을 지원합니다",
+    "zh": "SvS 矩阵现已高亮今日、按最推荐消耗排序并隐藏非 SvS 资源",
+    "ja": "SvSマトリクスが本日を強調し、おすすめ順ソートと非対象資源の非表示に対応",
+    "es": "La matriz SvS resalta hoy, ordena lo mejor para gastar y oculta recursos ajenos",
+    "pt": "A matriz SvS destaca hoje, ordena o melhor para gastar e oculta itens fora do SvS",
+    "tr": "SvS matrisi bugünü vurgular, en iyi harcamaya göre sıralar ve SvS dışı öğeleri gizler",
+    "ar": "مصفوفة SvS تبرز اليوم وترتّب الأفضل للإنفاق وتخفي الموارد غير المرتبطة بـ SvS",
+    "id": "Matriks SvS kini menyorot hari ini, mengurutkan terbaik, dan menyembunyikan item non-SvS",
+    "de": "SvS-Matrix hebt heute hervor, sortiert nach Besten und blendet Nicht-SvS-Items aus",
+    "fr": "La matrice SvS met en avant le jour actuel, trie au mieux et masque le hors-SvS",
+    "it": "La matrice SvS evidenzia oggi, ordina cosa usare prima e nasconde gli oggetti non SvS",
+    "ru": "Матрица SvS теперь выделяет текущий день, сортирует по выгоде и скрывает лишнее"
    }
   ]
  }
