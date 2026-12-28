@@ -9,7 +9,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
+const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it', 'ru'];
 const TYPES = { '.html': 'text/html', '.json': 'application/json' };
 const DAY = 86400000;
 const GAME_ICONS = '\uE010\uE013\uE014\uE015\uE016\uE017\uE019'; // the game's own pictures, tested in its chat

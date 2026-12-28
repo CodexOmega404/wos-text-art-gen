@@ -2,7 +2,7 @@
 "checked": "2026-12-26",
 "columns": ["level", ["meat", "wood", "coal", "iron", "fc", "rfc"], "seconds", "power gained", "needs"],
 "buildings": [
-  {"id": "furnace", "image": "images/buildings/furnace.png", "name": {"en": "Furnace", "ko": "용광로", "zh": "熔炉", "ja": "大溶鉱炉", "es": "Calefactor", "pt": "Fornalha", "tr": "Fırın", "ar": "حجرة الاحتراق", "id": "Tungku", "de": "Ofen", "fr": "Chaudière", "it": "Fornace"}, "levels": [
+  {"id": "furnace", "image": "images/buildings/furnace.png", "name": {"en": "Furnace", "ko": "용광로", "zh": "熔炉", "ja": "大溶鉱炉", "es": "Calefactor", "pt": "Fornalha", "tr": "Fırın", "ar": "حجرة الاحتراق", "id": "Tungku", "de": "Ofen", "fr": "Chaudière", "it": "Fornace", "ru": "Печь"}, "levels": [
     ["10",[0,460000,92000,23000,0,0],21600,17000,[["marksman-camp","9"],["research-center","1"]]],
     ["11",[1300000,1300000,260000,65000,0,0],27000,17000,[["embassy","10"],["lancer-camp","10"]]],
     ["12",[1600000,1600000,330000,84000,0,0],32400,17000,[["embassy","11"],["command-center","1"]]],
@@ -75,7 +75,7 @@
     ["FC9-4",[160000000,160000000,33000000,8400000,350,70],1728000,72400,[["embassy","FC9"],["marksman-camp","FC9"]]],
     ["FC10",[160000000,160000000,33000000,8400000,175,140],1728000,72400,[["embassy","FC9"],["marksman-camp","FC9"]]]
   ]},
-  {"id": "infantry-camp", "image": "images/buildings/infantry-camp.png", "name": {"en": "Infantry Camp", "ko": "방패병 병영", "zh": "盾兵营", "ja": "盾兵の兵舎", "es": "Cuartel Infantería", "pt": "Acampamento de Infantaria", "tr": "Piyade Kampı", "ar": "معسكر المشاة", "id": "Kamp Infanteri", "de": "Infanterie Lager", "fr": "Camp d’Infanterie", "it": "Campo Fanteria"}, "levels": [
+  {"id": "infantry-camp", "image": "images/buildings/infantry-camp.png", "name": {"en": "Infantry Camp", "ko": "방패병 병영", "zh": "盾兵营", "ja": "盾兵の兵舎", "es": "Cuartel Infantería", "pt": "Acampamento de Infantaria", "tr": "Piyade Kampı", "ar": "معسكر المشاة", "id": "Kamp Infanteri", "de": "Infanterie Lager", "fr": "Camp d’Infanterie", "it": "Campo Fanteria", "ru": "Казарма пехоты"}, "levels": [
     ["1",[0,0,0,0,0,0],2,400,[["furnace","10"]]],
     ["2",[0,140,0,0,0,0],9,360,[["furnace","10"]]],
     ["3",[0,645,0,0,0,0],45,540,[["furnace","10"]]],
@@ -157,7 +157,7 @@
     ["FC9-4",[59000000,59000000,11000000,2900000,157,31],259200,14480,[["furnace","FC10"]]],
     ["FC10",[59000000,59000000,11000000,2900000,78,63],259200,14480,[["furnace","FC10"]]]
   ]},
-  {"id": "lancer-camp", "image": "images/buildings/lancer-camp.png", "name": {"en": "Lancer Camp", "ko": "창병 병영", "zh": "矛兵营", "ja": "槍兵の兵舎", "es": "Cuartel Lanceros", "pt": "Acampamento de Lanceiros", "tr": "Mızraklı Kampı", "ar": "معسكر رماة الرمح", "id": "Kamp Lancer", "de": "Lanzenträger Lager", "fr": "Camp des Lanciers", "it": "Campo Lancieri"}, "levels": [
+  {"id": "lancer-camp", "image": "images/buildings/lancer-camp.png", "name": {"en": "Lancer Camp", "ko": "창병 병영", "zh": "矛兵营", "ja": "槍兵の兵舎", "es": "Cuartel Lanceros", "pt": "Acampamento de Lanceiros", "tr": "Mızraklı Kampı", "ar": "معسكر رماة الرمح", "id": "Kamp Lancer", "de": "Lanzenträger Lager", "fr": "Camp des Lanciers", "it": "Campo Lancieri", "ru": "Казарма копейщиков"}, "levels": [
     ["1",[0,95,0,0,0,0],2,400,[["furnace","10"]]],
     ["2",[0,140,0,0,0,0],9,360,[["furnace","10"]]],
     ["3",[0,645,0,0,0,0],45,540,[["furnace","10"]]],
@@ -239,7 +239,7 @@
     ["FC9-4",[59000000,59000000,11000000,2900000,157,31],259200,14480,[["furnace","FC10"]]],
     ["FC10",[59000000,59000000,11000000,2900000,78,63],259200,14480,[["furnace","FC10"]]]
   ]},
-  {"id": "marksman-camp", "image": "images/buildings/marksman-camp.png", "name": {"en": "Marksman Camp", "ko": "궁병 병영", "zh": "射手营", "ja": "弓兵の兵舎", "es": "Cuartel Tiradores", "pt": "Acampamento de Atiradores", "tr": "Nişancı Kampı", "ar": "معسكر الرماية", "id": "Kamp Marksman", "de": "Scharfschützen Lager", "fr": "Camp des Tireurs", "it": "Campo Tiratori"}, "levels": [
+  {"id": "marksman-camp", "image": "images/buildings/marksman-camp.png", "name": {"en": "Marksman Camp", "ko": "궁병 병영", "zh": "射手营", "ja": "弓兵の兵舎", "es": "Cuartel Tiradores", "pt": "Acampamento de Atiradores", "tr": "Nişancı Kampı", "ar": "معسكر الرماية", "id": "Kamp Marksman", "de": "Scharfschützen Lager", "fr": "Camp des Tireurs", "it": "Campo Tiratori", "ru": "Казарма стрелков"}, "levels": [
     ["1",[0,95,0,0,0,0],2,400,[["furnace","10"]]],
     ["2",[0,140,0,0,0,0],9,360,[["furnace","10"]]],
     ["3",[0,645,0,0,0,0],45,540,[["furnace","10"]]],
@@ -321,7 +321,7 @@
     ["FC9-4",[59000000,59000000,11000000,2900000,157,31],259200,14480,[["furnace","FC10"]]],
     ["FC10",[59000000,59000000,11000000,2900000,78,63],259200,14480,[["furnace","FC10"]]]
   ]},
-  {"id": "embassy", "image": "images/buildings/embassy.png", "name": {"en": "Embassy", "ko": "대사관", "zh": "大使馆", "ja": "大使館", "es": "Embajada", "pt": "Embaixada", "tr": "Elçilik", "ar": "السفارة", "id": "Kedutaan", "de": "Botschaft", "fr": "Ambassade", "it": "Ambasciata"}, "levels": [
+  {"id": "embassy", "image": "images/buildings/embassy.png", "name": {"en": "Embassy", "ko": "대사관", "zh": "大使馆", "ja": "大使館", "es": "Embajada", "pt": "Embaixada", "tr": "Elçilik", "ar": "السفارة", "id": "Kedutaan", "de": "Botschaft", "fr": "Ambassade", "it": "Ambasciata", "ru": "Посольство"}, "levels": [
     ["1",[0,60,0,0,0,0],2,440,[["furnace","10"]]],
     ["2",[0,90,0,0,0,0],10,396,[["furnace","10"]]],
     ["3",[0,400,0,0,0,0],60,594,[["furnace","10"]]],
@@ -403,7 +403,7 @@
     ["FC9-4",[33000000,33000000,6700000,1600000,87,17],1140480,15928,[["furnace","FC10"]]],
     ["FC10",[33000000,33000000,6700000,1600000,43,35],1140480,15928,[["furnace","FC10"]]]
   ]},
-  {"id": "command-center", "image": "images/buildings/command-center.png", "name": {"en": "Command Center", "ko": "지휘부", "zh": "指挥部", "ja": "司令部", "es": "Centro de mando", "pt": "Centro de Comando", "tr": "Komuta Merkezi", "ar": "مركز القيادة", "id": "Pusat Komando", "de": "Kommandozentrale", "fr": "Base de Commandement", "it": "Centro di Comando"}, "levels": [
+  {"id": "command-center", "image": "images/buildings/command-center.png", "name": {"en": "Command Center", "ko": "지휘부", "zh": "指挥部", "ja": "司令部", "es": "Centro de mando", "pt": "Centro de Comando", "tr": "Komuta Merkezi", "ar": "مركز القيادة", "id": "Pusat Komando", "de": "Kommandozentrale", "fr": "Base de Commandement", "it": "Centro di Comando", "ru": "Командный центр"}, "levels": [
     ["1",[0,80,0,0,0,0],2,280,[["furnace","10"],["embassy","1"]]],
     ["2",[0,125,0,0,0,0],7,252,[["furnace","10"],["embassy","2"]]],
     ["3",[0,565,0,0,0,0],35,378,[["furnace","10"],["embassy","3"]]],
@@ -485,7 +485,7 @@
     ["FC9-4",[50000000,50000000,10000000,2500000,70,14],207360,10136,[["furnace","FC10"],["embassy","FC10"]]],
     ["FC10",[50000000,50000000,10000000,2500000,35,28],207360,10136,[["furnace","FC10"],["embassy","FC10"]]]
   ]},
-  {"id": "war-academy", "image": "images/buildings/war-academy.png", "name": {"en": "War Academy", "ko": "전쟁 아카데미", "zh": "战争学院", "ja": "戦争学園", "es": "Academia de guerra", "pt": "Academia de Guerra", "tr": "Savaş Akademisi", "ar": "أكاديمية الحرب", "id": "Akademi Perang", "de": "Kriegsakademie", "fr": "Académie de Guerre", "it": "Accademia di Guerra"}, "levels": [
+  {"id": "war-academy", "image": "images/buildings/war-academy.png", "name": {"en": "War Academy", "ko": "전쟁 아카데미", "zh": "战争学院", "ja": "戦争学園", "es": "Academia de guerra", "pt": "Academia de Guerra", "tr": "Savaş Akademisi", "ar": "أكاديمية الحرب", "id": "Akademi Perang", "de": "Kriegsakademie", "fr": "Académie de Guerre", "it": "Accademia di Guerra", "ru": "Военная академия"}, "levels": [
     ["FC1",[0,0,0,0,0,0],2,217260,[["furnace","FC1"]]],
     ["FC1-1",[36000000,36000000,7200000,1800000,71,0],155520,6888,[["furnace","FC2"]]],
     ["FC1-2",[36000000,36000000,7200000,1800000,71,0],155520,6888,[["furnace","FC2"]]],
@@ -533,7 +533,7 @@
     ["FC9-4",[84000000,84000000,16000000,4200000,157,31],345600,8688,[["furnace","FC10"]]],
     ["FC10",[84000000,84000000,16000000,4200000,78,63],345600,8688,[["furnace","FC10"]]]
   ]},
-  {"id": "infirmary", "image": "images/buildings/infirmary.png", "name": {"en": "Infirmary", "ko": "의무실", "zh": "军医所", "ja": "軍医所", "es": "Enfermería", "pt": "Enfermaria", "tr": "Revir", "ar": "المستوصف", "id": "Rumah Sakit", "de": "Krankenstation", "fr": "Infirmerie", "it": "Infermeria"}, "levels": [
+  {"id": "infirmary", "image": "images/buildings/infirmary.png", "name": {"en": "Infirmary", "ko": "의무실", "zh": "军医所", "ja": "軍医所", "es": "Enfermería", "pt": "Enfermaria", "tr": "Revir", "ar": "المستوصف", "id": "Rumah Sakit", "de": "Krankenstation", "fr": "Infirmerie", "it": "Infermeria", "ru": "Лазарет"}, "levels": [
     ["1",[0,0,0,0,0,0],2,300,[["furnace","10"]]],
     ["2",[0,100,0,0,0,0],8,270,[["furnace","10"]]],
     ["3",[0,460,0,0,0,0],40,405,[["furnace","10"]]],
@@ -615,7 +615,7 @@
     ["FC9-4",[42000000,42000000,8400000,2100000,70,14],241920,10860,[["furnace","FC10"]]],
     ["FC10",[42000000,42000000,8400000,2100000,35,28],241920,10860,[["furnace","FC10"]]]
   ]},
-  {"id": "research-center", "image": "images/buildings/research-center.png", "name": {"en": "Research Center", "ko": "연구소", "zh": "科技研究所", "ja": "科学研究所", "es": "Centro investigación", "pt": "Centro de Pesquisa", "tr": "Araştırma Merkezi", "ar": "مركز البحوث", "id": "Pusat Riset", "de": "Forschungszentrum", "fr": "Centre de Recherche", "it": "Centro di Ricerca"}, "levels": [
+  {"id": "research-center", "image": "images/buildings/research-center.png", "name": {"en": "Research Center", "ko": "연구소", "zh": "科技研究所", "ja": "科学研究所", "es": "Centro investigación", "pt": "Centro de Pesquisa", "tr": "Araştırma Merkezi", "ar": "مركز البحوث", "id": "Pusat Riset", "de": "Forschungszentrum", "fr": "Centre de Recherche", "it": "Centro di Ricerca", "ru": "Исследовательский центр"}, "levels": [
     ["1",[0,105,0,0,0,0],2,440,[["furnace","10"]]],
     ["2",[0,160,0,0,0,0],9,396,[["furnace","10"]]],
     ["3",[0,725,0,0,0,0],45,594,[["furnace","10"]]],
@@ -647,7 +647,7 @@
     ["29",[98000000,98000000,19000000,4900000,0,0],433980,27830,[["furnace","29"]]],
     ["30",[120000000,120000000,24000000,6000000,0,0],520800,40458,[["furnace","30"]]]
   ]},
-  {"id": "storehouse", "image": "images/buildings/storehouse.png", "name": {"en": "Storehouse", "ko": "창고", "zh": "仓库", "ja": "倉庫", "es": "Almacén", "pt": "Armazém", "tr": "Depo", "ar": "المستودع", "id": "Gudang", "de": "Lagerhaus", "fr": "Entrepôt", "it": "Magazzino"}, "levels": [
+  {"id": "storehouse", "image": "images/buildings/storehouse.png", "name": {"en": "Storehouse", "ko": "창고", "zh": "仓库", "ja": "倉庫", "es": "Almacén", "pt": "Armazém", "tr": "Depo", "ar": "المستودع", "id": "Gudang", "de": "Lagerhaus", "fr": "Entrepôt", "it": "Magazzino", "ru": "Склад"}, "levels": [
     ["1",[0,60,0,0,0,0],2,440,[["furnace","10"]]],
     ["2",[0,90,0,0,0,0],9,396,[["furnace","10"]]],
     ["3",[0,400,0,0,0,0],45,594,[["furnace","10"]]],
@@ -679,7 +679,7 @@
     ["29",[54000000,54000000,10000000,2700000,0,0],433980,27830,[["furnace","29"]]],
     ["30",[66000000,66000000,13000000,3300000,0,0],520800,40458,[["furnace","30"]]]
   ]},
-  {"id": "hunters-hut", "image": "images/buildings/hunters-hut.png", "name": {"en": "Hunter's Hut", "ko": "사냥꾼의 집", "zh": "猎人小屋", "ja": "狩人の小屋", "es": "Cabaña del cazador", "pt": "Cabana do Caçador", "tr": "Avcı Kulübesi", "ar": "كوخ الصياد", "id": "Pondok Pemburu", "de": "Jägerhütte", "fr": "Cabane du chasseur", "it": "Capanna del Cacciatore"}, "levels": [
+  {"id": "hunters-hut", "image": "images/buildings/hunters-hut.png", "name": {"en": "Hunter's Hut", "ko": "사냥꾼의 집", "zh": "猎人小屋", "ja": "狩人の小屋", "es": "Cabaña del cazador", "pt": "Cabana do Caçador", "tr": "Avcı Kulübesi", "ar": "كوخ الصياد", "id": "Pondok Pemburu", "de": "Jägerhütte", "fr": "Cabane du chasseur", "it": "Capanna del Cacciatore", "ru": "Хижина охотника"}, "levels": [
     ["1",[0,30,0,0,0,0],1,40,[["furnace","10"]]],
     ["2",[0,45,0,0,0,0],2,36,[["furnace","10"]]],
     ["3",[0,200,0,0,0,0],10,54,[["furnace","10"]]],
@@ -711,7 +711,7 @@
     ["29",[22000000,22000000,4400000,1100000,0,0],115680,2530,[["furnace","29"]]],
     ["30",[27000000,27000000,5400000,1300000,0,0],138840,3678,[["furnace","30"]]]
   ]},
-  {"id": "sawmill", "image": "images/buildings/sawmill.png", "name": {"en": "Sawmill", "ko": "제재소", "zh": "伐木场", "ja": "製材所", "es": "Aserradero", "pt": "Serraria", "tr": "Kereste Fabrikası", "ar": "المنشرة", "id": "Penggergajian", "de": "Sägewerk", "fr": "Scierie", "it": "Segheria"}, "levels": [
+  {"id": "sawmill", "image": "images/buildings/sawmill.png", "name": {"en": "Sawmill", "ko": "제재소", "zh": "伐木场", "ja": "製材所", "es": "Aserradero", "pt": "Serraria", "tr": "Kereste Fabrikası", "ar": "المنشرة", "id": "Penggergajian", "de": "Sägewerk", "fr": "Scierie", "it": "Segheria", "ru": "Лесопилка"}, "levels": [
     ["1",[0,30,0,0,0,0],1,40,[["furnace","10"]]],
     ["2",[0,45,0,0,0,0],2,36,[["furnace","10"]]],
     ["3",[0,200,0,0,0,0],10,54,[["furnace","10"]]],
@@ -743,7 +743,7 @@
     ["29",[22000000,22000000,4400000,1100000,0,0],115680,2530,[["furnace","29"]]],
     ["30",[27000000,27000000,5400000,1300000,0,0],138840,3678,[["furnace","30"]]]
   ]},
-  {"id": "coal-mine", "image": "images/buildings/coal-mine.png", "name": {"en": "Coal Mine", "ko": "석탄 공장", "zh": "煤矿厂", "ja": "石炭工場", "es": "Mina de carbón", "pt": "Mina de Carvão", "tr": "Kömür Madeni", "ar": "منجم الفحم", "id": "Tambang Batu Bara", "de": "Kohlemine", "fr": "Mine de charbon", "it": "Miniera di Carbone"}, "levels": [
+  {"id": "coal-mine", "image": "images/buildings/coal-mine.png", "name": {"en": "Coal Mine", "ko": "석탄 공장", "zh": "煤矿厂", "ja": "石炭工場", "es": "Mina de carbón", "pt": "Mina de Carvão", "tr": "Kömür Madeni", "ar": "منجم الفحم", "id": "Tambang Batu Bara", "de": "Kohlemine", "fr": "Mine de charbon", "it": "Miniera di Carbone", "ru": "Угольная шахта"}, "levels": [
     ["1",[0,30,0,0,0,0],1,40,[["furnace","10"]]],
     ["2",[0,45,0,0,0,0],2,36,[["furnace","10"]]],
     ["3",[0,200,0,0,0,0],10,54,[["furnace","10"]]],
@@ -775,7 +775,7 @@
     ["29",[22000000,22000000,4400000,1100000,0,0],115680,2530,[["furnace","29"]]],
     ["30",[27000000,27000000,5400000,1300000,0,0],138840,3678,[["furnace","30"]]]
   ]},
-  {"id": "iron-mine", "image": "images/buildings/iron-mine.png", "name": {"en": "Iron Mine", "ko": "제철 공장", "zh": "铁矿厂", "ja": "鉄鉱工場", "es": "Mina de hierro", "pt": "Mina de Ferro", "tr": "Demir Madeni", "ar": "منجم الحديد", "id": "Tambang Besi", "de": "Eisenmine", "fr": "Mine de fer", "it": "Miniera di Ferro"}, "levels": [
+  {"id": "iron-mine", "image": "images/buildings/iron-mine.png", "name": {"en": "Iron Mine", "ko": "제철 공장", "zh": "铁矿厂", "ja": "鉄鉱工場", "es": "Mina de hierro", "pt": "Mina de Ferro", "tr": "Demir Madeni", "ar": "منجم الحديد", "id": "Tambang Besi", "de": "Eisenmine", "fr": "Mine de fer", "it": "Miniera di Ferro", "ru": "Железная шахта"}, "levels": [
     ["1",[0,30,0,0,0,0],1,40,[["furnace","10"]]],
     ["2",[0,45,0,0,0,0],2,36,[["furnace","10"]]],
     ["3",[0,200,0,0,0,0],10,54,[["furnace","10"]]],
@@ -807,7 +807,7 @@
     ["29",[22000000,22000000,4400000,1100000,0,0],115680,2530,[["furnace","29"]]],
     ["30",[27000000,27000000,5400000,1300000,0,0],138840,3678,[["furnace","30"]]]
   ]},
-  {"id": "barricade", "image": "images/buildings/barricade.png", "name": {"en": "Barricade", "ko": "바리케이드", "zh": "路障", "ja": "バリケード", "es": "Barricada", "pt": "Barricada", "tr": "Barikat", "ar": "المتراس", "id": "Barikade", "de": "Barrikade", "fr": "Barricade", "it": "Barricata"}, "levels": [
+  {"id": "barricade", "image": "images/buildings/barricade.png", "name": {"en": "Barricade", "ko": "바리케이드", "zh": "路障", "ja": "バリケード", "es": "Barricada", "pt": "Barricada", "tr": "Barikat", "ar": "المتراس", "id": "Barikade", "de": "Barrikade", "fr": "Barricade", "it": "Barricata", "ru": "Баррикада"}, "levels": [
     ["1",[0,0,0,0,0,0],0,400,[]],
     ["2",[5300,1000,0,0,0,0],10,2700,[["furnace","10"]]],
     ["3",[88000,17000,4400,0,0,0],1290,6300,[["furnace","10"]]],

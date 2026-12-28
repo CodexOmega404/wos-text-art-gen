@@ -13,7 +13,8 @@
     "id": "Alliance Mobilization",
     "de": "Allianzmobilisierung",
     "fr": "Mobilisation de l'Alliance",
-    "it": "Mobilitazione Alleanza"
+    "it": "Mobilitazione Alleanza",
+    "ru": "Мобилизация альянса"
    },
    "guide": "mobilization"
   },
@@ -30,7 +31,8 @@
     "id": "Canyon Clash",
     "de": "Canyon-Wettkampf",
     "fr": "Conflit du Canyon",
-    "it": "Scontro nel Canyon"
+    "it": "Scontro nel Canyon",
+    "ru": "Битва в каньоне"
    },
    "guide": "canyon-clash"
   },
@@ -47,7 +49,8 @@
     "id": "Foundry Battle",
     "de": "Schlacht in der Gießerei",
     "fr": "Bataille de la Fonderie",
-    "it": "Battaglia della Fonderia"
+    "it": "Battaglia della Fonderia",
+    "ru": "Битва за литейную"
    },
    "guide": "foundry"
   },
@@ -64,7 +67,8 @@
     "id": "Wintertide Celebration",
     "de": "Festlichkeiten des Winters",
     "fr": "Festivités Hivernales",
-    "it": "Festività Invernali"
+    "it": "Festività Invernali",
+    "ru": "Зимний праздник"
    },
    "hidden": true
   },
@@ -81,7 +85,8 @@
     "id": "Simfoni Natal",
     "de": "Weihnachtssymphonie",
     "fr": "Symphonie de Noël",
-    "it": "Sinfonia di Natale"
+    "it": "Sinfonia di Natale",
+    "ru": "Рождественская симфония"
    },
    "guide": "christmas-symphony",
    "during": "winter-festivities",
@@ -108,7 +113,8 @@
     "id": "Toko Penguin",
     "de": "Pinguin-Laden",
     "fr": "Magasin du manchot",
-    "it": "Negozio Pinguini"
+    "it": "Negozio Pinguini",
+    "ru": "Лавка пингвинов"
    },
    "guide": "penguin-shop"
   },
@@ -125,7 +131,8 @@
     "id": "Taman Penguin",
     "de": "Pinguin Park",
     "fr": "Parc de Manchot",
-    "it": "Parco Pinguini"
+    "it": "Parco Pinguini",
+    "ru": "Парк пингвинов"
    },
    "guide": "penguin-park",
    "during": "winter-festivities"
@@ -143,7 +150,8 @@
     "id": "Chiefs of Wintertide",
     "de": "Gouverneure der Winterzeit",
     "fr": "Chefs hivernaux",
-    "it": "Capi di Wintertide"
+    "it": "Capi di Wintertide",
+    "ru": "Вожди зимы"
    },
    "guide": "chiefs-of-wintertide",
    "during": "winter-festivities",
@@ -160,7 +168,8 @@
      "id": "Peningkatan Kekuatan",
      "de": "Kraftschub",
      "fr": "Gain de puissance",
-     "it": "Aumento di Potere"
+     "it": "Aumento di Potere",
+     "ru": "Рост силы"
     },
     {
      "en": "Beast Slay",
@@ -174,7 +183,8 @@
      "id": "Berburu Monster",
      "de": "Bestienjagd",
      "fr": "Chasse aux bêtes",
-     "it": "Caccia alle Bestie"
+     "it": "Caccia alle Bestie",
+     "ru": "Охота на зверей"
     },
     {
      "en": "Hero Development",
@@ -188,7 +198,8 @@
      "id": "Pengembangan Pahlawan",
      "de": "Heldenentwicklung",
      "fr": "Développement des héros",
-     "it": "Sviluppo Eroi"
+     "it": "Sviluppo Eroi",
+     "ru": "Развитие героев"
     },
     {
      "en": "Train Troops",
@@ -202,7 +213,8 @@
      "id": "Latih Pasukan",
      "de": "Truppen ausbilden",
      "fr": "Entraîner des troupes",
-     "it": "Addestra Truppe"
+     "it": "Addestra Truppe",
+     "ru": "Обучение войск"
     },
     {
      "en": "Hero Gear",
@@ -216,7 +228,8 @@
      "id": "Perlengkapan Pahlawan",
      "de": "Heldenausrüstung",
      "fr": "Équipement des Héros",
-     "it": "Equipaggiamento Eroe"
+     "it": "Equipaggiamento Eroe",
+     "ru": "Снаряжение героев"
     },
     {
      "en": "Gather Resources",
@@ -230,7 +243,8 @@
      "id": "Kumpulkan Sumber Daya",
      "de": "Ressourcen sammeln",
      "fr": "Collecter des ressources",
-     "it": "Raccogli Risorse"
+     "it": "Raccogli Risorse",
+     "ru": "Сбор ресурсов"
     },
     {
      "en": "Chief Gear",
@@ -244,7 +258,8 @@
      "id": "Perlengkapan Kepala",
      "de": "Gouverneur-Ausrüstung",
      "fr": "Équipement du Chef",
-     "it": "Equipaggiamento Capo"
+     "it": "Equipaggiamento Capo",
+     "ru": "Снаряжение вождя"
     }
    ],
    "scoring": [
@@ -501,7 +516,8 @@
     "id": "Ice Bomb Frenzy",
     "de": "Eisbomben-Wahnsinn",
     "fr": "Bombe de glace en folie",
-    "it": "Frenesia Bomba di Ghiaccio"
+    "it": "Frenesia Bomba di Ghiaccio",
+    "ru": "Ледяное безумие"
    },
    "guide": "ice-bomb-frenzy",
    "during": "winter-festivities",
@@ -524,7 +540,8 @@
     "id": "Lost Loot",
     "de": "Verlorene Beute",
     "fr": "Butin Perdu",
-    "it": "Bottino Perduto"
+    "it": "Bottino Perduto",
+    "ru": "Затерянная добыча"
    },
    "guide": "lost-loot"
   },
@@ -541,7 +558,8 @@
     "id": "Armament Competition",
     "de": "Rüstungswettbewerb",
     "fr": "Concours d'Armement",
-    "it": "Gara di Armamenti"
+    "it": "Gara di Armamenti",
+    "ru": "Состязание вооружений"
    },
    "pointsBy": "alliance",
    "targets": [
@@ -624,7 +642,8 @@
     "id": "Officer Project",
     "de": "Offiziersprojekt",
     "fr": "Projet d’Officier",
-    "it": "Progetto Ufficiali"
+    "it": "Progetto Ufficiali",
+    "ru": "Проект офицера"
    },
    "pointsBy": "alliance",
    "targets": [
@@ -691,7 +710,8 @@
     "id": "Expedition Arena",
     "de": "Expeditions-Arena",
     "fr": "Arène d’expédition",
-    "it": "Arena di Spedizione"
+    "it": "Arena di Spedizione",
+    "ru": "Арена экспедиции"
    }
   },
   "svsprep": {
@@ -707,7 +727,8 @@
     "id": "Persiapan State-versus-State",
     "de": "State-versus-State-Vorbereitung",
     "fr": "Préparation State-versus-State",
-    "it": "Preparazione Stato contro Stato"
+    "it": "Preparazione Stato contro Stato",
+    "ru": "Подготовка к Битве штатов"
    },
    "guide": "svs",
    "stages": [
@@ -723,7 +744,8 @@
      "id": "Pembangunan Kota",
      "de": "Stadtbau",
      "fr": "Construction de Ville",
-     "it": "Costruzione della Città"
+     "it": "Costruzione della Città",
+     "ru": "Строительство города"
     },
     {
      "en": "Basic Skills Up",
@@ -737,7 +759,8 @@
      "id": "Peningkatan Keahlian Dasar",
      "de": "Grundfähigkeiten verbessern",
      "fr": "Amélioration des Compétences Basiques",
-     "it": "Miglioramento Abilità di Base"
+     "it": "Miglioramento Abilità di Base",
+     "ru": "Развитие базовых навыков"
     },
     {
      "en": "Beast Slay",
@@ -751,7 +774,8 @@
      "id": "Berburu Monster",
      "de": "Bestienjagd",
      "fr": "Chasse aux bêtes",
-     "it": "Caccia alle Bestie"
+     "it": "Caccia alle Bestie",
+     "ru": "Охота на зверей"
     },
     {
      "en": "Hero Development",
@@ -765,7 +789,8 @@
      "id": "Pengembangan Pahlawan",
      "de": "Heldenentwicklung",
      "fr": "Développement des héros",
-     "it": "Sviluppo Eroi"
+     "it": "Sviluppo Eroi",
+     "ru": "Развитие героев"
     },
     {
      "en": "Power Boost",
@@ -779,7 +804,8 @@
      "id": "Peningkatan Kekuatan",
      "de": "Kraftschub",
      "fr": "Gain de puissance",
-     "it": "Aumento di Potere"
+     "it": "Aumento di Potere",
+     "ru": "Рост силы"
     }
    ],
    "stageWord": "day",
@@ -1083,7 +1109,8 @@
      "id": "Panduan SVS",
      "de": "SVS-Vorbereitung",
      "fr": "Guide Prép. SVS",
-     "it": "Guida Prep. SVS"
+     "it": "Guida Prep. SVS",
+     "ru": "Гид подготовки SVS"
     },
     "rows": [
      {
@@ -1106,7 +1133,8 @@
        "id": "Shard",
        "de": "Splitter",
        "fr": "Éclats",
-       "it": "Frammenti"
+       "it": "Frammenti",
+       "ru": "Осколок"
       }
      },
      {
@@ -1125,7 +1153,8 @@
        "id": "Shard Hero",
        "de": "Heldenspl.",
        "fr": "Écl. Héros",
-       "it": "Fr. Eroe"
+       "it": "Fr. Eroe",
+       "ru": "Оск. героя"
       }
      },
      {
@@ -1144,7 +1173,8 @@
        "id": "Bangun",
        "de": "Bauen",
        "fr": "Bâtir",
-       "it": "Costruire"
+       "it": "Costruire",
+       "ru": "Стройка"
       }
      },
      {
@@ -1163,7 +1193,8 @@
        "id": "Latih",
        "de": "Ausbilden",
        "fr": "Entraîner",
-       "it": "Addestra"
+       "it": "Addestra",
+       "ru": "Обучение"
       }
      },
      {
@@ -1182,7 +1213,8 @@
        "id": "Riset",
        "de": "Forschen",
        "fr": "Recherche",
-       "it": "Ricerca"
+       "it": "Ricerca",
+       "ru": "Наука"
       }
      },
      {
@@ -1198,7 +1230,8 @@
        "id": "Lucky Wheel",
        "de": "Glücksrad",
        "fr": "Roue",
-       "it": "Ruota"
+       "it": "Ruota",
+       "ru": "Колесо удачи"
       },
       "svs": [
        "hold",
@@ -1222,7 +1255,8 @@
        "id": "Gathering",
        "de": "Sammeln",
        "fr": "Collecte",
-       "it": "Raccolta"
+       "it": "Raccolta",
+       "ru": "Сбор ресурсов"
       }
      },
      {
@@ -1239,7 +1273,8 @@
        "id": "Ahli",
        "de": "Experten",
        "fr": "Experts",
-       "it": "Esperti"
+       "it": "Esperti",
+       "ru": "Эксп. обуч"
       },
       "icon": "E017"
      },
@@ -1257,7 +1292,8 @@
        "id": "Segel Ahli",
        "de": "Exp.-Siegel",
        "fr": "Embl. Exp.",
-       "it": "Sigillo Esp."
+       "it": "Sigillo Esp.",
+       "ru": "Печати эксп."
       }
      },
      {
@@ -1274,7 +1310,8 @@
        "id": "📘 Buku",
        "de": "📘 Bücher",
        "fr": "📘 Livres",
-       "it": "📘 Libri"
+       "it": "📘 Libri",
+       "ru": "📘 Книги"
       }
      },
      {
@@ -1291,7 +1328,8 @@
        "id": "Stamina/Beast",
        "de": "Ausd./Bestien",
        "fr": "Endur./Bêtes",
-       "it": "Vigore/Bestie"
+       "it": "Vigore/Bestie",
+       "ru": "Выносл./Звери"
       }
      },
      {
@@ -1308,7 +1346,8 @@
        "id": "Hewan",
        "de": "Haustiere",
        "fr": "Familiers",
-       "it": "Animali"
+       "it": "Animali",
+       "ru": "Питомцы"
       }
      },
      {
@@ -1325,7 +1364,8 @@
        "id": "Charm",
        "de": "Talismane",
        "fr": "Charmes",
-       "it": "Talismani"
+       "it": "Talismani",
+       "ru": "Талисманы"
       }
      },
      {
@@ -1342,7 +1382,8 @@
        "id": "Gear Chief",
        "de": "Anf.-Ausr.",
        "fr": "Équip. Chef",
-       "it": "Equip. Capo"
+       "it": "Equip. Capo",
+       "ru": "Снаряж. вождя"
       }
      },
      {
@@ -1359,7 +1400,8 @@
        "id": "Widget",
        "de": "Widget",
        "fr": "Widget",
-       "it": "Widget"
+       "it": "Widget",
+       "ru": "Виджет героя"
       }
      },
      {
@@ -1378,7 +1420,8 @@
        "id": "/ Mithril",
        "de": "/ Mithril",
        "fr": "/ Mithril",
-       "it": "/ Mithril"
+       "it": "/ Mithril",
+       "ru": "/ Мифрил"
       }
      }
     ]
@@ -1397,7 +1440,8 @@
     "id": "Pertempuran Kastil State-versus-State",
     "de": "State-versus-State-Schlossschlacht",
     "fr": "Bataille du château State-versus-State",
-    "it": "Battaglia del castello Stato contro Stato"
+    "it": "Battaglia del castello Stato contro Stato",
+    "ru": "Битва за замок (Битва штатов)"
    },
    "guide": "svs"
   },
@@ -1414,7 +1458,8 @@
     "id": "Pendaftaran IWL",
     "de": "IWL-Anmeldung",
     "fr": "Inscription à l’IWL",
-    "it": "Iscrizione IWL"
+    "it": "Iscrizione IWL",
+    "ru": "Регистрация в Лигу Ледяного Огня"
    }
   },
   "iwl": {
@@ -1430,7 +1475,8 @@
     "id": "Ronde IWL",
     "de": "IWL-Runden",
     "fr": "Manches de l’IWL",
-    "it": "Turni IWL"
+    "it": "Turni IWL",
+    "ru": "Раунды Лиги Ледяного Огня"
    }
   },
   "crazyjoe": {
@@ -1446,7 +1492,8 @@
     "id": "Crazy Joe",
     "de": "Crazy Joe",
     "fr": "Joe la Dingue",
-    "it": "Crazy Joe"
+    "it": "Crazy Joe",
+    "ru": "Безумный Джо"
    }
   },
   "transfer-pre": {
@@ -1462,7 +1509,8 @@
     "id": "Pra-Transfer",
     "de": "Vortransfer",
     "fr": "Pré-transfert",
-    "it": "Pre-trasferimento"
+    "it": "Pre-trasferimento",
+    "ru": "Предварительный перенос"
    },
    "guide": "transfer"
   },
@@ -1479,7 +1527,8 @@
     "id": "Transfer Undangan",
     "de": "Einladungstransfer",
     "fr": "Transfert sur invitation",
-    "it": "Trasferimento su invito"
+    "it": "Trasferimento su invito",
+    "ru": "Перенос по приглашению"
    },
    "guide": "transfer"
   },
@@ -1496,7 +1545,8 @@
     "id": "Transfer Dibuka",
     "de": "Transfer offen",
     "fr": "Ouverture du transfert",
-    "it": "Trasferimento aperto"
+    "it": "Trasferimento aperto",
+    "ru": "Открытый перенос"
    },
    "guide": "transfer"
   },
@@ -1513,7 +1563,8 @@
     "id": "Alliance Showdown",
     "de": "Allianz-Showdown",
     "fr": "Duel d’Alliances",
-    "it": "Resa dei conti tra Alleanze"
+    "it": "Resa dei conti tra Alleanze",
+    "ru": "Противостояние альянсов"
    },
    "guide": "showdown",
    "stageWord": "day",
@@ -1530,7 +1581,8 @@
      "id": "Kebangkitan Kota",
      "de": "Aufstieg der Stadt",
      "fr": "Essor de la Ville",
-     "it": "Ascesa della Città"
+     "it": "Ascesa della Città",
+     "ru": "Расцвет города"
     },
     {
      "en": "Hero Development",
@@ -1544,7 +1596,8 @@
      "id": "Pengembangan Pahlawan",
      "de": "Heldenentwicklung",
      "fr": "Développement des héros",
-     "it": "Sviluppo Eroi"
+     "it": "Sviluppo Eroi",
+     "ru": "Развитие героев"
     },
     {
      "en": "Pet Training",
@@ -1558,7 +1611,8 @@
      "id": "Pelatihan Peliharaan",
      "de": "Begleittier-Ausbildung",
      "fr": "Entraînement Animalier",
-     "it": "Addestramento Animali"
+     "it": "Addestramento Animali",
+     "ru": "Тренировка питомцев"
     },
     {
      "en": "Gear Enhancement",
@@ -1572,7 +1626,8 @@
      "id": "Peningkatan Perlengkapan",
      "de": "Ausrüstungsverbesserung",
      "fr": "Amélioration d’Équipement",
-     "it": "Potenziamento Equipaggiamento"
+     "it": "Potenziamento Equipaggiamento",
+     "ru": "Улучшение снаряжения"
     },
     {
      "en": "Trade Dominion",
@@ -1586,7 +1641,8 @@
      "id": "Dominasi Perdagangan",
      "de": "Handelsherrschaft",
      "fr": "Territoire d’Échange",
-     "it": "Dominio Commerciale"
+     "it": "Dominio Commerciale",
+     "ru": "Торговое господство"
     },
     {
      "en": "Full-Scale Competition",
@@ -1600,7 +1656,8 @@
      "id": "Kompetisi Skala Penuh",
      "de": "Ultimativer Wettbewerb",
      "fr": "Compétition à Grande Échelle",
-     "it": "Competizione su Vasta Scala"
+     "it": "Competizione su Vasta Scala",
+     "ru": "Полномасштабное состязание"
     },
     {
      "en": "Full-Scale Competition (continues until 12:00 UTC)",
@@ -1614,7 +1671,8 @@
      "id": "Kompetisi Skala Penuh (berlanjut sampai 12:00 UTC)",
      "de": "Ultimativer Wettbewerb (läuft bis 12:00 UTC)",
      "fr": "Compétition à Grande Échelle (continue jusqu’à 12:00 UTC)",
-     "it": "Competizione su Vasta Scala (continua fino alle 12:00 UTC)"
+     "it": "Competizione su Vasta Scala (continua fino alle 12:00 UTC)",
+     "ru": "Полномасштабное состязание (продолжается до 12:00 UTC)"
     }
    ],
    "scoring": [
@@ -1969,7 +2027,8 @@
     "id": "King of Icefield",
     "de": "König des Eisfelds",
     "fr": "Roi de la Banquise",
-    "it": "Re del Campo di Ghiaccio"
+    "it": "Re del Campo di Ghiaccio",
+    "ru": "Король ледяного поля"
    },
    "guide": "koi",
    "stageWord": "day",
@@ -1986,7 +2045,8 @@
      "id": "Pembangunan Kota",
      "de": "Stadtbau",
      "fr": "Construction de Ville",
-     "it": "Costruzione della Città"
+     "it": "Costruzione della Città",
+     "ru": "Строительство города"
     },
     {
      "en": "Hero Development",
@@ -2000,7 +2060,8 @@
      "id": "Pengembangan Pahlawan",
      "de": "Heldenentwicklung",
      "fr": "Développement des héros",
-     "it": "Sviluppo Eroi"
+     "it": "Sviluppo Eroi",
+     "ru": "Развитие героев"
     },
     {
      "en": "Basic Skills Up",
@@ -2014,7 +2075,8 @@
      "id": "Peningkatan Keahlian Dasar",
      "de": "Grundfähigkeiten verbessern",
      "fr": "Amélioration des Compétences Basiques",
-     "it": "Miglioramento Abilità di Base"
+     "it": "Miglioramento Abilità di Base",
+     "ru": "Развитие базовых навыков"
     },
     {
      "en": "Combat Training",
@@ -2028,7 +2090,8 @@
      "id": "Latihan Tempur",
      "de": "Kampftraining",
      "fr": "Entraînement au Combat",
-     "it": "Addestramento al Combattimento"
+     "it": "Addestramento al Combattimento",
+     "ru": "Боевая подготовка"
     },
     {
      "en": "Basic Skills Up",
@@ -2042,7 +2105,8 @@
      "id": "Peningkatan Keahlian Dasar",
      "de": "Grundfähigkeiten verbessern",
      "fr": "Amélioration des Compétences Basiques",
-     "it": "Miglioramento Abilità di Base"
+     "it": "Miglioramento Abilità di Base",
+     "ru": "Развитие базовых навыков"
     },
     {
      "en": "Combat Training",
@@ -2056,7 +2120,8 @@
      "id": "Latihan Tempur",
      "de": "Kampftraining",
      "fr": "Entraînement au Combat",
-     "it": "Addestramento al Combattimento"
+     "it": "Addestramento al Combattimento",
+     "ru": "Боевая подготовка"
     },
     {
      "en": "Hero Development",
@@ -2070,7 +2135,8 @@
      "id": "Pengembangan Pahlawan",
      "de": "Heldenentwicklung",
      "fr": "Développement des héros",
-     "it": "Sviluppo Eroi"
+     "it": "Sviluppo Eroi",
+     "ru": "Развитие героев"
     }
    ],
    "scoring": [
@@ -2343,7 +2409,8 @@
     "id": "Sunfire Castle",
     "de": "Sonnenfeuer-Schloss",
     "fr": "Château Solaire",
-    "it": "Castello di Fuoco Solare"
+    "it": "Castello di Fuoco Solare",
+    "ru": "Замок Солнечного Огня"
    }
   },
   "ac-signup": {
@@ -2359,7 +2426,8 @@
     "id": "Pendaftaran Alliance Championship",
     "de": "Anmeldung zur Allianzmeisterschaft",
     "fr": "Inscription au Championnat de l'Alliance",
-    "it": "Iscrizione al Campionato dell'Alleanza"
+    "it": "Iscrizione al Campionato dell'Alleanza",
+    "ru": "Регистрация в Чемпионате альянсов"
    },
    "guide": "ac"
   },
@@ -2376,7 +2444,8 @@
     "id": "Pertempuran Alliance Championship",
     "de": "Kämpfe der Allianzmeisterschaft",
     "fr": "Batailles du Championnat de l'Alliance",
-    "it": "Battaglie del Campionato dell'Alleanza"
+    "it": "Battaglie del Campionato dell'Alleanza",
+    "ru": "Битвы Чемпионата альянсов"
    },
    "guide": "ac"
   },
@@ -2393,7 +2462,8 @@
     "id": "Fasilitas & Pertempuran Benteng",
     "de": "Anlagen & Fortkämpfe",
     "fr": "Installations et Batailles de Fort",
-    "it": "Strutture e Battaglie della Fortezza"
+    "it": "Strutture e Battaglie della Fortezza",
+    "ru": "Битвы за объекты и крепости"
    },
    "guide": "fortress"
   },
@@ -2410,7 +2480,8 @@
     "id": "Frostdragon Tyrant",
     "de": "Frostdrachen-Tyrann",
     "fr": "Tyran des Dragons Givrés",
-    "it": "Tiranno Drago del Gelo"
+    "it": "Tiranno Drago del Gelo",
+    "ru": "Тиран Ледяного Дракона"
    },
    "guide": "frostdragon"
   },
@@ -2427,7 +2498,8 @@
     "id": "Treasure Hunt Drill & Frosty Fortune",
     "de": "Schatzsuche-Übung & Frostiges Glück",
     "fr": "Chasse au Trésor & Frosty Fortune",
-    "it": "Caccia al Tesoro & Fortuna Gelida"
+    "it": "Caccia al Tesoro & Fortuna Gelida",
+    "ru": "Поиск сокровищ и Морозная удача"
    },
    "by": "alliance",
    "runs": [
@@ -2453,7 +2525,8 @@
     "id": "Misi harian berlangsung hingga 31 Des",
     "de": "Tagesmissionen laufen bis 31. Dezember",
     "fr": "Missions quotidiennes jusqu'au 31 décembre",
-    "it": "Missioni giornaliere attive fino al 31 dicembre"
+    "it": "Missioni giornaliere attive fino al 31 dicembre",
+    "ru": "Ежедневные задания идут до 31 декабря"
    }
   },
   "sop-matchmaking": {
@@ -2469,7 +2542,8 @@
     "id": "State of Power: Pencocokan",
     "de": "State of Power: Matchmaking",
     "fr": "État de Pouvoir : Matchmaking",
-    "it": "Stato di Potere: Abbinamento"
+    "it": "Stato di Potere: Abbinamento",
+    "ru": "Битва штатов: подбор соперника"
    },
    "by": "alliance",
    "runs": [
@@ -2490,7 +2564,8 @@
     "id": "26–27 Des Pencocokan — Fase Persiapan menyusul!",
     "de": "26.–27. Dez Matchmaking — danach startet die Vorbereitungsphase!",
     "fr": "26–27 déc Matchmaking — la Phase de Préparation suit !",
-    "it": "26–27 dic Abbinamento — segue la Fase di Preparazione!"
+    "it": "26–27 dic Abbinamento — segue la Fase di Preparazione!",
+    "ru": "26–27 дек: подбор соперника — далее фаза подготовки!"
    }
   },
   "hall-of-heroes": {
@@ -2506,7 +2581,8 @@
     "id": "Hall of Heroes",
     "de": "Halle der Helden",
     "fr": "Hall des Héros",
-    "it": "Sala degli Eroi"
+    "it": "Sala degli Eroi",
+    "ru": "Зал героев"
    },
    "by": "alliance",
    "runs": [
@@ -2527,7 +2603,8 @@
     "id": "27–29 Des — Tanda Keberanian & Pecahan Pahlawan",
     "de": "27.–29. Dez — Zeichen der Tapferkeit & Heldensplitter",
     "fr": "27–29 déc — Marques de Valeur & Éclats de Héros",
-    "it": "27–29 dic — Marchi del Valore e Frammenti Eroe"
+    "it": "27–29 dic — Marchi del Valore e Frammenti Eroe",
+    "ru": "27–29 дек — Знаки доблести и осколки героев"
    }
   },
   "flame-and-fangs": {
@@ -2543,7 +2620,8 @@
     "id": "Flame and Fangs",
     "de": "Flamme und Reißzähne",
     "fr": "Flamme et Crocs",
-    "it": "Fiamma e Zanne"
+    "it": "Fiamma e Zanne",
+    "ru": "Пламя и клыки"
    },
    "by": "alliance",
    "runs": [
@@ -2564,7 +2642,8 @@
     "id": "28–29 Des — Tambang Kristal Api & Mercusuar",
     "de": "28.–29. Dez — Feuerkristallminen & Leuchttürme",
     "fr": "28–29 déc — Mines de Cristal de Feu & Phares",
-    "it": "28–29 dic — Miniere di Cristallo di Fuoco e Fari"
+    "it": "28–29 dic — Miniere di Cristallo di Fuoco e Fari",
+    "ru": "28–29 дек — Шахты огненных кристаллов и маяки"
    },
    "counts": {
     "note": "countsNote",
@@ -2586,7 +2665,8 @@
     "id": "Lucky Wheel",
     "de": "Glücksrad",
     "fr": "Roue de la Chance",
-    "it": "Ruota della Fortuna"
+    "it": "Ruota della Fortuna",
+    "ru": "Колесо удачи"
    },
    "by": "alliance",
    "runs": [
@@ -2607,7 +2687,8 @@
     "id": "29–31 Des — Gunakan Permata untuk Pecahan Pahlawan",
     "de": "29.–31. Dez — Gesparte Edelsteine für Heldensplitter nutzen",
     "fr": "29–31 déc — Dépensez vos Gemmes pour des Éclats de Héros",
-    "it": "29–31 dic — Spendi le Gemme salvate per Frammenti Eroe"
+    "it": "29–31 dic — Spendi le Gemme salvate per Frammenti Eroe",
+    "ru": "29–31 дек — тратьте накопленные самоцветы на осколки героев"
    }
   },
   "nearby-beasts": {
@@ -2623,7 +2704,8 @@
     "id": "Kalahkan Monster Sekitar",
     "de": "Bestien besiegen",
     "fr": "Vaincre les Bêtes",
-    "it": "Sconfiggi Bestie Vicine"
+    "it": "Sconfiggi Bestie Vicine",
+    "ru": "Победить ближайших зверей"
    },
    "by": "alliance",
    "runs": [
@@ -2652,7 +2734,8 @@
     "id": "Emporium of Enigma",
     "de": "Enigma-Emporium",
     "fr": "Emporium of Enigma",
-    "it": "Emporio dell'Enigma"
+    "it": "Emporio dell'Enigma",
+    "ru": "Лавка загадок"
    },
    "by": "alliance",
    "runs": [
@@ -2675,7 +2758,8 @@
     "id": "Mercenary Prestige",
     "de": "Söldner-Prestige",
     "fr": "Prestige de Mercenaire",
-    "it": "Prestigio Mercenario"
+    "it": "Prestigio Mercenario",
+    "ru": "Престиж наёмников"
    },
    "guide": "mercenary"
   },
@@ -2692,7 +2776,8 @@
     "id": "Snowbusters",
     "de": "Schneeräumer",
     "fr": "SOS Chasse-neige",
-    "it": "Spazzaneve"
+    "it": "Spazzaneve",
+    "ru": "Охотники за снегом"
    },
    "guide": "snowbusters"
   },
@@ -2709,7 +2794,8 @@
     "id": "Turnamen Memancing",
     "de": "Fischerturnier",
     "fr": "Tournoi de Pêche",
-    "it": "Torneo di Pesca"
+    "it": "Torneo di Pesca",
+    "ru": "Турнир по рыбалке"
    },
    "guide": "fishing"
   },
@@ -2726,7 +2812,8 @@
     "id": "State of Power",
     "de": "Region der Macht",
     "fr": "Région au Pouvoir",
-    "it": "State of Power"
+    "it": "State of Power",
+    "ru": "Битва штатов"
    },
    "guide": "svs"
   },
@@ -2743,7 +2830,8 @@
     "id": "Tambang Frostfire",
     "de": "Frostfeuer-Bergwerk",
     "fr": "Mine Givrefeu",
-    "it": "Miniera Gelofuoco"
+    "it": "Miniera Gelofuoco",
+    "ru": "Шахта Морозного Огня"
    },
    "guide": "frostfire-mine"
   }
@@ -2765,7 +2853,8 @@
      "id": "Papan berisi 15 misi sekali selesai. Tiap baris yang selesai memberi 2 Bola Es dan tiap kolom memberi 3.",
      "de": "Ein Brett mit 15 einmaligen Missionen. Jede fertige Reihe bringt 2 Eiskugeln, jede fertige Spalte 3.",
      "fr": "Un tableau de 15 missions uniques. Chaque ligne terminée donne 2 Orbes de glace et chaque colonne terminée en donne 3.",
-     "it": "Un tabellone di 15 missioni da fare una volta. Ogni riga completata dà 2 Sfere di Ghiaccio e ogni colonna ne dà 3."
+     "it": "Un tabellone di 15 missioni da fare una volta. Ogni riga completata dà 2 Sfere di Ghiaccio e ogni colonna ne dà 3.",
+     "ru": "Поле из 15 разовых заданий. Каждый завершённый ряд даёт 2 Ледяные сферы, а каждый столбец — 3."
     },
     {
      "en": "Two missions ask you to gather 10,000,000 and 20,000,000 resources. Gather on the Gather Resources day of Chiefs of Wintertide, so it counts for both.",
@@ -2779,7 +2868,8 @@
      "id": "Dua misi meminta 10.000.000 dan 20.000.000 sumber daya. Kumpulkan pada hari Kumpulkan Sumber Daya di Chiefs of Wintertide agar dihitung untuk keduanya.",
      "de": "Zwei Missionen verlangen 10.000.000 und 20.000.000 gesammelte Ressourcen. Sammle am Tag „Ressourcen sammeln“ von Gouverneure der Winterzeit, dann zählt es für beides.",
      "fr": "Deux missions demandent de collecter 10 000 000 et 20 000 000 de ressources. Collectez le jour « Collecter des ressources » de Chefs hivernaux : cela compte pour les deux.",
-     "it": "Due missioni chiedono di raccogliere 10.000.000 e 20.000.000 di risorse. Raccogli nel giorno Raccogli Risorse di Capi di Wintertide, così vale per entrambi."
+     "it": "Due missioni chiedono di raccogliere 10.000.000 e 20.000.000 di risorse. Raccogli nel giorno Raccogli Risorse di Capi di Wintertide, così vale per entrambi.",
+     "ru": "В двух заданиях нужно собрать 10 000 000 и 20 000 000 ресурсов. Собирайте в день сбора ресурсов события «Вожди зимы», чтобы засчиталось в оба."
     }
    ]
   },
@@ -2799,7 +2889,8 @@
      "id": "Ketiga penguin punya peluang yang sama: 10 koin 48%, 70 koin 28%, 130 koin 20%, 500 koin 4%. Rata-rata sekitar 70 koin per bola.",
      "de": "Alle drei Pinguine haben dieselben Chancen: 10 Münzen 48 %, 70 Münzen 28 %, 130 Münzen 20 %, 500 Münzen 4 %. Das sind im Schnitt etwa 70 pro Kugel.",
      "fr": "Les trois manchots ont les mêmes chances : 10 pièces 48 %, 70 pièces 28 %, 130 pièces 20 %, 500 pièces 4 %. Soit environ 70 par orbe en moyenne.",
-     "it": "I tre pinguini hanno le stesse probabilità: 10 monete 48%, 70 monete 28%, 130 monete 20%, 500 monete 4%. In media circa 70 per sfera."
+     "it": "I tre pinguini hanno le stesse probabilità: 10 monete 48%, 70 monete 28%, 130 monete 20%, 500 monete 4%. In media circa 70 per sfera.",
+     "ru": "У всех трёх пингвинов одинаковые шансы: 10 монет — 48%, 70 монет — 28%, 130 монет — 20%, 500 монет — 4%. В среднем выходит около 70 монет за сферу."
     },
     {
      "en": "The first drop each day is free. Use every orb: leftovers turn into basic supply chests when the park closes.",
@@ -2813,7 +2904,8 @@
      "id": "Lemparan pertama setiap hari gratis. Pakai semua bola: sisanya berubah menjadi peti pasokan biasa saat taman tutup.",
      "de": "Der erste Abwurf am Tag ist gratis. Nutze alle Kugeln: Reste werden beim Schließen des Parks zu einfachen Vorratstruhen.",
      "fr": "Le premier lâcher de chaque jour est gratuit. Utilisez toutes les orbes : le reste devient des coffres de base à la fermeture du parc.",
-     "it": "Il primo lancio di ogni giorno è gratuito. Usa tutte le sfere: quelle rimaste diventano casse di rifornimenti base alla chiusura."
+     "it": "Il primo lancio di ogni giorno è gratuito. Usa tutte le sfere: quelle rimaste diventano casse di rifornimenti base alla chiusura.",
+     "ru": "Первый бросок каждый день бесплатный. Используйте все сферы: оставшиеся превратятся в обычные сундуки припасов после закрытия парка."
     },
     {
      "en": "A free player can make about 87 drops over the whole event, worth about 7,600 Penguin Coins.",
@@ -2827,7 +2919,8 @@
      "id": "Pemain gratis bisa menjatuhkan sekitar 87 bola selama acara, senilai sekitar 7.600 Koin Penguin.",
      "de": "Ohne Käufe sind im ganzen Event etwa 87 Abwürfe möglich, also rund 7.600 Pinguin-Münzen.",
      "fr": "Un joueur gratuit peut faire environ 87 lâchers sur tout l’événement, soit environ 7 600 Pièces du manchot.",
-     "it": "Un giocatore gratuito può fare circa 87 lanci in tutto l'evento, pari a circa 7.600 Monete Pinguino."
+     "it": "Un giocatore gratuito può fare circa 87 lanci in tutto l'evento, pari a circa 7.600 Monete Pinguino.",
+     "ru": "Игрок без доната может сделать около 87 бросков за всё событие — это примерно 7 600 монет пингвина."
     }
    ]
   },
@@ -2847,7 +2940,8 @@
      "id": "State kita sudah cukup lama untuk melihat Charm Secret (400 koin per buah, maksimal 100). Nilainya terbaik, jadi beli lebih dulu.",
      "de": "Unser State ist alt genug für Talisman-Geheimnisse (je 400 Münzen, bis zu 100). Sie haben den besten Wert, also zuerst kaufen.",
      "fr": "Notre État est assez ancien pour voir les Secrets de Talisman (400 pièces chacun, jusqu’à 100). C’est le meilleur rapport : achetez-les en premier.",
-     "it": "Il nostro Stato è abbastanza vecchio per vedere i Segreti del Talismano (400 monete l'uno, fino a 100). Hanno il valore migliore: comprali per primi."
+     "it": "Il nostro Stato è abbastanza vecchio per vedere i Segreti del Talismano (400 monete l'uno, fino a 100). Hanno il valore migliore: comprali per primi.",
+     "ru": "Наш штат достаточно старый, чтобы в лавке были Секреты талисманов (400 монет за штуку, до 100 шт.). Это самая выгодная покупка — берите их в первую очередь."
     },
     {
      "en": "Then buy the 10 daily Lucky Hero Gear Chests at 50 coins each.",
@@ -2861,7 +2955,8 @@
      "id": "Lalu beli 10 Lucky Hero Gear Chest harian seharga 50 koin per buah.",
      "de": "Danach täglich die 10 Glücks-Heldenausrüstungstruhen für je 50 Münzen kaufen.",
      "fr": "Achetez ensuite les 10 Coffres chanceux d’équipement de héros quotidiens, à 50 pièces chacun.",
-     "it": "Poi compra ogni giorno i 10 Forzieri Fortunati Equipaggiamento Eroe a 50 monete l'uno."
+     "it": "Poi compra ogni giorno i 10 Forzieri Fortunati Equipaggiamento Eroe a 50 monete l'uno.",
+     "ru": "Затем ежедневно покупайте по 10 Сундуков удачи со снаряжением героя за 50 монет каждый."
     },
     {
      "en": "Spend every coin before the shop closes. Leftover coins turn into meat.",
@@ -2875,7 +2970,8 @@
      "id": "Habiskan semua koin sebelum toko tutup. Sisa koin berubah menjadi daging.",
      "de": "Gib alle Münzen aus, bevor der Laden schließt. Übrige Münzen werden zu Fleisch.",
      "fr": "Dépensez toutes vos pièces avant la fermeture. Le reste devient de la viande.",
-     "it": "Spendi tutte le monete prima della chiusura. Quelle rimaste diventano carne."
+     "it": "Spendi tutte le monete prima della chiusura. Quelle rimaste diventano carne.",
+     "ru": "Потратьте все монеты до закрытия лавки. Оставшиеся монеты превратятся в мясо."
     }
    ]
   },
@@ -2895,7 +2991,8 @@
      "id": "Ada 7 tahap, masing-masing satu hari. Setiap tahap punya 5 target poin, dan tiap target memberi 1 Bola Es.",
      "de": "Es gibt 7 Phasen zu je einem Tag. Jede hat 5 Punkteziele, und jedes Ziel bringt 1 Eiskugel.",
      "fr": "Il y a 7 étapes d’un jour. Chaque étape a 5 objectifs de points, et chaque objectif rapporte 1 Orbe de glace.",
-     "it": "Ci sono 7 fasi di un giorno. Ogni fase ha 5 obiettivi di punti e ogni obiettivo dà 1 Sfera di Ghiaccio."
+     "it": "Ci sono 7 fasi di un giorno. Ogni fase ha 5 obiettivi di punti e ogni obiettivo dà 1 Sfera di Ghiaccio.",
+     "ru": "Всего 7 этапов по одному дню. На каждом этапе 5 целей по очкам, и каждая приносит 1 Ледяную сферу."
     },
     {
      "en": "40,000,000 total points earns the permanent Dream Express Name Card. Gem speedups do not count.",
@@ -2909,7 +3006,8 @@
      "id": "Total 40.000.000 poin memberi Kartu Nama Dream Express permanen. Percepatan dengan permata tidak dihitung.",
      "de": "40.000.000 Gesamtpunkte bringen die dauerhafte Dream-Express-Namenskarte. Beschleunigen mit Edelsteinen zählt nicht.",
      "fr": "40 000 000 de points au total donnent la carte de nom permanente Dream Express. Accélérer avec des gemmes ne compte pas.",
-     "it": "40.000.000 di punti totali danno la Targhetta permanente Dream Express. Le accelerazioni con gemme non contano."
+     "it": "40.000.000 di punti totali danno la Targhetta permanente Dream Express. Le accelerazioni con gemme non contano.",
+     "ru": "40 000 000 общих очков открывают постоянную табличку имени «Экспресс мечты». Ускорения за самоцветы не засчитываются."
     }
    ]
   },
@@ -2929,7 +3027,8 @@
      "id": "Enam misi harian direset pukul 00:00 UTC. Masuk, memakai 1.000 menit percepatan, dan mengalahkan 10 monster masing-masing memberi 1 Bola Es.",
      "de": "Sechs Tagesmissionen, Reset um 00:00 UTC. Anmelden, 1.000 Minuten Beschleunigung nutzen und 10 Bestien besiegen bringen je 1 Eiskugel.",
      "fr": "Six missions quotidiennes, réinitialisées à 00:00 UTC. Se connecter, utiliser 1 000 minutes d’accélérateurs et vaincre 10 bêtes donnent 1 Orbe de glace chacune.",
-     "it": "Sei missioni giornaliere si azzerano alle 00:00 UTC. Accedere, usare 1.000 minuti di acceleratori e sconfiggere 10 bestie danno 1 Sfera di Ghiaccio ciascuna."
+     "it": "Sei missioni giornaliere si azzerano alle 00:00 UTC. Accedere, usare 1.000 minuti di acceleratori e sconfiggere 10 bestie danno 1 Sfera di Ghiaccio ciascuna.",
+     "ru": "Шесть ежедневных заданий сбрасываются в 00:00 UTC. Вход в игру, трата 1 000 минут ускорений и победа над 10 зверями дают по 1 Ледяной сфере."
     },
     {
      "en": "The other three are 2 Epic Recruitments, 5 Intel Missions, and 30,000 Troop Power trained or promoted.",
@@ -2943,7 +3042,8 @@
      "id": "Tiga lainnya: 2 Rekrutmen Epik, 5 Misi Intel, dan 30.000 Kekuatan Pasukan dari latihan atau promosi.",
      "de": "Die anderen drei: 2 epische Rekrutierungen, 5 Geheimdienst-Missionen und 30.000 Truppenkraft durch Ausbilden oder Befördern.",
      "fr": "Les trois autres : 2 recrutements épiques, 5 missions de renseignement et 30 000 de Puissance des troupes par entraînement ou promotion.",
-     "it": "Le altre tre: 2 Reclutamenti Epici, 5 Missioni Intelligence e 30.000 Potere Truppe addestrando o promuovendo."
+     "it": "Le altre tre: 2 Reclutamenti Epici, 5 Missioni Intelligence e 30.000 Potere Truppe addestrando o promuovendo.",
+     "ru": "Остальные три задания — 2 эпических найма, 5 заданий разведки и 30 000 силы обученных или повышенных войск."
     }
    ]
   },
@@ -2963,7 +3063,8 @@
      "id": "Dapatkan 30 Sekop Salju per hari: 10 untuk masuk, 10 untuk rally Polar Terror, dan 10 untuk 30.000 Kekuatan Pasukan.",
      "de": "Täglich 30 Schneeschaufeln: 10 fürs Anmelden, 10 für eine Polar-Terror-Rally und 10 für 30.000 Truppenkraft.",
      "fr": "Gagnez 30 Pelles à neige par jour : 10 pour la connexion, 10 pour un ralliement contre la Terreur Polaire et 10 pour 30 000 de Puissance des troupes.",
-     "it": "Ottieni 30 Pale da Neve al giorno: 10 per l'accesso, 10 per un raduno contro il Terrore Polare e 10 per 30.000 Potere Truppe."
+     "it": "Ottieni 30 Pale da Neve al giorno: 10 per l'accesso, 10 per un raduno contro il Terrore Polare e 10 per 30.000 Potere Truppe.",
+     "ru": "Получайте 30 Снежных лопат в день: 10 за вход в игру, 10 за рейд на Полярного монстра и 10 за 30 000 силы обученных или повышенных войск."
     },
     {
      "en": "A tile under ice costs 2 shovels instead of 1. Use every shovel before the event ends.",
@@ -2977,7 +3078,8 @@
      "id": "Petak berlapis es butuh 2 sekop, bukan 1. Pakai semua sekop sebelum acara berakhir.",
      "de": "Ein Feld unter Eis kostet 2 Schaufeln statt 1. Nutze alle Schaufeln vor dem Ende.",
      "fr": "Une case sous la glace coûte 2 pelles au lieu de 1. Utilisez-les toutes avant la fin.",
-     "it": "Una casella ghiacciata costa 2 pale invece di 1. Usale tutte prima della fine."
+     "it": "Una casella ghiacciata costa 2 pale invece di 1. Usale tutte prima della fine.",
+     "ru": "Клетка подо льдом стоит 2 лопаты вместо 1. Используйте все лопаты до окончания события."
     }
    ]
   },
@@ -2997,7 +3099,8 @@
      "id": "Misi eksklusif pertama yang selesai tiap hari memberi 200%, lainnya 120%. Pakai 200% untuk misi termahal.",
      "de": "Die erste exklusive Mission am Tag zahlt 200 %, die anderen 120 %. Nutze die 200 % für deine teuerste Mission.",
      "fr": "La première mission exclusive terminée chaque jour rapporte 200 %, les autres 120 %. Gardez les 200 % pour la mission la plus coûteuse.",
-     "it": "La prima missione esclusiva completata ogni giorno paga il 200%, le altre il 120%. Usa il 200% per la missione più costosa."
+     "it": "La prima missione esclusiva completata ogni giorno paga il 200%, le altre il 120%. Usa il 200% per la missione più costosa.",
+     "ru": "Первое эксклюзивное задание дня даёт 200%, остальные — 120%. Ставьте бонус 200% на самое дорогое задание."
     },
     {
      "en": "Refreshing an exclusive mission is free. Keep refreshing until it matches resources you already have.",
@@ -3011,7 +3114,8 @@
      "id": "Menyegarkan misi eksklusif gratis. Ulangi sampai cocok dengan sumber daya yang sudah dimiliki.",
      "de": "Exklusive Missionen kannst du kostenlos neu würfeln, bis eine zu deinen vorhandenen Ressourcen passt.",
      "fr": "Actualiser une mission exclusive est gratuit. Recommencez jusqu’à ce qu’elle corresponde à vos ressources.",
-     "it": "Aggiornare una missione esclusiva è gratis. Continua finché corrisponde a risorse che hai già."
+     "it": "Aggiornare una missione esclusiva è gratis. Continua finché corrisponde a risorse che hai già.",
+     "ru": "Обновление эксклюзивного задания бесплатно. Обновляйте его, пока не совпадёт с ресурсами, которые у вас уже есть."
     },
     {
      "en": "Do not change alliance during the season, or you lose the alliance rewards.",
@@ -3025,7 +3129,8 @@
      "id": "Jangan pindah aliansi selama musim, atau hadiah aliansi hilang.",
      "de": "Wechsle während der Saison nicht die Allianz, sonst verlierst du die Allianzbelohnungen.",
      "fr": "Ne changez pas d’alliance pendant la saison, sinon vous perdez les récompenses d’alliance.",
-     "it": "Non cambiare alleanza durante la stagione o perdi le ricompense dell'alleanza."
+     "it": "Non cambiare alleanza durante la stagione o perdi le ricompense dell'alleanza.",
+     "ru": "Не меняйте альянс во время сезона, иначе потеряете награды альянса."
     }
    ]
   },
@@ -3045,7 +3150,8 @@
      "id": "Setiap sumber daya hanya memberi poin pada hari yang tercantum. Simpan untuk hari itu.",
      "de": "Jede Ressource zählt nur an den genannten Tagen. Spare sie für einen dieser Tage.",
      "fr": "Chaque ressource ne compte que les jours indiqués. Gardez-la pour l’un de ces jours.",
-     "it": "Ogni risorsa dà punti solo nei giorni indicati. Conservala per uno di quei giorni."
+     "it": "Ogni risorsa dà punti solo nei giorni indicati. Conservala per uno di quei giorni.",
+     "ru": "Каждый ресурс приносит очки только в указанные для него дни. Копите его именно к этим дням."
     },
     {
      "en": "Win Preparation first: the castle battle is fought in the state that lost it.",
@@ -3059,7 +3165,8 @@
      "id": "Menangkan Persiapan lebih dulu: pertempuran kastil terjadi di state yang kalah.",
      "de": "Gewinnt zuerst die Vorbereitung: Die Schlossschlacht findet im State statt, der sie verloren hat.",
      "fr": "Gagnez d’abord la Préparation : la bataille du château a lieu dans l’État qui l’a perdue.",
-     "it": "Vincete prima la Preparazione: la battaglia del castello si combatte nello Stato che l'ha persa."
+     "it": "Vincete prima la Preparazione: la battaglia del castello si combatte nello Stato che l'ha persa.",
+     "ru": "Сначала победите в подготовке: битва за замок проходит на территории проигравшего штата."
     },
     {
      "en": "Day 5 runs until Saturday 10:00 UTC. The castle battle opens on Saturday at 12:00 UTC.",
@@ -3073,7 +3180,8 @@
      "id": "Hari 5 berlangsung sampai Sabtu 10:00 UTC. Pertempuran kastil dimulai Sabtu 12:00 UTC.",
      "de": "Tag 5 läuft bis Samstag 10:00 UTC. Die Schlossschlacht beginnt am Samstag um 12:00 UTC.",
      "fr": "Le Jour 5 dure jusqu’à samedi 10:00 UTC. La bataille du château ouvre samedi à 12:00 UTC.",
-     "it": "Il Giorno 5 dura fino a sabato alle 10:00 UTC. La battaglia del castello inizia sabato alle 12:00 UTC."
+     "it": "Il Giorno 5 dura fino a sabato alle 10:00 UTC. La battaglia del castello inizia sabato alle 12:00 UTC.",
+     "ru": "День 5 идёт до субботы 10:00 UTC. Битва за замок открывается в субботу в 12:00 UTC."
     }
    ]
   },
@@ -3093,7 +3201,8 @@
      "id": "Daftar Senin sampai Selasa. Kekuatan pasukan dikunci saat mendaftar, jadi aktifkan buff lebih dulu.",
      "de": "Anmeldung Montag bis Dienstag. Die Armeestärke wird beim Anmelden eingefroren, also vorher Buffs aktivieren.",
      "fr": "Inscription du lundi au mardi. La force de votre armée est figée à l’inscription : activez vos bonus avant.",
-     "it": "Iscrizione da lunedì a martedì. La forza dell'esercito si blocca all'iscrizione, quindi attiva prima i bonus."
+     "it": "Iscrizione da lunedì a martedì. La forza dell'esercito si blocca all'iscrizione, quindi attiva prima i bonus.",
+     "ru": "Регистрация проходит с понедельника по вторник. Сила вашего отряда фиксируется в момент регистрации, поэтому сначала включите баффы."
     },
     {
      "en": "Do not register again after your buffs expire. It replaces your stronger army with a weaker one.",
@@ -3107,7 +3216,8 @@
      "id": "Jangan mendaftar ulang setelah buff habis. Pasukan yang tersimpan jadi lebih lemah.",
      "de": "Nicht erneut anmelden, wenn die Buffs abgelaufen sind. Sonst zählt die schwächere Armee.",
      "fr": "Ne vous réinscrivez pas une fois les bonus expirés : une armée plus faible serait enregistrée.",
-     "it": "Non iscriverti di nuovo quando i bonus scadono: verrebbe salvato un esercito più debole."
+     "it": "Non iscriverti di nuovo quando i bonus scadono: verrebbe salvato un esercito più debole.",
+     "ru": "Не регистрируйтесь повторно после окончания баффов — это заменит сильный отряд на более слабый."
     },
     {
      "en": "Five rounds run Wednesday to Friday. An alliance wins a round by winning two of the three lanes.",
@@ -3121,7 +3231,8 @@
      "id": "Lima ronde berlangsung Rabu sampai Jumat. Menang dua dari tiga jalur berarti menang ronde.",
      "de": "Fünf Runden von Mittwoch bis Freitag. Wer zwei der drei Bahnen gewinnt, gewinnt die Runde.",
      "fr": "Cinq manches du mercredi au vendredi. Il faut gagner deux des trois lignes pour remporter une manche.",
-     "it": "Cinque turni da mercoledì a venerdì. Si vince un turno vincendo due delle tre corsie."
+     "it": "Cinque turni da mercoledì a venerdì. Si vince un turno vincendo due delle tre corsie.",
+     "ru": "Пять раундов проходят со среды по пятницу. Альянс выигрывает раунд, победив на двух из трёх линий."
     }
    ]
   },
@@ -3141,7 +3252,8 @@
      "id": "Pertempuran benteng berlangsung tiap Jumat selama 2 jam.",
      "de": "Fortkämpfe finden jeden Freitag in einem 2-Stunden-Fenster statt.",
      "fr": "Les batailles de fort ont lieu chaque vendredi pendant 2 heures.",
-     "it": "Le battaglie della fortezza si combattono ogni venerdì in una finestra di 2 ore."
+     "it": "Le battaglie della fortezza si combattono ogni venerdì in una finestra di 2 ore.",
+     "ru": "Битвы за крепости проходят каждую пятницу в 2-часовом окне."
     },
     {
      "en": "Do not capture more buildings than your alliance can defend at the same time.",
@@ -3155,7 +3267,8 @@
      "id": "Jangan merebut lebih banyak bangunan daripada yang bisa dipertahankan sekaligus.",
      "de": "Erobert nicht mehr Gebäude, als eure Allianz gleichzeitig verteidigen kann.",
      "fr": "Ne capturez pas plus de bâtiments que votre alliance ne peut en défendre à la fois.",
-     "it": "Non conquistate più edifici di quanti l'alleanza possa difendere insieme."
+     "it": "Non conquistate più edifici di quanti l'alleanza possa difendere insieme.",
+     "ru": "Не захватывайте больше зданий, чем ваш альянс способен защитить одновременно."
     },
     {
      "en": "Fights at a level 4 facility kill troops permanently. Lower levels only injure them.",
@@ -3169,7 +3282,8 @@
      "id": "Pertempuran di fasilitas level 4 membunuh pasukan secara permanen. Level lebih rendah hanya melukai.",
      "de": "Kämpfe an Anlagen der Stufe 4 töten Truppen dauerhaft. Auf niedrigeren Stufen werden sie nur verletzt.",
      "fr": "Les combats dans une installation de niveau 4 tuent les troupes définitivement. Aux niveaux inférieurs, elles sont seulement blessées.",
-     "it": "Nelle strutture di livello 4 le truppe muoiono in modo permanente. Ai livelli inferiori restano solo ferite."
+     "it": "Nelle strutture di livello 4 le truppe muoiono in modo permanente. Ai livelli inferiori restano solo ferite.",
+     "ru": "В боях за объект 4-го уровня войска погибают навсегда. На более низких уровнях они только получают ранения."
     }
    ]
   },
@@ -3189,7 +3303,8 @@
      "id": "Transfer punya tiga fase berurutan: Pra-Transfer, Transfer Undangan, Transfer Dibuka.",
      "de": "Der Transfer hat drei Phasen in dieser Reihenfolge: Vortransfer, Einladungstransfer, Transfer offen.",
      "fr": "Le transfert a trois phases dans cet ordre : Pré-transfert, Transfert sur invitation, Ouverture du transfert.",
-     "it": "Il trasferimento ha tre fasi in questo ordine: Pre-trasferimento, Trasferimento su invito, Trasferimento aperto."
+     "it": "Il trasferimento ha tre fasi in questo ordine: Pre-trasferimento, Trasferimento su invito, Trasferimento aperto.",
+     "ru": "Перенос состоит из трёх фаз по порядку: Предварительный перенос, Перенос по приглашению и Открытый перенос."
     },
     {
      "en": "You can only move to a state in the same transfer group as ours.",
@@ -3203,7 +3318,8 @@
      "id": "Kamu hanya bisa pindah ke state dalam grup transfer yang sama.",
      "de": "Du kannst nur in einen State derselben Transfergruppe wechseln.",
      "fr": "Vous ne pouvez rejoindre qu’un État du même groupe de transfert que le nôtre.",
-     "it": "Puoi spostarti solo in uno Stato del nostro stesso gruppo di trasferimento."
+     "it": "Puoi spostarti solo in uno Stato del nostro stesso gruppo di trasferimento.",
+     "ru": "Перейти можно только в штат из той же группы переноса, что и наш."
     }
    ]
   },
@@ -3223,7 +3339,8 @@
      "id": "Pendaftaran aliansi dari Senin 00:00 sampai Rabu 00:00 UTC di minggu acara. Hanya aliansi terkuat di zona yang lolos.",
      "de": "Die Allianz-Anmeldung läuft in der Event-Woche von Montag 00:00 bis Mittwoch 00:00 UTC. Nur die stärksten Allianzen der Zone qualifizieren sich.",
      "fr": "L’inscription des alliances va du lundi 00:00 au mercredi 00:00 UTC la semaine de l’événement. Seules les alliances les plus fortes de la zone sont qualifiées.",
-     "it": "L'iscrizione delle alleanze va da lunedì 00:00 a mercoledì 00:00 UTC nella settimana dell'evento. Si qualificano solo le alleanze più forti della zona."
+     "it": "L'iscrizione delle alleanze va da lunedì 00:00 a mercoledì 00:00 UTC nella settimana dell'evento. Si qualificano solo le alleanze più forti della zona.",
+     "ru": "Регистрация альянсов идёт с понедельника 00:00 до среды 00:00 UTC на неделе события. Проходят только сильнейшие альянсы зоны."
     },
     {
      "en": "Each qualified alliance sends up to 60 chiefs. On Sunday the battlefield opens at 11:00 UTC and the Capital at 12:00 UTC.",
@@ -3237,7 +3354,8 @@
      "id": "Setiap aliansi yang lolos mengirim hingga 60 pemain. Minggu, medan perang dibuka 11:00 UTC dan Ibu Kota 12:00 UTC.",
      "de": "Jede qualifizierte Allianz schickt bis zu 60 Spieler. Am Sonntag öffnet das Schlachtfeld um 11:00 UTC und die Hauptstadt um 12:00 UTC.",
      "fr": "Chaque alliance qualifiée envoie jusqu’à 60 joueurs. Le dimanche, le champ de bataille ouvre à 11:00 UTC et la Capitale à 12:00 UTC.",
-     "it": "Ogni alleanza qualificata invia fino a 60 giocatori. Domenica il campo di battaglia apre alle 11:00 UTC e la Capitale alle 12:00 UTC."
+     "it": "Ogni alleanza qualificata invia fino a 60 giocatori. Domenica il campo di battaglia apre alle 11:00 UTC e la Capitale alle 12:00 UTC.",
+     "ru": "Каждый прошедший альянс отправляет до 60 вождей. В воскресенье поле боя открывается в 11:00 UTC, а Столица — в 12:00 UTC."
     },
     {
      "en": "Troops are only injured at the Capital and Spires. Attacking cities can kill them.",
@@ -3251,7 +3369,8 @@
      "id": "Di Ibu Kota dan Menara pasukan hanya terluka. Menyerang kota bisa membunuh mereka.",
      "de": "An der Hauptstadt und den Türmen werden Truppen nur verletzt. Angriffe auf Städte können sie töten.",
      "fr": "À la Capitale et aux Flèches, les troupes sont seulement blessées. Attaquer des villes peut les tuer.",
-     "it": "Alla Capitale e alle Guglie le truppe restano solo ferite. Attaccare le città può ucciderle."
+     "it": "Alla Capitale e alle Guglie le truppe restano solo ferite. Attaccare le città può ucciderle.",
+     "ru": "В Столице и у Шпилей войска только ранятся. Атаки на города могут их убить."
     }
    ]
   },
@@ -3271,7 +3390,8 @@
      "id": "Setiap hari ada pemenangnya. Hari 1 bernilai 1 poin kemenangan, Hari 2 sampai 5 masing-masing 2, dan Hari 6 bernilai 4. Tujuh dari 13 sudah menang.",
      "de": "Jeder Tag hat einen Sieger. Tag 1 zählt 1 Siegpunkt, die Tage 2 bis 5 je 2 und Tag 6 zählt 4. Mit 7 von 13 gewinnt ihr.",
      "fr": "Chaque jour a son vainqueur. Le Jour 1 vaut 1 point de victoire, les Jours 2 à 5 en valent 2 chacun et le Jour 6 en vaut 4. Il en faut 7 sur 13 pour gagner.",
-     "it": "Ogni giorno ha un vincitore. Il Giorno 1 vale 1 punto vittoria, i Giorni da 2 a 5 ne valgono 2 ciascuno e il Giorno 6 ne vale 4. Ne bastano 7 su 13 per vincere."
+     "it": "Ogni giorno ha un vincitore. Il Giorno 1 vale 1 punto vittoria, i Giorni da 2 a 5 ne valgono 2 ciascuno e il Giorno 6 ne vale 4. Ne bastano 7 su 13 per vincere.",
+     "ru": "У каждого дня есть победитель. День 1 даёт 1 очко победы, Дни 2–5 — по 2 очка, а День 6 — 4 очка. Для победы нужно 7 из 13."
     },
     {
      "en": "Days 2, 4 and 6 together are enough to win, so keep your biggest items for them unless your R4 or R5 says otherwise.",
@@ -3285,7 +3405,8 @@
      "id": "Hari 2, 4, dan 6 sudah cukup untuk menang. Simpan sumber daya terbesarmu untuk hari itu, kecuali R4 atau R5 berkata lain.",
      "de": "Die Tage 2, 4 und 6 reichen zum Sieg. Hebe deine größten Ressourcen dafür auf, sofern dein R4 oder R5 nichts anderes sagt.",
      "fr": "Les Jours 2, 4 et 6 suffisent pour gagner. Gardez vos plus grosses ressources pour ces jours, sauf consigne contraire de votre R4 ou R5.",
-     "it": "I Giorni 2, 4 e 6 bastano per vincere. Tieni le risorse migliori per quei giorni, salvo indicazioni diverse del tuo R4 o R5."
+     "it": "I Giorni 2, 4 e 6 bastano per vincere. Tieni le risorse migliori per quei giorni, salvo indicazioni diverse del tuo R4 o R5.",
+     "ru": "Дней 2, 4 и 6 вместе достаточно для победы, поэтому приберегите главные запасы для них, если R4 или R5 не скажут иначе."
     },
     {
      "en": "Day 6 lasts a day and a half and ends on Sunday at 12:00 UTC.",
@@ -3299,7 +3420,8 @@
      "id": "Hari 6 berlangsung satu setengah hari dan berakhir Minggu pukul 12:00 UTC.",
      "de": "Tag 6 dauert anderthalb Tage und endet am Sonntag um 12:00 UTC.",
      "fr": "Le Jour 6 dure un jour et demi et se termine dimanche à 12:00 UTC.",
-     "it": "Il Giorno 6 dura un giorno e mezzo e finisce domenica alle 12:00 UTC."
+     "it": "Il Giorno 6 dura un giorno e mezzo e finisce domenica alle 12:00 UTC.",
+     "ru": "День 6 длится полтора дня и заканчивается в воскресенье в 12:00 UTC."
     }
    ]
   },
@@ -3319,7 +3441,8 @@
      "id": "Tujuh hari, dan tiap hari menilai sumber daya yang berbeda. Yang dipakai di hari yang tidak mencantumkannya tidak memberi poin.",
      "de": "Sieben Tage, und jeder wertet andere Ressourcen. Was du an einem Tag einsetzt, der es nicht wertet, bringt nichts.",
      "fr": "Sept jours, et chacun compte des ressources différentes. Une ressource utilisée un jour où elle n’est pas prévue ne rapporte rien.",
-     "it": "Sette giorni, e ognuno premia risorse diverse. Ciò che usi in un giorno che non lo prevede non dà punti."
+     "it": "Sette giorni, e ognuno premia risorse diverse. Ciò che usi in un giorno che non lo prevede non dà punti.",
+     "ru": "Семь дней, и каждый день засчитывает разные предметы. Предмет, потраченный не в свой день, не даёт ничего."
     },
     {
      "en": "Reach the daily milestones, then stop unless you want a ranking: most of these items also score in the next State-versus-State.",
@@ -3333,7 +3456,8 @@
      "id": "Capai milestone harian, lalu berhenti kecuali kamu mengejar peringkat: sebagian besar juga dapat poin di State-versus-State berikutnya.",
      "de": "Erreiche die täglichen Meilensteine und hör dann auf, außer du willst in die Rangliste: Das meiste davon zählt auch im nächsten State-versus-State.",
      "fr": "Atteignez les paliers du jour, puis arrêtez-vous, sauf si vous visez le classement : presque tout cela compte aussi dans le prochain State-versus-State.",
-     "it": "Raggiungi i traguardi giornalieri e poi fermati, a meno che tu non punti alla classifica: quasi tutto vale anche nel prossimo State-versus-State."
+     "it": "Raggiungi i traguardi giornalieri e poi fermati, a meno che tu non punti alla classifica: quasi tutto vale anche nel prossimo State-versus-State.",
+     "ru": "Дойдите до ежедневных целей и остановитесь, если не идёте в рейтинг: большинство этих предметов также дают очки в ближайшей Битве штатов."
     },
     {
      "en": "Three extra daily milestones, at 400,000, 500,000 and 600,000 points, give Expert items.",
@@ -3347,7 +3471,8 @@
      "id": "Tiga milestone harian tambahan, pada 400.000, 500.000, dan 600.000 poin, memberi item Ahli.",
      "de": "Drei zusätzliche tägliche Meilensteine bei 400.000, 500.000 und 600.000 Punkten geben Experten-Gegenstände.",
      "fr": "Trois paliers quotidiens supplémentaires, à 400 000, 500 000 et 600 000 points, donnent des objets d’expert.",
-     "it": "Tre traguardi giornalieri aggiuntivi, a 400.000, 500.000 e 600.000 punti, danno oggetti Esperto."
+     "it": "Tre traguardi giornalieri aggiuntivi, a 400.000, 500.000 e 600.000 punti, danno oggetti Esperto.",
+     "ru": "Три дополнительные ежедневные цели — на 400 000, 500 000 и 600 000 очков — дают предметы для экспертов."
     }
    ]
   },
@@ -3367,7 +3492,8 @@
      "id": "Intai dan kalahkan 25 tentara bayaran dalam tiga hari. Cara termurah adalah 5 permintaan bantuan aliansi dan 20 serangan solo, total 575 stamina.",
      "de": "Erkunde und besiege in drei Tagen 25 Söldner. Am günstigsten sind 5 Hilfsanfragen an die Allianz und 20 Soloangriffe: insgesamt 575 Ausdauer.",
      "fr": "Repérez et battez 25 mercenaires en trois jours. Le moins cher : 5 demandes d’aide à l’alliance et 20 attaques en solo, soit 575 d’endurance au total.",
-     "it": "Esplora e sconfiggi 25 mercenari in tre giorni. Il modo più economico è 5 richieste di aiuto all’alleanza e 20 attacchi in solitaria: 575 di vigore in totale."
+     "it": "Esplora e sconfiggi 25 mercenari in tre giorni. Il modo più economico è 5 richieste di aiuto all’alleanza e 20 attacchi in solitaria: 575 di vigore in totale.",
+     "ru": "Разведайте и победите 25 наёмников за три дня. Самый экономный способ — 5 запросов помощи альянсу и 20 одиночных атак, всего 575 выносливости вождя."
     },
     {
      "en": "Attack alone first. If you lose, the stamina for that attack comes back when your march returns.",
@@ -3381,7 +3507,8 @@
      "id": "Serang sendiri dulu. Jika kalah, stamina serangan itu kembali saat pasukan pulang.",
      "de": "Greife zuerst allein an. Verlierst du, bekommst du die Ausdauer für diesen Angriff bei der Rückkehr des Marsches zurück.",
      "fr": "Attaquez d’abord en solo. En cas de défaite, l’endurance de cette attaque vous est rendue au retour de la marche.",
-     "it": "Attacca prima da solo. Se perdi, il vigore di quell’attacco ti viene restituito al rientro della marcia."
+     "it": "Attacca prima da solo. Se perdi, il vigore di quell’attacco ti viene restituito al rientro della marcia.",
+     "ru": "Сначала атакуйте в одиночку. При поражении выносливость за эту атаку вернётся, когда отряд придёт домой."
     },
     {
      "en": "The alliance can defeat each Captain only once per event. Let everyone send a march before the strongest players finish it.",
@@ -3395,7 +3522,8 @@
      "id": "Aliansi hanya bisa mengalahkan setiap kapten sekali per acara. Biarkan semua mengirim pasukan sebelum pemain terkuat menghabisinya.",
      "de": "Die Allianz kann jeden Captain nur einmal pro Event besiegen. Lasst alle einen Marsch schicken, bevor die Stärksten ihn erledigen.",
      "fr": "L’alliance ne peut vaincre chaque capitaine qu’une fois par événement. Laissez chacun envoyer une marche avant que les plus forts ne l’achèvent.",
-     "it": "L’alleanza può sconfiggere ogni capitano una sola volta per evento. Fate inviare una marcia a tutti prima che i più forti lo finiscano."
+     "it": "L’alleanza può sconfiggere ogni capitano una sola volta per evento. Fate inviare una marcia a tutti prima che i più forti lo finiscano.",
+     "ru": "Альянс может победить каждого Капитана только один раз за событие. Дайте всем отправить поход, прежде чем сильнейшие игроки добьют его."
     }
    ]
   },
@@ -3415,7 +3543,8 @@
      "id": "Bersihkan 95% salju di satu area. Setelah itu roket gratis membersihkan sisanya dan menyelesaikan area.",
      "de": "Räume 95 % des Schnees in einem Gebiet. Den Rest erledigt eine kostenlose Rakete und schließt es ab.",
      "fr": "Dégagez 95 % de la neige d’une zone. Une fusée gratuite dégage ensuite le reste et la termine.",
-     "it": "Libera il 95% della neve di un’area. Poi un razzo gratuito libera il resto e la completa."
+     "it": "Libera il 95% della neve di un’area. Poi un razzo gratuito libera il resto e la completa.",
+     "ru": "Расчистите 95% снега в области. После этого бесплатная ракета уберёт остаток и завершит зону."
     },
     {
      "en": "Upgrade the Coat first, because it restores fuel faster. Gear levels, coal and fuel reset when the event ends.",
@@ -3429,7 +3558,8 @@
      "id": "Tingkatkan mantel dulu karena memulihkan bahan bakar lebih cepat. Level perlengkapan, batu bara, dan bahan bakar direset saat acara berakhir.",
      "de": "Verbessere zuerst den Mantel, denn er stellt Treibstoff schneller wieder her. Ausrüstungsstufen, Kohle und Treibstoff werden am Event-Ende zurückgesetzt.",
      "fr": "Améliorez d’abord le manteau, qui régénère le carburant plus vite. Les niveaux d’équipement, le charbon et le carburant sont remis à zéro à la fin.",
-     "it": "Migliora prima il cappotto, perché recupera carburante più in fretta. Livelli dell’equipaggiamento, carbone e carburante si azzerano a fine evento."
+     "it": "Migliora prima il cappotto, perché recupera carburante più in fretta. Livelli dell’equipaggiamento, carbone e carburante si azzerano a fine evento.",
+     "ru": "Сначала улучшайте Куртку — она ускоряет восстановление топлива. Уровни снаряжения, уголь и топливо сбрасываются по окончании события."
     }
    ]
   },
@@ -3449,7 +3579,8 @@
      "id": "Capai 2.000 poin memancing setiap hari untuk mengambil semua hadiah hari itu.",
      "de": "Erreiche jeden Tag 2.000 Fischerpunkte, um alle Etappenbelohnungen des Tages zu erhalten.",
      "fr": "Atteignez 2 000 points de pêche chaque jour pour obtenir toutes les récompenses de palier du jour.",
-     "it": "Raggiungi 2.000 punti pesca ogni giorno per riscuotere tutte le ricompense di quel giorno."
+     "it": "Raggiungi 2.000 punti pesca ogni giorno per riscuotere tutte le ricompense di quel giorno.",
+     "ru": "Набирайте 2 000 очков рыбалки каждый день, чтобы забрать все ежедневные награды за этапы."
     },
     {
      "en": "If a cast goes badly, pause and retreat. You can start it again, and it costs no bait.",
@@ -3463,7 +3594,8 @@
      "id": "Jika lemparan berjalan buruk, jeda lalu mundur. Anda bisa mengulang tanpa memakai umpan.",
      "de": "Läuft ein Wurf schlecht, pausiere und zieh dich zurück. Du kannst neu beginnen, ohne Köder zu verbrauchen.",
      "fr": "Si un lancer se passe mal, mettez en pause et repliez-vous. Vous pouvez recommencer sans dépenser d’appât.",
-     "it": "Se un lancio va male, metti in pausa e ritirati. Puoi ricominciare senza consumare esche."
+     "it": "Se un lancio va male, metti in pausa e ritirati. Puoi ricominciare senza consumare esche.",
+     "ru": "Если заброс вышел неудачным, поставьте на паузу и отступите. Можно начать заново без потери наживки."
     }
    ]
   },
@@ -3483,7 +3615,8 @@
      "id": "Pertarungan solo 30 menit di satu peta. Daftar ke satu slot waktu pada hari yang sama. Pasukan tidak akan mati.",
      "de": "Ein Einzelkampf von 30 Minuten auf einer Karte. Melde dich am selben Tag für ein Zeitfenster an. Deine Truppen sterben nie.",
      "fr": "Bataille en solo de 30 minutes sur une seule carte. Inscrivez-vous à un créneau le jour même. Vos troupes ne meurent jamais.",
-     "it": "Battaglia individuale di 30 minuti su un’unica mappa. Iscriviti a una fascia oraria il giorno stesso. Le truppe non muoiono mai."
+     "it": "Battaglia individuale di 30 minuti su un’unica mappa. Iscriviti a una fascia oraria il giorno stesso. Le truppe non muoiono mai.",
+     "ru": "30-минутный одиночный бой на одной карте. Зарегистрируйтесь на временной слот в тот же день. Ваши войска здесь не погибают."
     },
     {
      "en": "Send every free march to the golden Outbursts. They appear 10, 11, 12, 20, 21 and 22 minutes after the start and pay 200 Orichalcum a second.",
@@ -3497,7 +3630,8 @@
      "id": "Kirim semua pasukan kosong ke ledakan emas. Muncul pada menit 10, 11, 12, 20, 21, dan 22 setelah mulai dan memberi 200 orichalcum per detik.",
      "de": "Schicke alle freien Märsche zu den goldenen Ausbrüchen. Sie erscheinen 10, 11, 12, 20, 21 und 22 Minuten nach dem Start und geben 200 Orichalkum pro Sekunde.",
      "fr": "Envoyez toutes les marches libres vers les éruptions dorées. Elles apparaissent 10, 11, 12, 20, 21 et 22 minutes après le début et donnent 200 d’orichalque par seconde.",
-     "it": "Invia tutte le marce libere alle eruzioni dorate. Compaiono 10, 11, 12, 20, 21 e 22 minuti dopo l’inizio e danno 200 di oricalco al secondo."
+     "it": "Invia tutte le marce libere alle eruzioni dorate. Compaiono 10, 11, 12, 20, 21 e 22 minuti dopo l’inizio e danno 200 di oricalco al secondo.",
+     "ru": "Отправляйте все свободные походы к золотым Выбросам. Они появляются на 10, 11, 12, 20, 21 и 22 минутах после старта и приносят 200 Орихалка в секунду."
     }
    ]
   },
@@ -3517,7 +3651,8 @@
      "id": "Dua aliansi bertarung selama 60 menit memperebutkan 11 bangunan. Setiap bangunan yang dikuasai memberi poin tiap menit.",
      "de": "Zwei Allianzen kämpfen 60 Minuten lang um 11 Gebäude. Jedes gehaltene Gebäude bringt jede Minute Punkte.",
      "fr": "Deux alliances s’affrontent pendant 60 minutes pour 11 bâtiments. Chaque bâtiment tenu rapporte des points par minute.",
-     "it": "Due alleanze combattono per 60 minuti per 11 edifici. Ogni edificio che controlli dà punti ogni minuto."
+     "it": "Due alleanze combattono per 60 minuti per 11 edifici. Ogni edificio che controlli dà punti ogni minuto.",
+     "ru": "Два альянса сражаются 60 минут за 11 зданий. Каждое удерживаемое здание приносит очки каждую минуту."
     },
     {
      "en": "Take the Boiler Room and the Transit Station first. They halve your capture time and your free teleport cooldown.",
@@ -3531,7 +3666,8 @@
      "id": "Rebut Boiler Room dan Transit Station lebih dulu. Keduanya memangkas separuh waktu perebutan dan jeda teleport gratis.",
      "de": "Nehmt zuerst den Kesselraum und die Zentrale Transitstation ein. Sie halbieren eure Eroberungszeit und die Abklingzeit des kostenlosen Teleports.",
      "fr": "Prenez d’abord la Chaufferie et la Station de Transit Centrale. Elles réduisent de moitié le temps de capture et l’attente de la téléportation gratuite.",
-     "it": "Prendete prima la Sala Caldaie e la Stazione di Transito. Dimezzano il tempo di conquista e l’attesa del teletrasporto gratuito."
+     "it": "Prendete prima la Sala Caldaie e la Stazione di Transito. Dimezzano il tempo di conquista e l’attesa del teletrasporto gratuito.",
+     "ru": "Сначала захватите Котельную и Транзитную станцию — они вдвое сокращают время захвата и перезарядку бесплатного телепорта."
     },
     {
      "en": "The Imperial Foundry opens at minute 15 and pays the most: 9,000 points at first capture, then 1,800 a minute. Troops are only injured, never killed.",
@@ -3545,7 +3681,8 @@
      "id": "Imperial Foundry terbuka pada menit ke-15 dan memberi poin terbanyak: 9.000 saat pertama direbut, lalu 1.800 per menit. Pasukan hanya terluka, tidak pernah mati.",
      "de": "Die Kaiserliche Gießerei öffnet in Minute 15 und bringt am meisten: 9.000 Punkte bei der ersten Eroberung, danach 1.800 pro Minute. Truppen werden nur verletzt, nie getötet.",
      "fr": "La Fonderie Impériale ouvre à la minute 15 et rapporte le plus : 9 000 points à la première capture, puis 1 800 par minute. Les troupes sont seulement blessées, jamais tuées.",
-     "it": "La Fonderia Imperiale apre al minuto 15 e rende di più: 9.000 punti alla prima conquista, poi 1.800 al minuto. Le truppe vengono solo ferite, mai uccise."
+     "it": "La Fonderia Imperiale apre al minuto 15 e rende di più: 9.000 punti alla prima conquista, poi 1.800 al minuto. Le truppe vengono solo ferite, mai uccise.",
+     "ru": "Имперская литейная открывается на 15-й минуте и приносит больше всего: 9 000 очков за первый захват, затем 1 800 в минуту. Войска только ранятся и не погибают."
     }
    ]
   },
@@ -3565,7 +3702,8 @@
      "id": "Tiga aliansi bertarung selama satu jam. Setiap bangunan yang dikuasai memberi poin tiap menit, jadi rebut lebih awal.",
      "de": "Drei Allianzen kämpfen eine Stunde lang. Jedes gehaltene Gebäude bringt jede Minute Punkte, also nehmt sie früh ein.",
      "fr": "Trois alliances s’affrontent pendant une heure. Chaque bâtiment tenu rapporte des points par minute : prenez-les tôt.",
-     "it": "Tre alleanze combattono per un’ora. Ogni edificio che controlli dà punti ogni minuto, quindi conquistali presto."
+     "it": "Tre alleanze combattono per un’ora. Ogni edificio che controlli dà punti ogni minuto, quindi conquistali presto.",
+     "ru": "Три альянса сражаются один час. Каждое удерживаемое здание приносит очки каждую минуту, поэтому захватывайте здания с самого начала."
     },
     {
      "en": "Whoever holds the center building when time runs out gets 50,000 bonus points. Your real troops are not lost.",
@@ -3579,7 +3717,8 @@
      "id": "Aliansi yang menguasai bangunan tengah saat waktu habis mendapat 50.000 poin bonus. Pasukan asli Anda tidak hilang.",
      "de": "Wer bei Ablauf der Zeit das Gebäude in der Mitte hält, erhält 50.000 Bonuspunkte. Echte Truppen gehen nicht verloren.",
      "fr": "L’alliance qui tient le bâtiment central à la fin du temps gagne 50 000 points bonus. Vos vraies troupes ne sont pas perdues.",
-     "it": "Chi controlla l’edificio centrale allo scadere del tempo ottiene 50.000 punti bonus. Le truppe reali non si perdono."
+     "it": "Chi controlla l’edificio centrale allo scadere del tempo ottiene 50.000 punti bonus. Le truppe reali non si perdono.",
+     "ru": "Кто удерживает центральное здание по истечении времени, получает 50 000 бонусных очков. Настоящие войска не теряются."
     }
    ]
   }
@@ -3599,7 +3738,8 @@
     "id": "Kristal Api",
     "de": "Feuerkristall",
     "fr": "Cristal Ardent",
-    "it": "Cristallo di Fuoco"
+    "it": "Cristallo di Fuoco",
+    "ru": "Огненный кристалл"
    }
   },
   "rfc": {
@@ -3616,7 +3756,8 @@
     "id": "Kristal Api Murni",
     "de": "Veredelter Feuerkristall",
     "fr": "Cristal Ardent Raffiné",
-    "it": "Cristallo di Fuoco Raffinato"
+    "it": "Cristallo di Fuoco Raffinato",
+    "ru": "Очищенный огненный кристалл"
    }
   },
   "fcs": {
@@ -3633,7 +3774,8 @@
     "id": "Pecahan Kristal Api (Riset)",
     "de": "Feuerkristall-Splitter (Forschung)",
     "fr": "Fragment de Cristal Ardent (Recherche)",
-    "it": "Frammento di Cristallo di Fuoco (Ricerca)"
+    "it": "Frammento di Cristallo di Fuoco (Ricerca)",
+    "ru": "Осколок огненного кристалла (исследования)"
    }
   },
   "spd_train": {
@@ -3650,7 +3792,8 @@
     "id": "Percepatan Latihan, 1 menit",
     "de": "Ausbildungs-Beschleunigung, 1 Minute",
     "fr": "Accélérateur d’entraînement, 1 minute",
-    "it": "Acceleratore Addestramento, 1 minuto"
+    "it": "Acceleratore Addestramento, 1 minuto",
+    "ru": "Ускорение обучения, 1 мин."
    }
   },
   "spd_build": {
@@ -3667,7 +3810,8 @@
     "id": "Percepatan Konstruksi, 1 menit",
     "de": "Bau-Beschleunigung, 1 Minute",
     "fr": "Accélérateur de construction, 1 minute",
-    "it": "Acceleratore Costruzione, 1 minuto"
+    "it": "Acceleratore Costruzione, 1 minuto",
+    "ru": "Ускорение строительства, 1 мин."
    }
   },
   "spd_research": {
@@ -3684,7 +3828,8 @@
     "id": "Percepatan Riset, 1 menit",
     "de": "Forschungs-Beschleunigung, 1 Minute",
     "fr": "Accélérateur de recherche, 1 minute",
-    "it": "Acceleratore Ricerca, 1 minuto"
+    "it": "Acceleratore Ricerca, 1 minuto",
+    "ru": "Ускорение исследований, 1 мин."
    }
   },
   "spd_learn": {
@@ -3701,7 +3846,8 @@
     "id": "Percepatan Belajar Ahli, 1 menit",
     "de": "Experten-Lern-Beschleunigung, 1 Minute",
     "fr": "Accélérateur d’étude d’Expert, 1 minute",
-    "it": "Acceleratore Studio Esperto, 1 minuto"
+    "it": "Acceleratore Studio Esperto, 1 minuto",
+    "ru": "Ускорение обучения экспертов, 1 мин."
    }
   },
   "t9": {
@@ -3718,7 +3864,8 @@
     "id": "Pasukan Level 9 dilatih",
     "de": "Ausgebildete Truppe Stufe 9",
     "fr": "Troupe niv. 9 entraînée",
-    "it": "Truppa di livello 9 addestrata"
+    "it": "Truppa di livello 9 addestrata",
+    "ru": "Обучен боец 9-го уровня"
    }
   },
   "t10": {
@@ -3735,7 +3882,8 @@
     "id": "Pasukan Level 10 dilatih",
     "de": "Ausgebildete Truppe Stufe 10",
     "fr": "Troupe niv. 10 entraînée",
-    "it": "Truppa di livello 10 addestrata"
+    "it": "Truppa di livello 10 addestrata",
+    "ru": "Обучен боец 10-го уровня"
    }
   },
   "t11": {
@@ -3752,7 +3900,8 @@
     "id": "Pasukan Level 11 dilatih",
     "de": "Ausgebildete Truppe Stufe 11",
     "fr": "Troupe niv. 11 entraînée",
-    "it": "Truppa di livello 11 addestrata"
+    "it": "Truppa di livello 11 addestrata",
+    "ru": "Обучен боец 11-го уровня"
    }
   },
   "pow_build": {
@@ -3769,7 +3918,8 @@
     "id": "Kekuatan Bangunan, 1 poin",
     "de": "Gebäudekraft, 1 Punkt",
     "fr": "Puissance des bâtiments, 1 point",
-    "it": "Potere Edifici, 1 punto"
+    "it": "Potere Edifici, 1 punto",
+    "ru": "Сила строительства, 1 ед."
    }
   },
   "pow_tech": {
@@ -3786,7 +3936,8 @@
     "id": "Kekuatan Teknologi, 1 poin",
     "de": "Technologiekraft, 1 Punkt",
     "fr": "Puissance technologique, 1 point",
-    "it": "Potere Tecnologico, 1 punto"
+    "it": "Potere Tecnologico, 1 punto",
+    "ru": "Сила технологий, 1 ед."
    }
   },
   "pow_troop": {
@@ -3803,7 +3954,8 @@
     "id": "Kekuatan Pasukan, 1 poin",
     "de": "Truppenkraft, 1 Punkt",
     "fr": "Puissance des troupes, 1 point",
-    "it": "Potere Truppe, 1 punto"
+    "it": "Potere Truppe, 1 punto",
+    "ru": "Сила войск, 1 ед."
    }
   },
   "ekey": {
@@ -3820,7 +3972,8 @@
     "id": "Rekrutmen Epik",
     "de": "Epische Rekrutierung",
     "fr": "Recrutement épique",
-    "it": "Reclutamento Epico"
+    "it": "Reclutamento Epico",
+    "ru": "Эпический найм"
    }
   },
   "akey": {
@@ -3837,7 +3990,8 @@
     "id": "Rekrutmen Lanjutan",
     "de": "Fortgeschrittene Rekrutierung",
     "fr": "Recrutement avancé",
-    "it": "Reclutamento Avanzato"
+    "it": "Reclutamento Avanzato",
+    "ru": "Продвинутый найм"
    }
   },
   "shard_m": {
@@ -3854,7 +4008,8 @@
     "id": "Pecahan Pahlawan Mythic",
     "de": "Mythischer Heldensplitter",
     "fr": "Fragment de Héros mythique",
-    "it": "Frammento Eroe Mitico"
+    "it": "Frammento Eroe Mitico",
+    "ru": "Мифический осколок героя"
    }
   },
   "shard_e": {
@@ -3871,7 +4026,8 @@
     "id": "Pecahan Pahlawan Epik",
     "de": "Epischer Heldensplitter",
     "fr": "Fragment de Héros épique",
-    "it": "Frammento Eroe Epico"
+    "it": "Frammento Eroe Epico",
+    "ru": "Эпический осколок героя"
    }
   },
   "shard_r": {
@@ -3888,7 +4044,8 @@
     "id": "Pecahan Pahlawan Langka",
     "de": "Seltener Heldensplitter",
     "fr": "Fragment de Héros rare",
-    "it": "Frammento Eroe Raro"
+    "it": "Frammento Eroe Raro",
+    "ru": "Редкий осколок героя"
    }
   },
   "beast_1_30": {
@@ -3905,7 +4062,8 @@
     "id": "Monster, level 1–30",
     "de": "Bestie, Stufe 1–30",
     "fr": "Bête, niv. 1–30",
-    "it": "Bestia, livello 1–30"
+    "it": "Bestia, livello 1–30",
+    "ru": "Зверь, уровень 1–30"
    }
   },
   "beast_1_10": {
@@ -3922,7 +4080,8 @@
     "id": "Monster, level 1–10",
     "de": "Bestie, Stufe 1–10",
     "fr": "Bête, niv. 1–10",
-    "it": "Bestia, livello 1–10"
+    "it": "Bestia, livello 1–10",
+    "ru": "Зверь, уровень 1–10"
    }
   },
   "beast_26_30": {
@@ -3939,7 +4098,8 @@
     "id": "Monster, level 26–30",
     "de": "Bestie, Stufe 26–30",
     "fr": "Bête, niv. 26–30",
-    "it": "Bestia, livello 26–30"
+    "it": "Bestia, livello 26–30",
+    "ru": "Зверь, уровень 26–30"
    }
   },
   "polar": {
@@ -3956,7 +4116,8 @@
     "id": "Rally Polar Terror",
     "de": "Polar-Terror-Rally",
     "fr": "Ralliement contre la Terreur Polaire",
-    "it": "Raduno contro il Terrore Polare"
+    "it": "Raduno contro il Terrore Polare",
+    "ru": "Рейд на Полярного монстра"
    }
   },
   "essence": {
@@ -3973,7 +4134,8 @@
     "id": "Batu Esensi",
     "de": "Essenzstein",
     "fr": "Pierre d’Essence",
-    "it": "Pietra Essenza"
+    "it": "Pietra Essenza",
+    "ru": "Камень эссенции снаряжения героя"
    }
   },
   "widget": {
@@ -3990,7 +4152,8 @@
     "id": "Widget Perlengkapan Khusus",
     "de": "Exklusives Element",
     "fr": "Composant d’Équipement Exclusif",
-    "it": "Widget Equipaggiamento Esclusivo"
+    "it": "Widget Equipaggiamento Esclusivo",
+    "ru": "Виджет героя"
    }
   },
   "mithril": {
@@ -4007,7 +4170,8 @@
     "id": "Mithril",
     "de": "Mithril",
     "fr": "Mithril",
-    "it": "Mithril"
+    "it": "Mithril",
+    "ru": "Мифрил"
    }
   },
   "sigil": {
@@ -4024,7 +4188,8 @@
     "id": "Sigil Ahli",
     "de": "Siegel der Experten",
     "fr": "Emblème d’Expert",
-    "it": "Sigillo Esperto"
+    "it": "Sigillo Esperto",
+    "ru": "Печать эксперта"
    }
   },
   "book": {
@@ -4041,7 +4206,8 @@
     "id": "Buku Pengetahuan",
     "de": "Buch des Wissens",
     "fr": "Livre du Savoir",
-    "it": "Libro della Conoscenza"
+    "it": "Libro della Conoscenza",
+    "ru": "Книга знаний"
    }
   },
   "wheel": {
@@ -4058,7 +4224,8 @@
     "id": "Putaran Lucky Wheel",
     "de": "Glücksrad-Dreh",
     "fr": "Tour de la Roue de la Chance",
-    "it": "Giro della Ruota della Fortuna"
+    "it": "Giro della Ruota della Fortuna",
+    "ru": "Вращение Колеса удачи"
    }
   },
   "wild_a": {
@@ -4075,7 +4242,8 @@
     "id": "Advanced Wild Mark",
     "de": "Fortgeschrittenes Wildniszeichen",
     "fr": "Marque Sauvage Avancée",
-    "it": "Marchio Selvaggio Avanzato"
+    "it": "Marchio Selvaggio Avanzato",
+    "ru": "Продвинутая дикая метка"
    }
   },
   "wild_c": {
@@ -4092,7 +4260,8 @@
     "id": "Common Wild Mark",
     "de": "Gewöhnliches Wildniszeichen",
     "fr": "Marque Sauvage commune",
-    "it": "Marchio Selvaggio Comune"
+    "it": "Marchio Selvaggio Comune",
+    "ru": "Обычная дикая метка"
    }
   },
   "pet_adv": {
@@ -4109,7 +4278,8 @@
     "id": "Peningkatan hewan peliharaan, 1 poin",
     "de": "Haustier-Aufstieg, 1 Punkt",
     "fr": "Évolution d’animal, 1 point",
-    "it": "Avanzamento animale, 1 punto"
+    "it": "Avanzamento animale, 1 punto",
+    "ru": "Развитие питомца, 1 очко"
    }
   },
   "charm_s": {
@@ -4126,7 +4296,8 @@
     "id": "Charm Secret",
     "de": "Talisman-Geheimnis",
     "fr": "Secret de Talisman",
-    "it": "Segreto del Talismano"
+    "it": "Segreto del Talismano",
+    "ru": "Секрет талисмана"
    }
   },
   "charm_m": {
@@ -4143,7 +4314,8 @@
     "id": "Charm Guide atau Charm Design",
     "de": "Talisman-Leitfaden oder -Plan",
     "fr": "Guide ou Plan de Talisman",
-    "it": "Guida o Progetto del Talismano"
+    "it": "Guida o Progetto del Talismano",
+    "ru": "Руководство или чертеж талисмана"
    }
   },
   "amber": {
@@ -4160,7 +4332,8 @@
     "id": "Lunar Amber",
     "de": "Mondbernstein",
     "fr": "Ambre Lunaire",
-    "it": "Ambra Lunare"
+    "it": "Ambra Lunare",
+    "ru": "Лунный янтарь"
    }
   },
   "plan": {
@@ -4177,7 +4350,8 @@
     "id": "Design Plan",
     "de": "Entwurfsplan",
     "fr": "Plan de Conception",
-    "it": "Progetto di Design"
+    "it": "Progetto di Design",
+    "ru": "Чертеж проекта"
    }
   },
   "polish": {
@@ -4194,7 +4368,8 @@
     "id": "Polishing Solution",
     "de": "Polierlösung",
     "fr": "Solution de Polissage",
-    "it": "Soluzione Lucidante"
+    "it": "Soluzione Lucidante",
+    "ru": "Полировочный раствор"
    }
   },
   "alloy50": {
@@ -4211,7 +4386,8 @@
     "id": "Hardened Alloy ×50",
     "de": "Gehärtete Legierung ×50",
     "fr": "Alliage Trempé ×50",
-    "it": "Lega Temprata ×50"
+    "it": "Lega Temprata ×50",
+    "ru": "Закалённый сплав ×50"
    }
   },
   "gem": {
@@ -4228,7 +4404,8 @@
     "id": "Permata dipakai",
     "de": "Ausgegebener Edelstein",
     "fr": "Gemme dépensée",
-    "it": "Gemma spesa"
+    "it": "Gemma spesa",
+    "ru": "Потраченный самоцвет"
    }
   },
   "gather": {
@@ -4245,7 +4422,8 @@
     "id": "Mengumpulkan: 1.000 Daging, 1.000 Kayu, 200 Batu Bara, atau 50 Besi",
     "de": "Sammeln: 1.000 Fleisch, 1.000 Holz, 200 Kohle oder 50 Eisen",
     "fr": "Collecte : 1 000 Viande, 1 000 Bois, 200 Charbon ou 50 Fer",
-    "it": "Raccolta: 1.000 Carne, 1.000 Legno, 200 Carbone o 50 Ferro"
+    "it": "Raccolta: 1.000 Carne, 1.000 Legno, 200 Carbone o 50 Ferro",
+    "ru": "Сбор: 1 000 мяса, 1 000 дерева, 200 угля или 50 железа"
    }
   },
   "truck": {
@@ -4262,7 +4440,8 @@
     "id": "Truk dikawal atau dirampok",
     "de": "Truck eskortiert oder überfallen",
     "fr": "Camion escorté ou pillé",
-    "it": "Camion scortato o razziato"
+    "it": "Camion scortato o razziato",
+    "ru": "Сопровождённый или ограбленный грузовик"
    }
   }
  },
@@ -4284,7 +4463,8 @@
     "id": "Kristal Api",
     "de": "Feuerkristall",
     "fr": "Cristal Ardent",
-    "it": "Cristallo di Fuoco"
+    "it": "Cristallo di Fuoco",
+    "ru": "Огненный кристалл"
    },
    "svs": [
     "best",
@@ -4305,7 +4485,8 @@
     "id": "Kristal Api",
     "de": "Feuerkrist.",
     "fr": "Crist. Ard.",
-    "it": "Crist. Fuoco"
+    "it": "Crist. Fuoco",
+    "ru": "Огн. кристалл"
    }
   },
   {
@@ -4324,7 +4505,8 @@
     "id": "Kristal Api Murni",
     "de": "Veredelter Feuerkristall",
     "fr": "Cristal Ardent Raffiné",
-    "it": "Cristallo di Fuoco Raffinato"
+    "it": "Cristallo di Fuoco Raffinato",
+    "ru": "Очищенный огненный кристалл"
    },
    "svs": [
     "best",
@@ -4350,7 +4532,8 @@
     "id": "Pecahan Kristal Api",
     "de": "Feuerkristall-Splitter",
     "fr": "Éclat de Cristal de Feu",
-    "it": "Frammento Cristallo di Fuoco"
+    "it": "Frammento Cristallo di Fuoco",
+    "ru": "Осколок огненного кристалла"
    },
    "svs": [
     "ok",
@@ -4371,7 +4554,8 @@
     "id": "Shard FC",
     "de": "FC-Splitter",
     "fr": "Éclat FC",
-    "it": "Framm. FC"
+    "it": "Framm. FC",
+    "ru": "Осколок ОК"
    }
   },
   {
@@ -4391,7 +4575,8 @@
     "id": "Percepatan Latihan Pasukan",
     "de": "Truppenausbildungs-Beschleunigung",
     "fr": "Accélération Entraînement",
-    "it": "Acceleratore Addestramento"
+    "it": "Acceleratore Addestramento",
+    "ru": "Ускорение обучения войск"
    },
    "svs": [
     "hold",
@@ -4412,7 +4597,8 @@
     "id": "Latihan",
     "de": "Ausbildung",
     "fr": "Entraînem.",
-    "it": "Addestram."
+    "it": "Addestram.",
+    "ru": "Обучение"
    }
   },
   {
@@ -4432,7 +4618,8 @@
     "id": "Percepatan Konstruksi",
     "de": "Bau-Beschleunigung",
     "fr": "Accélération Construction",
-    "it": "Acceleratore Costruzione"
+    "it": "Acceleratore Costruzione",
+    "ru": "Ускорение строительства"
    },
    "svs": [
     "best",
@@ -4453,7 +4640,8 @@
     "id": "Konstruksi",
     "de": "Bauen",
     "fr": "Construct.",
-    "it": "Costruz."
+    "it": "Costruz.",
+    "ru": "Стройка"
    }
   },
   {
@@ -4473,7 +4661,8 @@
     "id": "Percepatan Riset",
     "de": "Forschungs-Beschleunigung",
     "fr": "Accélération Recherche",
-    "it": "Acceleratore Ricerca"
+    "it": "Acceleratore Ricerca",
+    "ru": "Ускорение исследований"
    },
    "svs": [
     "ok",
@@ -4494,7 +4683,8 @@
     "id": "Riset",
     "de": "Forschung",
     "fr": "Recherche",
-    "it": "Ricerca"
+    "it": "Ricerca",
+    "ru": "Исследования"
    }
   },
   {
@@ -4513,7 +4703,8 @@
     "id": "Percepatan Penyembuhan",
     "de": "Heilungs-Beschleunigung",
     "fr": "Accélération Soins",
-    "it": "Acceleratore Guarigione"
+    "it": "Acceleratore Guarigione",
+    "ru": "Ускорение лечения войск"
    },
    "chat": {
     "en": "1,000 Min Healing Speedup or other speedup",
@@ -4527,7 +4718,8 @@
     "id": "Percepatan Penyembuhan atau lainnya 1.000 menit",
     "de": "1.000 Min. Heilung oder andere Beschleunigung",
     "fr": "1 000 min Accél. Soins ou autre accélération",
-    "it": "1.000 min Acc. Guarigione o altro acceleratore"
+    "it": "1.000 min Acc. Guarigione o altro acceleratore",
+    "ru": "1 000 мин. ускорения лечения или другого ускорения"
    },
    "svs": [
     "hold",
@@ -4553,7 +4745,8 @@
     "id": "Ahli - Percepatan Belajar",
     "de": "Experte - Lern-Beschleunigung",
     "fr": "Expert - Accélération Étude",
-    "it": "Esperto - Acceleratore Studio"
+    "it": "Esperto - Acceleratore Studio",
+    "ru": "Эксперты — Ускорение обучения"
    },
    "svs": [
     "ok",
@@ -4574,7 +4767,8 @@
     "id": "Belajar Ahli",
     "de": "Exp.-Lernen",
     "fr": "Étude Exp.",
-    "it": "Studio Esp."
+    "it": "Studio Esp.",
+    "ru": "Обуч. эксп."
    }
   },
   {
@@ -4593,7 +4787,8 @@
     "id": "Ahli - Sigil",
     "de": "Siegel der Experten",
     "fr": "Emblème d’Expert",
-    "it": "Esperto - Sigilli"
+    "it": "Esperto - Sigilli",
+    "ru": "Эксперты — Печати"
    },
    "svs": [
     "hold",
@@ -4614,7 +4809,8 @@
     "id": "Segel Ahli",
     "de": "Exp.-Siegel",
     "fr": "Embl. Exp.",
-    "it": "Sigillo Esp."
+    "it": "Sigillo Esp.",
+    "ru": "Печать эксп."
    }
   },
   {
@@ -4633,7 +4829,8 @@
     "id": "Ahli - Buku Pengetahuan",
     "de": "Buch des Wissens",
     "fr": "Livre du Savoir",
-    "it": "Esperto - Libro della Conoscenza"
+    "it": "Esperto - Libro della Conoscenza",
+    "ru": "Эксперты — Книга знаний"
    },
    "svs": [
     "hold",
@@ -4654,7 +4851,8 @@
     "id": "📘 Buku",
     "de": "📘 Bücher",
     "fr": "📘 Livres",
-    "it": "📘 Libri"
+    "it": "📘 Libri",
+    "ru": "📘 Книги"
    }
   },
   {
@@ -4673,7 +4871,8 @@
     "id": "Stamina Chief (Monster / Polar Terror)",
     "de": "Gouverneur-Ausdauer (Bestie / Polar-Terror)",
     "fr": "Endurance du Chef (Bête / Terreur Polaire)",
-    "it": "Vigore del Capo (Bestia / Terrore Polare)"
+    "it": "Vigore del Capo (Bestia / Terrore Polare)",
+    "ru": "Выносливость вождя (Звери / Полярный монстр)"
    },
    "svs": [
     "hold",
@@ -4695,7 +4894,8 @@
     "id": "Stamina biasa dan dua isi ulang gratis per hari cukup untuk berburu rutin. Simpan item Stamina Chief untuk Hari 3, saat monster dan Polar Terror memberi poin.",
     "de": "Deine normale Ausdauer und die zwei kostenlosen Auffüllungen pro Tag reichen für die übliche Jagd. Spare Ausdauer-Items für Tag 3, wenn Bestien und Polar-Terror punkten.",
     "fr": "Votre endurance normale et les deux recharges gratuites par jour suffisent pour la chasse courante. Gardez les objets d'Endurance du Chef pour le Jour 3, quand les bêtes et les Terreurs Polaires rapportent des points.",
-    "it": "Il tuo vigore normale e le due ricariche gratuite al giorno bastano per la caccia abituale. Conserva gli oggetti di Vigore del Capo per il Giorno 3, quando bestie e Terrori Polari danno punti."
+    "it": "Il tuo vigore normale e le due ricariche gratuite al giorno bastano per la caccia abituale. Conserva gli oggetti di Vigore del Capo per il Giorno 3, quando bestie e Terrori Polari danno punti.",
+    "ru": "Обычной выносливости и двух бесплатных пополнений в день хватает на повседневную охоту. Копите банки выносливости на День 3, когда засчитываются звери и Полярные монстры."
    },
    "short": {
     "en": "Stamina",
@@ -4709,7 +4909,8 @@
     "id": "Stamina",
     "de": "Ausdauer",
     "fr": "Endurance",
-    "it": "Vigore"
+    "it": "Vigore",
+    "ru": "Выносливость"
    }
   },
   {
@@ -4728,7 +4929,8 @@
     "id": "Pengumpulan Sumber Daya",
     "de": "Ressourcen sammeln",
     "fr": "Collecte de Ressources",
-    "it": "Raccolta Risorse"
+    "it": "Raccolta Risorse",
+    "ru": "Ферма — Сбор ресурсов"
    },
    "svs": [
     "hold",
@@ -4750,7 +4952,8 @@
     "id": "Di State-versus-State, pengumpulan dihitung saat pasukan pulang. Kirim pasukan agar kembali pada Hari 2.",
     "de": "Beim State-versus-State zählt das Sammeln, wenn der Marsch zurückkehrt. Schicke Märsche so los, dass sie an Tag 2 zurück sind.",
     "fr": "En State-versus-State, la collecte compte au retour de la marche. Envoyez vos marches pour qu’elles reviennent le Jour 2.",
-    "it": "In State-versus-State la raccolta conta quando la marcia torna a casa. Invia le marce in modo che rientrino il Giorno 2."
+    "it": "In State-versus-State la raccolta conta quando la marcia torna a casa. Invia le marce in modo che rientrino il Giorno 2.",
+    "ru": "В Битве штатов сбор засчитывается при возвращении похода домой. Отправляйте отряды так, чтобы они вернулись в День 2."
    },
    "short": {
     "en": "Gathering",
@@ -4764,7 +4967,8 @@
     "id": "Gathering",
     "de": "Sammeln",
     "fr": "Collecte",
-    "it": "Raccolta"
+    "it": "Raccolta",
+    "ru": "Сбор ресурсов"
    }
   },
   {
@@ -4783,7 +4987,8 @@
     "id": "Peningkatan Hewan Peliharaan",
     "de": "Haustier-Aufstieg",
     "fr": "Évolution des Animaux",
-    "it": "Avanzamento Animali"
+    "it": "Avanzamento Animali",
+    "ru": "Питомцы — Развитие"
    },
    "svs": [
     "hold",
@@ -4804,7 +5009,8 @@
     "id": "Hewan",
     "de": "Haustiere",
     "fr": "Familiers",
-    "it": "Animali"
+    "it": "Animali",
+    "ru": "Питомцы"
    }
   },
   {
@@ -4823,7 +5029,8 @@
     "id": "Jimat Kepala",
     "de": "Anführer-Talisman",
     "fr": "Charme de Chef",
-    "it": "Amuleto del Capo"
+    "it": "Amuleto del Capo",
+    "ru": "Вождь — Талисманы"
    },
    "svs": [
     "ok",
@@ -4844,7 +5051,8 @@
     "id": "Charm",
     "de": "Talismane",
     "fr": "Charmes",
-    "it": "Talismani"
+    "it": "Talismani",
+    "ru": "Талисманы"
    }
   },
   {
@@ -4863,7 +5071,8 @@
     "id": "Perlengkapan Kepala",
     "de": "Anführer-Ausrüstung",
     "fr": "Équipement de Chef",
-    "it": "Equipaggiamento Capo"
+    "it": "Equipaggiamento Capo",
+    "ru": "Вождь — Снаряжение"
    },
    "svs": [
     "hold",
@@ -4884,7 +5093,8 @@
     "id": "Gear Chief",
     "de": "Anf.-Ausr.",
     "fr": "Équip. Chef",
-    "it": "Equip. Capo"
+    "it": "Equip. Capo",
+    "ru": "Снаряж. вождя"
    }
   },
   {
@@ -4904,7 +5114,8 @@
     "id": "Pecahan Pahlawan",
     "de": "Helden-Splitter",
     "fr": "Éclat de Héros",
-    "it": "Frammenti Eroe"
+    "it": "Frammenti Eroe",
+    "ru": "Герой — Осколки"
    },
    "svs": [
     "hold",
@@ -4925,7 +5136,8 @@
     "id": "Shard Hero",
     "de": "Heldensplit.",
     "fr": "Éclat Héros",
-    "it": "Framm. Eroe"
+    "it": "Framm. Eroe",
+    "ru": "Осколок героя"
    }
   },
   {
@@ -4944,7 +5156,8 @@
     "id": "Perlengkapan Khusus Pahlawan",
     "de": "Exklusives Element",
     "fr": "Composant d’Équipement Exclusif",
-    "it": "Equipaggiamento Esclusivo Eroe"
+    "it": "Equipaggiamento Esclusivo Eroe",
+    "ru": "Герой — Виджет"
    },
    "svs": [
     "hold",
@@ -4965,7 +5178,8 @@
     "id": "Widget",
     "de": "Widget",
     "fr": "Widget",
-    "it": "Widget"
+    "it": "Widget",
+    "ru": "Виджет героя"
    }
   },
   {
@@ -4984,7 +5198,8 @@
     "id": "Pahlawan - Mithril",
     "de": "Mithril",
     "fr": "Mithril",
-    "it": "Eroe - Mithril"
+    "it": "Eroe - Mithril",
+    "ru": "Герой — Мифрил"
    },
    "svs": [
     "hold",
@@ -5005,7 +5220,8 @@
     "id": "Mithril",
     "de": "Mithril",
     "fr": "Mithril",
-    "it": "Mithril"
+    "it": "Mithril",
+    "ru": "Мифрил"
    }
   },
   {
@@ -5025,7 +5241,8 @@
     "id": "Pahlawan - Batu Esensi",
     "de": "Essenzstein",
     "fr": "Pierre d’Essence",
-    "it": "Eroe - Pietre Essenza"
+    "it": "Eroe - Pietre Essenza",
+    "ru": "Герой — Камни эссенции"
    },
    "svs": [
     "hold",
@@ -5046,7 +5263,8 @@
     "id": "Batu Esensi",
     "de": "Essenzstein",
     "fr": "Essence",
-    "it": "Essenza"
+    "it": "Essenza",
+    "ru": "Эссенция"
    }
   },
   {
@@ -5065,7 +5283,8 @@
     "id": "Kunci Rekrutmen Lanjutan",
     "de": "Erweiterte Rekrutierungsschlüssel",
     "fr": "Clés de Recrutement Avancé",
-    "it": "Chiavi Reclutamento Avanzato"
+    "it": "Chiavi Reclutamento Avanzato",
+    "ru": "Ключи продвинутого найма"
    },
    "svs": [
     "hold",
@@ -5091,7 +5310,8 @@
     "id": "Kunci Rekrutmen Epik",
     "de": "Epische Rekrutierungsschlüssel",
     "fr": "Clés de Recrutement Épique",
-    "it": "Chiavi Reclutamento Epico"
+    "it": "Chiavi Reclutamento Epico",
+    "ru": "Ключи эпического найма"
    },
    "chat": {
     "en": "2 Epic Recruitment Keys",
@@ -5105,7 +5325,8 @@
     "id": "2 Kunci Rekrutmen Epik",
     "de": "2 Epische Schlüssel",
     "fr": "2 Clés de Recrut. Épique",
-    "it": "2 Chiavi Reclut. Epico"
+    "it": "2 Chiavi Reclut. Epico",
+    "ru": "2 ключа эпического найма"
    },
    "svs": [
     "hold",
@@ -5130,7 +5351,8 @@
     "id": "Sekop Salju",
     "de": "Schneeschaufeln",
     "fr": "Pelles à neige",
-    "it": "Pale da Neve"
+    "it": "Pale da Neve",
+    "ru": "Снежные лопаты"
    },
    "event": "lost-loot"
   },
@@ -5149,7 +5371,8 @@
     "id": "Bola Es",
     "de": "Eiskugeln",
     "fr": "Orbes de glace",
-    "it": "Sfere di Ghiaccio"
+    "it": "Sfere di Ghiaccio",
+    "ru": "Ледяные сферы"
    },
    "event": "penguin-park"
   },
@@ -5168,7 +5391,8 @@
     "id": "Koin Penguin",
     "de": "Pinguin-Münzen",
     "fr": "Pièces du manchot",
-    "it": "Monete Pinguino"
+    "it": "Monete Pinguino",
+    "ru": "Монеты пингвина"
    },
    "event": "penguin-shop"
   },
@@ -5187,7 +5411,8 @@
     "id": "Mata Uang Frosty Fortune / Enigma",
     "de": "Frostiges Glück / Enigma-Währung",
     "fr": "Monnaie Frosty Fortune / Énigme",
-    "it": "Valuta Fortuna Gelida / Enigma"
+    "it": "Valuta Fortuna Gelida / Enigma",
+    "ru": "Валюта «Морозной удачи» / «Лавки загадок»"
    },
    "event": "emporium-of-enigma"
   }
@@ -5207,7 +5432,8 @@
     "id": "Masuk (1/1)",
     "de": "Anmelden (1/1)",
     "fr": "Connexion (1/1)",
-    "it": "Accesso (1/1)"
+    "it": "Accesso (1/1)",
+    "ru": "Вход в игру (1/1)"
    }
   },
   {
@@ -5224,7 +5450,8 @@
     "id": "Percepatan 1.000 Menit",
     "de": "1.000 Min. Beschleunigung",
     "fr": "1 000 Min. Accélération",
-    "it": "1.000 Min. Acceleratore"
+    "it": "1.000 Min. Acceleratore",
+    "ru": "1 000 минут ускорений"
    }
   },
   {
@@ -5241,7 +5468,8 @@
     "id": "2× Kunci Epik",
     "de": "2× Epische Schlüssel",
     "fr": "2× Clés Épiques",
-    "it": "2× Chiavi Epiche"
+    "it": "2× Chiavi Epiche",
+    "ru": "2× эпических ключа"
    }
   },
   {
@@ -5258,7 +5486,8 @@
     "id": "5 Misi Intel",
     "de": "5 Geheimdienst-Missionen",
     "fr": "5 Missions Renseignement",
-    "it": "5 Missioni Intelligence"
+    "it": "5 Missioni Intelligence",
+    "ru": "5 заданий разведки"
    }
   },
   {
@@ -5275,7 +5504,8 @@
     "id": "30.000 Kekuatan Pasukan",
     "de": "30.000 Truppenkraft",
     "fr": "30 000 Puissance Troupes",
-    "it": "30.000 Potere Truppe"
+    "it": "30.000 Potere Truppe",
+    "ru": "30 000 силы войск"
    },
    "tip": {
     "en": "Normal training is enough. No speedups needed.",
@@ -5289,7 +5519,8 @@
     "id": "Latihan biasa sudah cukup. Tidak perlu percepatan.",
     "de": "Normale Ausbildung reicht. Keine Beschleunigung nötig.",
     "fr": "L'entraînement normal suffit. Aucune accélération nécessaire.",
-    "it": "L'addestramento normale basta. Non servono acceleratori."
+    "it": "L'addestramento normale basta. Non servono acceleratori.",
+    "ru": "Достаточно обычного обучения. Ускорения не нужны."
    }
   },
   {
@@ -5306,7 +5537,8 @@
     "id": "Kalahkan 10 Monster",
     "de": "10 Bestien besiegen",
     "fr": "Vaincre 10 Bêtes",
-    "it": "Sconfiggi 10 Bestie"
+    "it": "Sconfiggi 10 Bestie",
+    "ru": "Победить 10 зверей"
    },
    "tip": {
     "en": "Normal stamina is enough. Save your stamina items.",
@@ -5320,7 +5552,8 @@
     "id": "Stamina biasa sudah cukup. Simpan item stamina.",
     "de": "Normale Ausdauer reicht. Spare deine Ausdauer-Items.",
     "fr": "L'endurance normale suffit. Gardez vos objets d'endurance.",
-    "it": "Il vigore normale basta. Conserva gli oggetti di vigore."
+    "it": "Il vigore normale basta. Conserva gli oggetti di vigore.",
+    "ru": "Достаточно обычной выносливости. Приберегите банки выносливости."
    }
   }
  ],
@@ -5339,7 +5572,8 @@
     "id": "Baru: Lakukan Riset di rencana SvS (Beta)",
     "de": "Neu: Forschen im SvS-Planer (Beta)",
     "fr": "Nouveau : Rechercher dans le plan SvS (bêta)",
-    "it": "Novità: Fai ricerca nel piano SvS (Beta)"
+    "it": "Novità: Fai ricerca nel piano SvS (Beta)",
+    "ru": "Новое: раздел «Исследования» в планировщике SvS (Бета)"
    },
    {
     "en": "SvS planner reads your stock from screenshots",
@@ -5353,7 +5587,8 @@
     "id": "Rencana SvS membaca stokmu dari tangkapan layar",
     "de": "SvS-Planer liest deinen Vorrat aus Screenshots",
     "fr": "Le plan SvS lit vos ressources sur captures",
-    "it": "Il piano SvS legge le risorse dagli screenshot"
+    "it": "Il piano SvS legge le risorse dagli screenshot",
+    "ru": "Планировщик SvS теперь считывает запасы со скриншотов"
    },
    {
     "en": "Officer Project now shows its points and targets",
@@ -5367,7 +5602,8 @@
     "id": "Officer Project kini menampilkan poin dan target",
     "de": "Offiziersprojekt zeigt jetzt Punkte und Ziele",
     "fr": "Projet d’Officier affiche ses points et paliers",
-    "it": "Progetto Ufficiali ora mostra punti e traguardi"
+    "it": "Progetto Ufficiali ora mostra punti e traguardi",
+    "ru": "В «Проекте офицера» теперь показаны очки и цели"
    },
    {
     "en": "SvS troop planner now says why a camp is left out",
@@ -5381,7 +5617,8 @@
     "id": "Rencana pasukan SvS: alasan kamp tidak dipakai",
     "de": "SvS-Truppenplan sagt, warum ein Lager fehlt",
     "fr": "Plan de troupes SvS : pourquoi un camp est exclu",
-    "it": "Piano truppe SvS: perché un campo è escluso"
+    "it": "Piano truppe SvS: perché un campo è escluso",
+    "ru": "Планировщик войск SvS теперь объясняет, почему казарма не используется"
    },
    {
     "en": "6 new mascots visit the guide, 24 in total. Tap one to see its trick",
@@ -5395,7 +5632,8 @@
     "id": "6 maskot baru, total 24. Ketuk salah satu untuk melihat aksinya",
     "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
     "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
-    "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero"
+    "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero",
+    "ru": "В гид заглянули 6 новых маскотов, всего 24. Нажмите на любого, чтобы увидеть его трюк"
    }
   ]
  }

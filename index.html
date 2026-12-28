@@ -1521,7 +1521,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <div>
-        <div class="eyebrow" style="color:var(--accent-amber);">🌐 Language · 언어 · 中文 · Español · العربية · 日本語</div>
+        <div class="eyebrow" style="color:var(--accent-amber);">🌐 Language · 언어 · 中文 · Español · العربية · 日本語 · Русский</div>
         <h2 class="card-title" id="lang-modal-title" style="margin:0;">Choose Your Language</h2>
       </div>
       <button type="button" class="modal-close" id="lang-close-btn" aria-label="Close language selector">✕</button>
@@ -1556,10 +1556,11 @@
     id: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFF"/></svg>',
     de: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></svg>',
     fr: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg>',
-    it: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>'
+    it: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>',
+    ru: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#FFF"/><rect y="5.33" width="24" height="5.34" fill="#0039A6"/><rect y="10.67" width="24" height="5.33" fill="#D52B1E"/></svg>'
   };
 
-  /* Supported Languages (12 Languages) */
+  /* Supported Languages (13 Languages) */
   const LANGUAGES = [
     { code: 'en', flag: FLAG_SVGS.en, native: 'English', label: 'English' },
     { code: 'ko', flag: FLAG_SVGS.ko, native: '한국어', label: 'Korean' },
@@ -1572,10 +1573,11 @@
     { code: 'id', flag: FLAG_SVGS.id, native: 'Bahasa Indonesia', label: 'Indonesian' },
     { code: 'de', flag: FLAG_SVGS.de, native: 'Deutsch', label: 'German' },
     { code: 'fr', flag: FLAG_SVGS.fr, native: 'Français', label: 'French' },
-    { code: 'it', flag: FLAG_SVGS.it, native: 'Italiano', label: 'Italian' }
+    { code: 'it', flag: FLAG_SVGS.it, native: 'Italiano', label: 'Italian' },
+    { code: 'ru', flag: FLAG_SVGS.ru, native: 'Русский', label: 'Russian' }
   ];
 
-  /* UI Localization Dictionary (All 12 Languages) */
+  /* UI Localization Dictionary (All 13 Languages) */
   const UI_I18N = {
     en: {
       eyebrow: "State 2931 • AVG Alliance",
@@ -3196,6 +3198,141 @@
       recDays: "Giorni in cui una risorsa vale per più eventi",
       recUse: "Usa queste quantità",
       recOrder: "Ordine: prima ciò che vale per più eventi, poi ciò che dà più punti per unità. Non considera quanto è rara una risorsa."
+    },
+    ru: {
+      eyebrow: "Штат 2931 • Альянс AVG",
+      appTitle: "Интерактивный гид по ресурсам и событиям",
+      tab1: "Матрица",
+      tab2: "Калькулятор очков",
+      tab3: "Календарь событий",
+      tab4: "Чат альянса",
+      mtab1: "Матрица",
+      mtab2: "Калькулятор",
+      mtab3: "Календарь",
+      mtab4: "Чат",
+      checklistTitle: "Ежедневный чек-лист двойных наград",
+      doneSuffix: "Готово",
+      modeWeek: "Ближайшие 5 дней",
+      modeSvs: "Подготовка к Битве штатов (Дни 1–5)",
+      filterAll: "Все ресурсы",
+      filterStd: "Обычные ресурсы",
+      filterEv: "Ресурсы событий",
+      sortBest: "Сортировка: выгоднее тратить сегодня ↓",
+      sortStd: "Сортировка: стандартный порядок (1–21)",
+      legBest: "Лучше",
+      legBestTxt: "= тратить полностью",
+      legOk: "Норм",
+      legOkTxt: "= только минимум",
+      legWait: "Ждать",
+      legWaitTxt: "= несколько дней (закончить позже)",
+      legHold: "Копить",
+      legHoldTxt: "= приберечь",
+      tapHint: "Нажмите на ячейку или событие для подробностей",
+      swipeHint: "← Листайте таблицу влево и вправо, чтобы увидеть все дни →",
+      calSwipeHint: "← Листайте календарь влево и вправо, чтобы увидеть все дни →",
+      colResource: "Ресурс",
+      colEvents: "События",
+      grpStd: "📦 Обычные ресурсы — подходят для любых событий",
+      grpEv: "🎄 Ресурсы событий — сезонные / временные (сгорают после события)",
+      eventsStripHeading: "Активные и предстоящие события (нажмите, чтобы увидеть очки и даты)",
+      todayWord: "Сегодня",
+      upcomingWord: "скоро",
+      waitWord: "Ждать",
+      eventSing: "событие",
+      eventPlur: "событий",
+      closeBtn: "Закрыть",
+      continueBtn: "Продолжить",
+      langTitle: "Выберите язык",
+      langDesc: "Выберите удобный язык для интерактивного гида по ресурсам и событиям. Его можно сменить в любой момент в верхней панели.",
+      recommended: "Рекомендуется",
+      calcTitle: "Калькулятор очков событий",
+      calcDesc: "Выберите событие и день, затем укажите, сколько ресурсов планируете потратить.",
+      calcLabel: "Выберите событие / день для расчёта",
+      calTitle: "Календарь событий (UTC)",
+      calDesc: "Красные полосы отмечают последний день события. Нажмите на строку для подробностей.",
+      calAll: "Все события",
+      calSpend: "Трата ресурсов",
+      calColEvent: "Событие",
+      chatTitle: "Готовые сообщения для чата альянса",
+      chatIcons: "Названия в [скобках] превращаются в игровые иконки при вставке сообщения.",
+      safeToday: "Безопаснее всего сегодня: {r}",
+      safeHeal: "Безопаснее всего сегодня: {r}, если есть раненые войска. Если нет — используйте тип ускорений, которого у вас больше всего.",
+      chatDesc: "Готово к вставке в Whiteout Survival. Для каждого сообщения указаны лимиты символов и переносов строк.",
+      charsWord: "символов",
+      lineBreaksWord: "переносов строк",
+      copyBtn: "Скопировать для чата альянса",
+      updateTitle: "Обновление гида по событиям AVG",
+      updateTools: "Все остальные инструменты альянса находятся здесь:",
+      copyInbox: "Скопировать для почты альянса",
+      copiedToast: "Скопировано в буфер обмена!",
+      langChangedToast: "Язык изменён на русский",
+      summary: "Кратко",
+      whenScores: "Когда начисляются очки",
+      pointsPer: "Очки за действие",
+      stage: "Этап {n}",
+      item: "Предмет",
+      dates: "Даты (UTC)",
+      source: "Источник: WoS Guru",
+      allianceAdded: "Добавлено нашим альянсом. На WoS Guru нет дат или деталей этого события.",
+      alliancePoints: "Значения очков добавлены нашим альянсом, не с WoS Guru.",
+      noDetails: "Пока доступны только даты этого события.",
+      updated: "Календарь проверен: {d}",
+      alsoEarns: "Также приносит",
+      milestones: "Цели по очкам",
+      targetsFrom: "Цели по очкам из:",
+      points: "очков",
+      waitWhy: "Приберегите для Битвы штатов: лучше всего тратить в {d}.",
+      svsNone: "Не даёт очков на этапе подготовки к Битве штатов.",
+      countsNote: "Идёт в зачёт этапов этого события.",
+      dailyNote: "Ежедневное задание: {m}",
+      useBefore: "Потратьте всё до окончания события.",
+      noCalc: "У ближайших событий пока нет опубликованных таблиц очков.",
+      loadErr: "Не удалось загрузить данные событий. Обновите страницу, чтобы попробовать снова.",
+      newVersion: "Доступна новая версия. Нажмите, чтобы обновить.",
+      noDaily: "Сегодня нет ежедневных заданий для двойной выгоды.",
+      chatDaily: "Ежедневный гид",
+      chatSaveFor: "Копите к SvS ({d}):",
+      turtleAsk: "День {n}: напоминаю копить ресурсы к SvS",
+      turtlePrep: "Подготовка SvS, день {n}: ладно, СЕЙЧАС можно тратить! Но только сегодняшнее «{b}».",
+      turtleBattle: "Сегодня день битвы SvS! Спасибо, что копили!",
+      mascotHi: "Привет! Я просто в гости.",
+      teamLucky: "Сегодня вы — счастливый гость!",
+      mascotBye: "Отправить домой",
+      mascotGone: "Пока! Маскоты вернутся завтра!",
+      turtleLeave: "Ладно, ладно, ухожу… медленно. Завтра вернусь!",
+      turtleSend: "Отправить черепаху до завтра",
+      turtleBack: "Я вернулась! Скучали?",
+      guests: "Черепаха и маскот",
+      guestTurtle: "Черепаха",
+      guestMascot: "Маскот",
+      chatEnding: "Заканчивается: {e}",
+      chatStarts: "СКОРО НАЧНЁТСЯ",
+      timeUtc: "UTC (игровое время)",
+      timeLocal: "Моё время ({z})",
+      timeSwitch: "Часовой пояс",
+      resetIn: "До ежедневного сброса: {t}",
+      dayNote: "Игровой день начинается в 00:00 UTC — это {t} по вашему времени. Каждая дата ниже показывает начало игрового дня у вас.",
+      expected: "ожидается",
+      later: "Дальнейшие важные даты",
+      openGuide: "Открыть полный гид",
+      recBtn: "Подобрать количество",
+      recHint: "Введите ваши запасы и нажмите кнопку, чтобы получить план трат. Оставьте поля пустыми, чтобы увидеть, сколько каждого ресурса нужно для цели.",
+      recTitle: "Рекомендуемые траты",
+      recGoal: "Цель по очкам в «{e}»",
+      recHave: "Очки, которые у вас уже есть",
+      recPick: "Любой один из этих вариантов даст {n} очков:",
+      recPlan: "Потратьте это, чтобы набрать {n} очков:",
+      recShort: "Введённых запасов не хватает на {n} очков. Даже потратив всё, не хватит {m} очков.",
+      recDone: "У вас уже достаточно очков для этой цели.",
+      recNoGoal: "В наших данных нет целей по очкам для «{e}», поэтому точную сумму порекомендовать нельзя.",
+      recRank: "Очки за единицу (сначала наибольшие):",
+      recMulti: "Засчитывается в {n} событиях",
+      recBySpeed: "Ускорения, потраченные на это, также засчитываются в «{e}».",
+      recByResult: "Результат, завершённый этим, также засчитывается в «{e}».",
+      recNone: "Ни один пункт в этом списке не засчитывается более чем в одном событии в этот день.",
+      recDays: "Дни, когда один ресурс засчитывается сразу в нескольких событиях",
+      recUse: "Подставить эти значения",
+      recOrder: "Порядок: сначала ресурсы, дающие очки в наибольшем числе событий, затем дающие больше очков за штуку. Редкость ресурса не учитывается."
     }
   };
 
@@ -3380,6 +3517,21 @@
       rates: "Costo e probabilità di ogni livello", colTier: "Livello e conversioni", colCost: "Cristalli di Fuoco per conversione", colOdds: "Cristalli Raffinati: probabilità", colMean: "Media",
       fine: "Le settimane comprendono quella attuale e finiscono la domenica (UTC). Almeno 9 giocatori su 10 finiscono in queste settimane e non hanno bisogno di più Cristalli di Fuoco di quelli in “Tieni pronti”. Il piano usa la conversione giornaliera a metà prezzo: la maggior parte il lunedì, poi una al giorno. Se questa settimana hai già convertito, lo sconto di oggi conta come usato. I Cristalli di Fuoco che otterrai dopo non sono contati.",
       source: "Dati: la pagina delle guide dei giocatori nel gioco, scritta da un giocatore. WoSTools riporta gli stessi dati."
+    },
+    ru: {
+      steps: "Эта неделя|Ваши запасы|Ваша цель|Срок", show: "Показать срок",
+      title: "Калькулятор очищенных огненных кристаллов", desc: "Узнайте, сколько недель понадобится, чтобы достичь цели путём переработки огненных кристаллов.",
+      done: "Переработок на этой неделе (от 0 до 100)", fc: "Ваши огненные кристаллы", have: "Ваши очищенные огненные кристаллы", goal: "Цель по очищенным огненным кристаллам",
+      tier: "Вы на уровне {n} из 5.", tierInfo: "Следующая переработка стоит {c} огненных кристаллов и даёт от {a} до {b} очищенных.", full: "Вы уже выполнили все 100 переработок на этой неделе.", reset: "Недельный счётчик сбрасывается {d} (00:00 UTC).",
+      noGoal: "Введите цель, чтобы увидеть, сколько недель займёт каждый темп.", reached: "У вас уже достаточно очищенных огненных кристаллов для этой цели.", tooFar: "Калькулятор считает максимум ещё {n} очищенных огненных кристаллов. Укажите меньшую цель.",
+      need: "Вам не хватает {n} очищенных огненных кристаллов.", paces: "Минимум|Стандарт|Активный|Крупный|Кит|Максимум", pace: "{n} переработок в неделю",
+      by: "к {d}", cols: "Темп|Готово|Подготовить",
+      enough: "хватит", likely: "шанс {p}", short: "не хватает {n}", faster: "Темп «{p}» завершит на {w} раньше, но нужно ещё {n} огненных кристаллов.",
+      maybe: "Ваших огненных кристаллов хватит в {p} случаев. Для надёжности подготовьте ещё около {n}.",
+      answer: "С вашими огненными кристаллами самый быстрый темп — {p}: {w}, к {d}.", noAnswer: "Ваших огненных кристаллов пока не хватает до цели. Самому экономному темпу ({p}) нужно ещё около {n}.", same: "{p}: тот же результат. Вы достигнете цели на этой неделе до дополнительных переработок.",
+      rates: "Стоимость и шансы по уровням", colTier: "Уровень и переработки", colCost: "Огненных кристаллов за раз", colOdds: "Очищенные кристаллы: шанс", colMean: "В среднем",
+      fine: "Недели включают текущую и заканчиваются в воскресенье (UTC). Минимум 9 из 10 игроков укладываются в этот срок и тратят не больше кристаллов, чем указано в колонке «Подготовить». План использует ежедневную скидку 50%: основную часть в понедельник, затем по одной в день. Если на этой неделе уже были переработки, сегодняшняя скидка считается использованной. Кристаллы, полученные позже, не учитываются.",
+      source: "Данные: раздел «Руководства игроков» внутри игры, составленный игроком. На WoSTools указаны те же значения."
     }
   };
 
@@ -3395,7 +3547,8 @@
     id: { locale: 'id-ID', days: ['Hari 1', 'Hari 2', 'Hari 3', 'Hari 4', 'Hari 5'], evOn: 'Acara pada {d}', noEv: 'Tidak ada acara poin untuk sumber daya ini pada {d}.', copyFail: 'Pilih dan salin teks secara manual.', evTip: 'Ketuk untuk melihat acara hari ini dan mendatang dengan poin yang tepat', aria: ['Pilih bahasa', 'Bagian utama', 'Mode tabel', 'Bagian seluler', 'Tutup detail', 'Tutup pemilih bahasa'] },
     de: { locale: 'de-DE', days: ['Tag 1', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'], evOn: 'Events am {d}', noEv: 'Am {d} gibt es keine Punkte-Events für diese Ressource.', copyFail: 'Bitte den Text manuell markieren und kopieren.', evTip: 'Tippe, um heutige und kommende Events mit genauen Punkten zu sehen', aria: ['Sprache auswählen', 'Hauptbereiche', 'Tabellenmodus', 'Mobile Bereiche', 'Details schließen', 'Sprachauswahl schließen'] },
     fr: { locale: 'fr-FR', days: ['Jour 1', 'Jour 2', 'Jour 3', 'Jour 4', 'Jour 5'], evOn: 'Événements du {d}', noEv: 'Aucun événement de points pour cette ressource le {d}.', copyFail: 'Sélectionnez et copiez le texte manuellement.', evTip: 'Touchez pour voir les événements du jour et à venir avec les points exacts', aria: ['Choisir la langue', 'Sections principales', 'Mode du tableau', 'Sections mobiles', 'Fermer les détails', 'Fermer le choix de langue'] },
-    it: { locale: 'it-IT', days: ['Giorno 1', 'Giorno 2', 'Giorno 3', 'Giorno 4', 'Giorno 5'], evOn: 'Eventi del {d}', noEv: 'Nessun evento a punti per questa risorsa il {d}.', copyFail: 'Seleziona e copia il testo manualmente.', evTip: 'Tocca per vedere gli eventi di oggi e in arrivo con i punti esatti', aria: ['Seleziona lingua', 'Sezioni principali', 'Modalità tabella', 'Sezioni mobili', 'Chiudi dettagli', 'Chiudi selettore lingua'] }
+    it: { locale: 'it-IT', days: ['Giorno 1', 'Giorno 2', 'Giorno 3', 'Giorno 4', 'Giorno 5'], evOn: 'Eventi del {d}', noEv: 'Nessun evento a punti per questa risorsa il {d}.', copyFail: 'Seleziona e copia il testo manualmente.', evTip: 'Tocca per vedere gli eventi di oggi e in arrivo con i punti esatti', aria: ['Seleziona lingua', 'Sezioni principali', 'Modalità tabella', 'Sezioni mobili', 'Chiudi dettagli', 'Chiudi selettore lingua'] },
+    ru: { locale: 'ru-RU', days: ['День 1', 'День 2', 'День 3', 'День 4', 'День 5'], evOn: 'События: {d}', noEv: 'Нет событий, дающих очки за этот ресурс в {d}.', copyFail: 'Выделите и скопируйте текст вручную.', evTip: 'Нажмите, чтобы увидеть сегодняшние и ближайшие события с точными очками', aria: ['Выбор языка', 'Основные разделы', 'Режим таблицы', 'Мобильные разделы', 'Закрыть подробности', 'Закрыть выбор языка'] }
   };
 
   /* Train Troops wording of the SvS Points Planner. What is not here comes from PLANNER_I18N. {t} is a tier such as T10. */
@@ -3639,6 +3792,26 @@
       window: 'La carica di Vicepresidente o Ministro dell’Istruzione dura 30 minuti, Advanced Training 2 ore. Avvia tutti i lotti di questo piano entro quel tempo.',
       noCamps: 'Imposta prima il livello di almeno un campo al passo 3.', noOwn: 'Inserisci al passo 3 le truppe che puoi promuovere.', nothing: 'Con quanto inserito non puoi ancora addestrare truppe. Aggiungi acceleratori e risorse al passo 2.',
       fine: 'Ogni lotto può usare fino a un minuto in più di quanto mostrato, perché l’acceleratore più piccolo è di un minuto. T12 non è incluso.'
+    },
+    ru: {
+      lead: 'Узнайте, каких бойцов можно повысить или обучить с вашими запасами и сколько очков SvS это принесёт.', step3: 'Казармы и войска',
+      bonus: 'Бонусы обучения (необязательно)', speed: 'Военный бонус: скорость обучения (%)', find: 'В «Обзоре бонусов» откройте «Военные» и скопируйте «Скорость обучения» и «Вместимость обучения».',
+      cap: 'Вместимость обучения (необязательно)', capHint: 'Максимум бойцов, которых одна казарма обучает за раз. Если казармы разного уровня, откройте детали каждой и укажите наименьшее число. Не учитывайте бафф Министра образования.',
+      seat: 'Вице-президент или Министр образования', minister: 'Министр образования', seatFx: 'Скорость обучения. Министр также увеличивает вместимость обучения.', fxSpeed: 'Скорость обучения', fxCap: 'Вместимость обучения',
+      sample: '1 000 новых бойцов T10 обучаются {t}. Сравните со своей казармой в игре.', noBonus: 'Бонусы не выбраны. Обучение занимает полное время.',
+      note3: 'Укажите уровень каждой казармы, которую хотите задействовать. Казармы без уровня не попадут в план. Игра всегда повышает войска до вашего максимального открытого ранга.',
+      t11: 'Открыты T11 (Гелиос)', helios: 'Исследование «Обучение Гелиос»', heliosFx: 'Стоимость T11', own: 'Войска, которые можно повысить до {t}', lower: 'Младшие ранги',
+      none: 'У меня нет войск для повышения', ruleNew: 'Сочетание новых войск, дающее максимум очков SvS. Обучает только два ваших высших ранга и распределяет работу между казармами.',
+      modes: ['Умный совет', 'Только повышение', 'Только обучение'],
+      rules: ['Сочетание повышения и обучения, дающее максимум очков SvS. Обучает только два ваших высших ранга и распределяет работу между казармами.', 'Только имеющиеся войска, повышенные до вашего максимального ранга.', 'Только новые войска максимального ранга, доступного каждой казарме.'],
+      day: 'Эти очки засчитываются только в {d}, когда обучение завершится.', list: 'Что делать в каждой казарме', promote: 'Повысить', train: 'Обучить', batches: 'Партий: {n} (до {m} в каждой)',
+      skipTime: 'Не используется, так как ускорения закончатся раньше. Один день ускорений даёт здесь {x} очков ({j}), а в казармах выше — не меньше {y}.', skipRes: 'Не используется, так как раньше закончится: {r}. 1M даёт здесь {x} очков ({j}), а в казармах выше — не меньше {y}.', skipMix: 'Не используется, так как раньше закончится: {r}. Казармы выше получают от него больше очков.', skipOwn: 'Не используется, так как на шаге 3 не указаны войска для повышения в этой казарме.', skipIdle: 'Эта казарма всё равно может запустить одну партию, которая завершится сама. Смотрите совет ниже.',
+      moreTime: 'Ускорения заканчиваются первыми. Ещё один день ускорений добавит около {n} очков.', moreRes: 'Первым заканчивается: {r}. Больший запас повысит ваши очки.', allUp: 'Все указанные вами войска будут повышены.',
+      keep: 'Сохраните эти ускорения для {d}. Те же ускорения в {o} дадут всего {n} очков.', other: 'В {o} эти ускорения принесут больше: {n} очков. Войска, завершившиеся в те дни, не засчитываются в {d}.',
+      idle: 'Также запустите по одной партии в каждой казарме, чтобы они завершились сами в {d}. Это займёт около {t} и добавит около {n} очков без ускорений. Они не включены в итог выше.', askCap: 'Укажите вместимость обучения на шаге 2, чтобы увидеть число партий и очки от войск без ускорений.',
+      window: 'Должность Вице-президента или Министра образования действует 30 минут, а «Продвинутое обучение» — 2 часа. Запустите все партии плана за это время.',
+      noCamps: 'Сначала укажите уровень хотя бы одной казармы на шаге 3.', noOwn: 'Укажите на шаге 3 войска, которые можно повысить.', nothing: 'Введённых запасов пока не хватает для обучения войск. Добавьте ускорения и ресурсы на шаге 2.',
+      fine: 'Каждая партия может потребовать на минуту больше, так как минимальное ускорение — 1 минута. T12 не учитываются.'
     }
   };
 
@@ -3765,6 +3938,17 @@
       differ: 'I tuoi screenshot mostrano numeri diversi. Tieni quello giusto.', missing: 'Non trovato nei tuoi screenshot: {l}. Aggiungi uno screenshot, oppure scrivilo dopo la conferma.',
       bad: 'Immagini senza nulla di leggibile: {n}. Usa screenshot interi nella dimensione originale.', failed: 'Impossibile caricare il lettore di screenshot. Riprova o usa la modalità manuale.', yes: 'Sì, usa questi numeri', no: 'Annulla',
       first: 'Prima conferma o annulla questi numeri.', done: 'Questi numeri vengono dai tuoi screenshot. Puoi ancora cambiarli qui sotto.'
+    },
+    ru: {
+      sample: 'Пример', where: 'Где найти эти экраны?',
+      way: ['Нажмите «Рюкзак» в нижней части экрана игры.', 'На вкладке ресурсов найдите Огненный кристалл и Очищенный огненный кристалл. Сделайте скриншот.', 'Нажмите кнопку с графиком в правом верхнем углу рюкзака.', 'Откроется вкладка ресурсов. Сделайте скриншот.', 'Переключитесь на вкладку «Ускорения» в том же окне и сделайте ещё один скриншот.'],
+      ways: ['Авторежим', 'Вручную'], waysFx: ['Загрузите скриншоты и подтвердите цифры', 'Введите цифры самостоятельно'], ask: 'Сделайте скриншоты этих экранов в игре, затем выберите их все сразу.',
+      screens: ['Рюкзак: страница с Огненными кристаллами и Очищенными огненными кристаллами', 'Рюкзак, кнопка графика справа вверху: вкладка «Ресурсы»', 'То же окно: вкладка «Ускорения»'], pick: 'Выбрать скриншоты', more: 'Добавить скриншоты', again: 'Загрузить новые скриншоты',
+      safe: 'Скриншоты остаются на вашем устройстве. Они распознаются в браузере и никуда не отправляются.', paste: 'На компьютере можно также вставить скриншот клавишами Ctrl+V.', busy: 'Распознаём ваши скриншоты…', check: 'Эти цифры верны?',
+      hint: 'Сравните каждое число с фрагментом скриншота над ним. Исправьте ошибки и подтвердите.', cut: 'Фрагмент скриншота', unclear: 'Не удалось чётко распознать. Введите вручную.',
+      differ: 'На ваших скриншотах указаны разные числа. Оставьте верное.', missing: 'Не найдено на скриншотах: {l}. Добавьте скриншот или введите после подтверждения.',
+      bad: 'Изображений без читаемых данных: {n}. Используйте полные скриншоты в исходном размере.', failed: 'Не удалось загрузить распознаватель скриншотов. Попробуйте снова или используйте ручной режим.', yes: 'Да, использовать эти цифры', no: 'Отмена',
+      first: 'Сначала подтвердите или отмените эти цифры.', done: 'Эти цифры взяты с ваших скриншотов. Их всё равно можно изменить ниже.'
     }
   };
 
@@ -3961,6 +4145,22 @@
       start: 'Puoi anche avviare {b} {l} con ciò che resta, anche se non finisce. SvS conta ciò che usi quando lo usi, quindi aggiunge circa {n} punti. Non sono nel totale qui sopra.',
       also: 'Usa il resto nel Centro di Ricerca', alsoFx: 'Restano {t} di acceleratori: fino a {n} punti in più.', alsoTitle: 'Centro di Ricerca, con ciò che resta', alsoSet: 'Imposta i livelli del Centro di Ricerca nel passo 3.',
       noLevels: 'Imposta prima i tuoi livelli nel passo 3.', noPick: 'Toccane almeno uno.', fine: 'Il piano completa tutto subito con gli acceleratori. I costi sono i numeri arrotondati del gioco, quindi sono possibili piccole differenze. La ricerca T12 non è inclusa.', fineEx: 'Alzare il livello di un esperto con i regali e la ricerca che si apre a Intimate non sono inclusi.'
+    },
+    ru: {
+      beta: 'Бета', betaNote: 'Раздел «Исследования» находится в бета-версии. Расчёты, советы и оформление будут улучшаться — сверьте план с игрой перед тратой ресурсов.',
+      ask: 'Какой вид исследований?', experts: 'Эксперты', types: ['Пехота', 'Копейщики', 'Стрелки'], cats: { growth: 'Развитие', economy: 'Экономика', battle: 'Бой' },
+      kindFx: ['Максимум очков: засчитывается каждый Осколок огненного кристалла. Обычно осколки заканчиваются первыми, а оставшиеся ускорения можно пустить в Исследовательский центр.', 'Развитие, Экономика и Бой. Осколки огненного кристалла не нужны, поэтому очки дают только ускорения.', 'Печати экспертов, Книги знаний и Ускорения обучения экспертов.'],
+      step3: ['Уровни исследований', 'Уровни экспертов'], steel: 'Сталь', xp: 'Текущий опыт обучения',
+      bonus: 'Бонусы исследований (необязательно)', speed: 'Бонус развития города: скорость исследований (%)', find: 'В «Обзоре бонусов» откройте «Развитие» и скопируйте «Скорость исследований».', fxSpeed: 'Скорость исследований', sample: 'Исследование на 10 дней займёт {t}.', noBonus: 'Бонусы не выбраны. Каждое исследование занимает полное время.',
+      shards: 'Осколки огненного кристалла находятся на той же странице рюкзака.', exNote: 'Одна минута обучения даёт 60 опыта обучения. Бонус скорости для обучения экспертов не учитывается.',
+      gate: 'Уровень: {b}', gateFirst: 'Сначала выберите уровень здания «{b}».', note: 'Укажите уровни как в игре. При повышении уровня автоматически выставляются необходимые предыдущие исследования.', noteEx: 'Выберите уровень каждого эксперта для плана. Если сначала поднимете его подарками, укажите итоговый уровень.',
+      hasHelios: 'У меня открыто: {h}', upTo: 'Всё изучено до уровня', firstType: 'Какой тип войск закончить первым', auto: 'Автоматически: ближайший к завершению',
+      level: 'Уровень эксперта', advanced: 'Уже повышен до {r}', sigils: 'Печати этого эксперта (для {r} нужно {n})', opens: 'Открывается на {r}',
+      modes: ['Умный совет', 'Выбрать вручную'], rules: ['Сначала Flame Squad для всех трёх родов войск, потому что это дёшево. Затем по одному роду войск за раз: Здоровье и Смертоносность, Атака и Защита, Flame Legion, Helios, Helios Training, а затем Healing и First Aid.', 'Сначала исследования, строительство и походы: Tool Enhancement, Tooling Up и Command Tactics. Затем Regimental Expansion, остальной Бой, остальное Развитие и Экономика. Сначала младшие уровни.', 'Сначала печати, так как они дают больше всего очков. Затем навык с наименьшим требованием опыта обучения, по одному уровню за раз.', 'Нажмите на нужные пункты. Необходимые перед ними добавятся автоматически.'],
+      order: 'Выполняйте в этом порядке', nothing: 'Введённых запасов пока не хватает, чтобы завершить что-либо здесь.', withNeeds: 'Включая то, что требуется открыть заранее.', needGate: 'Для «{b}» требуется {g} {n}.', needTotal: 'Для «{b}» сначала нужен суммарный уровень навыков {n}.', needLevel: 'Для «{b}» сначала нужен уровень эксперта {n}.',
+      start: 'С остатком можно также запустить {b} {l}, даже если не завершать сразу. SvS засчитывает ресурсы в момент траты, так что это добавит около {n} очков. Они не включены в итог выше.',
+      also: 'Потратить остаток в Исследовательском центре', alsoFx: 'Останется {t} ускорений: ещё до {n} очков.', alsoTitle: 'Исследовательский центр (из остатка)', alsoSet: 'Укажите уровни Исследовательского центра на шаге 3.',
+      noLevels: 'Сначала укажите ваши уровни на шаге 3.', noPick: 'Выберите хотя бы один пункт.', fine: 'План мгновенно завершает всё с помощью ускорений. Затраты соответствуют округлённым числам в игре, поэтому возможны небольшие расхождения. Исследования T12 не включены.', fineEx: 'Повышение уровня эксперта подарками и исследования, открывающиеся на уровне Intimate, не включены.'
     }
   };
 
@@ -4265,6 +4465,31 @@
       start: 'Puoi anche avviare {b} {l} e lasciarlo andare. SvS conta Cristalli di Fuoco e acceleratori quando li usi, quindi aggiunge circa {n} punti. Non sono nel totale qui sopra.',
       topAll: 'Tutto in questo piano è al livello massimo.', noLevels: 'Imposta prima i livelli degli edifici nel passaggio 3.', noPick: 'Tocca almeno un edificio.',
       fine: 'Il piano completa subito ogni potenziamento con gli acceleratori. I costi sono i numeri arrotondati mostrati dal gioco, quindi sono possibili piccole differenze.'
+    },
+    ru: {
+      btn: 'Планировщик очков SvS', back: 'Назад к калькулятору',
+      steps: ['Что делать', 'Ваши запасы', 'Уровни зданий', 'Ваш план'], next: 'Далее', prev: 'Назад', show: 'Показать план',
+      note1: 'В рюкзаке игры есть сводка ресурсов и ускорений. Скопируйте сюда колонку «Всего ресурсов», а ускорения — со вкладки «Ускорения». Сундуки с ресурсами на выбор не учитываются. Оставьте поле пустым, если ресурса нет.',
+      general: 'Общее ускорение', units: ['Дни', 'Часы', 'Минуты'], res: ['Мясо', 'Дерево', 'Уголь', 'Железо'],
+      bonus: 'Бонусы строительства (необязательно)', speed: 'Бонус развития города: скорость строительства (%)', speedHint: 'Игра прибавляет активные баффы к этому числу. Отметьте те, которые были включены, и планировщик вычтет их.',
+      nowOn: 'При считывании числа действовал бафф скорости', perm: 'Ваш постоянный бонус', low: 'Это число меньше отмеченных баффов. Проверьте оба значения.', forPlan: 'Бонусы, которые вы используете для плана',
+      where: 'Где это найти?', find: ['Нажмите на показатель силы в левом верхнем углу экрана.', 'В «Обзоре бонусов» откройте «Развитие» и скопируйте «Скорость строительства».'],
+      merc: 'Навык президента: Меркантилизм', double: 'Приказ вождя: Двойное время', pet: 'Навык питомца: Помощь строителя', vp: 'Вице-президент', supreme: '{v} (Верховный президент)',
+      agnes: 'Агнес: Управление проектами', zinman: 'Зинман: Бастион', valeria: 'Валерия: Полная готовность', lv: 'Ур. {n}',
+      fx: ['Скорость строительства', 'Время постройки', 'Снижение времени каждого улучшения (ч)', 'Стоимость мяса, дерева, угля и железа', 'Очки SvS'],
+      effect: 'С этими бонусами', tenDays: 'Улучшение на 10 дней займёт {t}.', noBonus: 'Бонусы не выбраны. Каждое улучшение занимает полное время.',
+      window: '«Двойное время» и «Помощь строителя» действуют 5 минут. Запустите все улучшения плана за это время, иначе следующие займут больше времени.',
+      todo: ['Улучшить здания', 'Исследования', 'Обучить войска'],
+      note3: 'Сначала выберите уровень Печи, затем остальных зданий. FC 9-2 означает два завершённых этапа после FC 9. Здания без уровня в план не попадают.',
+      pick: 'Выбрать уровень', match: 'Выставить максимум по уровню Печи', max: 'Макс.',
+      modes: ['Умный совет', 'Одно здание', 'Несколько зданий'],
+      rules: ['Сначала Печь и нужные для неё здания, так как она ограничивает уровень всех остальных. Затем казармы, Посольство и Командный центр, Военная академия, Лазарет и остальное.', 'Каждое здание отдельно со всеми вашими запасами. Нажмите на любое, чтобы увидеть план.', 'Выберите нужные здания. Первым улучшается здание с наименьшим уровнем, по одному полному уровню за раз.'],
+      can: 'Очки SvS, которые вы получите', days: 'Столько же очков в: {d}', power: 'Сила зданий', order: 'Улучшения по порядку', need: 'Нужно для: {b}',
+      use: 'Будет потрачено', left: 'Останется', nothing: 'Введённых запасов пока не хватает, чтобы завершить улучшение.',
+      short: 'Далее: {b} {l}. Не хватает:', withNeeds: 'Включая здания, необходимые перед этим.', setFirst: 'Для «{c}» требуется «{b}». Укажите его уровень на шаге 3.',
+      start: 'Также можно запустить {b} {l} и оставить строиться. SvS засчитывает Огненные кристаллы и ускорения в момент траты, что даст около {n} очков. Они не включены в итог выше.',
+      topAll: 'Все здания в этом плане уже на максимальном уровне.', noLevels: 'Сначала укажите уровни зданий на шаге 3.', noPick: 'Выберите хотя бы одно здание.',
+      fine: 'План мгновенно завершает каждое улучшение ускорениями. Затраты соответствуют округлённым числам в игре, поэтому возможны небольшие расхождения.'
     }
   };
 

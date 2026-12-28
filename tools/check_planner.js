@@ -10,7 +10,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it'];
+const LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it', 'ru'];
 const TYPES = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
 const RUNS = Number(process.argv[2]) || 60;
 const problems = [];

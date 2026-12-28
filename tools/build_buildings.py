@@ -11,27 +11,27 @@ import json
 import sys
 from pathlib import Path
 
-LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it']
+LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it', 'ru']
 RESOURCES = ['meat', 'wood', 'coal', 'iron', 'fire-crystal', 'refined-fire-crystal']
 FURNACE_FROM = 10  # lower Furnace levels need buildings the planner leaves out
 
 # id in the package, picture, names in the order of LANGS
 BUILDINGS = [
-    ('furnace', ['Furnace', '용광로', '熔炉', '大溶鉱炉', 'Calefactor', 'Fornalha', 'Fırın', 'حجرة الاحتراق', 'Tungku', 'Ofen', 'Chaudière', 'Fornace']),
-    ('infantry-camp', ['Infantry Camp', '방패병 병영', '盾兵营', '盾兵の兵舎', 'Cuartel Infantería', 'Acampamento de Infantaria', 'Piyade Kampı', 'معسكر المشاة', 'Kamp Infanteri', 'Infanterie Lager', 'Camp d’Infanterie', 'Campo Fanteria']),
-    ('lancer-camp', ['Lancer Camp', '창병 병영', '矛兵营', '槍兵の兵舎', 'Cuartel Lanceros', 'Acampamento de Lanceiros', 'Mızraklı Kampı', 'معسكر رماة الرمح', 'Kamp Lancer', 'Lanzenträger Lager', 'Camp des Lanciers', 'Campo Lancieri']),
-    ('marksman-camp', ['Marksman Camp', '궁병 병영', '射手营', '弓兵の兵舎', 'Cuartel Tiradores', 'Acampamento de Atiradores', 'Nişancı Kampı', 'معسكر الرماية', 'Kamp Marksman', 'Scharfschützen Lager', 'Camp des Tireurs', 'Campo Tiratori']),
-    ('embassy', ['Embassy', '대사관', '大使馆', '大使館', 'Embajada', 'Embaixada', 'Elçilik', 'السفارة', 'Kedutaan', 'Botschaft', 'Ambassade', 'Ambasciata']),
-    ('command-center', ['Command Center', '지휘부', '指挥部', '司令部', 'Centro de mando', 'Centro de Comando', 'Komuta Merkezi', 'مركز القيادة', 'Pusat Komando', 'Kommandozentrale', 'Base de Commandement', 'Centro di Comando']),
-    ('war-academy', ['War Academy', '전쟁 아카데미', '战争学院', '戦争学園', 'Academia de guerra', 'Academia de Guerra', 'Savaş Akademisi', 'أكاديمية الحرب', 'Akademi Perang', 'Kriegsakademie', 'Académie de Guerre', 'Accademia di Guerra']),
-    ('infirmary', ['Infirmary', '의무실', '军医所', '軍医所', 'Enfermería', 'Enfermaria', 'Revir', 'المستوصف', 'Rumah Sakit', 'Krankenstation', 'Infirmerie', 'Infermeria']),
-    ('research-center', ['Research Center', '연구소', '科技研究所', '科学研究所', 'Centro investigación', 'Centro de Pesquisa', 'Araştırma Merkezi', 'مركز البحوث', 'Pusat Riset', 'Forschungszentrum', 'Centre de Recherche', 'Centro di Ricerca']),
-    ('storehouse', ['Storehouse', '창고', '仓库', '倉庫', 'Almacén', 'Armazém', 'Depo', 'المستودع', 'Gudang', 'Lagerhaus', 'Entrepôt', 'Magazzino']),
-    ('hunters-hut', ["Hunter's Hut", '사냥꾼의 집', '猎人小屋', '狩人の小屋', 'Cabaña del cazador', 'Cabana do Caçador', 'Avcı Kulübesi', 'كوخ الصياد', 'Pondok Pemburu', 'Jägerhütte', 'Cabane du chasseur', 'Capanna del Cacciatore']),
-    ('sawmill', ['Sawmill', '제재소', '伐木场', '製材所', 'Aserradero', 'Serraria', 'Kereste Fabrikası', 'المنشرة', 'Penggergajian', 'Sägewerk', 'Scierie', 'Segheria']),
-    ('coal-mine', ['Coal Mine', '석탄 공장', '煤矿厂', '石炭工場', 'Mina de carbón', 'Mina de Carvão', 'Kömür Madeni', 'منجم الفحم', 'Tambang Batu Bara', 'Kohlemine', 'Mine de charbon', 'Miniera di Carbone']),
-    ('iron-mine', ['Iron Mine', '제철 공장', '铁矿厂', '鉄鉱工場', 'Mina de hierro', 'Mina de Ferro', 'Demir Madeni', 'منجم الحديد', 'Tambang Besi', 'Eisenmine', 'Mine de fer', 'Miniera di Ferro']),
-    ('barricade', ['Barricade', '바리케이드', '路障', 'バリケード', 'Barricada', 'Barricada', 'Barikat', 'المتراس', 'Barikade', 'Barrikade', 'Barricade', 'Barricata']),
+    ('furnace', ['Furnace', '용광로', '熔炉', '大溶鉱炉', 'Calefactor', 'Fornalha', 'Fırın', 'حجرة الاحتراق', 'Tungku', 'Ofen', 'Chaudière', 'Fornace', 'Печь']),
+    ('infantry-camp', ['Infantry Camp', '방패병 병영', '盾兵营', '盾兵の兵舎', 'Cuartel Infantería', 'Acampamento de Infantaria', 'Piyade Kampı', 'معسكر المشاة', 'Kamp Infanteri', 'Infanterie Lager', 'Camp d’Infanterie', 'Campo Fanteria', 'Казарма пехоты']),
+    ('lancer-camp', ['Lancer Camp', '창병 병영', '矛兵营', '槍兵の兵舎', 'Cuartel Lanceros', 'Acampamento de Lanceiros', 'Mızraklı Kampı', 'معسكر رماة الرمح', 'Kamp Lancer', 'Lanzenträger Lager', 'Camp des Lanciers', 'Campo Lancieri', 'Казарма копейщиков']),
+    ('marksman-camp', ['Marksman Camp', '궁병 병영', '射手营', '弓兵の兵舎', 'Cuartel Tiradores', 'Acampamento de Atiradores', 'Nişancı Kampı', 'معسكر الرماية', 'Kamp Marksman', 'Scharfschützen Lager', 'Camp des Tireurs', 'Campo Tiratori', 'Казарма стрелков']),
+    ('embassy', ['Embassy', '대사관', '大使馆', '大使館', 'Embajada', 'Embaixada', 'Elçilik', 'السفارة', 'Kedutaan', 'Botschaft', 'Ambassade', 'Ambasciata', 'Посольство']),
+    ('command-center', ['Command Center', '지휘부', '指挥部', '司令部', 'Centro de mando', 'Centro de Comando', 'Komuta Merkezi', 'مركز القيادة', 'Pusat Komando', 'Kommandozentrale', 'Base de Commandement', 'Centro di Comando', 'Командный центр']),
+    ('war-academy', ['War Academy', '전쟁 아카데미', '战争学院', '戦争学園', 'Academia de guerra', 'Academia de Guerra', 'Savaş Akademisi', 'أكاديمية الحرب', 'Akademi Perang', 'Kriegsakademie', 'Académie de Guerre', 'Accademia di Guerra', 'Военная академия']),
+    ('infirmary', ['Infirmary', '의무실', '军医所', '軍医所', 'Enfermería', 'Enfermaria', 'Revir', 'المستوصف', 'Rumah Sakit', 'Krankenstation', 'Infirmerie', 'Infermeria', 'Лазарет']),
+    ('research-center', ['Research Center', '연구소', '科技研究所', '科学研究所', 'Centro investigación', 'Centro de Pesquisa', 'Araştırma Merkezi', 'مركز البحوث', 'Pusat Riset', 'Forschungszentrum', 'Centre de Recherche', 'Centro di Ricerca', 'Исследовательский центр']),
+    ('storehouse', ['Storehouse', '창고', '仓库', '倉庫', 'Almacén', 'Armazém', 'Depo', 'المستودع', 'Gudang', 'Lagerhaus', 'Entrepôt', 'Magazzino', 'Склад']),
+    ('hunters-hut', ["Hunter's Hut", '사냥꾼의 집', '猎人小屋', '狩人の小屋', 'Cabaña del cazador', 'Cabana do Caçador', 'Avcı Kulübesi', 'كوخ الصياد', 'Pondok Pemburu', 'Jägerhütte', 'Cabane du chasseur', 'Capanna del Cacciatore', 'Хижина охотника']),
+    ('sawmill', ['Sawmill', '제재소', '伐木场', '製材所', 'Aserradero', 'Serraria', 'Kereste Fabrikası', 'المنشرة', 'Penggergajian', 'Sägewerk', 'Scierie', 'Segheria', 'Лесопилка']),
+    ('coal-mine', ['Coal Mine', '석탄 공장', '煤矿厂', '石炭工場', 'Mina de carbón', 'Mina de Carvão', 'Kömür Madeni', 'منجم الفحم', 'Tambang Batu Bara', 'Kohlemine', 'Mine de charbon', 'Miniera di Carbone', 'Угольная шахта']),
+    ('iron-mine', ['Iron Mine', '제철 공장', '铁矿厂', '鉄鉱工場', 'Mina de hierro', 'Mina de Ferro', 'Demir Madeni', 'منجم الحديد', 'Tambang Besi', 'Eisenmine', 'Mine de fer', 'Miniera di Ferro', 'Железная шахта']),
+    ('barricade', ['Barricade', '바리케이드', '路障', 'バリケード', 'Barricada', 'Barricada', 'Barikat', 'المتراس', 'Barikade', 'Barrikade', 'Barricade', 'Barricata', 'Баррикада']),
 ]
 
 # (building, level): {resource: count}. WoSTools and WoS Guru agree on these.

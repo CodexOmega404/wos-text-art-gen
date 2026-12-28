@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
-LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it']
+LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it', 'ru']
 errors = []
 
 
@@ -25,7 +25,7 @@ def numbers(value):
 def check_text(where, value, compare_numbers=False):
     if not isinstance(value, dict) or set(value) != set(LANGS):
         missing = sorted(set(LANGS) - set(value if isinstance(value, dict) else {}))
-        errors.append(f'{where}: needs exactly the 12 languages, missing {missing}')
+        errors.append(f'{where}: needs exactly the {len(LANGS)} languages, missing {missing}')
         return
     for lang, words in value.items():
         if not isinstance(words, str) or not words.strip():
