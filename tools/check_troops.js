@@ -50,11 +50,12 @@ function bill(player, kind, from, to, n) {
 function check(name, player, mode, result) {
   const left = { seconds: player.have.min * 60, res: RES.map(r => player.have[r]) };
   const own = Object.fromEntries(KINDS.map(k => [k, { ...(player.camps[k] || {}).own }]));
+  const maxTop = Math.max(...Object.values(player.camps).map(topOf));
   let points = 0;
   result.lines.forEach(line => {
     const [kind, from, to, n] = line.split('|').map((v, i) => (i ? Number(v) : v));
     const top = topOf(player.camps[kind]);
-    if (from ? mode === 2 || to !== top : mode === 1 || to > top || to < top - (mode ? 0 : 1)) problems.push(`${name}: ${line} should not be in this plan`);
+    if (from ? mode === 2 || to !== top : mode === 1 || to !== top || top !== maxTop) problems.push(`${name}: ${line} should not be in this plan`);
     const b = bill(player, kind, from, to, n);
     left.seconds -= b.seconds;
     b.res.forEach((v, i) => { left.res[i] -= v; });
@@ -71,10 +72,11 @@ function check(name, player, mode, result) {
   result.skip.forEach(s => {
     const [kind, k, x, y] = s.split('|');
     const top = topOf(player.camps[kind]);
-    if ((k === 'own') !== (mode === 1 && !Object.entries(own[kind]).some(([t, n]) => t < top && n > 0))) problems.push(`${name}: ${s} is the wrong reason`);
+    const hasOwn = Object.entries(own[kind]).some(([t, n]) => t < top && n > 0);
+    if ((k === 'own') !== (mode === 1 && !hasOwn)) problems.push(`${name}: ${s} is the wrong reason`);
+    if ((k === 'tier') !== (mode !== 1 && top < maxTop && (mode === 2 || !hasOwn))) problems.push(`${name}: ${s} is the wrong reason`);
     if (!x) return;
-    const mine = Array.from({ length: top }, (_, from) => from).filter(from => (from ? mode !== 2 && own[kind][from] > 0 : mode !== 1)).map(from => each(kind, from, top, k));
-    if (!mode && top > 1) mine.push(each(kind, 0, top - 1, k));
+    const mine = Array.from({ length: top }, (_, from) => from).filter(from => (from ? mode !== 2 && own[kind][from] > 0 : mode !== 1 && top === maxTop)).map(from => each(kind, from, top, k));
     const theirs = result.lines.map(l => { const [a, from, to] = l.split('|'); return each(a, Number(from), Number(to), k); });
     if (Math.abs(Math.max(...mine) - x) > 1 || Math.abs(Math.min(...theirs) - y) > 1 || Number(x) >= Number(y)) problems.push(`${name}: ${s}, should be ${Math.max(...mine)} and ${Math.min(...theirs)}`);
   });
@@ -83,7 +85,7 @@ function check(name, player, mode, result) {
   Object.keys(player.camps).forEach(kind => {
     const top = topOf(player.camps[kind]);
     for (let from = 0; from < top; from += 1) {
-      if (from ? mode === 2 || !(own[kind][from] > 0) : mode === 1) continue;
+      if (from ? mode === 2 || !(own[kind][from] > 0) : mode === 1 || top !== maxTop) continue;
       const n = Math.ceil(100 / bill(player, kind, from, top, 1).points); // a plan drops lines of a troop or two
       if (from && own[kind][from] < n) continue;
       const b = bill(player, kind, from, top, n);
@@ -228,13 +230,13 @@ async function main() {
   const kept = await page.evaluate(() => ['[data-tr-level="infantry"]', '[data-tr-helios="infantry"]', '[data-tr-own="infantry|10"]', '[data-tr-own="infantry|3"]'].map(s => document.querySelector(s).value).join(' ') + document.querySelector('#tr-t11-infantry').checked);
   if (kept !== 'FC10 4 1234 77true') problems.push(`after a reload: ${kept}`);
 
-  /* One day at 100% speed: 960 T11 (72,000 points) or 1,136.8 T10 (68,210). A camp without T11 is left out, whatever its level. */
+  /* A camp without T11 is skipped for new troops whenever T11 is unlocked in another camp, even when resources are tight. */
   const high = { level: 'FC9', t11: true, helios: 0, own: {} };
   for (const level of ['FC8', 'FC10']) {
-    await enter(page, { camps: { infantry: high, lancer: { ...high, level, t11: false }, marksman: high }, bonus: { ...NONE, speed: 100, cap: 1000 }, have: { ...plenty, min: 14400 }, valeria: 0 });
+    await enter(page, { camps: { infantry: high, lancer: { ...high, level, t11: false }, marksman: high }, bonus: { ...NONE, speed: 100, cap: 1000 }, have: { min: 126000, meat: 6.88e8, wood: 6.75e8, coal: 1.36e8, iron: 3.3e7 }, valeria: 9 });
     await page.click('[data-tr-mode="0"]');
     const r = await read(page);
-    if (r.skip.join() !== 'lancer|min|68210|72000' || !r.text.includes('gives 68,210 points with T10 here, and at least 72,000') || !r.text.includes('It can still run one batch')) problems.push(`left-out camp: ${r.skip} ${r.lines}`);
+    if (r.skip.join() !== 'lancer|tier' || !r.text.includes('trains T10') || !r.text.includes('highest unlocked tier (T11)') || r.lines.some(l => !l.includes('|0|11|'))) problems.push(`left-out camp: ${r.skip} ${r.lines}`);
   }
 
   /* "No troops to promote" hides the boxes, ignores what was typed, survives a reload, and gives the numbers back */

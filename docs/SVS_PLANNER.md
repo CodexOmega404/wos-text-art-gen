@@ -77,12 +77,12 @@ Same four steps: what to do, what you have and the training bonuses, camps with 
 
 **How it decides**
 
-- Smart suggestion solves for the most points (simplex method) with the speedups, the four resources and the owned troops as limits. It trains only the two highest tiers of each camp, although lower tiers give more points per resource, because players rarely want those troops. When plans tie, the one with the shortest busiest camp wins, so camps share the work.
-- Promote only and Train only use one of the two. Train only uses the highest tier.
-- Promotions always go to the highest unlocked tier, as the game does (WoS Guru).
-- "I have no troops to promote" in step 3 hides the promotion boxes and "Promote only", and numbers typed before don't count. They come back when it is unticked.
-- A camp set in step 3 but not used stays in the list with the reason. If one thing alone runs out, it compares the points of a day of speedups (or 1M of the resource) in that camp and in the camps used. T11 gives 75 points for 180 seconds, T10 60 for 152, so with speedups as the limit a camp without T11 is left out. The camp's level itself plays no part.
-- "Finish by itself" is one full batch per camp from what the plan leaves over. It is not in the total.
+- Smart suggestion solves for the most points (simplex method) with the speedups, the four resources and the owned troops as limits. New troop training always focuses exclusively on the highest unlocked tier across the chosen camps (for example T11 Helios when unlocked), never training lower-tier troops for minor SvS point gains at the cost of combat strength. When plans tie, the one with the shortest busiest camp wins, so camps share the work.
+- Promote only and Train only use one of the two. Train only trains new troops in the highest unlocked tier across the chosen camps.
+- Promotions always go to the highest unlocked tier of each camp, as the game does (WoS Guru).
+- "I have no troops to promote" in step 3 hides the promotion boxes and the mode selector (since only highest-tier new troop training applies), and numbers typed before don't count. They come back when it is unticked.
+- A camp set in step 3 but not used stays in the list with the reason. A camp capped at a lower tier (such as T10 when another camp has T11 unlocked) with no troops to promote is skipped with a note explaining the plan focuses on the highest unlocked tier. If one resource or speedups alone runs out among eligible camps, it compares the points of a day of speedups (or 1M of the resource) in that camp and in the camps used.
+- "Finish by itself" is one full batch per eligible camp from what the plan leaves over. It is not in the total.
 
 **Formulas**
 
