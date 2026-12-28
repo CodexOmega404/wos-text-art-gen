@@ -1,0 +1,206 @@
+name: Daily Event Guide Sync
+
+on:
+  schedule:
+    # 00:41 UTC = 08:41 AM Asia/Manila (PHT)
+    - cron: '41 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-event-sync
+  cancel-in-progress: false
+
+jobs:
+  daily-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out gemini branch
+        uses: actions/checkout@v4
+        with:
+          ref: gemini
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright outside repo
+        run: |
+          mkdir -p /tmp/pw
+          npm --prefix /tmp/pw install --no-save playwright
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Run calendar update and checks
+        id: sync
+        run: |
+          set +e
+          TODAY_UTC=$(date -u +%Y-%m-%d)
+          echo "today=$TODAY_UTC" >> "$GITHUB_OUTPUT"
+
+          python3 tools/update_calendar.py > /tmp/update_report.txt 2>&1
+          UPDATE_RC=$?
+          cat /tmp/update_report.txt
+
+          if [ "$UPDATE_RC" -ne 0 ]; then
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            echo "reason=update_calendar.py could not read wosguru.com safely (exit $UPDATE_RC)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          python3 tools/validate_data.py > /tmp/validate_report.txt 2>&1
+          VAL_RC=$?
+          cat /tmp/validate_report.txt
+
+          if [ "$VAL_RC" -ne 0 ]; then
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            echo "reason=validate_data.py reported errors (likely a new event needing 13-language details in data/events.json)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          NODE_PATH=/tmp/pw/node_modules node tools/check_page.js --part=1/2 > /tmp/page1_report.txt 2>&1
+          P1_RC=$?
+          cat /tmp/page1_report.txt
+
+          NODE_PATH=/tmp/pw/node_modules node tools/check_page.js --part=2/2 > /tmp/page2_report.txt 2>&1
+          P2_RC=$?
+          cat /tmp/page2_report.txt
+
+          if [ "$P1_RC" -ne 0 ] || [ "$P2_RC" -ne 0 ]; then
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            echo "reason=check_page.js reported problems (part1=$P1_RC, part2=$P2_RC)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Guardrail: only files under data/ may be modified
+          NON_DATA=$(git status --porcelain | awk '{print $2}' | grep -v '^data/' || true)
+          if [ -n "$NON_DATA" ]; then
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+            echo "reason=Unexpected changes outside data/: $NON_DATA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ -n "$(git status --porcelain -- data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore(data): daily event sync (${TODAY_UTC})"
+            git push origin HEAD:gemini
+            PUSH_RC=$?
+            if [ "$PUSH_RC" -ne 0 ]; then
+              echo "status=failed" >> "$GITHUB_OUTPUT"
+              echo "reason=git push to gemini failed (exit $PUSH_RC)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          echo "status=ok" >> "$GITHUB_OUTPUT"
+
+      - name: Verify live calendar.json on guide.oxpro.stream
+        id: verify_live
+        if: steps.sync.outputs.status == 'ok' && steps.sync.outputs.published == 'true'
+        run: |
+          TODAY_UTC="${{ steps.sync.outputs.today }}"
+          sleep 90
+          LIVE_OK=false
+          LIVE_DATE="unknown"
+          for i in 1 2 3 4 5 6; do
+            LIVE_DATE=$(curl -sf "https://guide.oxpro.stream/data/calendar.json?t=$(date +%s)" | python3 -c "import sys,json; print(json.load(sys.stdin).get('checked',''))" 2>/dev/null || echo "fetch-error")
+            echo "Attempt $i: live checked date = $LIVE_DATE (expected $TODAY_UTC)"
+            if [ "$LIVE_DATE" = "$TODAY_UTC" ]; then
+              LIVE_OK=true
+              break
+            fi
+            sleep 25
+          done
+          echo "live_ok=$LIVE_OK" >> "$GITHUB_OUTPUT"
+          echo "live_date=$LIVE_DATE" >> "$GITHUB_OUTPUT"
+
+      - name: Report changes or failures via GitHub Issue
+        uses: actions/github-script@v7
+        env:
+          SYNC_STATUS: ${{ steps.sync.outputs.status }}
+          SYNC_REASON: ${{ steps.sync.outputs.reason }}
+          SYNC_PUBLISHED: ${{ steps.sync.outputs.published }}
+          TODAY_UTC: ${{ steps.sync.outputs.today }}
+          LIVE_OK: ${{ steps.verify_live.outputs.live_ok }}
+          LIVE_DATE: ${{ steps.verify_live.outputs.live_date }}
+        with:
+          script: |
+            const fs = require('fs');
+            const read = p => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8').trim() : '');
+            const report = read('/tmp/update_report.txt');
+            const valReport = read('/tmp/validate_report.txt');
+            const p1Report = read('/tmp/page1_report.txt');
+            const p2Report = read('/tmp/page2_report.txt');
+
+            const status = process.env.SYNC_STATUS || 'failed';
+            const reason = process.env.SYNC_REASON || '';
+            const published = process.env.SYNC_PUBLISHED === 'true';
+            const today = process.env.TODAY_UTC;
+            const liveFailed = status === 'ok' && published && process.env.LIVE_OK !== 'true';
+
+            const hasEventDiff = /^\s+(ADDED|REMOVED):/m.test(report);
+            const hasAttention = [
+              /NEW EVENTS .*?: (?!none$)/m,
+              /NEW GUIDE PAGES .*?: (?!none$)/m,
+              /CHANGED GUIDE PAGES .*?: (?!none$)/m,
+              /UNREADABLE GUIDE PAGES .*?: (?!none$)/m
+            ].some(re => re.test(report));
+
+            // Stay silent when everything passed and only checked date or visible weeks rolled over.
+            if (status === 'ok' && !liveFailed && !hasEventDiff && !hasAttention) {
+              core.info('Only checked date / visible weeks changed. Staying silent.');
+              return;
+            }
+
+            const failed = status !== 'ok' || liveFailed;
+            const headline = failed
+              ? `Daily run, 8:41 AM — Failed (${today})`
+              : `Daily run, 8:41 AM — Event updates (${today})`;
+
+            const sections = [
+              `Daily run, 8:41 AM (${today} UTC)`,
+              '',
+              failed
+                ? `**Status:** Failed — ${liveFailed ? `live \`guide.oxpro.stream/data/calendar.json\` still showed \`${process.env.LIVE_DATE}\` instead of \`${today}\`.` : reason}`
+                : `**Status:** ${published ? 'Published to `gemini` and confirmed live on `guide.oxpro.stream`.' : 'Checked (no calendar file changes needed).'}`,
+              '',
+              '### Calendar Report',
+              '```',
+              report || '(no output)',
+              '```'
+            ];
+
+            if (valReport && status !== 'ok') {
+              sections.push('### Validation Output', '```', valReport, '```');
+            }
+            if ((p1Report || p2Report) && reason.includes('check_page.js')) {
+              sections.push('### Page Check Output', '```', [p1Report, p2Report].filter(Boolean).join('\n\n'), '```');
+            }
+            if (hasAttention) {
+              sections.push('', '> **Action needed:** New or changed event details/guides were flagged above. Ask Gemini to add or update the 13-language entries in `data/events.json`.');
+            }
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: headline,
+              body: sections.join('\n')
+            });
+
+            if (failed) {
+              core.setFailed(liveFailed ? 'Live verification failed' : reason);
+            }

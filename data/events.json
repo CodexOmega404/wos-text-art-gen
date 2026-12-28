@@ -1445,7 +1445,7 @@
    },
    "guide": "svs"
   },
-  "iwl-signup": {
+   "iwl-signup": {
    "name": {
     "en": "Icefire Warhymn League Sign-up",
     "ko": "IWL 등록",
@@ -1460,7 +1460,8 @@
     "fr": "Inscription à l’IWL",
     "it": "Iscrizione IWL",
     "ru": "Регистрация в Лигу Ледяного Огня"
-   }
+   },
+   "guide": "iwl"
   },
   "iwl": {
    "name": {
@@ -1477,7 +1478,8 @@
     "fr": "Manches de l’IWL",
     "it": "Turni IWL",
     "ru": "Раунды Лиги Ледяного Огня"
-   }
+   },
+   "guide": "iwl"
   },
   "crazyjoe": {
    "name": {
@@ -3721,6 +3723,57 @@
      "ru": "Кто удерживает центральное здание по истечении времени, получает 50 000 бонусных очков. Настоящие войска не теряются."
     }
    ]
+  },
+  "iwl": {
+   "url": "https://wosguru.com/iwl",
+   "checked": "2026-12-28",
+   "summary": [
+    {
+     "en": "A solo auto-battled tournament open from Furnace 30. Register during sign-up for 300 Testaments and set three formations; real troops are never lost.",
+     "ko": "용광로 30부터 참가하는 자동 진행 개인 토너먼트입니다. 등록 기간에 신청하면 성약 300을 받고 편성 3개를 설정하며, 실제 병력은 손실되지 않습니다.",
+     "zh": "熔炉30级起可参加的自动战斗个人锦标赛。报名可领300誓约并设置三支编队，不会损失真实部队。",
+     "ja": "大溶鉱炉30から参加できる自動進行の個人トーナメントです。登録で誓約300を受け取り3編成を設定します。実際の兵士は失われません。",
+     "es": "Torneo individual automático desde Horno 30. Inscríbete para recibir 300 Testamentos y configura tres formaciones; nunca pierdes tropas reales.",
+     "pt": "Torneio solo automático a partir da Fornalha 30. Inscreva-se para ganhar 300 Testamentos e defina três formações; tropas reais nunca são perdidas.",
+     "tr": "Ocak 30’dan itibaren açılan otomatik bireysel turnuvadır. Kayıt döneminde katılarak 300 Ahit alın ve üç diziliş ayarlayın; gerçek birlikler kaybedilmez.",
+     "ar": "بطولة فردية تلقائية مفتوحة من الفرن 30. سجّل خلال فترة التسجيل لتحصل على 300 وصية واضبط ثلاث تشكيلات؛ لا تُفقد القوات الحقيقية أبدًا.",
+     "id": "Turnamen solo otomatis yang terbuka mulai Tungku 30. Daftar saat registrasi untuk 300 Testament dan atur tiga formasi; pasukan asli tidak pernah hilang.",
+     "de": "Ein automatisches Einzelturnier ab Ofen 30. Melde dich für 300 Testamente an und stelle drei Formationen ein; echte Truppen gehen nie verloren.",
+     "fr": "Tournoi solo automatique ouvert dès le Fourneau 30. Inscrivez-vous pour recevoir 300 Testaments et configurez trois formations ; aucune vraie troupe n’est perdue.",
+     "it": "Torneo individuale automatico aperto da Fornace 30. Iscriviti per ottenere 300 Testamenti e imposta tre formazioni; le truppe reali non si perdono mai.",
+     "ru": "Одиночный турнир с автобоями, доступный с Печи 30. Зарегистрируйтесь за 300 Заветов и настройте три отряда — настоящие войска не погибают."
+    },
+    {
+     "en": "Qualifiers run up to 10 automatic rounds on Wednesday, and the top 64 advance to Thursday–Saturday brackets. Even eliminated players can predict matches for free shop rewards.",
+     "ko": "수요일 예선은 최대 10라운드 자동 진행되며 상위 64명이 목~토 토너먼트에 진출합니다. 탈락해도 승부 예측으로 무료 상점 보상을 얻을 수 있습니다.",
+     "zh": "周三预选赛最多自动进行10轮，前64名晋级周四至周六淘汰赛。即使被淘汰，也可通过竞猜赢取免费商店奖励。",
+     "ja": "水曜の予選は最大10ラウンドの自動対戦で、上位64名が木〜土の本戦へ進みます。敗退しても勝敗予想で無料ショップ報酬を得られます。",
+     "es": "Las clasificatorias juegan hasta 10 rondas automáticas el miércoles y los 64 mejores pasan al cuadro de jueves a sábado. Aunque quedes eliminado, predice combates para premios gratis.",
+     "pt": "As eliminatórias têm até 10 rodadas automáticas na quarta e os 64 melhores avançam para quinta a sábado. Mesmo eliminado, dá para palpitar nos duelos e ganhar recompensas grátis.",
+     "tr": "Çarşamba elemeleri en fazla 10 otomatik tur sürer ve ilk 64 Perşembe–Cumartesi eşleşmelerine kalır. Elenseniz bile maç tahminleriyle ücretsiz mağaza ödülleri kazanabilirsiniz.",
+     "ar": "تُقام التصفيات الأربعاء حتى 10 جولات تلقائية ويتأهل أفضل 64 إلى الأدوار الإقصائية من الخميس إلى السبت. حتى بعد الخروج يمكنك التوقع لمكافآت المتجر المجانية.",
+     "id": "Kualifikasi berlangsung hingga 10 ronde otomatis pada Rabu, dan 64 besar melaju ke babak Kamis–Sabtu. Meski gugur, kamu tetap bisa menebak laga untuk hadiah toko gratis.",
+     "de": "Die Qualifikation läuft mittwochs über bis zu 10 automatische Runden; die Top 64 erreichen die K.-o.-Phase von Donnerstag bis Samstag. Auch Ausgeschiedene können gratis tippen.",
+     "fr": "Les qualifications comptent jusqu’à 10 manches automatiques mercredi et le top 64 avance aux phases de jeudi à samedi. Même éliminé, pronostiquez pour des récompenses gratuites.",
+     "it": "Le qualificazioni durano fino a 10 turni automatici mercoledì e i primi 64 avanzano al tabellone da giovedì a sabato. Anche se eliminato puoi fare pronostici per premi gratis.",
+     "ru": "Отборочные проходят в среду до 10 авто-раундов, и топ-64 выходят в плей-офф с четверга по субботу. Даже после вылета можно делать прогнозы ради бесплатных наград магазина."
+    },
+    {
+     "en": "Only permanent stats such as gear, charms, research and pets apply. City bonuses, president skills, titles and temporary buffs have no effect.",
+     "ko": "장비, 부적, 연구, 펫 같은 영구 능력치만 적용됩니다. 도시 버프, 대통령 스킬, 직책, 일시적 전투 버프는 효과가 없습니다.",
+     "zh": "仅装备、宝石、科研和宠物等永久属性生效。城市增益、执政官技能、官职和临时战斗增益均无效。",
+     "ja": "装備・宝石・研究・ペットなどの恒久ステータスのみ反映されます。都市バフ・執政官スキル・役職・一時バフは無効です。",
+     "es": "Solo cuentan las estadísticas permanentes como equipo, amuletos, investigación y mascotas. Los bonos de ciudad, habilidades presidenciales, títulos y mejoras temporales no aplican.",
+     "pt": "Apenas atributos permanentes como equipamentos, amuletos, pesquisa e mascotes valem. Bônus da cidade, habilidades de presidente, títulos e buffs temporários não têm efeito.",
+     "tr": "Yalnızca ekipman, tılsım, araştırma ve evcil hayvan gibi kalıcı istatistikler geçerlidir. Şehir bonusları, başkan becerileri, unvanlar ve geçici güçlendirmeler işlemez.",
+     "ar": "تُحتسب فقط الإحصاءات الدائمة مثل العتاد والتمائم والأبحاث والحيوانات الأليفة. مكافآت المدينة ومهارات الرئيس والألقاب والتعزيزات المؤقتة بلا أثر.",
+     "id": "Hanya statistik permanen seperti perlengkapan, jimat, riset, dan pet yang berlaku. Bonus kota, skill presiden, gelar, dan buff sementara tidak berpengaruh.",
+     "de": "Es zählen nur dauerhafte Werte wie Ausrüstung, Talismane, Forschung und Haustiere. Stadtboni, Präsidentenfähigkeiten, Titel und temporäre Buffs wirken nicht.",
+     "fr": "Seules les statistiques permanentes (équipement, charmes, recherche, animaux) comptent. Bonus de ville, compétences présidentielles, titres et buffs temporaires sont sans effet.",
+     "it": "Contano solo le statistiche permanenti come equipaggiamento, amuleti, ricerca e animali. Bonus città, abilità del presidente, titoli e buff temporanei non hanno effetto.",
+     "ru": "Учитываются только постоянные характеристики: снаряжение, амулеты, исследования и питомцы. Бонусы города, навыки президента, титулы и временные баффы не действуют."
+    }
+   ]
   }
  },
  "actions": {
@@ -5558,82 +5611,52 @@
   }
  ],
  "update": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "items": [
    {
-    "en": "New: Do Research in the SvS planner (Beta)",
-    "ko": "신규: SvS 플래너 연구하기 (베타)",
-    "zh": "新增：SvS 规划“进行研究”（测试版）",
-    "ja": "新機能：SvSプランナーの研究（ベータ版）",
-    "es": "Nuevo: Investigar en el plan SvS (Beta)",
-    "pt": "Novo: Pesquisar no plano SvS (Beta)",
-    "tr": "Yeni: SvS planında Araştırma Yap (Beta)",
-    "ar": "جديد: إجراء بحث في مخطط SvS (تجريبي)",
-    "id": "Baru: Lakukan Riset di rencana SvS (Beta)",
-    "de": "Neu: Forschen im SvS-Planer (Beta)",
-    "fr": "Nouveau : Rechercher dans le plan SvS (bêta)",
-    "it": "Novità: Fai ricerca nel piano SvS (Beta)",
-    "ru": "Новое: раздел «Исследования» в планировщике SvS (Бета)"
+    "en": "Added Russian language support (13 languages total)",
+    "ko": "러시아어 지원 추가 (총 13개 언어)",
+    "zh": "新增俄语支持（共13种语言）",
+    "ja": "ロシア語に対応（全13言語）",
+    "es": "Se añadió soporte para ruso (13 idiomas en total)",
+    "pt": "Adicionado suporte ao russo (13 idiomas no total)",
+    "tr": "Rusça dil desteği eklendi (toplam 13 dil)",
+    "ar": "أُضيف دعم اللغة الروسية (13 لغة إجمالًا)",
+    "id": "Dukungan bahasa Rusia ditambahkan (total 13 bahasa)",
+    "de": "Russisch als Sprache ergänzt (insgesamt 13 Sprachen)",
+    "fr": "Ajout du russe (13 langues au total)",
+    "it": "Aggiunto il supporto al russo (13 lingue in totale)",
+    "ru": "Добавлена поддержка русского языка (всего 13 языков)"
    },
    {
-    "en": "SvS planner reads your stock from screenshots",
-    "ko": "SvS 플래너: 스크린샷에서 보유 자원 읽기",
-    "zh": "SvS 规划可从截图读取您的资源",
-    "ja": "SvSプランナーがスクショから資源を読み取り",
-    "es": "El plan SvS lee tus recursos de capturas",
-    "pt": "O plano SvS lê seus recursos de capturas",
-    "tr": "SvS planı kaynaklarını ekran görüntüsünden okur",
-    "ar": "مخطط SvS يقرأ مواردك من لقطات الشاشة",
-    "id": "Rencana SvS membaca stokmu dari tangkapan layar",
-    "de": "SvS-Planer liest deinen Vorrat aus Screenshots",
-    "fr": "Le plan SvS lit vos ressources sur captures",
-    "it": "Il piano SvS legge le risorse dagli screenshot",
-    "ru": "Планировщик SvS теперь считывает запасы со скриншотов"
+    "en": "SvS troop planner now focuses new training on your highest unlocked tier",
+    "ko": "SvS 병력 플래너가 신규 훈련을 최고 해금 티어에 집중합니다",
+    "zh": "SvS 士兵规划现将新兵训练集中在已解锁的最高等级",
+    "ja": "SvS訓練プランナーが新規訓練を解放済みの最高ティアに集中",
+    "es": "El plan de tropas SvS ahora enfoca el entrenamiento nuevo en tu nivel más alto",
+    "pt": "O plano de tropas SvS agora foca novos treinos no seu nível mais alto",
+    "tr": "SvS birlik planı artık yeni eğitimi en yüksek açık kademeye odaklar",
+    "ar": "يركز مخطط قوات SvS الآن التدريب الجديد على أعلى مستوى مفتوح",
+    "id": "Rencana pasukan SvS kini fokus melatih tier tertinggi yang terbuka",
+    "de": "SvS-Truppenplaner fokussiert neues Training auf deine höchste Stufe",
+    "fr": "Le plan de troupes SvS concentre l’entraînement sur votre plus haut palier",
+    "it": "Il piano truppe SvS ora concentra il nuovo addestramento sul livello più alto",
+    "ru": "Планировщик войск SvS теперь фокусирует обучение на высшем открытом уровне"
    },
    {
-    "en": "Officer Project now shows its points and targets",
-    "ko": "사관의 계획 점수와 목표 추가",
-    "zh": "士官计划现已显示积分和目标",
-    "ja": "士官計画のポイントと目標を追加",
-    "es": "Proyecto de oficial ya muestra puntos y metas",
-    "pt": "Projeto de Oficial agora mostra pontos e metas",
-    "tr": "Subay Projesi artık puanları ve hedefleri gösteriyor",
-    "ar": "مسؤول المشروع: أُضيفت النقاط والأهداف",
-    "id": "Officer Project kini menampilkan poin dan target",
-    "de": "Offiziersprojekt zeigt jetzt Punkte und Ziele",
-    "fr": "Projet d’Officier affiche ses points et paliers",
-    "it": "Progetto Ufficiali ora mostra punti e traguardi",
-    "ru": "В «Проекте офицера» теперь показаны очки и цели"
-   },
-   {
-    "en": "SvS troop planner now says why a camp is left out",
-    "ko": "SvS 병력 플래너: 병영이 빠진 이유 표시",
-    "zh": "SvS 士兵规划现会说明兵营未使用的原因",
-    "ja": "SvS 訓練プラン：使わない兵舎の理由を表示",
-    "es": "Plan de tropas SvS: por qué no se usa un cuartel",
-    "pt": "Plano de tropas SvS: por que um acampamento fica fora",
-    "tr": "SvS birlik planı: bir kamp neden kullanılmıyor",
-    "ar": "مخطط قوات SvS يوضح سبب استبعاد معسكر",
-    "id": "Rencana pasukan SvS: alasan kamp tidak dipakai",
-    "de": "SvS-Truppenplan sagt, warum ein Lager fehlt",
-    "fr": "Plan de troupes SvS : pourquoi un camp est exclu",
-    "it": "Piano truppe SvS: perché un campo è escluso",
-    "ru": "Планировщик войск SvS теперь объясняет, почему казарма не используется"
-   },
-   {
-    "en": "6 new mascots visit the guide, 24 in total. Tap one to see its trick",
-    "ko": "새 마스코트 6종 추가, 총 24종. 누르면 재주를 부려요",
-    "zh": "新增 6 个吉祥物，共 24 个。点一下就会表演",
-    "ja": "新マスコット6種を追加、全24種。タップすると芸をします",
-    "es": "6 mascotas nuevas, 24 en total. Toca una para ver su truco",
-    "pt": "6 novos mascotes, 24 no total. Toque em um para ver o truque",
-    "tr": "6 yeni maskot, toplam 24. Numarasını görmek için birine dokun",
-    "ar": "6 شخصيات مرحة جديدة، والمجموع 24. اضغط على إحداها لترى حركتها",
-    "id": "6 maskot baru, total 24. Ketuk salah satu untuk melihat aksinya",
-    "de": "6 neue Maskottchen, insgesamt 24. Tippe eins an für seinen Trick",
-    "fr": "6 nouvelles mascottes, 24 au total. Touchez-en une pour voir son tour",
-    "it": "6 nuove mascotte, 24 in totale. Toccane una per vedere il suo numero",
-    "ru": "В гид заглянули 6 новых маскотов, всего 24. Нажмите на любого, чтобы увидеть его трюк"
+    "en": "Added event guide for Icefire Warhymn League",
+    "ko": "IWL 이벤트 가이드 추가",
+    "zh": "新增冰火战歌联赛活动指南",
+    "ja": "氷炎戦歌リーグのイベントガイドを追加",
+    "es": "Se añadió la guía de la Liga del Himno de Guerra de Hielo y Fuego",
+    "pt": "Adicionado guia do evento IWL",
+    "tr": "IWL etkinlik rehberi eklendi",
+    "ar": "أُضيف دليل فعالية IWL",
+    "id": "Panduan acara IWL ditambahkan",
+    "de": "Event-Guide für die IWL hinzugefügt",
+    "fr": "Ajout du guide d’événement IWL",
+    "it": "Aggiunta la guida evento IWL",
+    "ru": "Добавлен гайд по событию «Лига Ледяного Огня»"
    }
   ]
  }

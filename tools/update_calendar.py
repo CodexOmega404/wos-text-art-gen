@@ -134,6 +134,10 @@ def parse_calendar(page, today):
         for item in re.findall(r'<li>(.*?)</li>', (re.search(r'<ul class="evd-dates">(.*?)</ul>', body, re.S) or [0, ''])[1]):
             days = [parse_day(part, today) for part in text(item).split(' to ')]
             ranges.append((days[0], days[-1]))
+        big = re.search(r'<p class="evd-big">.*?<span>(.*?)</span>', body, re.S)
+        if big and ' to ' in text(big[1]):
+            days = [parse_day(part, today) for part in text(big[1]).split(' to ')]
+            ranges.append((days[0], days[-1]))
         guide = re.search(r'class="evd-guide" href="([^"]+)"', body)
         popups[name] = {'ranges': ranges, 'guide': guide[1] if guide else None}
 
@@ -205,6 +209,15 @@ def main():
     except PageError as error:
         print(f'STOP: {error}\nNothing was changed.')
         return 1
+
+    # A multi-day run crossing Monday's week rollover may omit its start date in the popup; keep the start we already recorded.
+    first_week = calendar['weeks'][0]
+    for run in calendar['runs']:
+        if run['start'] == first_week:
+            prev = [r['start'] for r in old['runs'] if r['id'] == run['id'] and r['end'] == run['end'] and r['start'] < run['start']]
+            if prev:
+                run['start'] = min(prev)
+    calendar['runs'].sort(key=lambda run: (run['start'], run['end'], run['id']))
 
     known_urls = {guide['url'].replace(SITE, '') for guide in events['guides'].values()}
     hashes, changed, unreadable = dict(old.get('guideHashes', {})), [], []

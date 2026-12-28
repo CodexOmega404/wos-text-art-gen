@@ -5,13 +5,13 @@ The page works out "today", the matrix, the calculator, the checklist and the ch
 | File | Holds | Changed by |
 | --- | --- | --- |
 | `data/calendar.json` | Event dates for State 2931 | `tools/update_calendar.py` only |
-| `data/events.json` | Names, summaries, point values, 12 languages | Whoever adds event details |
+| `data/events.json` | Names, summaries, point values, 13 languages | Whoever adds event details |
 
-A daily update changes only `data/`. It never changes `index.html` or `tools/`.
+A daily update changes only `data/`. It never changes `index.html`, `tools/`, `server.js`, or `package.json`.
 
 ## Steps
 
-1. Start from the latest `main`.
+1. Start from the latest `gemini` branch (`git fetch origin gemini && git checkout -B gemini origin/gemini`). `gemini` is the repository's default branch and powers the live site.
 2. Run `python3 tools/update_calendar.py`.
    - `STOP`: the site could not be read safely. Publish nothing and report it. The live page keeps working, because its dates reach four weeks ahead.
 3. Handle what the report lists:
@@ -23,8 +23,8 @@ A daily update changes only `data/`. It never changes `index.html` or `tools/`.
    - **REMOVED** dates that are still in the future: normal when an event moves. Mention it in the report.
    - If members will notice the change, such as a new event or new point values, rewrite `update` (see "The update message"). Moved dates alone don't count.
 4. Run `python3 tools/validate_data.py`. Fix every error.
-5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It must report 0 problems.
-6. Commit to `main` and push.
+5. Run `node tools/check_page.js` (or both `--part=1/2` and `--part=2/2`; each takes a minute or two). It starts its own temporary local server automatically and must report 0 problems.
+6. Commit to `gemini` and push (`git push origin gemini`).
 7. About two minutes later, confirm that `https://guide.oxpro.stream/data/calendar.json` shows today's `checked` date.
 
 Open pages notice the new version within five minutes and offer a refresh. They compare their own contents with the live files, so nothing needs a version number.
@@ -41,8 +41,8 @@ Read only the pages the report names. WoS Guru's terms bar bulk scraping and rep
 
 Rules for the data:
 
-- Every text needs all 12 languages: `en ko zh ja es pt tr ar id de fr it`. The page lists them under the names in `UI_I18N`.
-- Take event and item names from WoS Guru's own translated pages where they exist (`/ko`, `/ja`, `/zh-TW`, `/es`, `/pt-BR`, `/de`, `/fr`, `/ar`), because those follow the game. Convert `zh-TW` to Simplified Chinese.
+- Every text needs all 13 languages: `en ko zh ja es pt tr ar id de fr it ru`. The page lists them under the names in `UI_I18N`.
+- Take event and item names from WoS Guru's own translated pages where they exist (`/ko`, `/ja`, `/zh-TW`, `/es`, `/pt-BR`, `/de`, `/fr`, `/ar`), because those follow the game. Convert `zh-TW` to Simplified Chinese, and provide natural game terminology for languages WoS Guru does not publish (`tr`, `id`, `it`, `ru`).
 - Never guess a number. If the page gives no point values, leave out `scoring`. The popup then says that only dates are available.
 - State 2931 opened on 25 May 2025. Skip values for older states until our state reaches that day. Level 12 troops score from state day 695 (20 April 2027).
 - `scoring[].action` must exist in `actions`. Add a new action when none fits, and set its `row` to the matching matrix row or `null`.
@@ -79,7 +79,7 @@ The Refined Fire Crystal calculator's costs and odds are `RFC_STEPS` in `index.h
 
 The "AVG Event Guide Update" box in the Alliance Chat tab tells the alliance what is new. It is pasted into the game's Alliance Inbox, not its chat, so it has its own limits (alliance, 26 December 2026): 512 characters, 11 line breaks and no emojis or game pictures, with one update per line after a "•". `tools/check_page.js` checks them in every language.
 
-It comes from `update` in `data/events.json`: a `date` and up to 5 `items`, each in 12 languages. The page adds the title, the date and the footer.
+It comes from `update` in `data/events.json`: a `date` and up to 5 `items`, each in 13 languages. The page adds the title, the date and the footer.
 
 - Every inbox announcement, for any tool, ends with the same footer (alliance, 26 December 2026): the link of the tool being updated, a blank line, "To visit all other tools of the alliance, go here:", and https://sites.google.com/view/avg-toolkit/.
 - Five items make 10 line breaks. The game's chat dropped the 11th in a test, so the message leaves it unused.

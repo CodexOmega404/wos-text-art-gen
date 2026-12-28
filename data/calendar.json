@@ -1,44 +1,14 @@
 {
  "state": "2931",
  "source": "https://wosguru.com/events",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "weeks": [
-  "2026-12-21",
   "2026-12-28",
   "2027-01-04",
-  "2027-01-11"
+  "2027-01-11",
+  "2027-01-18"
  ],
  "runs": [
-  {
-   "id": "mercenary",
-   "start": "2026-12-21",
-   "end": "2026-12-21"
-  },
-  {
-   "id": "ac-signup",
-   "start": "2026-12-21",
-   "end": "2026-12-22"
-  },
-  {
-   "id": "mobilization",
-   "start": "2026-12-21",
-   "end": "2026-12-26"
-  },
-  {
-   "id": "fishing",
-   "start": "2026-12-22",
-   "end": "2026-12-24"
-  },
-  {
-   "id": "snowbusters",
-   "start": "2026-12-22",
-   "end": "2026-12-24"
-  },
-  {
-   "id": "fortress",
-   "start": "2026-12-22",
-   "end": "2026-12-25"
-  },
   {
    "id": "winter-festivities",
    "start": "2026-12-22",
@@ -50,26 +20,6 @@
    "end": "2026-12-29"
   },
   {
-   "id": "ac-battles",
-   "start": "2026-12-23",
-   "end": "2026-12-25"
-  },
-  {
-   "id": "lost-loot",
-   "start": "2026-12-23",
-   "end": "2026-12-25"
-  },
-  {
-   "id": "armament-competition",
-   "start": "2026-12-25",
-   "end": "2026-12-26"
-  },
-  {
-   "id": "canyon",
-   "start": "2026-12-26",
-   "end": "2026-12-26"
-  },
-  {
    "id": "mercenary",
    "start": "2026-12-26",
    "end": "2026-12-28"
@@ -78,11 +28,6 @@
    "id": "state-of-power",
    "start": "2026-12-26",
    "end": "2027-01-04"
-  },
-  {
-   "id": "foundry",
-   "start": "2026-12-27",
-   "end": "2026-12-27"
   },
   {
    "id": "officer-project",
@@ -215,6 +160,36 @@
    "end": "2027-01-16"
   },
   {
+   "id": "ac-signup",
+   "start": "2027-01-18",
+   "end": "2027-01-19"
+  },
+  {
+   "id": "mobilization",
+   "start": "2027-01-18",
+   "end": "2027-01-23"
+  },
+  {
+   "id": "fortress",
+   "start": "2027-01-19",
+   "end": "2027-01-22"
+  },
+  {
+   "id": "ac-battles",
+   "start": "2027-01-20",
+   "end": "2027-01-22"
+  },
+  {
+   "id": "canyon",
+   "start": "2027-01-23",
+   "end": "2027-01-23"
+  },
+  {
+   "id": "foundry",
+   "start": "2027-01-24",
+   "end": "2027-01-24"
+  },
+  {
    "id": "frostdragon",
    "start": "2027-02-14",
    "end": "2027-02-14",
@@ -234,6 +209,8 @@
   "/fishing": "ec13aa5d20d4730b",
   "/frostfire-mine": "3c5e319d227dd768",
   "/mercenary": "cff4dfc283645b25",
-  "/snowbusters": "27938631b210c894"
+  "/snowbusters": "27938631b210c894",
+  "/foundry-battle": "b518e6977ddf5d82",
+  "/iwl": "5b0bb68450301b72"
  }
 }

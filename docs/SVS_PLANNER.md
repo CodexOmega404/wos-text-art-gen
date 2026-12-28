@@ -67,7 +67,7 @@ WoSTools' terms bar bots and WoS Guru's bar bulk copying. Use them to check valu
     python3 tools/validate_data.py
     node tools/check_planner.js 45
 
-The second one replays each plan for random players and checks costs, prerequisites, points and leftovers, the FC 9 to FC 10 example, number formats, and the layout in 12 languages.
+The second one replays each plan for random players and checks costs, prerequisites, points and leftovers, the FC 9 to FC 10 example, number formats, and the layout in 13 languages.
 
 ## Train Troops
 
@@ -121,7 +121,7 @@ T12 is left out: State 2931 can't have it before about April 2027 (WoS Guru: aro
 
     node tools/check_troops.js 40
 
-It adds up every plan again for random players, and checks examples worked out by hand and the layout in 12 languages. On 26 December 2026 120 of its plans were also compared with a separate solver (SciPy): none was more than 100 points below the best possible.
+It adds up every plan again for random players, and checks examples worked out by hand and the layout in 13 languages. On 26 December 2026 120 of its plans were also compared with a separate solver (SciPy): none was more than 100 points below the best possible.
 
 ## Do Research (Beta)
 
@@ -160,4 +160,4 @@ Asked for by the alliance on 27 December 2026. Step 1 asks for the kind of resea
 
     node tools/check_research.js 45
 
-It plays every plan again level by level for random players, checks examples worked out by hand, the menus, and the layout in 12 languages.
+It plays every plan again level by level for random players, checks examples worked out by hand, the menus, and the layout in 13 languages.
