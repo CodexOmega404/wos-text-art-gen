@@ -4264,7 +4264,7 @@
    }
   },
   "wheel": {
-   "row": null,
+   "row": "wheel",
    "name": {
     "en": "Lucky Wheel spin",
     "ko": "행운의 룰렛 1회",
@@ -5390,6 +5390,64 @@
    ]
   },
   {
+   "id": "wheel",
+   "icon": "💎",
+   "image": "images/lucky-wheel.png",
+   "nonSvsOk": true,
+   "name": {
+    "en": "Gems - Lucky Wheel",
+    "ko": "보석 - 행운의 룰렛",
+    "zh": "钻石 - 幸运大转盘",
+    "ja": "ダイヤ - ラッキールーレット",
+    "es": "Gemas - Rueda de la Suerte",
+    "pt": "Gemas - Roda da Sorte",
+    "tr": "Elmas - Şans Çarkı",
+    "ar": "الجواهر - عجلة الحظ",
+    "id": "Permata - Lucky Wheel",
+    "de": "Edelsteine - Glücksrad",
+    "fr": "Gemmes - Roue de la Chance",
+    "it": "Gemme - Ruota della Fortuna",
+    "ru": "Самоцветы - Колесо удачи"
+   },
+   "short": {
+    "en": "Lucky Wheel",
+    "ko": "행운 룰렛",
+    "zh": "幸运转盘",
+    "ja": "ルーレット",
+    "es": "Rueda Suerte",
+    "pt": "Roda da Sorte",
+    "tr": "Şans Çarkı",
+    "ar": "عجلة الحظ",
+    "id": "Lucky Wheel",
+    "de": "Glücksrad",
+    "fr": "Roue Chance",
+    "it": "Ruota Fortuna",
+    "ru": "Колесо удачи"
+   },
+   "tip": {
+    "en": "Spins score 8,000 points each on SvS Prep Days 2 and 3 (and King of Icefield Days 2 and 3). Use the 10-spin bundle discount and stop on chest milestones (35, 70, or 120 spins); outside SvS, spin only the minimum needed for event points.",
+    "ko": "SvS 준비 2·3일차(및 얼음 왕 2·3일차)에 1회당 8,000점입니다. 10회 할인 묶음을 쓰고 보상 상자 구간(35·70·120회)에 맞춰 돌리세요. SvS 외에는 이벤트 점수에 필요한 최소치만 사용하세요.",
+    "zh": "在最强王国准备第2、3天（及冰原之王第2、3天）每次转盘得8,000分。请使用10连抽折扣并停在宝箱档位（35、70或120次）；非SvS期间仅按活动积分最低需求抽取。",
+    "ja": "SvS準備2・3日目（および氷原の王2・3日目）に1回8,000ポイント入ります。10連割引を使い宝箱の節目（35・70・120回）で止めましょう。SvS以外はポイント達成の最小限に留めてください。",
+    "es": "Cada giro da 8.000 puntos en los Días 2 y 3 de Prep. SvS (y Rey del Campo de Hielo). Usa el descuento de 10 giros y detente en cofres de hito (35, 70 o 120); fuera de SvS, gira solo lo mínimo para puntos.",
+    "pt": "Cada giro rende 8.000 pontos nos Dias 2 e 3 da Prep. SvS (e Rei do Campo de Gelo). Use o pacote com desconto de 10 giros e pare nos baús de marco (35, 70 ou 120); fora do SvS, gire só o mínimo para pontos.",
+    "tr": "Her çevirme SvS Hazırlık 2. ve 3. günlerde (ve Buzul Kralı 2. ve 3. günlerde) 8.000 puan verir. 10’lu indirimli paketi kullanıp sandık eşiklerinde (35, 70 veya 120) durun; SvS dışında yalnızca puan için gereken asgari kadar çevirin.",
+    "ar": "تمنح كل دورة 8,000 نقطة في اليومين 2 و3 من تحضير SvS (وملك الحقل الجليدي). استخدم خصم 10 دورات وتوقف عند صناديق المراحل (35 أو 70 أو 120)؛ وخارج SvS اكتفِ بالحد الأدنى المطلوب للنقاط.",
+    "id": "Setiap putaran bernilai 8.000 poin pada Hari 2 dan 3 Persiapan SvS (serta King of Icefield). Pakai diskon paket 10 putaran dan berhenti di peti target (35, 70, atau 120); di luar SvS, putar seperlunya saja untuk poin.",
+    "de": "Jeder Dreh bringt 8.000 Punkte an Tag 2 und 3 der SvS-Vorbereitung (und König des Eisfelds). Nutze den 10er-Rabatt und stoppe an Truhen-Meilensteinen (35, 70 oder 120); außerhalb von SvS nur das Minimum für Punkte drehen.",
+    "fr": "Chaque tour rapporte 8 000 points les Jours 2 et 3 de Prép. SvS (et Roi de la Banquise). Utilisez la remise de 10 tours et visez les paliers de coffres (35, 70 ou 120) ; hors SvS, ne tournez que le minimum pour les points.",
+    "it": "Ogni giro vale 8.000 punti nei Giorni 2 e 3 di Prep. SvS (e Re del Campo di Ghiaccio). Usa lo sconto da 10 giri e fermati ai forzieri traguardo (35, 70 o 120); fuori da SvS gira solo il minimo per i punti.",
+    "ru": "Каждое вращение даёт 8 000 очков на 2-й и 3-й дни подготовки SvS (и Короля ледяного поля). Берите пакет со скидкой на 10 вращений и останавливайтесь на сундуках (35, 70 или 120); вне SvS крутите минимум ради очков."
+   },
+   "svs": [
+    "hold",
+    "best",
+    "ok",
+    "hold",
+    "hold"
+   ]
+  },
+  {
    "id": "shovel",
    "icon": "⛏️",
    "name": {
@@ -5657,6 +5715,21 @@
     "fr": "Ajout du guide d’événement IWL",
     "it": "Aggiunta la guida evento IWL",
     "ru": "Добавлен гайд по событию «Лига Ледяного Огня»"
+   },
+   {
+    "en": "Added Gems - Lucky Wheel to the SvS and 5-day matrix",
+    "ko": "SvS 및 5일 매트릭스에 보석 - 행운의 룰렛 추가",
+    "zh": "在SvS和5日矩阵中新增钻石 - 幸运大转盘",
+    "ja": "SvS・5日間マトリクスにダイヤ - ラッキールーレットを追加",
+    "es": "Se añadió Gemas - Rueda de la Suerte a la matriz SvS y de 5 días",
+    "pt": "Adicionado Gemas - Roda da Sorte à matriz SvS e de 5 dias",
+    "tr": "SvS ve 5 günlük matrise Elmas - Şans Çarkı eklendi",
+    "ar": "أُضيفت الجواهر - عجلة الحظ إلى مصفوفة SvS و5 أيام",
+    "id": "Permata - Lucky Wheel ditambahkan ke matriks SvS dan 5 hari",
+    "de": "Edelsteine - Glücksrad zur SvS- und 5-Tage-Matrix hinzugefügt",
+    "fr": "Ajout de Gemmes - Roue de la Chance aux matrices SvS et 5 jours",
+    "it": "Aggiunto Gemme - Ruota della Fortuna alle matrici SvS e 5 giorni",
+    "ru": "В матрицы SvS и 5 дней добавлены «Самоцветы - Колесо удачи»"
    }
   ]
  }

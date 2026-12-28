@@ -81,7 +81,7 @@ The "AVG Event Guide Update" box in the Alliance Chat tab tells the alliance wha
 
 It comes from `update` in `data/events.json`: a `date` and up to 5 `items`, each in 13 languages. The page adds the title, the date and the footer.
 
-- Every inbox announcement, for any tool, ends with the same footer (alliance, 26 December 2026): the link of the tool being updated, a blank line, "To visit all other tools of the alliance, go here:", and https://sites.google.com/view/avg-toolkit/.
+- Every inbox announcement, for any tool, ends with the same footer (alliance, 26 December 2026): the link of the tool being updated (`is.gd/avg_event`), a blank line, "To visit all other tools of the alliance, go here:", and `is.gd/avg_toolkit`.
 - Five items make 10 line breaks. The game's chat dropped the 11th in a test, so the message leaves it unused.
 - Rewrite it whenever something members will notice goes live, whether in the data or on the page. Fixes and internal changes don't count.
 - On a new day, replace all items and set `date`. On the same day (Philippine time), add to them, and merge or drop the least important ones to stay within the limits.
