@@ -148,6 +148,11 @@ def main():
         check_text(f'event {name}', event['name'])
         if 'tip' in event:
             check_text(f'event {name} tip', event['tip'])
+        for i, line in enumerate(event.get('summary', [])):
+            check_text(f'event {name} summary line {i + 1}', line, compare_numbers=True)
+        for i, site in enumerate(event.get('from', [])):
+            if not site.get('name') or not str(site.get('url', '')).startswith('https://'):
+                errors.append(f'event {name} from {i + 1}: needs name and https url')
         if 'guide' in event and event['guide'] not in guides:
             errors.append(f'event {name}: unknown guide {event["guide"]}')
         if 'during' in event and event['during'] not in events:

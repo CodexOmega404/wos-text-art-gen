@@ -218,7 +218,7 @@ jobs:
               sections.push('### Page Check Output', '```', [p1Report, p2Report].filter(Boolean).join('\n\n'), '```');
             }
             if (hasAttention) {
-              sections.push('', '> **Action needed:** New or changed event details/guides were flagged above. Ask Gemini to add or update the 13-language entries in `data/events.json`.');
+              sections.push('', '> **Action needed:** New or changed event details/guides were flagged above. Ask Gemini to add or update the 13-language entries in `data/events.json` (falling back to `https://www.whiteoutsurvival.wiki/event` if WoS Guru is missing or incomplete).');
             }
 
             await github.rest.issues.create({

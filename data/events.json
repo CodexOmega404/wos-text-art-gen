@@ -1445,7 +1445,7 @@
    },
    "guide": "svs"
   },
-   "iwl-signup": {
+  "iwl-signup": {
    "name": {
     "en": "Icefire Warhymn League Sign-up",
     "ko": "IWL 등록",
@@ -2516,21 +2516,59 @@
     "beast": "beasts",
     "ekey": "epic"
    },
-   "tip": {
-    "en": "Daily missions run through Dec 31",
-    "ko": "12월 31일까지 일일 임무 진행",
-    "zh": "每日任务持续至12月31日",
-    "ja": "デイリー任務は12月31日まで開催",
-    "es": "Misiones diarias activas hasta el 31 de diciembre",
-    "pt": "Missões diárias ativas até 31 de dezembro",
-    "tr": "Günlük görevler 31 Aralıka kadar devam eder",
-    "ar": "تستمر المهام اليومية حتى 31 ديسمبر",
-    "id": "Misi harian berlangsung hingga 31 Des",
-    "de": "Tagesmissionen laufen bis 31. Dezember",
-    "fr": "Missions quotidiennes jusqu'au 31 décembre",
-    "it": "Missioni giornaliere attive fino al 31 dicembre",
-    "ru": "Ежедневные задания идут до 31 декабря"
-   }
+   "summary": [
+    {
+     "en": "Six recurring daily missions reset at 00:00 UTC: Log in, use 1,000 minutes of any speedup, use Epic Recruitment 2 times, finish 5 Intel Missions, defeat 10 Beasts, and train or promote 30,000 Troop Power.",
+     "ko": "여섯 가지 표준 일일 임무가 매일 00:00 UTC에 초기화됩니다: 로그인, 가속 1,000분 사용, 에픽 모집 2회, 정보 임무 5회, 야수 10마리 처치, 병력 훈련 또는 승급으로 전투력 30,000.",
+     "zh": "六个标准每日任务于 00:00 UTC 重置：登录游戏、使用1,000分钟任意加速、史诗招募2次、完成5次情报任务、击败10只野兽、训练或晋升部队提升30,000战力。",
+     "ja": "6つの定番デイリーミッションは 00:00 UTC にリセットされます：ログイン、任意の加速1,000分、エピック募集2回、情報ミッション5回、野獣10体討伐、兵士の訓練・昇格で戦力30,000。",
+     "es": "Seis misiones diarias estándar se reinician a las 00:00 UTC: iniciar sesión, usar 1,000 minutos de cualquier acelerador, hacer 2 Reclutamientos épicos, 5 Misiones de Inteligencia, derrotar 10 Bestias y entrenar o ascender 30,000 de Poder de Tropas.",
+     "pt": "Seis missões diárias padrão reiniciam às 00:00 UTC: entrar no jogo, usar 1.000 minutos de qualquer acelerador, fazer 2 Recrutamentos Épicos, 5 Missões de Inteligência, derrotar 10 Feras e treinar ou promover 30.000 de Poder de Tropas.",
+     "tr": "Altı standart günlük görev 00:00 UTC saatinde sıfırlanır: giriş yap, 1.000 dakika herhangi bir hızlandırma kullan, 2 Epik Alım yap, 5 İstihbarat Görevi bitir, 10 Canavar yen ve eğitim ya da terfiyle 30.000 Birlik Gücü kazan.",
+     "ar": "ست مهام يومية قياسية تتجدد عند 00:00 UTC: تسجيل الدخول، واستخدام 1,000 دقيقة من أي تسريع، وتجنيدان ملحميان، و5 مهام استخبارات، وهزيمة 10 وحوش، وتدريب أو ترقية 30,000 قوة قوات.",
+     "id": "Enam misi harian standar direset pukul 00:00 UTC: Masuk, gunakan 1.000 menit percepatan apa saja, 2 Rekrutmen Epik, 5 Misi Intel, kalahkan 10 Monster, dan latih atau promosikan 30.000 Kekuatan Pasukan.",
+     "de": "Sechs wiederkehrende Tagesmissionen werden um 00:00 UTC zurückgesetzt: Anmelden, 1.000 Minuten beliebige Beschleunigung nutzen, 2 epische Rekrutierungen, 5 Geheimdienst-Missionen, 10 Bestien besiegen und 30.000 Truppenkraft ausbilden oder befördern.",
+     "fr": "Six missions quotidiennes standard se réinitialisent à 00:00 UTC : connexion, utiliser 1 000 minutes d’accélérateurs, 2 recrutements épiques, 5 missions de renseignement, vaincre 10 bêtes et entraîner ou promouvoir 30 000 de Puissance des troupes.",
+     "it": "Sei missioni giornaliere standard si azzerano alle 00:00 UTC: accesso, 1.000 minuti di qualsiasi acceleratore, 2 Reclutamenti Epici, 5 Missioni Intelligence, sconfiggi 10 Bestie e addestra o promuovi 30.000 Potere Truppe.",
+     "ru": "Шесть стандартных ежедневных заданий сбрасываются в 00:00 UTC: вход в игру, 1 000 минут любых ускорений, 2 эпических найма, 5 заданий разведки, победа над 10 зверями и 30 000 силы обученных или повышенных войск."
+    },
+    {
+     "en": "Daily missions grant Treasure Hunt Drill points and Gems of Enigma. Open Silver, Gold, or Red chests (3 free refreshes; 90 Gems of Enigma per extra refresh) for Thorns of Enigma and chest milestones at 5, 10, 20, 30, and 50 chests.",
+     "ko": "일일 임무로 보물찾기 훈련 점수와 수수께끼의 보석을 얻습니다. 은·금·빨간 상자를 열어(무료 새로고침 3회, 추가 1회당 90개) 수수께끼의 가시와 5·10·20·30·50 상자 보상을 받습니다.",
+     "zh": "完成每日任务可获得寻宝演练积分与谜境宝石。开启银、金、红宝箱（免费刷新3次，之后每次90颗谜境宝石）可获取谜境荆棘，并在开启5、10、20、30、50个宝箱时领取阶段奖励。",
+     "ja": "デイリーミッションで訓練ポイントとエニグマの宝石を獲得できます。銀・金・赤の宝箱（無料更新3回、追加は1回90宝石）を開けるとエニグマの棘と5・10・20・30・50箱の達成報酬がもらえます。",
+     "es": "Las misiones diarias dan puntos del evento y Gemas del Enigma. Abre cofres Plateados, Dorados o Rojos (3 reinicios gratis; 90 gemas por reinicio extra) para obtener Espinas del Enigma y metas a los 5, 10, 20, 30 y 50 cofres.",
+     "pt": "As missões diárias dão pontos do evento e Gemas do Enigma. Abra baús Prata, Ouro ou Vermelho (3 atualizações grátis; 90 gemas por atualização extra) para ganhar Espinhos do Enigma e marcos em 5, 10, 20, 30 e 50 baús.",
+     "tr": "Günlük görevler etkinlik puanı ve Enigma Mücevheri verir. Enigma Dikeni ve 5, 10, 20, 30, 50 sandık ödülleri için Gümüş, Altın veya Kırmızı sandık açın (3 ücretsiz yenileme; ek yenileme 90 mücevher).",
+     "ar": "تمنح المهام اليومية نقاط الفعالية وجواهر اللغز. افتح الصناديق الفضية أو الذهبية أو الحمراء (3 تحديثات مجانية و90 جوهرة لكل تحديث إضافي) للحصول على أشواك اللغز ومكافآت عند 5 و10 و20 و30 و50 صندوقاً.",
+     "id": "Misi harian memberi poin acara dan Permata Enigma. Buka peti Perak, Emas, atau Merah (3 penyegaran gratis; 90 permata per penyegaran tambahan) untuk Duri Enigma dan hadiah di 5, 10, 20, 30, dan 50 peti.",
+     "de": "Tagesmissionen geben Event-Punkte und Enigma-Edelsteine. Öffne Silber-, Gold- oder rote Truhen (3 kostenlose Aktualisierungen, danach 90 Edelsteine) für Enigma-Dornen und Meilensteine bei 5, 10, 20, 30 und 50 Truhen.",
+     "fr": "Les missions quotidiennes donnent des points d’événement et des Gemmes de l’Énigme. Ouvrez des coffres Argent, Or ou Rouge (3 actualisations gratuites ; 90 gemmes par actualisation supplémentaire) pour des Épines de l’Énigme et des paliers à 5, 10, 20, 30 et 50 coffres.",
+     "it": "Le missioni giornaliere danno punti evento e Gemme dell’Enigma. Apri forzieri Argento, Oro o Rossi (3 aggiornamenti gratis; 90 gemme per aggiornamento extra) per Spine dell’Enigma e traguardi a 5, 10, 20, 30 e 50 forzieri.",
+     "ru": "Ежедневные задания дают очки события и Самоцветы загадки. Открывайте серебряные, золотые и красные сундуки (3 бесплатных обновления, далее по 90 самоцветов) ради Шипов загадки и наград за 5, 10, 20, 30 и 50 сундуков."
+    },
+    {
+     "en": "Gems of Enigma stay in your Backpack for future Frosty Fortune events. Free-to-play players aiming for a skin can save Gems of Enigma across cycles and focus on Gold and Red chests.",
+     "ko": "수수께끼의 보석은 가방에 보관되어 다음 서리 행운 이벤트로 이월됩니다. 무과금으로 스킨을 노린다면 여러 회차에 걸쳐 모아 금·빨간 상자 위주로 여는 것이 유리합니다.",
+     "zh": "谜境宝石可保留在背包中用于后续冰霜奇遇活动。零氪玩家若想换皮肤，可跨多期囤积谜境宝石，并优先开启金色和红色宝箱。",
+     "ja": "エニグマの宝石はバッグに残り、次回のフロスティフォーチュンへ持ち越せます。無課金でスキンを狙う場合は複数回分を貯めて金・赤の宝箱を優先して開けましょう。",
+     "es": "Las Gemas del Enigma se guardan en tu mochila para futuros eventos de Fortuna Helada. Quienes juegan gratis y buscan un aspecto pueden ahorrarlas entre ciclos y priorizar cofres Dorados y Rojos.",
+     "pt": "As Gemas do Enigma ficam na mochila para futuros eventos Fortuna Gelada. Jogadores F2P que querem uma skin podem guardá-las entre ciclos e focar nos baús Ouro e Vermelho.",
+     "tr": "Enigma Mücevherleri çantanızda kalır ve sonraki Buzul Şansı etkinliklerine aktarılır. Ücretsiz oynayıp görünüm hedefleyenler birkaç döngü biriktirip Altın ve Kırmızı sandıklara odaklanabilir.",
+     "ar": "تبقى جواهر اللغز في حقيبتك للفعاليات القادمة من الحظ الجليدي. يمكن للاعبين المجانيين الذين يهدفون إلى مظهر ادخارها عبر عدة دورات والتركيز على الصناديق الذهبية والحمراء.",
+     "id": "Permata Enigma tersimpan di Tas untuk acara Frosty Fortune berikutnya. Pemain F2P yang mengincar skin bisa menabungnya lintas siklus dan fokus membuka peti Emas dan Merah.",
+     "de": "Enigma-Edelsteine bleiben im Rucksack für künftige Frostiges-Glück-Events. F2P-Spieler, die einen Skin anstreben, können sie über mehrere Zyklen sparen und sich auf Gold- und rote Truhen konzentrieren.",
+     "fr": "Les Gemmes de l’Énigme restent dans votre sac à dos pour les prochains Frosty Fortune. Les joueurs F2P visant un skin peuvent les économiser sur plusieurs cycles et privilégier les coffres Or et Rouge.",
+     "it": "Le Gemme dell’Enigma restano nello zaino per i futuri eventi Fortuna Gelida. I giocatori F2P che puntano a una skin possono accumularle tra più cicli e concentrarsi sui forzieri Oro e Rossi.",
+     "ru": "Самоцветы загадки остаются в рюкзаке и переносятся на следующие события «Морозной удачи». Игроки без доната могут копить их несколько циклов ради облика и открывать в основном золотые и красные сундуки."
+    }
+   ],
+   "from": [
+    {
+     "name": "Whiteout Survival Wiki",
+     "url": "https://www.whiteoutsurvival.wiki/event/frosty-fortune-skin-event"
+    }
+   ]
   },
   "sop-matchmaking": {
    "name": {
@@ -2592,23 +2630,92 @@
     [
      "2026-12-27",
      "2026-12-29"
+    ],
+    [
+     "2027-01-03",
+     "2027-01-05"
+    ],
+    [
+     "2027-01-10",
+     "2027-01-12"
+    ],
+    [
+     "2027-01-17",
+     "2027-01-19"
+    ],
+    [
+     "2027-01-24",
+     "2027-01-26"
     ]
    ],
-   "tip": {
-    "en": "Dec 27–29 — Marks of Valor & Hero Shards",
-    "ko": "12월 27–29일 — 용맹의 증표 및 영웅 조각",
-    "zh": "12月27–29日 — 勇者印记与英雄碎片",
-    "ja": "12月27–29日 — 勇気の証＆英雄の欠片",
-    "es": "27–29 dic — Marcas de Valor y Fragmentos de Héroe",
-    "pt": "27–29 dez — Marcas de Valor e Fragmentos de Herói",
-    "tr": "27–29 Aralık — Cesaret İşaretleri ve Kahraman Parçaları",
-    "ar": "27–29 ديسمبر — علامات الشجاعة وشظايا الأبطال",
-    "id": "27–29 Des — Tanda Keberanian & Pecahan Pahlawan",
-    "de": "27.–29. Dez — Zeichen der Tapferkeit & Heldensplitter",
-    "fr": "27–29 déc — Marques de Valeur & Éclats de Héros",
-    "it": "27–29 dic — Marchi del Valore e Frammenti Eroe",
-    "ru": "27–29 дек — Знаки доблести и осколки героев"
-   }
+   "summary": [
+    {
+     "en": "Runs weekly from Sunday to Tuesday. Shop stock does not reset daily, but 100 free Gems and daily packs refresh once per day.",
+     "ko": "매주 일요일부터 화요일까지 열립니다. 상점 품목은 매일 초기화되지 않지만, 무료 보석 100개와 일일 패키지는 매일 1회 갱신됩니다.",
+     "zh": "每周日至周二固定开启。商店兑换次数不会每日重置，但每日可免费领取100颗钻石且每日礼包每天刷新一次。",
+     "ja": "毎週日曜から火曜まで開催されます。交換所の在庫は毎日リセットされませんが、無料ダイヤ100個と日替わりパックは1日1回更新されます。",
+     "es": "Se celebra cada semana de domingo a martes. El inventario de la tienda no se reinicia a diario, pero las 100 gemas gratis y los paquetes diarios se renuevan una vez al día.",
+     "pt": "Acontece toda semana de domingo a terça. O estoque da loja não reinicia diariamente, mas as 100 gemas grátis e os pacotes diários renovam uma vez por dia.",
+     "tr": "Her hafta Pazar ile Salı günleri arasında açılır. Mağaza stoğu günlük sıfırlanmaz, ancak 100 ücretsiz Mücevher ve günlük paketler günde bir kez yenilenir.",
+     "ar": "تُقام أسبوعياً من الأحد إلى الثلاثاء. لا يتجدد مخزون المتجر يومياً، لكن 100 جوهرة مجانية والحزم اليومية تتجدد مرة واحدة يومياً.",
+     "id": "Berlangsung mingguan dari Minggu hingga Selasa. Stok toko tidak direset harian, tetapi 100 Permata gratis dan paket harian diperbarui sekali sehari.",
+     "de": "Läuft wöchentlich von Sonntag bis Dienstag. Der Shop-Bestand wird nicht täglich zurückgesetzt, aber 100 kostenlose Edelsteine und Tagespakete erneuern sich täglich.",
+     "fr": "A lieu chaque semaine du dimanche au mardi. Le stock de la boutique ne se réinitialise pas chaque jour, mais 100 gemmes gratuites et les packs quotidiens se renouvellent une fois par jour.",
+     "it": "Si tiene ogni settimana da domenica a martedì. Lo stock del negozio non si azzera ogni giorno, ma 100 Gemme gratis e i pacchetti giornalieri si rinnovano una volta al giorno.",
+     "ru": "Проходит еженедельно с воскресенья по вторник. Запас магазина не сбрасывается ежедневно, но 100 бесплатных самоцветов и ежедневные наборы обновляются раз в день."
+    },
+    {
+     "en": "Claim 1 free Mark of Valor per event and buy up to 99 more at 150 Gems each (100 Marks of Valor total for F2P) to unlock the generation hero, Mythic General Hero Shards, or previous-gen Widget Chests.",
+     "ko": "회차당 용맹의 증표 1개를 무료로 받고 최대 99개를 개당 보석 150개에 구매(무과금 총 100개)해 세대 영웅, 신화 공용 조각, 이전 세대 위젯 상자를 교환할 수 있습니다.",
+     "zh": "每期可免费领取1枚勇者印记，另可用每枚150钻石购买最多99枚（零氪总计100枚），用于解锁当期世代英雄、兑换传说通用英雄碎片或往期专属部件宝箱。",
+     "ja": "開催ごとに勇気の証を1個無料で受け取れ、最大99個を各150ダイヤで購入（無課金で計100個）して世代英雄、レジェンド共通欠片、前世代の専用パーツ箱と交換できます。",
+     "es": "Reclama 1 Marca de Valor gratis por evento y compra hasta 99 más a 150 gemas cada una (100 Marcas en total en F2P) para desbloquear al héroe de la generación, Fragmentos Generales Míticos o Cofres de Componentes anteriores.",
+     "pt": "Resgate 1 Marca de Valor grátis por evento e compre até 99 a mais por 150 gemas cada (100 Marcas no total em F2P) para desbloquear o herói da geração, Fragmentos Gerais Míticos ou Baús de Widget anteriores.",
+     "tr": "Etkinlik başına 1 ücretsiz Cesaret İşareti alın ve tanesi 150 Mücevherden en fazla 99 tane daha satın alarak (F2P toplam 100) nesil kahramanı, Efsanevi Genel Parça veya önceki nesil Parça Sandığı açın.",
+     "ar": "احصل على علامة شجاعة مجانية واحدة لكل فعالية واشترِ حتى 99 إضافية مقابل 150 جوهرة لكل منها (إجمالي 100 علامة للاعبين المجانيين) لفتح بطل الجيل أو شظايا أسطورية عامة أو صناديق قطع للأجيال السابقة.",
+     "id": "Klaim 1 Tanda Keberanian gratis per acara dan beli hingga 99 lagi seharga 150 Permata per buah (total 100 Tanda untuk F2P) untuk membuka pahlawan generasi, Pecahan Umum Mistis, atau Peti Widget generasi sebelumnya.",
+     "de": "Hole dir 1 kostenloses Zeichen der Tapferkeit pro Event und kaufe bis zu 99 weitere für je 150 Edelsteine (100 gesamt für F2P) für den Generationshelden, Mythische Allgemeine Splitter oder frühere Widget-Truhen.",
+     "fr": "Récupérez 1 Marque de Valeur gratuite par événement et achetez-en jusqu’à 99 à 150 gemmes pièce (100 Marques au total en F2P) pour débloquer le héros de génération, des Éclats généraux mythiques ou d’anciens coffres de widgets.",
+     "it": "Riscatta 1 Marchio del Valore gratis per evento e comprane fino a 99 a 150 Gemme ciascuno (100 Marchi totali in F2P) per sbloccare l’eroe di generazione, Frammenti Generali Mitici o Forzieri Widget precedenti.",
+     "ru": "Получите 1 бесплатный Знак доблести за событие и купите ещё до 99 штук по 150 самоцветов каждый (всего 100 знаков без доната), чтобы открыть героя поколения, мифические универсальные осколки или сундуки виджетов прошлых поколений."
+    },
+    {
+     "en": "Unused Marks of Valor stay in your bag permanently, but can only be spent in their own generation shop. Previous-gen Widget Chests cost 18 Marks of Valor for the prior generation, decreasing by 2 each older generation down to 10.",
+     "ko": "남은 용맹의 증표는 가방에 영구 보관되지만 해당 세대 상점에서만 사용할 수 있습니다. 이전 세대 위젯 상자는 직전 세대가 18개이며, 한 세대씩 오래될수록 2개씩 줄어 최저 10개까지 내려갑니다.",
+     "zh": "未使用的勇者印记会永久保留在背包中，但仅限对应世代商店使用。往期部件宝箱中上一代需18枚勇者印记，每早一代减少2枚，最低降至10枚。",
+     "ja": "未使用の勇気の証はバッグに永久保存されますが、その世代の商店でのみ使用できます。前世代のパーツ箱は直前世代が18個で、1世代古くなるごとに2個ずつ下がり最低10個になります。",
+     "es": "Las Marcas de Valor sin usar se quedan para siempre en tu bolsa, pero solo sirven en la tienda de su propia generación. Los Cofres de Componentes cuestan 18 Marcas para la generación anterior y bajan de 2 en 2 hasta un mínimo de 10.",
+     "pt": "Marcas de Valor não usadas ficam para sempre na bolsa, mas só servem na loja da sua própria geração. Baús de Widget custam 18 Marcas na geração anterior e caem 2 a cada geração mais antiga até o mínimo de 10.",
+     "tr": "Kullanılmayan Cesaret İşaretleri çantanızda kalıcı olarak kalır ancak yalnızca kendi nesil mağazasında harcanır. Önceki nesil Parça Sandıkları bir önceki nesil için 18 işaret tutar ve her eski nesilde 2 azalarak en az 10 olur.",
+     "ar": "تبقى علامات الشجاعة غير المستخدمة في حقيبتك للأبد لكنها تُصرف فقط في متجر جيلها. تكلف صناديق قطع الجيل السابق 18 علامة وتنقص بمقدار 2 لكل جيل أقدم حتى حد أدنى 10.",
+     "id": "Tanda Keberanian yang tidak terpakai tetap di tas selamanya, tetapi hanya bisa dipakai di toko generasinya sendiri. Peti Widget generasi sebelumnya seharga 18 Tanda dan turun 2 tiap generasi lebih lama hingga minimal 10.",
+     "de": "Ungenutzte Zeichen der Tapferkeit bleiben dauerhaft im Rucksack, gelten aber nur im Shop ihrer Generation. Vorherige Widget-Truhen kosten 18 Zeichen für die Vorgängergeneration und sinken pro älterer Generation um 2 bis auf mindestens 10.",
+     "fr": "Les Marques de Valeur inutilisées restent définitivement dans votre sac, mais ne s’utilisent que dans la boutique de leur génération. Les coffres de widgets coûtent 18 Marques pour la génération précédente, puis diminuent de 2 par génération jusqu’à 10.",
+     "it": "I Marchi del Valore inutilizzati restano per sempre nello zaino, ma valgono solo nel negozio della propria generazione. I Forzieri Widget costano 18 Marchi per la generazione precedente e scendono di 2 per ogni generazione più vecchia fino a 10.",
+     "ru": "Неиспользованные Знаки доблести хранятся в рюкзаке бессрочно, но тратятся только в магазине своего поколения. Сундуки виджетов прошлого поколения стоят 18 знаков и дешевеют на 2 за каждое более старое поколение вплоть до 10."
+    },
+    {
+     "en": "For players regularly doing 120 Lucky Wheel spins, buying Mythic General Hero Shards here with Gems is cheaper than the VIP Shop (1,800 Gems per Shard vs 2,500 Gems).",
+     "ko": "행운의 룰렛 120회를 꾸준히 돌리는 유저라면 여기서 보석으로 신화 공용 영웅 조각을 사는 것이 VIP 상점보다 저렴합니다(조각당 1,800 보석 vs 2,500 보석).",
+     "zh": "对于每期稳定抽满120次幸运转盘的玩家，在这里用钻石换取传说通用英雄碎片比VIP商店更划算（每片1,800钻石，对比VIP商店2,500钻石）。",
+     "ja": "毎回ラッキールーレットを120回転するプレイヤーにとって、ここでダイヤを使ってレジェンド共通欠片を買う方がVIPショップよりお得です（1個1,800ダイヤ対2,500ダイヤ）。",
+     "es": "Para quienes hacen 120 giros regulares en la Ruleta de la Suerte, comprar Fragmentos Generales Míticos aquí con gemas sale más barato que en la Tienda VIP (1,800 gemas por fragmento frente a 2,500).",
+     "pt": "Para quem faz 120 giros regulares na Roda da Sorte, comprar Fragmentos Gerais Míticos aqui com gemas é mais barato do que na Loja VIP (1.800 gemas por fragmento contra 2.500).",
+     "tr": "Her Şans Çarkında düzenli 120 çevirme yapan oyuncular için buradan Mücevherle Efsanevi Genel Parça almak VIP Mağazasından daha ucuzdur (parça başı 1.800 Mücevher, VIP Mağazasında 2.500).",
+     "ar": "للاعبين الذين يدورون عجلة الحظ 120 مرة بانتظام، شراء شظايا الأبطال الأسطورية العامة هنا بالجواهر أرخص من متجر VIP (1,800 جوهرة لكل شظية مقابل 2,500).",
+     "id": "Bagi pemain yang rutin memutar Lucky Wheel 120 kali, membeli Pecahan Umum Mistis di sini dengan Permata lebih murah dibanding Toko VIP (1.800 Permata per pecahan vs 2.500).",
+     "de": "Für Spieler, die regelmäßig 120 Drehungen am Glücksrad schaffen, sind Mythische Allgemeine Splitter hier mit Edelsteinen günstiger als im VIP-Shop (1.800 statt 2.500 Edelsteine pro Splitter).",
+     "fr": "Pour les joueurs faisant régulièrement 120 tours de Roue de la Chance, acheter des Éclats généraux mythiques ici avec des gemmes coûte moins cher que la boutique VIP (1 800 gemmes par éclat contre 2 500).",
+     "it": "Per chi fa regolarmente 120 giri alla Ruota della Fortuna, comprare qui i Frammenti Generali Mitici con le Gemme costa meno del Negozio VIP (1.800 Gemme a frammento contro 2.500).",
+     "ru": "Для игроков, регулярно делающих 120 вращений в «Колесе удачи», покупка мифических универсальных осколков здесь за самоцветы выгоднее VIP-магазина (1 800 самоцветов за осколок против 2 500)."
+    }
+   ],
+   "from": [
+    {
+     "name": "Whiteout Survival Wiki",
+     "url": "https://whiteoutsurvival.wiki/event/hall-of-heroes"
+    }
+   ]
   },
   "flame-and-fangs": {
    "name": {
@@ -2630,30 +2737,77 @@
    "runs": [
     [
      "2026-12-28",
-     "2026-12-29"
+     "2026-12-30"
     ]
    ],
-   "tip": {
-    "en": "Dec 28–29 — Fire Crystal Mines & Lighthouses",
-    "ko": "12월 28–29일 — 불의 수정 광산 및 등대",
-    "zh": "12月28–29日 — 火晶矿与灯塔任务",
-    "ja": "12月28–29日 — 火晶鉱山＆灯台",
-    "es": "28–29 dic — Minas de Cristal de Fuego y Faros",
-    "pt": "28–29 dez — Minas de Cristal de Fogo e Faróis",
-    "tr": "28–29 Aralık — Ateş Kristali Madenleri ve Fenerler",
-    "ar": "28–29 ديسمبر — مناجم كريستال النار والمنارات",
-    "id": "28–29 Des — Tambang Kristal Api & Mercusuar",
-    "de": "28.–29. Dez — Feuerkristallminen & Leuchttürme",
-    "fr": "28–29 déc — Mines de Cristal de Feu & Phares",
-    "it": "28–29 dic — Miniere di Cristallo di Fuoco e Fari",
-    "ru": "28–29 дек — Шахты огненных кристаллов и маяки"
-   },
-   "counts": {
-    "note": "countsNote",
-    "rows": [
-     "beast"
-    ]
-   }
+   "summary": [
+    {
+     "en": "Runs for 3 days during SvS Preparation Phase: earn and exchange Crystallite Cores from Intel Missions on Monday and Tuesday, then exchange remaining cores on Wednesday.",
+     "ko": "최강 왕국 준비 단계 중 3일간 진행됩니다: 월·화요일에는 정보 임무로 결정핵을 모아 교환하고, 수요일에는 남은 결정핵 교환만 가능합니다.",
+     "zh": "在最强王国准备阶段持续3天：周一和周二通过情报任务获取并兑换晶核，周三仅开放剩余晶核兑换。",
+     "ja": "最強王国・準備フェーズ中に3日間開催されます。月・火曜は情報ミッションでクリスタルコアを獲得・交換でき、水曜は残りの交換のみ可能です。",
+     "es": "Dura 3 días durante la Fase de Preparación de SvS: lunes y martes obtienes y canjeas Núcleos de Cristalita en Misiones de Inteligencia, y el miércoles solo puedes canjear los restantes.",
+     "pt": "Dura 3 dias durante a Fase de Preparação do SvS: segunda e terça você obtém e troca Núcleos de Cristalita em Missões de Inteligência, e quarta é apenas para troca.",
+     "tr": "SvS Hazırlık Aşamasında 3 gün sürer: Pazartesi ve Salı İstihbarat Görevlerinden Kristalit Çekirdek kazanıp takas edersiniz, Çarşamba yalnızca kalanları takas edebilirsiniz.",
+     "ar": "تستمر 3 أيام خلال مرحلة التحضير لـ SvS: يومي الاثنين والثلاثاء تجمع وتستبدل نوى الكريستاليت من مهام الاستخبارات، ويوم الأربعاء للاستبدال فقط.",
+     "id": "Berlangsung 3 hari saat Fase Persiapan SvS: Senin dan Selasa dapatkan serta tukarkan Inti Kristalit dari Misi Intel, lalu Rabu khusus untuk menukar sisa inti.",
+     "de": "Läuft 3 Tage während der SvS-Vorbereitungsphase: Montag und Dienstag Kristallit-Kerne über Geheimdienst-Missionen sammeln und tauschen, Mittwoch nur noch eintauschen.",
+     "fr": "Dure 3 jours pendant la Phase de Préparation SvS : lundi et mardi pour obtenir et échanger des Cœurs de Cristallite via les missions de renseignement, mercredi uniquement pour échanger le reste.",
+     "it": "Dura 3 giorni durante la Fase di Preparazione SvS: lunedì e martedì ottieni e scambi Nuclei di Cristallite dalle Missioni Intelligence, mercoledì solo scambio dei nuclei rimasti.",
+     "ru": "Идёт 3 дня во время фазы подготовки к SvS: в понедельник и вторник добывайте и обменивайте Кристаллитовые ядра через задания разведки, а в среду доступен только обмен."
+    },
+    {
+     "en": "Defeating a Fire Beast Intel Mission awards 10 Crystallite Cores and a regular Intel Mission awards 1 Crystallite Core (up to 168 cores normally, or 184 by pre-saving).",
+     "ko": "화염 야수 정보 임무는 결정핵 10개, 일반 정보 임무는 결정핵 1개를 지급합니다(일반적으로 최대 168개, 사전 준비 시 최대 184개).",
+     "zh": "击败烈焰野兽情报任务可获得10个晶核，普通情报任务可获得1个晶核（常规最多168个，提前预留最多184个）。",
+     "ja": "炎の野獣の情報ミッションでクリスタルコア10個、通常の情報ミッションで1個を獲得できます（通常最大168個、事前温存で最大184個）。",
+     "es": "Una Misión de Inteligencia de Bestia de Fuego da 10 Núcleos de Cristalita y una misión normal da 1 (hasta 168 núcleos normalmente, o 184 guardando antes).",
+     "pt": "Uma Missão de Inteligência de Fera de Fogo dá 10 Núcleos de Cristalita e uma missão comum dá 1 (até 168 núcleos normalmente, ou 184 reservando antes).",
+     "tr": "Ateş Canavarı İstihbarat Görevi 10 Kristalit Çekirdek, normal İstihbarat Görevi 1 çekirdek verir (normalde en fazla 168, önceden bekleterek 184 çekirdek).",
+     "ar": "تمنح مهمة استخبارات وحش النار 10 نوى كريستاليت والمهمة العادية نواة واحدة (حتى 168 نواة عادةً، أو 184 مع التحضير المسبق).",
+     "id": "Misi Intel Monster Api memberi 10 Inti Kristalit dan Misi Intel biasa memberi 1 Inti Kristalit (hingga 168 inti secara normal, atau 184 dengan menyimpan sebelumnya).",
+     "de": "Eine Feuerbestien-Geheimdienstmission gibt 10 Kristallit-Kerne, eine normale Mission 1 Kern (normal bis zu 168 Kerne, mit Vorab-Sparen bis zu 184).",
+     "fr": "Une mission de renseignement Bête de feu donne 10 Cœurs de Cristallite et une mission normale en donne 1 (jusqu’à 168 cœurs normalement, ou 184 en anticipant).",
+     "it": "Una Missione Intelligence Bestia di Fuoco dà 10 Nuclei di Cristallite e una missione normale ne dà 1 (fino a 168 nuclei normalmente, o 184 preparandosi prima).",
+     "ru": "Задание разведки на Огненного зверя даёт 10 Кристаллитовых ядер, а обычное задание разведки — 1 ядро (до 168 ядер обычно или 184 с предварительной подготовкой)."
+    },
+    {
+     "en": "Tip: on the Sunday before the event starts, finish your 08:00 UTC Intel Missions without claiming the rewards until the event opens for extra Crystallite Cores.",
+     "ko": "팁: 이벤트 시작 전날인 일요일 08:00 UTC 정보 임무를 완료하되 보상을 받지 말고, 이벤트가 열린 뒤 수령하면 결정핵을 추가로 얻을 수 있습니다.",
+     "zh": "技巧：在活动开始前的周日，完成 08:00 UTC 刷新的情报任务但先不要领取奖励，等活动开启后再领取即可多拿晶核。",
+     "ja": "コツ：開始前日の日曜 08:00 UTC の情報ミッションを完了して報酬を受け取らずにおき、開始後に受け取ると追加のクリスタルコアを入手できます。",
+     "es": "Consejo: el domingo antes de que empiece, completa tus Misiones de Inteligencia de las 08:00 UTC pero no reclames las recompensas hasta que abra el evento para conseguir núcleos extra.",
+     "pt": "Dica: no domingo antes de começar, conclua as Missões de Inteligência das 08:00 UTC sem resgatar as recompensas até o evento abrir para ganhar núcleos extras.",
+     "tr": "İpucu: Etkinlikten önceki Pazar günü 08:00 UTC İstihbarat Görevlerini tamamlayın ama ödülleri etkinlik açılana kadar almayın; böylece ekstra çekirdek kazanırsınız.",
+     "ar": "نصيحة: يوم الأحد قبل بدء الفعالية، أكمل مهام استخبارات 08:00 UTC دون استلام المكافآت حتى تفتح الفعالية للحصول على نوى إضافية.",
+     "id": "Tips: pada hari Minggu sebelum acara dimulai, selesaikan Misi Intel 08:00 UTC tanpa mengklaim hadiahnya sampai acara dibuka untuk tambahan Inti Kristalit.",
+     "de": "Tipp: Schließe am Sonntag vor dem Start deine Geheimdienst-Missionen von 08:00 UTC ab, hole die Belohnungen aber erst nach Eventbeginn ab, um zusätzliche Kerne zu erhalten.",
+     "fr": "Astuce : le dimanche avant le début, terminez vos missions de renseignement de 08:00 UTC sans réclamer les récompenses jusqu’à l’ouverture pour gagner des cœurs supplémentaires.",
+     "it": "Consiglio: la domenica prima dell’inizio completa le Missioni Intelligence delle 08:00 UTC senza riscattare i premi finché l’evento non apre per ottenere nuclei extra.",
+     "ru": "Совет: в воскресенье перед стартом выполните задания разведки от 08:00 UTC, но не забирайте награды до начала события — так вы получите дополнительные ядра."
+    },
+    {
+     "en": "Unused Crystallite Cores convert into 10,000 Meat each when the event ends. Refined Fire Crystals appear in the shop once your State unlocks FC 6–8 (your own Furnace does not need FC 5).",
+     "ko": "남은 결정핵은 이벤트 종료 시 개당 고기 10,000으로 전환됩니다. 왕국에서 불의 수정 6~8단계가 열리면 본인 용광로가 FC 5가 아니어도 정제된 불의 수정을 교환할 수 있습니다.",
+     "zh": "未使用的晶核在活动结束时会按每个10,000生肉转化。当王国解锁火晶6–8级后，即使自身熔炉未达FC 5也可在商店兑换精炼火晶。",
+     "ja": "未使用のクリスタルコアは終了時に1個あたり肉10,000へ変換されます。王国で火晶6〜8が解放されていれば、自身の溶鉱炉がFC 5未満でも精製火晶を交換できます。",
+     "es": "Cada Núcleo de Cristalita sin usar se convierte en 10,000 de Carne al finalizar. Los Cristales de Fuego Refinados aparecen cuando tu Estado desbloquea FC 6–8 (tu Horno no necesita FC 5).",
+     "pt": "Cada Núcleo de Cristalita não usado vira 10.000 de Carne no fim do evento. Cristais de Fogo Refinados aparecem quando o Estado desbloqueia FC 6–8 (sua Fornalha não precisa estar em FC 5).",
+     "tr": "Kullanılmayan her Kristalit Çekirdek bitişte 10.000 Et olarak dönüştürülür. Eyaletiniz FC 6–8 seviyesini açtıysa kendi Fırınınız FC 5 olmasa bile Arıtılmış Ateş Kristali alabilirsiniz.",
+     "ar": "تتحول كل نواة كريستاليت غير مستخدمة إلى 10,000 لحم عند انتهاء الفعالية. يظهر كريستال النار المكرر في المتجر فور فتح الولاية لـ FC 6–8 (لا يشترط وصول فرنك إلى FC 5).",
+     "id": "Setiap Inti Kristalit yang tersisa berubah menjadi 10.000 Daging saat acara berakhir. Kristal Api Murni tersedia begitu Negara membuka FC 6–8 (Tungku Anda tidak perlu FC 5).",
+     "de": "Jeder ungenutzte Kristallit-Kern wird am Ende in 10.000 Fleisch umgewandelt. Veredelte Feuerkristalle erscheinen im Shop, sobald der Staat FC 6–8 freischaltet (der eigene Ofen braucht kein FC 5).",
+     "fr": "Chaque Cœur de Cristallite inutilisé est converti en 10 000 Viandes à la fin. Les Cristaux de feu raffinés apparaissent dès que votre État débloque FC 6–8 (votre Chaudière n’a pas besoin d’être FC 5).",
+     "it": "Ogni Nucleo di Cristallite inutilizzato si converte in 10.000 Carne a fine evento. I Cristalli di Fuoco Raffinati compaiono quando lo Stato sblocca FC 6–8 (la tua Fornace non deve essere FC 5).",
+     "ru": "Каждое неиспользованное Кристаллитовое ядро в конце превращается в 10 000 мяса. Очищенные огненные кристаллы доступны в магазине после открытия в штате FC 6–8 (собственная печь FC 5 не обязательна)."
+    }
+   ],
+   "from": [
+    {
+     "name": "Whiteout Survival Wiki",
+     "url": "https://whiteoutsurvival.wiki/event/flame-and-fang"
+    }
+   ]
   },
   "lucky-wheel": {
    "name": {
@@ -2717,12 +2871,24 @@
      "2026-12-30"
     ]
    ],
-   "counts": {
-    "note": "countsNote",
-    "rows": [
-     "beast"
+   "targets": [
+    [
+     1,
+     30,
+     50,
+     80
     ]
-   }
+   ],
+   "scoring": [
+    {
+     "action": "beast_1_30",
+     "points": 1
+    },
+    {
+     "action": "polar",
+     "points": 3
+    }
+   ]
   },
   "emporium-of-enigma": {
    "name": {
@@ -2746,6 +2912,59 @@
      "2026-12-25",
      "2027-01-01"
     ]
+   ],
+   "summary": [
+    {
+     "en": "Exchange shop for Frosty Fortune where Thorns of Enigma earned from opening chests are traded for rewards. Shop stock varies by State Hero Generation (Gen 1, Gen 3, and Gen 7).",
+     "ko": "서리 행운 상자를 열어 얻은 수수께끼의 가시를 보상으로 교환하는 상점입니다. 상점 구성은 왕국의 영웅 세대(1세대, 3세대, 7세대)에 따라 달라집니다.",
+     "zh": "冰霜奇遇的兑换商店，可用开宝箱获得的谜境荆棘兑换奖励。商店内容会随王国英雄世代升级（第1代、第3代与第7代）。",
+     "ja": "フロスティフォーチュンの宝箱で集めたエニグマの棘を報酬と交換する商店です。品揃えは王国の英雄世代（第1・第3・第7世代）に応じて変化します。",
+     "es": "Tienda de intercambio de Fortuna Helada donde las Espinas del Enigma obtenidas en los cofres se canjean por recompensas. El surtido cambia según la generación de héroes del estado (Gen 1, Gen 3 y Gen 7).",
+     "pt": "Loja de troca da Fortuna Gelada onde Espinhos do Enigma obtidos nos baús são trocados por recompensas. O estoque varia conforme a geração de heróis do estado (Ger 1, Ger 3 e Ger 7).",
+     "tr": "Buzul Şansı sandıklarından kazanılan Enigma Dikenlerinin ödüllerle takas edildiği mağazadır. Mağaza içeriği eyaletin kahraman nesline göre değişir (1., 3. ve 7. Nesil).",
+     "ar": "متجر التبادل الخاص بفعالية الحظ الجليدي حيث تُستبدل أشواك اللغز من الصناديق بمكافآت. تختلف معروضات المتجر حسب جيل الأبطال في الولاية (الجيل 1 و3 و7).",
+     "id": "Toko penukaran Frosty Fortune tempat Duri Enigma dari peti ditukar dengan hadiah. Isi toko mengikuti Generasi Pahlawan Negara (Gen 1, Gen 3, dan Gen 7).",
+     "de": "Tauschshop für Frostiges Glück, in dem Enigma-Dornen aus Truhen gegen Belohnungen eingetauscht werden. Das Angebot richtet sich nach der Heldengeneration des Staates (Gen 1, Gen 3 und Gen 7).",
+     "fr": "Boutique d’échange de Frosty Fortune où les Épines de l’Énigme obtenues dans les coffres s’échangent contre des récompenses. Le stock évolue selon la génération de héros de l’État (Gén 1, Gén 3 et Gén 7).",
+     "it": "Negozio di scambio di Fortuna Gelida dove le Spine dell’Enigma ottenute dai forzieri si scambiano con premi. L’assortimento varia in base alla generazione di eroi dello Stato (Gen 1, Gen 3 e Gen 7).",
+     "ru": "Магазин обмена «Морозной удачи», где Шипы загадки из сундуков обмениваются на награды. Ассортимент зависит от поколения героев в штате (1-е, 3-е и 7-е поколения)."
+    },
+    {
+     "en": "Unused Thorns of Enigma do not carry over and are converted into resources when the event ends — spend them before closing. Only Gems of Enigma stay in your Backpack for future events.",
+     "ko": "사용하지 않은 수수께끼의 가시는 이월되지 않으며 이벤트 종료 시 자원으로 전환되므로 마감 전에 모두 사용하세요. 수수께끼의 보석만 가방에 남아 다음 이벤트로 이월됩니다.",
+     "zh": "未使用的谜境荆棘不会保留，活动结束时会自动转化为资源，请务必在关闭前用完。只有谜境宝石可以留在背包中留待下期使用。",
+     "ja": "未使用のエニグマの棘は持ち越せず、終了時に資源へ変換されるため閉店前に使い切ってください。次回へ持ち越せるのはエニグマの宝石のみです。",
+     "es": "Las Espinas del Enigma sin usar no se conservan y se convierten en recursos al terminar el evento: gástalas antes del cierre. Solo las Gemas del Enigma permanecen en tu mochila para futuros eventos.",
+     "pt": "Espinhos do Enigma não usados não acumulam e viram recursos no fim do evento — gaste tudo antes de fechar. Apenas as Gemas do Enigma ficam na mochila para próximos eventos.",
+     "tr": "Kullanılmayan Enigma Dikenleri sonraki etkinliğe aktarılmaz ve bitişte kaynağa dönüşür; kapanmadan önce harcayın. Sadece Enigma Mücevherleri gelecek etkinlikler için çantada kalır.",
+     "ar": "لا تُرحّل أشواك اللغز غير المستخدمة وتُحوّل إلى موارد عند انتهاء الفعالية، لذا أنفقها قبل الإغلاق. تبقى جواهر اللغز فقط في حقيبتك للفعاليات القادمة.",
+     "id": "Duri Enigma yang tidak terpakai tidak bisa disimpan dan akan diubah menjadi sumber daya saat acara berakhir — belanjakan sebelum tutup. Hanya Permata Enigma yang tersimpan di Tas untuk acara berikutnya.",
+     "de": "Ungenutzte Enigma-Dornen verfallen und werden am Ende in Ressourcen umgewandelt — gib sie rechtzeitig aus. Nur Enigma-Edelsteine bleiben im Rucksack für künftige Events.",
+     "fr": "Les Épines de l’Énigme non utilisées ne sont pas conservées et sont converties en ressources à la fin : dépensez-les avant la fermeture. Seules les Gemmes de l’Énigme restent dans votre sac pour les prochains événements.",
+     "it": "Le Spine dell’Enigma inutilizzate non si conservano e vengono convertite in risorse alla fine dell’evento: spendile prima della chiusura. Solo le Gemme dell’Enigma restano nello zaino per i prossimi eventi.",
+     "ru": "Неиспользованные Шипы загадки не переносятся и в конце события превращаются в ресурсы — потратьте их до закрытия. В рюкзаке на следующие циклы остаются только Самоцветы загадки."
+    },
+    {
+     "en": "Recommended shop picks with Thorns of Enigma include Exclusive Hero Gear Widgets, Essence Stones, Pet Chests, and Fire Crystals.",
+     "ko": "수수께끼의 가시 추천 교환 품목은 영웅 전용 장비 위젯, 마력석, 펫 상자, 불의 수정입니다.",
+     "zh": "使用谜境荆棘优先推荐兑换：英雄专属装备部件、专精能源石、宠物宝箱和火晶。",
+     "ja": "エニグマの棘のおすすめ交換先は、英雄専用装備パーツ、エナジー源石、ペット宝箱、火晶です。",
+     "es": "Las compras recomendadas con Espinas del Enigma son Componentes de Equipo Exclusivo de Héroe, Piedras de Esencia, Cofres de Mascota y Cristales de Fuego.",
+     "pt": "Compras recomendadas com Espinhos do Enigma incluem Widgets de Equipamento Exclusivo de Herói, Pedras de Essência, Baús de Pet e Cristais de Fogo.",
+     "tr": "Enigma Dikeni ile önerilen ödüller: Özel Kahraman Ekipmanı Parçaları, Öz Taşları, Evcil Hayvan Sandıkları ve Ateş Kristalleri.",
+     "ar": "تشمل المشتريات الموصى بها بأشواك اللغز: قطع معدات الأبطال الحصرية، وأحجار الجوهر، وصناديق الحيوانات الأليفة، وكريستال النار.",
+     "id": "Pilihan belanja yang disarankan dengan Duri Enigma meliputi Widget Perlengkapan Eksklusif Pahlawan, Batu Esensi, Peti Hewan Peliharaan, dan Kristal Api.",
+     "de": "Empfohlene Käufe mit Enigma-Dornen sind Exklusive Heldenausrüstungs-Widgets, Essenzsteine, Haustier-Truhen und Feuerkristalle.",
+     "fr": "Achats recommandés avec les Épines de l’Énigme : Widgets d’équipement exclusif de héros, Pierres d’essence, Coffres de familier et Cristaux de feu.",
+     "it": "Acquisti consigliati con le Spine dell’Enigma: Widget Equipaggiamento Esclusivo Eroe, Pietre dell’Essenza, Forzieri Animale e Cristalli di Fuoco.",
+     "ru": "За Шипы загадки рекомендуется брать виджеты эксклюзивного снаряжения героев, Камни сущности, сундуки питомцев и Огненные кристаллы."
+    }
+   ],
+   "from": [
+    {
+     "name": "Whiteout Survival Wiki",
+     "url": "https://www.whiteoutsurvival.wiki/event/frosty-fortune-skin-event"
+    }
    ]
   },
   "mercenary": {
@@ -5577,7 +5796,22 @@
     "it": "Valuta Fortuna Gelida / Enigma",
     "ru": "Валюта «Морозной удачи» / «Лавки загадок»"
    },
-   "event": "emporium-of-enigma"
+   "event": "emporium-of-enigma",
+   "tip": {
+    "en": "Spend Thorns of Enigma before the shop closes — unused Thorns convert into resources. Gems of Enigma stay in your Backpack and can be saved for future Frosty Fortune events.",
+    "ko": "상점이 닫히기 전에 수수께끼의 가시를 모두 사용하세요 — 남은 가시는 자원으로 전환됩니다. 수수께끼의 보석은 가방에 남아 다음 서리 행운 이벤트로 이월할 수 있습니다.",
+    "zh": "请在商店关闭前用完谜境荆棘——未使用的荆棘会转化为资源。谜境宝石可留在背包中，留待下次冰霜奇遇活动使用。",
+    "ja": "商店が閉まる前にエニグマの棘を使い切ってください（未使用分は資源に変換されます）。エニグマの宝石はバッグに残り、次回へ持ち越せます。",
+    "es": "Gasta las Espinas del Enigma antes del cierre — las no usadas se convierten en recursos. Las Gemas del Enigma se guardan en la mochila para futuros eventos de Fortuna Helada.",
+    "pt": "Gaste os Espinhos do Enigma antes do fechamento — os não usados viram recursos. As Gemas do Enigma ficam na mochila para futuros eventos Fortuna Gelada.",
+    "tr": "Mağaza kapanmadan Enigma Dikenlerini harcayın — kullanılmayanlar kaynağa dönüşür. Enigma Mücevherleri çantada kalır ve sonraki Buzul Şansı etkinlikleri için saklanabilir.",
+    "ar": "أنفق أشواك اللغز قبل إغلاق المتجر — الأشواك غير المستخدمة تتحول إلى موارد. تبقى جواهر اللغز في حقيبتك ويمكن ادخارها لفعاليات الحظ الجليدي القادمة.",
+    "id": "Belanjakan Duri Enigma sebelum toko tutup — sisa Duri akan diubah menjadi sumber daya. Permata Enigma tetap di Tas dan bisa disimpan untuk acara Frosty Fortune berikutnya.",
+    "de": "Gib Enigma-Dornen aus, bevor der Shop schließt — ungenutzte Dornen werden zu Ressourcen. Enigma-Edelsteine bleiben im Rucksack für künftige Frostiges-Glück-Events.",
+    "fr": "Dépensez vos Épines de l’Énigme avant la fermeture — les inutilisées sont converties en ressources. Les Gemmes de l’Énigme restent dans votre sac pour les prochains Frosty Fortune.",
+    "it": "Spendi le Spine dell’Enigma prima della chiusura — quelle inutilizzate si convertono in risorse. Le Gemme dell’Enigma restano nello zaino per i futuri eventi Fortuna Gelida.",
+    "ru": "Потратьте Шипы загадки до закрытия магазина — неиспользованные превратятся в ресурсы. Самоцветы загадки остаются в рюкзаке и их можно копить на следующие циклы «Морозной удачи»."
+   }
   }
  ],
  "dailyMissions": [
@@ -5737,6 +5971,36 @@
     "fr": "Ajout du guide d’événement Joe la Dingue",
     "it": "Aggiunta la guida evento Crazy Joe",
     "ru": "Добавлен гайд по событию «Безумный Джо»"
+   },
+   {
+    "en": "Added point values and targets for Defeat Nearby Beasts",
+    "ko": "주변 야수 처치의 점수 기준과 목표 점수를 추가했습니다",
+    "zh": "新增击败附近野兽的积分规则与目标分数",
+    "ja": "周辺の野獣討伐のポイント基準と目標を追加しました",
+    "es": "Se añadieron puntos y metas para Derrotar Bestias Cercanas",
+    "pt": "Adicionados pontos e metas para Derrotar Feras Próximas",
+    "tr": "Yakındaki Canavarları Yen için puanlar ve hedefler eklendi",
+    "ar": "أُضيفت قيم النقاط والأهداف لفعالية هزيمة الوحوش القريبة",
+    "id": "Nilai poin dan target Kalahkan Monster Sekitar ditambahkan",
+    "de": "Punktewerte und Ziele für Bestien besiegen hinzugefügt",
+    "fr": "Ajout des points et objectifs pour Vaincre les Bêtes",
+    "it": "Aggiunti punti e obiettivi per Sconfiggi Bestie Vicine",
+    "ru": "Добавлены очки и цели для события «Победить ближайших зверей»"
+   },
+   {
+    "en": "Added official event details for Treasure Hunt Drill, Emporium of Enigma, Flame and Fangs, and Hall of Heroes",
+    "ko": "보물찾기 훈련, 수수께끼 상점, 화염과 송곳니, 영웅의 전당 공식 이벤트 상세 정보를 추가했습니다",
+    "zh": "新增寻宝演练、谜境商店、烈焰与獠牙和英雄殿堂的官方活动详情",
+    "ja": "トレジャーハント訓練・エニグマ商店・炎と牙・英雄の殿堂の公式イベント詳細を追加しました",
+    "es": "Se añadieron detalles oficiales de Búsqueda del Tesoro, Emporio del Enigma, Llama y Colmillos y Salón de los Héroes",
+    "pt": "Adicionados detalhes oficiais de Caça ao Tesouro, Empório do Enigma, Chama e Presas e Salão dos Heróis",
+    "tr": "Hazine Avı, Enigma Mağazası, Alev ve Dişler ve Kahramanlar Salonu resmi etkinlik detayları eklendi",
+    "ar": "أُضيفت تفاصيل الفعاليات الرسمية لتدريب البحث عن الكنز ومتجر اللغز واللهب والأنياب وقاعة الأبطال",
+    "id": "Detail resmi Treasure Hunt Drill, Emporium of Enigma, Flame and Fangs, dan Hall of Heroes ditambahkan",
+    "de": "Offizielle Event-Details für Schatzsuche-Übung, Enigma-Emporium, Flamme und Reißzähne und Halle der Helden hinzugefügt",
+    "fr": "Ajout des détails officiels pour Chasse au Trésor, Emporium of Enigma, Flamme et Crocs et Hall des Héros",
+    "it": "Aggiunti i dettagli ufficiali di Caccia al Tesoro, Emporio dell’Enigma, Fiamma e Zanne e Sala degli Eroi",
+    "ru": "Добавлены официальные детали для «Поиска сокровищ», «Лавки загадок», «Пламени и клыков» и «Зала героев»"
    }
   ]
  }
