@@ -6,7 +6,15 @@
 <title>Interactive Event Resource Guide — State 2931 • AVG Alliance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<script>
+(function () {
+  var q = '?d=' + new Date().toISOString().slice(0, 13) + '&v=' + (new URLSearchParams(location.search).get('v') || '');
+  window.__PREFETCH__ = { calendar: fetch('data/calendar.json' + q), events: fetch('data/events.json' + q) };
+})();
+</script>
 <style>
   /* Design Tokens & Theme Palette */
   :root {
@@ -1397,8 +1405,8 @@
         <h2 class="card-title">Live Event Points Calculator</h2>
         <p class="card-desc" id="calc-desc">Pick an event and day, then enter how much you plan to use.</p>
 
-        <button type="button" class="pl-open" id="pl-open"><img src="images/buildings/furnace.png" alt=""><span><strong id="pl-open-name"></strong><span id="pl-open-lead"></span></span><i aria-hidden="true">›</i></button>
-        <button type="button" class="pl-open" id="rfc-open"><img src="images/refined-fire-crystal.png" alt=""><span><strong id="rfc-open-name"></strong><span id="rfc-open-lead"></span></span><i aria-hidden="true">›</i></button>
+        <button type="button" class="pl-open" id="pl-open"><img src="images/buildings/furnace.png" alt="" width="52" height="52" loading="lazy" decoding="async"><span><strong id="pl-open-name"></strong><span id="pl-open-lead"></span></span><i aria-hidden="true">›</i></button>
+        <button type="button" class="pl-open" id="rfc-open"><img src="images/refined-fire-crystal.png" alt="" width="52" height="52" loading="lazy" decoding="async"><span><strong id="rfc-open-name"></strong><span id="rfc-open-lead"></span></span><i aria-hidden="true">›</i></button>
 
         <div class="field-box" style="margin-bottom:12px;">
           <label for="calc-mode">Select Event / Day to Calculate</label>
@@ -1447,11 +1455,11 @@
           </details>
         </div>
         <div data-rfc-step="1" class="pl-grid">
-          <div class="field-box"><label for="rfc-fc"><img class="res-icon" src="images/fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-fc" min="0" step="1" placeholder="0" /></div>
-          <div class="field-box"><label for="rfc-have"><img class="res-icon" src="images/refined-fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-have" min="0" step="1" placeholder="0" /></div>
+          <div class="field-box"><label for="rfc-fc"><img class="res-icon" src="images/fire-crystal.png" alt="" width="20" height="20" loading="lazy" decoding="async"> <span></span></label><input type="number" inputmode="numeric" id="rfc-fc" min="0" step="1" placeholder="0" /></div>
+          <div class="field-box"><label for="rfc-have"><img class="res-icon" src="images/refined-fire-crystal.png" alt="" width="20" height="20" loading="lazy" decoding="async"> <span></span></label><input type="number" inputmode="numeric" id="rfc-have" min="0" step="1" placeholder="0" /></div>
         </div>
         <div data-rfc-step="2">
-          <div class="field-box"><label for="rfc-goal"><img class="res-icon" src="images/refined-fire-crystal.png" alt=""> <span></span></label><input type="number" inputmode="numeric" id="rfc-goal" min="0" step="1" placeholder="0" /></div>
+          <div class="field-box"><label for="rfc-goal"><img class="res-icon" src="images/refined-fire-crystal.png" alt="" width="20" height="20" loading="lazy" decoding="async"> <span></span></label><input type="number" inputmode="numeric" id="rfc-goal" min="0" step="1" placeholder="0" /></div>
         </div>
         <div data-rfc-step="3">
           <div id="rfc-results"></div>
@@ -5028,7 +5036,7 @@
   }
 
   /* A resource's picture from the game, or its emoji when it has none */
-  const iconHtml = row => (row.image ? `<img class="res-icon" src="${esc(row.image)}" alt="">` : esc(row.icon));
+  const iconHtml = row => (row.image ? `<img class="res-icon" src="${esc(row.image)}" alt="" width="26" height="26" decoding="async">` : esc(row.icon));
 
   /* row: the resource the popup is about, when its icon belongs in front of the title */
   function openModal(eyebrow, title, bodyHtml, row) {
@@ -5755,9 +5763,9 @@
   /* "min" is the speedup of what is being planned */
   const plKey = k => (k === 'min' ? ['build', 'train', rs.kind === 'ex' ? 'learn' : 'research'][pl.goal] : k);
   const plLabelOf = key => { const k = plKey(key); return PL_ROWS.includes(k) ? loc(plRow(k).name) : k === 'general' ? pt('general') : k === 'steel' || k === 'xp' ? rt(k) : pt('res')[PL_RES.indexOf(k)]; };
-  const plIcon = key => { const k = plKey(key); return `<img class="res-icon" src="${esc(PL_ROWS.includes(k) ? plRow(k).image : k === 'xp' ? plRow('learn').image : k === 'general' ? 'images/general-speedup.png' : k === 'steel' ? 'images/research/steel.webp' : `images/${k}.png`)}" alt="">`; };
+  const plIcon = key => { const k = plKey(key); return `<img class="res-icon" src="${esc(PL_ROWS.includes(k) ? plRow(k).image : k === 'xp' ? plRow('learn').image : k === 'general' ? 'images/general-speedup.png' : k === 'steel' ? 'images/research/steel.webp' : `images/${k}.png`)}" alt="" width="20" height="20" decoding="async">`; };
   const plChips = (cost, up) => `<span class="pl-chips">${['sigil', 'book', 'min', 'fc', 'rfc', 'fcs', 'meat', 'wood', 'coal', 'iron', 'steel'].filter(k => cost[k]).map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}<bdi dir="ltr">${esc(plAmount(k, cost[k], up))}</bdi></span>`).join('')}</span>`;
-  const plPic = id => `<img class="pl-pic" src="${esc(BUILD[id].image)}" alt="" loading="lazy">`;
+  const plPic = id => `<img class="pl-pic" src="${esc(BUILD[id].image)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
   const plLevelHtml = label => `<bdi dir="ltr">${esc(plLabel(label))}</bdi>`;
 
   const plOptions = (list, chosen) => list.map(([v, text]) => `<option value="${esc(v)}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(text)}</option>`).join('');
@@ -5964,7 +5972,7 @@
             <div class="pl-now">${now('vp', 'nowVp', seats)}${now('pet', 'nowPet', plLevels(5, petText))}
               <label><span>${esc(plShortName('merc'))} <bdi dir="ltr">+${PL_MERC}%</bdi></span><input type="checkbox" data-pl-bonus="nowMerc"${pl.bonus.nowMerc ? ' checked' : ''}></label></div>
             <div id="pl-sum" aria-live="polite">${plSum()}</div></div>
-          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol>${pt('find').map((text, i) => `<li>${esc(text)}<img src="images/find-${i ? 'speed' : 'power'}.png" alt="" loading="lazy"></li>`).join('')}</ol></details></div>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol>${pt('find').map((text, i) => `<li>${esc(text)}<img src="images/find-${i ? 'speed' : 'power'}.png" alt="" width="${i ? 1056 : 966}" height="${i ? 316 : 240}" loading="lazy" decoding="async"></li>`).join('')}</ol></details></div>
         <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
         ${toggle('merc', `+${PL_MERC}%`, 0)}${toggle('double', '−20%', 1)}
         ${plLevelMenu('pet', 5, petText, 0)}
@@ -5975,7 +5983,7 @@
   }
 
   function plStepDo() {
-    const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="">`];
+    const icons = [plPic('furnace'), `<img class="pl-pic" src="${esc(plRow('research').image)}" alt="" width="72" height="72" loading="lazy" decoding="async">`, `<img class="pl-pic" src="${esc(plRow('train').image)}" alt="" width="72" height="72" loading="lazy" decoding="async">`];
     const goals = [0, 2, 1]; // the order on screen: building, research, troops
     return `<div class="pl-todo">${pt('todo').map((name, i) => `<button type="button" class="pl-choice${goals[i] === pl.goal ? ' active' : ''}" data-pl-goal="${goals[i]}">${icons[i]}<strong>${esc(name)}</strong>${i === 1 ? `<span class="pill-badge amber">${esc(rt('beta'))}</span>` : ''}</button>`).join('')}</div>${pl.goal === 2 ? rsStepKind() : ''}`;
   }
@@ -6273,7 +6281,7 @@
               ${now('nowMob', 'Mobilize', TR_MOB)}${now('nowAdv', 'Advanced Training', TR_ADV)}</div>
             <div id="pl-sum" aria-live="polite">${trSum()}</div></div>
           <div class="pl-second"><label for="tr-cap">${esc(tt('cap'))}</label><input type="text" inputmode="numeric" autocomplete="off" id="tr-cap" data-tr-bonus="cap" value="${esc(bonus.cap)}" placeholder="0"><small>${esc(tt('capHint'))}</small></div>
-          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" loading="lazy"></li><li>${esc(tt('find'))}<img src="images/find-training.png" alt="" loading="lazy"></li></ol></details></div>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" width="966" height="240" loading="lazy" decoding="async"></li><li>${esc(tt('find'))}<img src="images/find-training.png" alt="" width="868" height="642" loading="lazy" decoding="async"></li></ol></details></div>
         <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
         ${toggle('mob', trSkill('merc', 'Mobilize'), TR_MOB)}${toggle('adv', trSkill('double', 'Advanced Training'), TR_ADV)}
         <div class="field-box"><label for="tr-b-seat">${esc(tt('seat'))}</label><select id="tr-b-seat" data-tr-bonus="seat">${plOptions(seats, bonus.seat)}</select><small>${esc(tt('seatFx'))}</small></div>
@@ -6668,7 +6676,7 @@
     const [e, part] = rsExpert(id);
     return part === 'r' ? e.name : `${e.name}: ${e.skills[part].name}`;
   }
-  const rsPic = id => `<img class="pl-pic" src="${esc(id.includes('|') ? rsExpert(id)[0].image : (STUDY.by[id] || STUDY.nodes.find(n => n.study === id)).image)}" alt="" loading="lazy">`;
+  const rsPic = id => `<img class="pl-pic" src="${esc(id.includes('|') ? rsExpert(id)[0].image : (STUDY.by[id] || STUDY.nodes.find(n => n.study === id)).image)}" alt="" width="46" height="46" loading="lazy" decoding="async">`;
   const rsLevelText = (id, level) => (id.endsWith('|r') ? STUDY.bonds[level] : pt('lv', { n: level }));
   const rsLevelSpan = (id, from, to) => (id.endsWith('|r')
     ? `<bdi dir="ltr">${esc(STUDY.bonds[from])} <i class="pl-arrow">→</i> ${esc(STUDY.bonds[to])}</bdi>`
@@ -6696,7 +6704,7 @@
 
   /* ----- The steps ----- */
   function rsStepKind() {
-    const icons = { wa: plPic('war-academy'), rc: plPic('research-center'), ex: `<img class="pl-pic" src="${esc(STUDY.experts.find(e => e.id === 'agnes').image)}" alt="">` };
+    const icons = { wa: plPic('war-academy'), rc: plPic('research-center'), ex: `<img class="pl-pic" src="${esc(STUDY.experts.find(e => e.id === 'agnes').image)}" alt="" width="72" height="72" loading="lazy" decoding="async">` };
     const uses = { wa: ['fcs', 'research', 'steel'], rc: ['research', 'steel', 'meat'], ex: ['sigil', 'book', 'learn'] };
     return `<h3 id="rs-ask">${esc(rt('ask'))}</h3><div class="rs-kinds">${RS_KINDS.map((kind, i) => `<button type="button" class="pl-choice rs-kind${rs.kind === kind ? ' active' : ''}" aria-pressed="${rs.kind === kind}" data-rs-kind="${kind}">${icons[kind]}<strong>${esc(rsKindName(kind))}</strong>
         <span class="rs-uses">${uses[kind].map(k => `<span title="${esc(plLabelOf(k))}">${plIcon(k)}</span>`).join('')}</span><small>${esc(rt('kindFx')[i])}</small></button>`).join('')}</div>`;
@@ -6716,7 +6724,7 @@
             <div class="pl-now"><label><span>${esc(plShortName('vp'))}</span><select id="rs-b-nowVp" data-rs-bonus="nowVp">${plOptions(seats, bonus.nowVp)}</select></label>
               <label><span>Research Advancement <bdi dir="ltr">+${RS_ADV}%</bdi></span><input type="checkbox" data-rs-bonus="nowAdv"${bonus.nowAdv ? ' checked' : ''}></label></div>
             <div id="pl-sum" aria-live="polite">${rsSum()}</div></div>
-          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" loading="lazy"></li><li>${esc(rt('find'))}</li></ol></details></div>
+          <details class="pl-where"><summary>${esc(pt('where'))}</summary><ol><li>${esc(pt('find')[0])}<img src="images/find-power.png" alt="" width="966" height="240" loading="lazy" decoding="async"></li><li>${esc(rt('find'))}</li></ol></details></div>
         <h4 class="pl-wide">${esc(pt('forPlan'))}</h4>
         <label class="field-box pl-check"><input type="checkbox" data-rs-bonus="adv"${bonus.adv ? ' checked' : ''}> <span>${esc(trSkill('merc', 'Research Advancement'))} <b><bdi dir="ltr">+${RS_ADV}%</bdi></b><small>${esc(rt('fxSpeed'))}</small></span></label>
         <div class="field-box"><label for="rs-b-vp">${esc(pt('vp'))}</label><select id="rs-b-vp" data-rs-bonus="vp">${plOptions(seats, bonus.vp)}</select><small>${esc(rt('fxSpeed'))}</small></div>
@@ -6784,7 +6792,7 @@
         return `<div class="rs-row"><label for="rs-s-${e.id}-${i}"><span>${esc(s.name)}</span>${cap ? '' : `<small>${esc(rt('opens', { r: STUDY.bonds[s.levels[0][2]] }))}</small>`}</label><select id="rs-s-${e.id}-${i}" data-rs-skill="${e.id}|${i}" dir="ltr"${cap ? '' : ' disabled'}>${plOptions(cap ? list : [[0, '–']], rsSkillLevel(e, i))}</select></div>`;
       }).join('')}</div>`;
     }
-    return `<div class="pl-build tr-camp${x.level ? ' set' : ''}"><img class="pl-pic" src="${esc(e.image)}" alt="" loading="lazy"><strong>${esc(e.name)}</strong><label for="rs-x-${e.id}">${esc(rt('level'))}</label>
+    return `<div class="pl-build tr-camp${x.level ? ' set' : ''}"><img class="pl-pic" src="${esc(e.image)}" alt="" width="64" height="64" loading="lazy" decoding="async"><strong>${esc(e.name)}</strong><label for="rs-x-${e.id}">${esc(rt('level'))}</label>
       <select id="rs-x-${e.id}" data-rs-expert="${e.id}">${plOptions([['', '–'], ...Array.from({ length: 100 }, (_, i) => [100 - i, 100 - i])], x.level || '')}</select>${more}</div>`;
   }
 
@@ -7365,7 +7373,7 @@
       const n = fmtNum(up(cheapest.spend[1] - fc));
       answer = cheapest.reach >= 0.05 ? `${cheapest.name}: ${rf('maybe', { p: rfcPercent(cheapest.reach, 0), n })}` : rf('noAnswer', { p: cheapest.name, n });
     }
-    const crystals = n => `<span class="num"><img class="res-icon" src="images/fire-crystal.png" alt=""> ${fmtNum(n)}</span>`; // .num never breaks inside a number
+    const crystals = n => `<span class="num"><img class="res-icon" src="images/fire-crystal.png" alt="" width="20" height="20" decoding="async"> ${fmtNum(n)}</span>`; // .num never breaks inside a number
     const row = p => {
       const status = !hasFc ? '' : p.reach >= 0.95 ? `<small class="yes">✓ ${esc(rf('enough'))}</small>`
         : `<small class="no">${esc(p.reach >= 0.05 ? rf('likely', { p: rfcPercent(p.reach, 0) }) : rf('short', { n: fmtNum(up(p.spend[1] - fc)) }))}</small>`;
@@ -11886,15 +11894,19 @@
   }
 
   async function loadData() {
-    /* The UTC date in the address avoids yesterday's cached copy */
-    const get = name => fetch(`data/${name}.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`).then(r => {
-      if (!r.ok) throw new Error(`${name}: ${r.status}`);
-      dataTime = Date.parse(r.headers.get('Last-Modified')) || 0;
-      return r.text();
-    }).then(text => {
-      loaded[name] = text;
-      return JSON.parse(text);
-    });
+    /* The UTC date in the address avoids yesterday's cached copy; reuse the early <head> fetch on first load */
+    const get = name => {
+      const pending = window.__PREFETCH__ && window.__PREFETCH__[name];
+      if (pending) delete window.__PREFETCH__[name];
+      return (pending || fetch(`data/${name}.json?d=${new Date().toISOString().slice(0, 13)}&v=${askedVersion()}`)).then(r => {
+        if (!r.ok) throw new Error(`${name}: ${r.status}`);
+        dataTime = Date.parse(r.headers.get('Last-Modified')) || 0;
+        return r.text();
+      }).then(text => {
+        loaded[name] = text;
+        return JSON.parse(text);
+      });
+    };
     try {
       const [cal, events] = await Promise.all([get('calendar'), get('events')]);
       CAL = cal;
