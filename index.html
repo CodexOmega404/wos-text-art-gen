@@ -5102,12 +5102,20 @@
       pinHeader('matrix-thead');
       pinHeader('calendar-thead');
     };
+    let raf = 0;
+    const scheduleRefresh = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        refresh();
+      });
+    };
     document.querySelectorAll('.pinned-table').forEach(box => {
       const [head, wrap] = box.children;
       wrap.addEventListener('scroll', () => { head.scrollLeft = wrap.scrollLeft; }, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(wrap);
+      if ('ResizeObserver' in window) new ResizeObserver(scheduleRefresh).observe(wrap);
     });
-    window.addEventListener('resize', refresh);
+    window.addEventListener('resize', scheduleRefresh);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     refresh();
   }
@@ -10643,9 +10651,17 @@
         if (!pet.spot || pet.el.classList.contains('hidden') || !stillGood(pet, pet.spot)) petRoam(pet);
       }), 250);
     };
+    let recheckRaf = 0;
+    const scheduleRecheck = () => {
+      if (recheckRaf) return;
+      recheckRaf = requestAnimationFrame(() => {
+        recheckRaf = 0;
+        recheck();
+      });
+    };
     window.addEventListener('scroll', () => { if (!calm.matches) recheck(); }, { passive: true });
-    window.addEventListener('resize', recheck);
-    if ('ResizeObserver' in window) new ResizeObserver(recheck).observe(document.querySelector('.container'));
+    window.addEventListener('resize', scheduleRecheck);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleRecheck).observe(document.querySelector('.container'));
     /* Coming back with the browser's Back button shows the kept page, so it needs a new mascot too */
     window.addEventListener('pageshow', e => { if (e.persisted && DATA) { mascotDay = 0; renderMascot(); } });
     calm.addEventListener('change', () => { renderTurtle(); petOut(pal); if (host.el && !mascotsGone && !host.leaving) petRoam(host); callPal(); });

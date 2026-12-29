@@ -1496,7 +1496,8 @@
     "fr": "Joe la Dingue",
     "it": "Crazy Joe",
     "ru": "Безумный Джо"
-   }
+   },
+   "guide": "crazy-joe"
   },
   "transfer-pre": {
    "name": {
@@ -2841,7 +2842,7 @@
  "guides": {
   "christmas-symphony": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-26",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "A board of 15 one-time missions. Each finished row pays 2 Ice Orbs and each finished column pays 3.",
@@ -2877,7 +2878,7 @@
   },
   "penguin-park": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-25",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "All three penguins have the same odds: 10 coins 48%, 70 coins 28%, 130 coins 20%, 500 coins 4%. That averages about 70 coins per orb.",
@@ -2928,7 +2929,7 @@
   },
   "penguin-shop": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-25",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "Our state is old enough to see Charm Secrets (400 coins each, up to 100). They are the best value, so buy them first.",
@@ -2979,7 +2980,7 @@
   },
   "chiefs-of-wintertide": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-25",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "There are 7 stages of one day each. Every stage has 5 point targets, and each target pays 1 Ice Orb.",
@@ -3015,7 +3016,7 @@
   },
   "ice-bomb-frenzy": {
    "url": "https://wosguru.com/winter-festivities",
-   "checked": "2026-12-25",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "Six daily missions reset at 00:00 UTC. Logging in, using 1,000 minutes of speedups and defeating 10 beasts pay 1 Ice Orb each.",
@@ -3291,7 +3292,7 @@
   },
   "transfer": {
    "url": "https://wosguru.com/transfers",
-   "checked": "2026-12-25",
+   "checked": "2026-12-29",
    "summary": [
     {
      "en": "The transfer has three phases in this order: Pre-Transfer, Invitational Transfer, Transfer Opens.",
@@ -3772,6 +3773,57 @@
      "fr": "Seules les statistiques permanentes (équipement, charmes, recherche, animaux) comptent. Bonus de ville, compétences présidentielles, titres et buffs temporaires sont sans effet.",
      "it": "Contano solo le statistiche permanenti come equipaggiamento, amuleti, ricerca e animali. Bonus città, abilità del presidente, titoli e buff temporanei non hanno effetto.",
      "ru": "Учитываются только постоянные характеристики: снаряжение, амулеты, исследования и питомцы. Бонусы города, навыки президента, титулы и временные баффы не действуют."
+    }
+   ]
+  },
+  "crazy-joe": {
+   "url": "https://wosguru.com/crazy-joe",
+   "checked": "2026-12-29",
+   "summary": [
+    {
+     "en": "An alliance defense event with 20 waves over about 40 minutes. Empty your city and send infantry and lancers to reinforce allies while keeping your three strongest heroes on your Barricade, and do not heal during the waves.",
+     "ko": "약 40분 동안 20웨이브를 막는 연맹 방어 이벤트입니다. 도시를 비우고 방패병과 창병을 보내 연맹원을 지원하며 최강 영웅 3명은 바리케이드에 두고, 진행 중에는 치료하지 마세요.",
+     "zh": "持续约40分钟、共20波进攻的联盟防御活动。清空城池并派盾兵和矛兵援防盟友，最强三名英雄留在城墙，波次期间不要治疗伤兵。",
+     "ja": "約40分間で20ウェーブを防ぐ同盟防衛イベントです。都市を空にして盾兵と槍兵を同盟員の増援へ送り、最強英雄3体は防護壁に残し、進行中は治療しないでください。",
+     "es": "Evento de defensa de alianza de 20 oleadas durante unos 40 minutos. Vacía tu ciudad enviando infantería y lanceros a reforzar aliados, deja tus tres mejores héroes en la Barricada y no cures durante las oleadas.",
+     "pt": "Evento de defesa da aliança com 20 ondas em cerca de 40 minutos. Esvazie sua cidade enviando infantaria e lanceiros para reforçar aliados, mantenha seus três melhores heróis na Barricada e não cure durante as ondas.",
+     "tr": "Yaklaşık 40 dakika süren 20 dalgalık ittifak savunma etkinliğidir. Şehrinizi boşaltıp müttefiklere piyade ve mızrakçı takviyesi gönderin, en güçlü üç kahramanı Barikat’ta bırakın ve dalgalar sırasında iyileştirme yapmayın.",
+     "ar": "فعالية دفاع للتحالف من 20 موجة تمتد نحو 40 دقيقة. أفرغ مدينتك وأرسل المشاة والرماح لدعم الحلفاء مع إبقاء أقوى ثلاثة أبطال على المتراس، ولا تعالج المصابين أثناء الموجات.",
+     "id": "Acara pertahanan aliansi dengan 20 gelombang selama sekitar 40 menit. Kosongkan kotamu dan kirim infanteri serta lancer untuk memperkuat sekutu, simpan tiga pahlawan terkuat di Barikade, dan jangan menyembuhkan selama gelombang berlangsung.",
+     "de": "Ein Allianz-Verteidigungsevent mit 20 Wellen über etwa 40 Minuten. Leere deine Stadt, schicke Infanterie und Lanzenträger zur Verstärkung an Verbündete, lasse deine drei stärksten Helden an der Barrikade und heile während der Wellen nicht.",
+     "fr": "Événement de défense d’alliance de 20 vagues sur environ 40 minutes. Videz votre ville en envoyant infanterie et lanciers renforcer vos alliés, gardez vos trois meilleurs héros sur la Barricade et ne soignez pas pendant les vagues.",
+     "it": "Evento di difesa dell’alleanza con 20 ondate in circa 40 minuti. Svuota la città inviando fanteria e lancieri a rinforzare gli alleati, tieni i tre eroi più forti sulla Barricata e non curare durante le ondate.",
+     "ru": "Событие обороны альянса из 20 волн примерно за 40 минут. Освободите город, отправив пехоту и копейщиков на подкрепление союзникам, оставьте трёх сильнейших героев на Баррикаде и не лечите войска во время волн."
+    },
+    {
+     "en": "Be online for waves 7, 14 and 17, which target only online members for higher points. Waves 10 and 20 hit the Alliance HQ (15 players max): recall only after waves 9 and 19 land, and send the alliance's HQ troop mix.",
+     "ko": "접속 중인 연맹원만 공격해 점수가 높은 7·14·17웨이브에는 꼭 접속하세요. 10·20웨이브는 연맹 본부(최대 15명)를 공격하니 9·19웨이브가 끝난 뒤 회군하고 연맹이 정한 본부 병종 비율로 보내세요.",
+     "zh": "第7、14、17波仅进攻在线成员且积分更高，务必在线。第10、20波进攻联盟总部（上限15人）：等第9、19波打完再召回，并按联盟规定的总部兵种比例派兵。",
+     "ja": "7・14・17ウェーブはオンライン中のメンバーのみを攻撃し高得点になるため接続しましょう。10・20ウェーブは同盟本部（最大15人）への攻撃です。9・19ウェーブ着弾後に帰還させ、同盟指定の本部編成を送ってください。",
+     "es": "Conéctate en las oleadas 7, 14 y 17, que solo atacan a miembros conectados y dan más puntos. Las oleadas 10 y 20 golpean el CG de Alianza (máximo 15 jugadores): retira solo tras las oleadas 9 y 19 y envía la mezcla acordada.",
+     "pt": "Fique online nas ondas 7, 14 e 17, que atacam só membros online e rendem mais pontos. As ondas 10 e 20 atacam o QG da Aliança (máx. 15 jogadores): recolha só após as ondas 9 e 19 e envie a formação definida pela aliança.",
+     "tr": "Yalnızca çevrimiçi üyeleri hedef alıp daha çok puan veren 7, 14 ve 17. dalgalarda çevrimiçi olun. 10 ve 20. dalgalar İttifak Karargahına (en fazla 15 oyuncu) saldırır: 9 ve 19. dalgalar vurduktan sonra geri çekip ittifakın belirlediği karışımı gönderin.",
+     "ar": "كن متصلًا في الموجات 7 و14 و17 لأنها تستهدف المتصلين فقط وتمنح نقاطًا أعلى. الموجتان 10 و20 تهاجمان مقر التحالف (بحد أقصى 15 لاعبًا): اسحب قواتك بعد وصول الموجتين 9 و19 فقط وأرسل التشكيلة المتفق عليها.",
+     "id": "Usahakan online pada gelombang 7, 14, dan 17 yang hanya menyerang anggota online dengan poin lebih tinggi. Gelombang 10 dan 20 menyerang Markas Aliansi (maksimal 15 pemain): tarik pasukan setelah gelombang 9 dan 19 selesai, lalu kirim komposisi markas yang disepakati.",
+     "de": "Sei bei Welle 7, 14 und 17 online, da sie nur aktive Spieler angreifen und mehr Punkte geben. Welle 10 und 20 treffen das Allianz-HQ (max. 15 Spieler): Ziehe erst nach Welle 9 und 19 ab und schicke den vereinbarten HQ-Mix.",
+     "fr": "Soyez en ligne aux vagues 7, 14 et 17, qui ne visent que les membres connectés pour plus de points. Les vagues 10 et 20 frappent le QG d’alliance (15 joueurs max) : rappelez seulement après les vagues 9 et 19 et envoyez la composition définie.",
+     "it": "Resta online per le ondate 7, 14 e 17, che colpiscono solo chi è connesso e danno più punti. Le ondate 10 e 20 attaccano il QG Alleanza (massimo 15 giocatori): richiama solo dopo le ondate 9 e 19 e invia la composizione concordata.",
+     "ru": "Будьте в сети на волнах 7, 14 и 17 — они атакуют только игроков онлайн и дают больше очков. Волны 10 и 20 бьют по штабу альянса (до 15 игроков): отзывайте войска только после волн 9 и 19 и отправляйте согласованный состав."
+    },
+    {
+     "en": "Lead reinforcing marches with damage heroes such as Jessie or Jasser rather than defensive or economy heroes. Shields do not block waves, losing two defenses stops attacks on your city, and rewards pay Chief Gear materials and Alliance Tokens.",
+     "ko": "지원 행군은 방어·내정 영웅 대신 제시나 자셀 같은 피해 증가 영웅을 선두로 세우세요. 보호막은 웨이브를 막지 못하며 방어에 두 번 실패하면 도시 공격이 멈추고, 보상으로 영주 장비 재료와 연맹 토큰을 얻습니다.",
+     "zh": "援防队列用杰西或杰塞尔等增伤英雄带队，不要用防御或发展英雄。护盾无法挡住进攻，防守失败两次后城池不再受击，奖励为领主装备材料和联盟代币。",
+     "ja": "増援部隊の先頭は防衛・内政英雄ではなくジェシーやジャセルなどのダメージ系英雄にしましょう。シールドでは防げず、防衛に2回失敗すると都市への攻撃は止まります。報酬は領主装備素材と同盟コインです。",
+     "es": "Lidera los refuerzos con héroes de daño como Jessie o Jasser en lugar de héroes defensivos o económicos. Los escudos no bloquean oleadas, perder dos defensas detiene ataques a tu ciudad y las recompensas dan materiales de Equipo de Gobernador y Fichas de Alianza.",
+     "pt": "Lidere os reforços com heróis de dano como Jessie ou Jasser em vez de heróis defensivos ou econômicos. Escudos não bloqueiam ondas, perder duas defesas encerra os ataques à sua cidade e as recompensas dão materiais de Equipamento do Chefe e Fichas da Aliança.",
+     "tr": "Takviye yürüyüşlerine savunma veya ekonomi kahramanları yerine Jessie ya da Jasser gibi hasar kahramanlarıyla liderlik edin. Kalkanlar dalgaları durdurmaz, iki savunma kaybetmek şehrinize saldırıları bitirir; ödüller Şef Ekipmanı malzemeleri ve İttifak Jetonudur.",
+     "ar": "قُد مسيرات الدعم بأبطال ضرر مثل جيسي أو جاسر بدلًا من أبطال الدفاع أو الاقتصاد. الدروع لا توقف الموجات، وخسارة دفاعين توقف الهجمات على مدينتك، وتمنح المكافآت مواد عتاد الحاكم وعملات التحالف.",
+     "id": "Pimpin pasukan bantuan dengan pahlawan damage seperti Jessie atau Jasser, bukan pahlawan bertahan atau ekonomi. Perisai tidak menahan gelombang, kalah dua kali menghentikan serangan ke kotamu, dan hadiahnya berupa bahan Perlengkapan Kepala serta Token Aliansi.",
+     "de": "Führe Verstärkungen mit Schadenshelden wie Jessie oder Jasser statt Verteidigungs- oder Wirtschaftshelden an. Schilde blocken keine Wellen, zwei verlorene Verteidigungen beenden Angriffe auf deine Stadt, und es gibt Gouverneur-Ausrüstungsmaterial und Allianzmarken.",
+     "fr": "Menez vos renforts avec des héros de dégâts comme Jessie ou Jasser plutôt que défensifs ou économiques. Les boucliers ne bloquent pas les vagues, deux défaites arrêtent les attaques sur votre ville et les récompenses donnent des matériaux d’Équipement du Chef et des Jetons d’Alliance.",
+     "it": "Guida i rinforzi con eroi da danno come Jessie o Jasser anziché eroi difensivi o economici. Gli scudi non bloccano le ondate, perdere due difese ferma gli attacchi alla tua città e le ricompense danno materiali per Equipaggiamento Capo e Gettoni Alleanza.",
+     "ru": "Ставьте во главе подкреплений героев урона вроде Джесси или Джассера, а не защитных или хозяйственных. Щиты не блокируют волны, два поражения останавливают атаки на город, а награды дают материалы снаряжения вождя и жетоны альянса."
     }
    ]
   }
@@ -5669,82 +5721,22 @@
   }
  ],
  "update": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "items": [
    {
-    "en": "Added Russian language support (13 languages total)",
-    "ko": "러시아어 지원 추가 (총 13개 언어)",
-    "zh": "新增俄语支持（共13种语言）",
-    "ja": "ロシア語に対応（全13言語）",
-    "es": "Se añadió soporte para ruso (13 idiomas en total)",
-    "pt": "Adicionado suporte ao russo (13 idiomas no total)",
-    "tr": "Rusça dil desteği eklendi (toplam 13 dil)",
-    "ar": "أُضيف دعم اللغة الروسية (13 لغة إجمالًا)",
-    "id": "Dukungan bahasa Rusia ditambahkan (total 13 bahasa)",
-    "de": "Russisch als Sprache ergänzt (insgesamt 13 Sprachen)",
-    "fr": "Ajout du russe (13 langues au total)",
-    "it": "Aggiunto il supporto al russo (13 lingue in totale)",
-    "ru": "Добавлена поддержка русского языка (всего 13 языков)"
-   },
-   {
-    "en": "SvS troop planner now focuses new training on your highest unlocked tier",
-    "ko": "SvS 병력 플래너가 신규 훈련을 최고 해금 티어에 집중합니다",
-    "zh": "SvS 士兵规划现将新兵训练集中在已解锁的最高等级",
-    "ja": "SvS訓練プランナーが新規訓練を解放済みの最高ティアに集中",
-    "es": "El plan de tropas SvS ahora enfoca el entrenamiento nuevo en tu nivel más alto",
-    "pt": "O plano de tropas SvS agora foca novos treinos no seu nível mais alto",
-    "tr": "SvS birlik planı artık yeni eğitimi en yüksek açık kademeye odaklar",
-    "ar": "يركز مخطط قوات SvS الآن التدريب الجديد على أعلى مستوى مفتوح",
-    "id": "Rencana pasukan SvS kini fokus melatih tier tertinggi yang terbuka",
-    "de": "SvS-Truppenplaner fokussiert neues Training auf deine höchste Stufe",
-    "fr": "Le plan de troupes SvS concentre l’entraînement sur votre plus haut palier",
-    "it": "Il piano truppe SvS ora concentra il nuovo addestramento sul livello più alto",
-    "ru": "Планировщик войск SvS теперь фокусирует обучение на высшем открытом уровне"
-   },
-   {
-    "en": "Added event guide for Icefire Warhymn League",
-    "ko": "IWL 이벤트 가이드 추가",
-    "zh": "新增冰火战歌联赛活动指南",
-    "ja": "氷炎戦歌リーグのイベントガイドを追加",
-    "es": "Se añadió la guía de la Liga del Himno de Guerra de Hielo y Fuego",
-    "pt": "Adicionado guia do evento IWL",
-    "tr": "IWL etkinlik rehberi eklendi",
-    "ar": "أُضيف دليل فعالية IWL",
-    "id": "Panduan acara IWL ditambahkan",
-    "de": "Event-Guide für die IWL hinzugefügt",
-    "fr": "Ajout du guide d’événement IWL",
-    "it": "Aggiunta la guida evento IWL",
-    "ru": "Добавлен гайд по событию «Лига Ледяного Огня»"
-   },
-   {
-    "en": "Added Gems - Lucky Wheel to the SvS and 5-day matrix",
-    "ko": "SvS 및 5일 매트릭스에 보석 - 행운의 룰렛 추가",
-    "zh": "在SvS和5日矩阵中新增钻石 - 幸运大转盘",
-    "ja": "SvS・5日間マトリクスにダイヤ - ラッキールーレットを追加",
-    "es": "Se añadió Gemas - Rueda de la Suerte a la matriz SvS y de 5 días",
-    "pt": "Adicionado Gemas - Roda da Sorte à matriz SvS e de 5 dias",
-    "tr": "SvS ve 5 günlük matrise Elmas - Şans Çarkı eklendi",
-    "ar": "أُضيفت الجواهر - عجلة الحظ إلى مصفوفة SvS و5 أيام",
-    "id": "Permata - Lucky Wheel ditambahkan ke matriks SvS dan 5 hari",
-    "de": "Edelsteine - Glücksrad zur SvS- und 5-Tage-Matrix hinzugefügt",
-    "fr": "Ajout de Gemmes - Roue de la Chance aux matrices SvS et 5 jours",
-    "it": "Aggiunto Gemme - Ruota della Fortuna alle matrici SvS e 5 giorni",
-    "ru": "В матрицы SvS и 5 дней добавлены «Самоцветы - Колесо удачи»"
-   },
-   {
-    "en": "SvS matrix now highlights today, sorts best to spend first, and hides non-SvS items",
-    "ko": "SvS 매트릭스가 오늘을 강조하고 추천순 정렬과 비SvS 자원 숨김을 지원합니다",
-    "zh": "SvS 矩阵现已高亮今日、按最推荐消耗排序并隐藏非 SvS 资源",
-    "ja": "SvSマトリクスが本日を強調し、おすすめ順ソートと非対象資源の非表示に対応",
-    "es": "La matriz SvS resalta hoy, ordena lo mejor para gastar y oculta recursos ajenos",
-    "pt": "A matriz SvS destaca hoje, ordena o melhor para gastar e oculta itens fora do SvS",
-    "tr": "SvS matrisi bugünü vurgular, en iyi harcamaya göre sıralar ve SvS dışı öğeleri gizler",
-    "ar": "مصفوفة SvS تبرز اليوم وترتّب الأفضل للإنفاق وتخفي الموارد غير المرتبطة بـ SvS",
-    "id": "Matriks SvS kini menyorot hari ini, mengurutkan terbaik, dan menyembunyikan item non-SvS",
-    "de": "SvS-Matrix hebt heute hervor, sortiert nach Besten und blendet Nicht-SvS-Items aus",
-    "fr": "La matrice SvS met en avant le jour actuel, trie au mieux et masque le hors-SvS",
-    "it": "La matrice SvS evidenzia oggi, ordina cosa usare prima e nasconde gli oggetti non SvS",
-    "ru": "Матрица SvS теперь выделяет текущий день, сортирует по выгоде и скрывает лишнее"
+    "en": "Added event guide for Crazy Joe",
+    "ko": "미치광이 조이 이벤트 가이드 추가",
+    "zh": "新增疯狂的乔伊活动指南",
+    "ja": "クレイジー・ジョイのイベントガイドを追加",
+    "es": "Se añadió la guía del evento Loco Pepe",
+    "pt": "Adicionado guia do evento Joe Louco",
+    "tr": "Çılgın Joe etkinlik rehberi eklendi",
+    "ar": "أُضيف دليل فعالية جو المجنونة",
+    "id": "Panduan acara Crazy Joe ditambahkan",
+    "de": "Event-Guide für Crazy Joe hinzugefügt",
+    "fr": "Ajout du guide d’événement Joe la Dingue",
+    "it": "Aggiunta la guida evento Crazy Joe",
+    "ru": "Добавлен гайд по событию «Безумный Джо»"
    }
   ]
  }
