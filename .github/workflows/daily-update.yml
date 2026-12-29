@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
 
 concurrency:
   group: daily-event-sync
@@ -108,22 +109,42 @@ jobs:
 
           echo "status=ok" >> "$GITHUB_OUTPUT"
 
+      - name: Trigger GitHub Pages build
+        id: pages_build
+        if: steps.sync.outputs.status == 'ok' && steps.sync.outputs.published == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const res = await github.rest.repos.requestPagesBuild({
+                owner: context.repo.owner,
+                repo: context.repo.repo
+              });
+              core.info(`Requested GitHub Pages build (HTTP ${res.status}): ${JSON.stringify(res.data)}`);
+              core.setOutput('ok', 'true');
+            } catch (err) {
+              const msg = err && err.message ? err.message : String(err);
+              core.warning(`Failed to request GitHub Pages build: ${msg}`);
+              core.setOutput('ok', 'false');
+              core.setOutput('error', msg);
+            }
+
       - name: Verify live calendar.json on guide.oxpro.stream
         id: verify_live
         if: steps.sync.outputs.status == 'ok' && steps.sync.outputs.published == 'true'
         run: |
           TODAY_UTC="${{ steps.sync.outputs.today }}"
-          sleep 90
+          sleep 30
           LIVE_OK=false
           LIVE_DATE="unknown"
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             LIVE_DATE=$(curl -sf "https://guide.oxpro.stream/data/calendar.json?t=$(date +%s)" | python3 -c "import sys,json; print(json.load(sys.stdin).get('checked',''))" 2>/dev/null || echo "fetch-error")
             echo "Attempt $i: live checked date = $LIVE_DATE (expected $TODAY_UTC)"
             if [ "$LIVE_DATE" = "$TODAY_UTC" ]; then
               LIVE_OK=true
               break
             fi
-            sleep 25
+            sleep 20
           done
           echo "live_ok=$LIVE_OK" >> "$GITHUB_OUTPUT"
           echo "live_date=$LIVE_DATE" >> "$GITHUB_OUTPUT"
@@ -135,6 +156,8 @@ jobs:
           SYNC_REASON: ${{ steps.sync.outputs.reason }}
           SYNC_PUBLISHED: ${{ steps.sync.outputs.published }}
           TODAY_UTC: ${{ steps.sync.outputs.today }}
+          PAGES_BUILD_OK: ${{ steps.pages_build.outputs.ok }}
+          PAGES_BUILD_ERROR: ${{ steps.pages_build.outputs.error }}
           LIVE_OK: ${{ steps.verify_live.outputs.live_ok }}
           LIVE_DATE: ${{ steps.verify_live.outputs.live_date }}
         with:
@@ -171,11 +194,15 @@ jobs:
               ? `Daily run, 8:41 AM — Failed (${today})`
               : `Daily run, 8:41 AM — Event updates (${today})`;
 
+            const pagesErr = process.env.PAGES_BUILD_OK === 'false'
+              ? ` (Pages build request failed: ${process.env.PAGES_BUILD_ERROR || 'unknown error'})`
+              : '';
+
             const sections = [
               `Daily run, 8:41 AM (${today} UTC)`,
               '',
               failed
-                ? `**Status:** Failed — ${liveFailed ? `live \`guide.oxpro.stream/data/calendar.json\` still showed \`${process.env.LIVE_DATE}\` instead of \`${today}\`.` : reason}`
+                ? `**Status:** Failed — ${liveFailed ? `live \`guide.oxpro.stream/data/calendar.json\` still showed \`${process.env.LIVE_DATE}\` instead of \`${today}\`${pagesErr}.` : reason}`
                 : `**Status:** ${published ? 'Published to `gemini` and confirmed live on `guide.oxpro.stream`.' : 'Checked (no calendar file changes needed).'}`,
               '',
               '### Calendar Report',
