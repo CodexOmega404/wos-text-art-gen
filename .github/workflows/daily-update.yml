@@ -2,8 +2,8 @@ name: Daily Event Guide Sync
 
 on:
   schedule:
-    # 00:41 UTC = 08:41 AM Asia/Manila (PHT)
-    - cron: '41 0 * * *'
+    # 01:00 UTC = 09:00 AM Asia/Manila (PHT)
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -191,15 +191,15 @@ jobs:
 
             const failed = status !== 'ok' || liveFailed;
             const headline = failed
-              ? `Daily run, 8:41 AM — Failed (${today})`
-              : `Daily run, 8:41 AM — Event updates (${today})`;
+              ? `Daily run, 9:00 AM — Failed (${today})`
+              : `Daily run, 9:00 AM — Event updates (${today})`;
 
             const pagesErr = process.env.PAGES_BUILD_OK === 'false'
               ? ` (Pages build request failed: ${process.env.PAGES_BUILD_ERROR || 'unknown error'})`
               : '';
 
             const sections = [
-              `Daily run, 8:41 AM (${today} UTC)`,
+              `Daily run, 9:00 AM (${today} UTC)`,
               '',
               failed
                 ? `**Status:** Failed — ${liveFailed ? `live \`guide.oxpro.stream/data/calendar.json\` still showed \`${process.env.LIVE_DATE}\` instead of \`${today}\`${pagesErr}.` : reason}`
