@@ -38,20 +38,29 @@ class PageError(Exception):
     pass
 
 
-def fetch(path):
+class RateLimitError(PageError):
+    pass
+
+
+def fetch(path, attempts=3):
     request = urllib.request.Request(SITE + path, headers={
         'Cookie': f'wos_state={STATE}',
         'User-Agent': 'Mozilla/5.0 (compatible; event-guide-daily-check)',
     })
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=40) as response:
                 return response.read().decode('utf-8')
         except OSError as error:
-            if attempt == 2:
-                raise PageError(f'could not open {path}: {error}')
             busy = getattr(error, 'code', None) == 429  # the site asks for a one-minute wait
-            time.sleep(65 if busy else 5 * (attempt + 1))
+            if attempt == attempts - 1:
+                err_cls = RateLimitError if busy else PageError
+                raise err_cls(f'could not open {path}: {error}')
+            wait = 5 * (attempt + 1)
+            if busy:
+                retry_after = getattr(error, 'headers', None) and error.headers.get('Retry-After')
+                wait = max(65, int(retry_after) + 5) if retry_after and retry_after.isdigit() else 65
+            time.sleep(wait)
 
 
 def text(fragment):
@@ -220,14 +229,34 @@ def main():
     calendar['runs'].sort(key=lambda run: (run['start'], run['end'], run['id']))
 
     known_urls = {guide['url'].replace(SITE, '') for guide in events['guides'].values()}
-    hashes, changed, unreadable = dict(old.get('guideHashes', {})), [], []
-    for link in sorted(known_urls):
+    active_guide_ids = {
+        events['events'][run['id']]['guide']
+        for run in calendar['runs']
+        if run['id'] in events['events'] and events['events'][run['id']].get('guide') in events['guides']
+    }
+    urls_to_check = sorted(
+        {events['guides'][gid]['url'].replace(SITE, '') for gid in active_guide_ids}
+        | (set(due) & known_urls)
+    )
+    hashes, changed, unreadable, deferred = dict(old.get('guideHashes', {})), [], [], []
+    consecutive_429 = 0
+    for idx, link in enumerate(urls_to_check):
+        if consecutive_429 >= 2:
+            deferred.extend(urls_to_check[idx:])
+            break
+        time.sleep(3.5)
         try:
-            value = facts_hash(fetch(link))
+            value = facts_hash(fetch(link, attempts=2))
+            consecutive_429 = 0
+        except RateLimitError:
+            value = None
+            consecutive_429 += 1
+            deferred.append(link)
+            continue
         except PageError:
             value = None
+            consecutive_429 = 0
             unreadable.append(link)
-        time.sleep(1)
         if value is None:
             # A page that never had a Summary section cannot be compared; one that lost it can no longer be read.
             if link in hashes and link not in unreadable:
@@ -252,6 +281,8 @@ def main():
     print('NEW GUIDE PAGES under Today or Big dates (need details):', [link for link in due if link not in known_urls] or 'none')
     print('CHANGED GUIDE PAGES (compare their facts with data/events.json):', changed or 'none')
     print('UNREADABLE GUIDE PAGES (keep current details):', unreadable or 'none')
+    if deferred:
+        print('DEFERRED GUIDE CHECKS (site busy, kept current details):', deferred)
 
     for run in calendar['runs']:
         if run['id'] in new_ids:

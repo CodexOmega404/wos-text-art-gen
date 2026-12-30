@@ -3056,6 +3056,128 @@
     "ru": "Шахта Морозного Огня"
    },
    "guide": "frostfire-mine"
+  },
+  "vault-of-enigma": {
+   "name": {
+    "en": "Vault of Enigma",
+    "ko": "수수께끼의 금고",
+    "zh": "谜境宝库",
+    "ja": "エニグマの宝庫",
+    "es": "Bóveda del Enigma",
+    "pt": "Cofre do Enigma",
+    "tr": "Enigma Kasası",
+    "ar": "خزنة اللغز",
+    "id": "Vault of Enigma",
+    "de": "Gewölbe des Rätsels",
+    "fr": "Coffre de l’Énigme",
+    "it": "Caveau dell’Enigma",
+    "ru": "Хранилище загадок"
+   },
+   "summary": [
+    {
+     "en": "A 7-day solo event that returns every 28 days. One pack unlocks each day, and each pack can be purchased once during the run.",
+     "ko": "28일마다 돌아오는 7일짜리 개인 이벤트입니다. 매일 패키지 하나씩 열리며 각 패키지는 이벤트 기간 중 한 번만 구매할 수 있습니다.",
+     "zh": "每28天回归一次的7天单人活动。每天解锁一个礼包，每个礼包在活动期间限购一次。",
+     "ja": "28日ごとに開催される7日間のソロイベントです。毎日1つずつパックが解放され、各パックは期間中1回のみ購入できます。",
+     "es": "Evento individual de 7 días que regresa cada 28 días. Se desbloquea un paquete por día y cada uno puede comprarse una vez durante el evento.",
+     "pt": "Evento solo de 7 dias que retorna a cada 28 dias. Um pacote desbloqueia por dia e cada um pode ser comprado uma vez durante o evento.",
+     "tr": "Her 28 günde bir dönen 7 günlük bireysel etkinliktir. Her gün bir paket açılır ve her paket etkinlik boyunca bir kez satın alınabilir.",
+     "ar": "فعالية فردية لمدة 7 أيام تعود كل 28 يومًا. تُفتح حزمة واحدة يوميًا ويمكن شراء كل حزمة مرة واحدة فقط خلال الفعالية.",
+     "id": "Acara solo 7 hari yang kembali setiap 28 hari. Satu paket terbuka tiap hari, dan masing-masing hanya bisa dibeli sekali selama acara.",
+     "de": "Ein 7-tägiges Solo-Event, das alle 28 Tage wiederkehrt. Jeden Tag wird ein Paket freigeschaltet, das einmal pro Lauf gekauft werden kann.",
+     "fr": "Événement solo de 7 jours qui revient tous les 28 jours. Un pack se débloque chaque jour et chacun ne peut être acheté qu’une fois.",
+     "it": "Evento in solitaria di 7 giorni che ritorna ogni 28 giorni. Si sblocca un pacchetto al giorno e ciascuno può essere acquistato una sola volta.",
+     "ru": "Одиночное событие на 7 дней, повторяющееся каждые 28 дней. Каждый день открывается один набор, и каждый можно купить только один раз."
+    },
+    {
+     "en": "Buy all 5 packs to claim the Grand Prize, which you can select from the available options — if you do not choose one, it is assigned automatically.",
+     "ko": "패키지 5개를 모두 구매하면 원하는 최종 보상을 선택해 받을 수 있으며, 선택하지 않으면 자동으로 지정됩니다.",
+     "zh": "买齐全部5个礼包即可领取自选大奖；如果未主动选择，系统会自动为你选定一项。",
+     "ja": "全5種のパックを購入すると好みの大賞を選んで受け取れます。未選択の場合は自動で割り当てられます。",
+     "es": "Compra los 5 paquetes para reclamar el Gran Premio entre las opciones disponibles; si no eliges ninguno, se asigna automáticamente.",
+     "pt": "Compre todos os 5 pacotes para resgatar o Grande Prêmio entre as opções disponíveis — se não escolher, um será definido automaticamente.",
+     "tr": "Tüm 5 paketi alarak sunulan seçeneklerden Büyük Ödülü seçebilirsiniz; seçim yapmazsanız otomatik olarak atanır.",
+     "ar": "اشترِ الحزم الخمس كلها للمطالبة بالجائزة الكبرى من الخيارات المتاحة، وإذا لم تختر واحدة فسيتم تعيينها تلقائيًا.",
+     "id": "Beli semua 5 paket untuk mengklaim Hadiah Utama dari opsi yang tersedia — jika tidak memilih, hadiah akan ditentukan otomatis.",
+     "de": "Kaufe alle 5 Pakete, um den Hauptpreis aus den verfügbaren Optionen zu wählen — ohne Auswahl wird er automatisch vergeben.",
+     "fr": "Achetez les 5 packs pour obtenir le Grand Prix parmi les choix proposés ; si vous n’en choisissez aucun, il est attribué automatiquement.",
+     "it": "Acquista tutti e 5 i pacchetti per riscattare il Gran Premio tra le opzioni disponibili; se non ne scegli uno, viene assegnato in automatico.",
+     "ru": "Купите все 5 наборов, чтобы забрать Главный приз из доступных вариантов; если не выбрать его вручную, он назначится автоматически."
+    }
+   ],
+   "from": [
+    {
+     "name": "Whiteout Survival Wiki",
+     "url": "https://www.whiteoutsurvival.wiki/event/vault-of-enigma/"
+    }
+   ]
+  },
+  "new-year-event": {
+   "name": {
+    "en": "Glorious Endeavor",
+    "ko": "영광의 여정",
+    "zh": "荣耀征程",
+    "ja": "栄光の旅路",
+    "es": "Empresa Gloriosa",
+    "pt": "Empreitada Gloriosa",
+    "tr": "Görkemli Girişim",
+    "ar": "المسعى المجيد",
+    "id": "Glorious Endeavor",
+    "de": "Glorreiches Streben",
+    "fr": "Quête Glorieuse",
+    "it": "Impresa Gloriosa",
+    "ru": "Славное начинание"
+   },
+   "guide": "new-year-event"
+  },
+  "mergeventure": {
+   "name": {
+    "en": "Mergeventure",
+    "ko": "머지 어드벤처",
+    "zh": "合成大冒险",
+    "ja": "マージアドベンチャー",
+    "es": "Mergeventura",
+    "pt": "Mergeventura",
+    "tr": "Birleştirme Macerası",
+    "ar": "مغامرة الدمج",
+    "id": "Mergeventure",
+    "de": "Merge-Abenteuer",
+    "fr": "Aventure Fusion",
+    "it": "Avventura Fusione",
+    "ru": "Приключение слияния"
+   },
+   "summary": [
+    {
+     "en": "A grid-merging minigame on Jessie's Dream Farm where you spend Merge Energy to spawn, combine, and match items to free buried pieces and clear fog.",
+     "ko": "제시의 꿈의 농장에서 머지 에너지를 사용해 아이템을 생성·합성하며 묻힌 조각을 해방하고 안개를 걷어내는 미니게임입니다.",
+     "zh": "在杰西的梦想农场消耗合成能量生成并合并棋子，解封被掩埋的格位并清除迷雾的合成小游戏。",
+     "ja": "ジェシーの夢農場でマージエネルギーを使い、アイテムを生成・合成して埋もれたピースを解放し霧を晴らすミニゲームです。",
+     "es": "Minijuego de fusión en la Granja de los Sueños de Jessie donde gastas Energía de Fusión para generar y combinar piezas, liberar objetos enterrados y despejar la niebla.",
+     "pt": "Minijogo de fusão na Fazenda dos Sonhos da Jessie onde você gasta Energia de Fusão para gerar e combinar peças, liberar itens enterrados e limpar a névoa.",
+     "tr": "Jessie'nin Rüya Çiftliği'nde Birleştirme Enerjisi harcayarak parça üretip birleştirdiğiniz, gömülü öğeleri açıp sisi temizlediğiniz bir bulmaca mini oyunudur.",
+     "ar": "لعبة دمج مصغّرة في مزرعة أحلام جيسي تنفق فيها طاقة الدمج لتوليد العناصر ودمجها لتحرير القطع المدفونة وإزالة الضباب.",
+     "id": "Minigame gabung petak di Jessie's Dream Farm tempat kamu memakai Energi Gabung untuk memunculkan dan menggabungkan item, membebaskan potongan terkubur, serta membuka kabut.",
+     "de": "Ein Merge-Minispiel auf Jessies Traumfarm, bei dem du Merge-Energie ausgibst, um Teile zu erzeugen, zu kombinieren, vergrabene Stücke zu befreien und Nebel zu lichten.",
+     "fr": "Mini-jeu de fusion sur la Ferme des rêves de Jessie où vous dépensez de l’Énergie de fusion pour créer et combiner des pièces, libérer des objets enfouis et dissiper le brouillard.",
+     "it": "Minigioco di fusione nella Fattoria dei Sogni di Jessie dove spendi Energia di Fusione per generare e combinare pezzi, liberare oggetti sepolti e diradare la nebbia.",
+     "ru": "Мини-игра со слиянием на Ферме мечты Джесси: тратьте Энергию слияния, чтобы создавать и объединять предметы, освобождать закопанные клетки и разгонять туман."
+    },
+    {
+     "en": "Discovering new item tiers fills the Mergeventure Atlas for Stars along the Mergeventure Path, while Merge Coins can be spent in the Mergeventure Caravan shop.",
+     "ko": "새 단계 아이템을 발견하면 도감이 채워져 별을 얻고 경로 보상을 진행할 수 있으며, 머지 코인은 상단 상점에서 보상으로 교환합니다.",
+     "zh": "解锁新等级物品可点亮图鉴获取星星以推进路线奖励，获得的合成币可在商队商店兑换各类资源。",
+     "ja": "新しい段階のアイテムを発見すると図鑑が埋まって星を獲得でき、パス報酬が進みます。マージコインはキャラバン商店で交換できます。",
+     "es": "Descubrir nuevos niveles completa el Atlas para ganar Estrellas en la Ruta, mientras las Monedas de Fusión se gastan en la tienda de la Caravana.",
+     "pt": "Descobrir novos níveis preenche o Atlas para ganhar Estrelas na Trilha, enquanto Moedas de Fusão podem ser gastas na loja da Caravana.",
+     "tr": "Yeni seviyeler keşfetmek Atlası doldurup Yol ödülleri için Yıldız kazandırır; Birleştirme Paraları ise Kervan mağazasında harcanır.",
+     "ar": "اكتشاف مستويات جديدة يملأ الأطلس لمنحك نجومًا في مسار المكافآت، بينما يمكن إنفاق عملات الدمج في متجر القافلة.",
+     "id": "Menemukan tingkatan item baru mengisi Atlas untuk meraih Bintang di Jalur hadiah, sementara Koin Gabung dibelanjakan di toko Karavan.",
+     "de": "Neue Gegenstandsstufen füllen den Atlas für Sterne auf dem Belohnungspfad, während Merge-Münzen im Karawanen-Shop ausgegeben werden.",
+     "fr": "Découvrir de nouveaux paliers remplit l’Atlas pour gagner des Étoiles sur le Parcours, et les Pièces de fusion se dépensent à la boutique de la Caravane.",
+     "it": "Scoprire nuovi livelli riempie l’Atlante per ottenere Stelle lungo il Percorso, mentre le Monete Fusione si spendono nel negozio della Carovana.",
+     "ru": "Открытие новых уровней предметов заполняет Атлас и даёт звёзды для шкалы Пути, а Монеты слияния можно потратить в лавке Каравана."
+    }
+   ]
   }
  },
  "guides": {
@@ -4043,6 +4165,57 @@
      "fr": "Menez vos renforts avec des héros de dégâts comme Jessie ou Jasser plutôt que défensifs ou économiques. Les boucliers ne bloquent pas les vagues, deux défaites arrêtent les attaques sur votre ville et les récompenses donnent des matériaux d’Équipement du Chef et des Jetons d’Alliance.",
      "it": "Guida i rinforzi con eroi da danno come Jessie o Jasser anziché eroi difensivi o economici. Gli scudi non bloccano le ondate, perdere due difese ferma gli attacchi alla tua città e le ricompense danno materiali per Equipaggiamento Capo e Gettoni Alleanza.",
      "ru": "Ставьте во главе подкреплений героев урона вроде Джесси или Джассера, а не защитных или хозяйственных. Щиты не блокируют волны, два поражения останавливают атаки на город, а награды дают материалы снаряжения вождя и жетоны альянса."
+    }
+   ]
+  },
+  "new-year-event": {
+   "url": "https://wosguru.com/new-year-event",
+   "checked": "2026-12-30",
+   "summary": [
+    {
+     "en": "A 5-day New Year seasonal event featuring New Year's Prelude daily missions and the Silverfrost Shop.",
+     "ko": "새해 전주곡 일일 임무와 실버프로스트 상점이 함께 열리는 5일짜리 새해 시즌 이벤트입니다.",
+     "zh": "为期5天的新年主题活动，包含新年序曲每日任务与银霜商店。",
+     "ja": "新年の序曲デイリーミッションとシルバフロスト商店が登場する5日間の新年イベントです。",
+     "es": "Evento estacional de Año Nuevo de 5 días con misiones diarias del Preludio de Año Nuevo y la Tienda Escarcha Plateada.",
+     "pt": "Evento sazonal de Ano Novo de 5 dias com missões diárias do Prelúdio de Ano Novo e a Loja Geada Prateada.",
+     "tr": "Yeni Yıl Başlangıcı günlük görevlerini ve Gümüş Ayaz Mağazasını içeren 5 günlük Yeni Yıl etkinliğidir.",
+     "ar": "فعالية موسمية للعام الجديد لمدة 5 أيام تضم مهام مقدمة العام الجديد اليومية ومتجر الصقيع الفضي.",
+     "id": "Acara musiman Tahun Baru selama 5 hari yang menghadirkan misi harian Pembukaan Tahun Baru dan Toko Silverfrost.",
+     "de": "Ein 5-tägiges Neujahrs-Saisonevent mit täglichen Neujahrs-Vorspiel-Missionen und dem Silberfrost-Shop.",
+     "fr": "Événement saisonnier du Nouvel An de 5 jours comprenant les missions quotidiennes du Prélude du Nouvel An et la boutique Givre d’Argent.",
+     "it": "Evento stagionale di Capodanno di 5 giorni con missioni giornaliere del Preludio di Capodanno e il Negozio Gelo d’Argento.",
+     "ru": "5-дневное новогоднее сезонное событие с ежедневными заданиями «Новогоднего пролога» и магазином «Серебряный иней»."
+    },
+    {
+     "en": "Complete daily commissions to earn Harmony Points, New Year Points, and Silver Shells, unlocking milestone rewards along the pass.",
+     "ko": "일일 의뢰를 완료해 조화 포인트, 새해 포인트, 은빛 조개를 얻고 패스 단계별 보상을 해금하세요.",
+     "zh": "完成每日委托可获得和谐积分、新年积分与银贝，用来解锁通行证的阶段里程碑奖励。",
+     "ja": "デイリー依頼をクリアして調和ポイント・新年ポイント・銀の貝殻を集め、パスのマイルストーン報酬を解放しましょう。",
+     "es": "Completa encargos diarios para ganar Puntos de Armonía, Puntos de Año Nuevo y Conchas de Plata y desbloquear recompensas por hitos del pase.",
+     "pt": "Conclua tarefas diárias para ganhar Pontos de Harmonia, Pontos de Ano Novo e Conchas Prateadas, desbloqueando marcos do passe.",
+     "tr": "Günlük görevleri tamamlayarak Uyum Puanı, Yeni Yıl Puanı ve Gümüş Kabuk kazanın, geçiş aşaması ödüllerini açın.",
+     "ar": "أكمل المهام اليومية لكسب نقاط الانسجام ونقاط العام الجديد والأصداف الفضية وفتح مكافآت المراحل في التذكرة.",
+     "id": "Selesaikan tugas harian untuk meraih Poin Harmoni, Poin Tahun Baru, dan Kerang Perak guna membuka hadiah pencapaian pas.",
+     "de": "Schließe tägliche Aufträge ab, um Harmoniepunkte, Neujahrspunkte und Silbermuscheln zu sammeln und Meilenstein-Belohnungen freizuschalten.",
+     "fr": "Terminez les missions quotidiennes pour gagner des Points d’Harmonie, des Points du Nouvel An et des Coquillages d’Argent afin de débloquer les paliers du passe.",
+     "it": "Completa gli incarichi giornalieri per ottenere Punti Armonia, Punti Capodanno e Conchiglie d’Argento e sbloccare i traguardi del pass.",
+     "ru": "Выполняйте ежедневные поручения, чтобы получать очки гармонии, новогодние очки и Серебряные ракушки и открывать этапы пропуска."
+    },
+    {
+     "en": "Spend Silver Shells in the Silverfrost Shop for cosmetics, island decorations, hero shards, and growth items — unused Silver Shells stay in your bag and carry over to future runs.",
+     "ko": "은빛 조개는 실버프로스트 상점에서 스킨, 섬 장식, 영웅 조각, 성장 재료로 교환할 수 있으며, 남은 은빛 조개는 가방에 보관되어 다음 회차로 이월됩니다.",
+     "zh": "银贝可在银霜商店兑换外观、晨曦岛装饰、英雄碎片与成长材料；未用完的银贝会留在背包中，可继承至后续期数。",
+     "ja": "銀の貝殻はシルバフロスト商店でスキンや島の装飾、英雄の欠片、育成アイテムと交換でき、未使用分はバッグに残って次回へ持ち越せます。",
+     "es": "Usa las Conchas de Plata en la Tienda Escarcha Plateada para aspectos, decoraciones de isla, fragmentos de héroe y materiales; las sobrantes se conservan para próximas ediciones.",
+     "pt": "Gaste Conchas Prateadas na Loja Geada Prateada em visuais, decorações da ilha, fragmentos de herói e recursos; as não usadas ficam na mochila para próximas edições.",
+     "tr": "Gümüş Kabukları Gümüş Ayaz Mağazasında görünüm, ada dekorasyonu, kahraman parçası ve gelişim öğeleri için harcayın; artanlar çantanızda kalıp sonraki etkinliklere aktarılır.",
+     "ar": "أنفق الأصداف الفضية في متجر الصقيع الفضي على المظاهر وزينة الجزيرة وشظايا الأبطال ومواد التطوير، وتبقى الأصداف غير المستخدمة في حقيبتك للدورات القادمة.",
+     "id": "Belanjakan Kerang Perak di Toko Silverfrost untuk kosmetik, dekorasi pulau, serpihan pahlawan, dan bahan perkembangan — sisa Kerang Perak tersimpan di tas untuk edisi berikutnya.",
+     "de": "Gib Silbermuscheln im Silberfrost-Shop für Skins, Insel-Dekorationen, Heldensplitter und Ausbaumaterial aus — ungenutzte Silbermuscheln bleiben im Rucksack für künftige Läufe.",
+     "fr": "Dépensez vos Coquillages d’Argent dans la boutique Givre d’Argent pour des apparences, décorations d’île, éclats de héros et matériaux ; les coquillages non utilisés restent dans votre sac pour les prochaines éditions.",
+     "it": "Spendi le Conchiglie d’Argento nel Negozio Gelo d’Argento per skin, decorazioni dell’isola, frammenti eroe e materiali; quelle inutilizzate restano nello zaino per le edizioni future.",
+     "ru": "Тратьте Серебряные ракушки в магазине «Серебряный иней» на облики, декор острова, фрагменты героев и ресурсы — неиспользованные ракушки остаются в рюкзаке и переносятся на будущие циклы."
     }
    ]
   }
@@ -5955,52 +6128,37 @@
   }
  ],
  "update": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "items": [
    {
-    "en": "Added event guide for Crazy Joe",
-    "ko": "미치광이 조이 이벤트 가이드 추가",
-    "zh": "新增疯狂的乔伊活动指南",
-    "ja": "クレイジー・ジョイのイベントガイドを追加",
-    "es": "Se añadió la guía del evento Loco Pepe",
-    "pt": "Adicionado guia do evento Joe Louco",
-    "tr": "Çılgın Joe etkinlik rehberi eklendi",
-    "ar": "أُضيف دليل فعالية جو المجنونة",
-    "id": "Panduan acara Crazy Joe ditambahkan",
-    "de": "Event-Guide für Crazy Joe hinzugefügt",
-    "fr": "Ajout du guide d’événement Joe la Dingue",
-    "it": "Aggiunta la guida evento Crazy Joe",
-    "ru": "Добавлен гайд по событию «Безумный Джо»"
+    "en": "Added event details for Vault of Enigma, Glorious Endeavor, and Mergeventure",
+    "ko": "수수께끼의 금고, 영광의 여정, 머지 어드벤처 이벤트 정보를 추가했습니다",
+    "zh": "新增谜境宝库、荣耀征程与合成大冒险活动详情",
+    "ja": "エニグマの宝庫・栄光の旅路・マージアドベンチャーの詳細を追加しました",
+    "es": "Se añadieron detalles de Bóveda del Enigma, Empresa Gloriosa y Mergeventura",
+    "pt": "Adicionados detalhes de Cofre do Enigma, Empreitada Gloriosa e Mergeventura",
+    "tr": "Enigma Kasası, Görkemli Girişim ve Birleştirme Macerası detayları eklendi",
+    "ar": "أُضيفت تفاصيل خزنة اللغز والمسعى المجيد ومغامرة الدمج",
+    "id": "Detail acara Vault of Enigma, Glorious Endeavor, dan Mergeventure ditambahkan",
+    "de": "Event-Details für Gewölbe des Rätsels, Glorreiches Streben und Merge-Abenteuer hinzugefügt",
+    "fr": "Ajout des détails pour Coffre de l’Énigme, Quête Glorieuse et Aventure Fusion",
+    "it": "Aggiunti i dettagli per Caveau dell’Enigma, Impresa Gloriosa e Avventura Fusione",
+    "ru": "Добавлены детали для Хранилища загадок, Славного начинания и Приключения слияния"
    },
    {
-    "en": "Added point values and targets for Defeat Nearby Beasts",
-    "ko": "주변 야수 처치의 점수 기준과 목표 점수를 추가했습니다",
-    "zh": "新增击败附近野兽的积分规则与目标分数",
-    "ja": "周辺の野獣討伐のポイント基準と目標を追加しました",
-    "es": "Se añadieron puntos y metas para Derrotar Bestias Cercanas",
-    "pt": "Adicionados pontos e metas para Derrotar Feras Próximas",
-    "tr": "Yakındaki Canavarları Yen için puanlar ve hedefler eklendi",
-    "ar": "أُضيفت قيم النقاط والأهداف لفعالية هزيمة الوحوش القريبة",
-    "id": "Nilai poin dan target Kalahkan Monster Sekitar ditambahkan",
-    "de": "Punktewerte und Ziele für Bestien besiegen hinzugefügt",
-    "fr": "Ajout des points et objectifs pour Vaincre les Bêtes",
-    "it": "Aggiunti punti e obiettivi per Sconfiggi Bestie Vicine",
-    "ru": "Добавлены очки и цели для события «Победить ближайших зверей»"
-   },
-   {
-    "en": "Added official event details for Treasure Hunt Drill, Emporium of Enigma, Flame and Fangs, and Hall of Heroes",
-    "ko": "보물찾기 훈련, 수수께끼 상점, 화염과 송곳니, 영웅의 전당 공식 이벤트 상세 정보를 추가했습니다",
-    "zh": "新增寻宝演练、谜境商店、烈焰与獠牙和英雄殿堂的官方活动详情",
-    "ja": "トレジャーハント訓練・エニグマ商店・炎と牙・英雄の殿堂の公式イベント詳細を追加しました",
-    "es": "Se añadieron detalles oficiales de Búsqueda del Tesoro, Emporio del Enigma, Llama y Colmillos y Salón de los Héroes",
-    "pt": "Adicionados detalhes oficiais de Caça ao Tesouro, Empório do Enigma, Chama e Presas e Salão dos Heróis",
-    "tr": "Hazine Avı, Enigma Mağazası, Alev ve Dişler ve Kahramanlar Salonu resmi etkinlik detayları eklendi",
-    "ar": "أُضيفت تفاصيل الفعاليات الرسمية لتدريب البحث عن الكنز ومتجر اللغز واللهب والأنياب وقاعة الأبطال",
-    "id": "Detail resmi Treasure Hunt Drill, Emporium of Enigma, Flame and Fangs, dan Hall of Heroes ditambahkan",
-    "de": "Offizielle Event-Details für Schatzsuche-Übung, Enigma-Emporium, Flamme und Reißzähne und Halle der Helden hinzugefügt",
-    "fr": "Ajout des détails officiels pour Chasse au Trésor, Emporium of Enigma, Flamme et Crocs et Hall des Héros",
-    "it": "Aggiunti i dettagli ufficiali di Caccia al Tesoro, Emporio dell’Enigma, Fiamma e Zanne e Sala degli Eroi",
-    "ru": "Добавлены официальные детали для «Поиска сокровищ», «Лавки загадок», «Пламени и клыков» и «Зала героев»"
+    "en": "Renamed Upcoming Calendar tab to Upcoming Events",
+    "ko": "예정 이벤트 일정 탭 이름을 예정 이벤트로 변경했습니다",
+    "zh": "将“即将到来日历”标签页更名为“即将到来活动”",
+    "ja": "タブ名を「イベント予定表」から「今後のイベント」に変更しました",
+    "es": "Se renombró la pestaña Calendario a Próximos Eventos",
+    "pt": "Aba Calendário renomeada para Próximos Eventos",
+    "tr": "Etkinlik Takvimi sekmesi Yaklaşan Etkinlikler olarak yeniden adlandırıldı",
+    "ar": "تمت إعادة تسمية تبويب تقويم الفعاليات إلى الفعاليات القادمة",
+    "id": "Tab Kalender Acara diubah namanya menjadi Acara Mendatang",
+    "de": "Tab Event-Kalender in Kommende Events umbenannt",
+    "fr": "L’onglet Calendrier a été renommé en Événements à venir",
+    "it": "Scheda Calendario Eventi rinominata in Prossimi Eventi",
+    "ru": "Вкладка «Календарь событий» переименована в «Предстоящие события»"
    }
   ]
  }
