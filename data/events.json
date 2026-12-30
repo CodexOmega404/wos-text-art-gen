@@ -6159,6 +6159,21 @@
     "fr": "L’onglet Calendrier a été renommé en Événements à venir",
     "it": "Scheda Calendario Eventi rinominata in Prossimi Eventi",
     "ru": "Вкладка «Календарь событий» переименована в «Предстоящие события»"
+   },
+   {
+    "en": "Added Official Web Store Daily Check-In reminder and claim guide",
+    "ko": "공식 웹 스토어 일일 출석 체크 알림과 수령 가이드를 추가했습니다",
+    "zh": "新增官方网页商店每日签到提醒与领取指南",
+    "ja": "公式ウェブストアのデイリーチェックイン通知と受取ガイドを追加しました",
+    "es": "Se añadió el recordatorio y guía del Registro Diario de la Tienda Web oficial",
+    "pt": "Adicionados lembrete e guia do Check-In Diário da Loja Web oficial",
+    "tr": "Resmi Web Mağazası Günlük Giriş hatırlatıcısı ve rehberi eklendi",
+    "ar": "أُضيف تذكير ودليل تسجيل الدخول اليومي في المتجر الرسمي",
+    "id": "Pengingat dan panduan Check-In Harian Toko Web Resmi ditambahkan",
+    "de": "Erinnerung und Anleitung für den offiziellen Webstore-Check-in hinzugefügt",
+    "fr": "Ajout du rappel et guide de connexion quotidienne sur la boutique officielle",
+    "it": "Aggiunti promemoria e guida al Check-In Giornaliero del Negozio Web ufficiale",
+    "ru": "Добавлены напоминание и инструкция по ежедневной отметке в официальном магазине"
    }
   ]
  }

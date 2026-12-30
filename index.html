@@ -642,6 +642,69 @@
     text-decoration: line-through;
   }
 
+  .webstore-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .webstore-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 7px;
+  }
+  .webstore-row .check-chip {
+    flex: 1 1 210px;
+    min-width: 0;
+  }
+  .webstore-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-blue);
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 42px;
+  }
+  .webstore-open-btn:hover {
+    filter: brightness(0.97);
+  }
+  .webstore-how {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .webstore-how summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent-blue);
+    padding: 4px 0;
+  }
+  .webstore-how ol {
+    margin: 6px 0 6px 18px;
+    padding: 0;
+    line-height: 1.45;
+  }
+  .webstore-how li {
+    margin-bottom: 3px;
+  }
+  .webstore-how p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  [dir="rtl"] .webstore-how ol {
+    margin: 6px 18px 6px 0;
+  }
+
   /* Detail Modal (Mobile-Safe Flex Column: Pinned Header + Scrollable Body + Pinned Footer) */
   .modal-backdrop {
     position: fixed;
@@ -1372,6 +1435,7 @@
           <span class="pill-badge green" id="checklist-progress-pill">0 / 6 Done</span>
         </div>
         <div class="checklist-chips" id="daily-checklist"></div>
+        <div class="webstore-box" id="webstore-checkin"></div>
       </div>
 
       <div class="card">
@@ -1710,6 +1774,7 @@
       guestTurtle: "Turtle",
       guestMascot: "Mascot",
       chatEnding: "{e} Ends",
+      chatFooter: "For daily event reward guide, visit {u}",
       chatStarts: "STARTING SOON",
       timeUtc: "UTC (Game Time)",
       timeLocal: "My Time ({z})",
@@ -1845,6 +1910,7 @@
       guestTurtle: "거북이",
       guestMascot: "마스코트",
       chatEnding: "{e} 종료",
+      chatFooter: "일일 이벤트 보상 가이드: {u} 방문",
       chatStarts: "곧 시작",
       timeUtc: "UTC (게임 시간)",
       timeLocal: "내 시간 ({z})",
@@ -1980,6 +2046,7 @@
       guestTurtle: "乌龟",
       guestMascot: "吉祥物",
       chatEnding: "{e} 结束",
+      chatFooter: "每日活动奖励指南，请访问 {u}",
       chatStarts: "即将开始",
       timeUtc: "UTC（游戏时间）",
       timeLocal: "我的时间（{z}）",
@@ -2115,6 +2182,7 @@
       guestTurtle: "カメ",
       guestMascot: "マスコット",
       chatEnding: "{e} 終了",
+      chatFooter: "毎日のイベント報酬ガイドは {u} へ",
       chatStarts: "まもなく開始",
       timeUtc: "UTC（ゲーム時間）",
       timeLocal: "現地時間（{z}）",
@@ -2250,6 +2318,7 @@
       guestTurtle: "Tortuga",
       guestMascot: "Mascota",
       chatEnding: "Termina: {e}",
+      chatFooter: "Guía diaria de recompensas, visita {u}",
       chatStarts: "EMPIEZA PRONTO",
       timeUtc: "UTC (hora del juego)",
       timeLocal: "Mi hora ({z})",
@@ -2385,6 +2454,7 @@
       guestTurtle: "Tartaruga",
       guestMascot: "Mascote",
       chatEnding: "Termina: {e}",
+      chatFooter: "Guia diário de recompensas, acesse {u}",
       chatStarts: "COMEÇA EM BREVE",
       timeUtc: "UTC (hora do jogo)",
       timeLocal: "Meu horário ({z})",
@@ -2520,6 +2590,7 @@
       guestTurtle: "Kaplumbağa",
       guestMascot: "Maskot",
       chatEnding: "{e} bitiyor",
+      chatFooter: "Günlük etkinlik ödül rehberi için: {u}",
       chatStarts: "YAKINDA BAŞLIYOR",
       timeUtc: "UTC (oyun saati)",
       timeLocal: "Yerel saatim ({z})",
@@ -2655,6 +2726,7 @@
       guestTurtle: "السلحفاة",
       guestMascot: "التميمة",
       chatEnding: "ينتهي: {e}",
+      chatFooter: "لدليل مكافآت الفعاليات اليومي زُر {u}",
       chatStarts: "يبدأ قريباً",
       timeUtc: "UTC (توقيت اللعبة)",
       timeLocal: "توقيتي ({z})",
@@ -2790,6 +2862,7 @@
       guestTurtle: "Kura-kura",
       guestMascot: "Maskot",
       chatEnding: "Berakhir: {e}",
+      chatFooter: "Panduan hadiah acara harian, kunjungi {u}",
       chatStarts: "SEGERA DIMULAI",
       timeUtc: "UTC (waktu game)",
       timeLocal: "Waktu saya ({z})",
@@ -2925,6 +2998,7 @@
       guestTurtle: "Schildkröte",
       guestMascot: "Maskottchen",
       chatEnding: "Endet: {e}",
+      chatFooter: "Täglicher Event-Guide, besuche {u}",
       chatStarts: "STARTET BALD",
       timeUtc: "UTC (Spielzeit)",
       timeLocal: "Meine Zeit ({z})",
@@ -3060,6 +3134,7 @@
       guestTurtle: "Tortue",
       guestMascot: "Mascotte",
       chatEnding: "Fin : {e}",
+      chatFooter: "Guide quotidien des récompenses : {u}",
       chatStarts: "COMMENCE BIENTÔT",
       timeUtc: "UTC (heure du jeu)",
       timeLocal: "Mon heure ({z})",
@@ -3195,6 +3270,7 @@
       guestTurtle: "Tartaruga",
       guestMascot: "Mascotte",
       chatEnding: "Termina: {e}",
+      chatFooter: "Guida giornaliera ai premi, visita {u}",
       chatStarts: "INIZIA PRESTO",
       timeUtc: "UTC (ora di gioco)",
       timeLocal: "La mia ora ({z})",
@@ -3330,6 +3406,7 @@
       guestTurtle: "Черепаха",
       guestMascot: "Маскот",
       chatEnding: "Заканчивается: {e}",
+      chatFooter: "Гайд по наградам событий: {u}",
       chatStarts: "СКОРО НАЧНЁТСЯ",
       timeUtc: "UTC (игровое время)",
       timeLocal: "Моё время ({z})",
@@ -3357,6 +3434,166 @@
       recDays: "Дни, когда один ресурс засчитывается сразу в нескольких событиях",
       recUse: "Подставить эти значения",
       recOrder: "Порядок: сначала ресурсы, дающие очки в наибольшем числе событий, затем дающие больше очков за штуку. Редкость ресурса не учитывается."
+    }
+  };
+
+  /* Texts of the Official Web Store Daily Check-In reminder (store.centurygames.com/wos). */
+  const WEBSTORE_I18N = {
+    en: {
+      title: "Official Web Store Daily Check-In",
+      sub: "Free daily rewards · Resets 00:00 UTC (7-day cycle)",
+      open: "Open Store ↗",
+      how: "How to claim freebies",
+      steps: [
+        "Open the official Century Games Web Store (store.centurygames.com/wos).",
+        "Sign in via the Whiteout Survival app (similar to Google sign-in) and authorize the login when prompted.",
+        "Scroll down to Daily Check-In and tap Check In to claim your freebie."
+      ],
+      rules: "Check in once per calendar day (00:00 UTC). Rewards unlock in order — missed days do not skip tiers — and a new 7-day round starts automatically after 7 check-ins (rewards include Hero Shards, 3h Speedups, 1,000 Gems, and gear chests)."
+    },
+    ko: {
+      title: "공식 웹 스토어 일일 출석 체크",
+      sub: "매일 무료 보상 · 00:00 UTC 초기화 (7일 주기)",
+      open: "스토어 열기 ↗",
+      how: "무료 보상 받는 방법",
+      steps: [
+        "공식 Century Games 웹 스토어(store.centurygames.com/wos)에 접속합니다.",
+        "화이트아웃 서바이벌 앱으로 로그인(구글 로그인과 유사)을 선택하고 로그인 승인을 확인합니다.",
+        "아래로 스크롤해 일일 출석 체크(Daily Check-In)에서 출석 버튼을 눌러 무료 보상을 받으세요."
+      ],
+      rules: "하루 1회 출석 가능(00:00 UTC 기준). 보상은 출석 순서대로 열리며 건너뛴 날은 단계가 넘어가지 않습니다. 7회 출석 후 다음 날 새 7일 회차가 자동 시작됩니다(영웅 조각, 3시간 가속, 1,000 보석, 장비 상자 등)."
+    },
+    zh: {
+      title: "官方网页商店每日签到",
+      sub: "每日免费福利 · 00:00 UTC 重置（7天循环）",
+      open: "打开商店 ↗",
+      how: "如何领取免费奖励",
+      steps: [
+        "打开 Century Games 官方网页商店（store.centurygames.com/wos）。",
+        "通过《寒霜启示录》应用登录（类似 Google 登录），并在弹窗中确认授权。",
+        "向下滑动找到每日签到（Daily Check-In），点击签到即可领取免费奖励。"
+      ],
+      rules: "每天（00:00 UTC）可签到一次。奖励按签到顺序解锁，未签到不会随时间跳过档位；满7次签到后次日自动开启新一轮（含英雄碎片、3小时加速、1,000钻石与装备宝箱等）。"
+    },
+    ja: {
+      title: "公式ウェブストア デイリーチェックイン",
+      sub: "毎日の無料報酬 · 00:00 UTC リセット（7日サイクル）",
+      open: "ストアを開く ↗",
+      how: "無料報酬の受け取り方",
+      steps: [
+        "Century Games 公式ウェブストア（store.centurygames.com/wos）を開きます。",
+        "ホワイトアウト・サバイバルのアプリ経由でログイン（Googleログインに似た手順）し、認証を許可します。",
+        "下にスクロールして「Daily Check-In」を見つけ、チェックインを押して報酬を受け取ります。"
+      ],
+      rules: "1日1回（00:00 UTC基準）チェックインできます。報酬はチェックイン順に解放され、未達成の日は進みません。7回完了すると翌日から新しい7日サイクルが始まります（英雄の欠片、3時間加速、1,000ダイヤ、装備箱など）。"
+    },
+    es: {
+      title: "Registro Diario de la Tienda Web Oficial",
+      sub: "Recompensas gratis diarias · Reinicio 00:00 UTC (ciclo de 7 días)",
+      open: "Abrir Tienda ↗",
+      how: "Cómo reclamar las recompensas",
+      steps: [
+        "Abre la Tienda Web oficial de Century Games (store.centurygames.com/wos).",
+        "Inicia sesión mediante la app de Whiteout Survival (como un inicio con Google) y autoriza el acceso.",
+        "Desplázate hacia abajo hasta Daily Check-In y pulsa Check In para reclamar tu recompensa gratis."
+      ],
+      rules: "Puedes registrarte una vez por día (00:00 UTC). Las recompensas se desbloquean en orden — el tiempo por sí solo no desbloquea niveles — y tras 7 registros empieza otra ronda automáticamente (incluye Fragmentos de Héroe, aceleradores de 3h, 1,000 Gemas y cofres de equipo)."
+    },
+    pt: {
+      title: "Check-In Diário da Loja Web Oficial",
+      sub: "Recompensas grátis diárias · Reinicia 00:00 UTC (ciclo de 7 dias)",
+      open: "Abrir Loja ↗",
+      how: "Como resgatar os brindes",
+      steps: [
+        "Acesse a Loja Web oficial da Century Games (store.centurygames.com/wos).",
+        "Faça login pelo app Whiteout Survival (como login do Google) e autorize o acesso quando solicitado.",
+        "Role para baixo até Daily Check-In e toque em Check In para resgatar seu brinde."
+      ],
+      rules: "Você pode fazer check-in uma vez por dia (00:00 UTC). As recompensas desbloqueiam em ordem — dias sem check-in não avançam níveis — e após 7 check-ins uma nova rodada começa no dia seguinte (inclui Fragmentos de Herói, aceleradores de 3h, 1.000 Gemas e baús de equipamento)."
+    },
+    tr: {
+      title: "Resmi Web Mağazası Günlük Giriş",
+      sub: "Günlük ücretsiz ödüller · 00:00 UTC sıfırlama (7 günlük döngü)",
+      open: "Mağazayı Aç ↗",
+      how: "Ücretsiz ödüller nasıl alınır",
+      steps: [
+        "Resmi Century Games Web Mağazasını açın (store.centurygames.com/wos).",
+        "Whiteout Survival uygulaması üzerinden giriş yapın (Google ile giriş gibi) ve istenince oturumu onaylayın.",
+        "Daily Check-In bölümüne kadar aşağı kaydırın ve ücretsiz ödülünüzü almak için Check In'e dokunun."
+      ],
+      rules: "Günde bir kez (00:00 UTC) giriş yapılabilir. Ödüller sırayla açılır, giriş yapılmadan kademe atlanmaz; her 7 girişten sonra ertesi gün yeni tur başlar (Kahraman Parçası, 3s Hızlandırma, 1.000 Mücevher ve ekipman sandıkları dahil)."
+    },
+    ar: {
+      title: "تسجيل الدخول اليومي في المتجر الرسمي",
+      sub: "مكافآت مجانية يومية · يتجدد 00:00 UTC (دورة 7 أيام)",
+      open: "فتح المتجر ↗",
+      how: "طريقة استلام المكافآت المجانية",
+      steps: [
+        "افتح متجر Century Games الرسمي (store.centurygames.com/wos).",
+        "سجّل الدخول عبر تطبيق Whiteout Survival (مثل تسجيل دخول Google) ووافق على تفويض الدخول.",
+        "مرّر للأسفل حتى قسم Daily Check-In واضغط Check In لاستلام مكافأتك المجانية."
+      ],
+      rules: "يمكن التسجيل مرة واحدة يومياً (00:00 UTC). تُفتح المكافآت بالترتيب مع كل تسجيل دخول ولا يفتح الوقت وحده المراحل الفائتة؛ وبعد كل 7 تسجيلات تبدأ جولة جديدة تلقائياً في اليوم التالي (تشمل شظايا الأبطال، تسريعات 3 ساعات، 1,000 جوهرة وصناديق معدات)."
+    },
+    id: {
+      title: "Check-In Harian Toko Web Resmi",
+      sub: "Hadiah gratis harian · Reset 00:00 UTC (siklus 7 hari)",
+      open: "Buka Toko ↗",
+      how: "Cara klaim hadiah gratis",
+      steps: [
+        "Buka Toko Web resmi Century Games (store.centurygames.com/wos).",
+        "Masuk melalui aplikasi Whiteout Survival (seperti login Google) lalu setujui otorisasi login saat diminta.",
+        "Gulir ke bawah sampai bagian Daily Check-In lalu ketuk Check In untuk mengklaim hadiah."
+      ],
+      rules: "Bisa check-in sekali per hari (00:00 UTC). Hadiah terbuka berurutan sesuai check-in — hari terlewat tidak membuka tingkat berikutnya — dan setelah 7 check-in ronde baru dimulai otomatis keesokan harinya (termasuk Pecahan Pahlawan, Percepatan 3 jam, 1.000 Permata, dan peti perlengkapan)."
+    },
+    de: {
+      title: "Offizieller Webstore Täglicher Check-in",
+      sub: "Gratis-Belohnungen täglich · Reset 00:00 UTC (7-Tage-Zyklus)",
+      open: "Store öffnen ↗",
+      how: "So holst du die Gratis-Belohnungen",
+      steps: [
+        "Öffne den offiziellen Century Games Webstore (store.centurygames.com/wos).",
+        "Melde dich über die Whiteout-Survival-App an (ähnlich wie Google-Login) und bestätige die Anmeldung.",
+        "Scrolle nach unten zu Daily Check-In und tippe auf Check In, um deine Belohnung abzuholen."
+      ],
+      rules: "Ein Check-in pro Tag (00:00 UTC). Belohnungen schalten sich der Reihe nach frei — ohne Check-in werden keine Stufen übersprungen — und nach 7 Check-ins startet am nächsten Tag automatisch eine neue Runde (u. a. Heldensplitter, 3h-Beschleunigungen, 1.000 Edelsteine und Ausrüstungstruhen)."
+    },
+    fr: {
+      title: "Connexion Quotidienne Boutique Officielle",
+      sub: "Récompenses gratuites chaque jour · Reset 00:00 UTC (cycle de 7 jours)",
+      open: "Ouvrir la boutique ↗",
+      how: "Comment récupérer les cadeaux",
+      steps: [
+        "Ouvrez la boutique officielle Century Games (store.centurygames.com/wos).",
+        "Connectez-vous via l’application Whiteout Survival (comme une connexion Google) et autorisez l’accès.",
+        "Faites défiler jusqu’à Daily Check-In puis appuyez sur Check In pour récupérer votre cadeau."
+      ],
+      rules: "Un check-in par jour (00:00 UTC). Les récompenses se débloquent dans l’ordre — les jours manqués ne débloquent pas les paliers — et après 7 check-ins un nouveau cycle commence le lendemain (Éclats de héros, accélérations 3h, 1 000 gemmes et coffres d’équipement)."
+    },
+    it: {
+      title: "Check-In Giornaliero Negozio Web Ufficiale",
+      sub: "Premi gratis ogni giorno · Reset 00:00 UTC (ciclo di 7 giorni)",
+      open: "Apri Negozio ↗",
+      how: "Come riscattare i premi gratis",
+      steps: [
+        "Apri il negozio web ufficiale Century Games (store.centurygames.com/wos).",
+        "Accedi tramite l’app Whiteout Survival (come l’accesso Google) e autorizza il login quando richiesto.",
+        "Scorri verso il basso fino a Daily Check-In e tocca Check In per riscattare il premio."
+      ],
+      rules: "Un check-in al giorno (00:00 UTC). I premi si sbloccano in ordine — i giorni saltati non sbloccano livelli — e dopo 7 check-in riparte automaticamente un nuovo giro il giorno dopo (Frammenti Eroe, acceleratori da 3h, 1.000 Gemme e forzieri equipaggiamento)."
+    },
+    ru: {
+      title: "Ежедневная отметка в официальном магазине",
+      sub: "Бесплатные награды каждый день · Сброс в 00:00 UTC (цикл 7 дней)",
+      open: "Открыть магазин ↗",
+      how: "Как забрать бесплатные награды",
+      steps: [
+        "Откройте официальный магазин Century Games (store.centurygames.com/wos).",
+        "Войдите через приложение Whiteout Survival (как вход через Google) и подтвердите авторизацию.",
+        "Прокрутите вниз до раздела Daily Check-In и нажмите Check In, чтобы забрать награду."
+      ],
+      rules: "Отмечаться можно раз в сутки (00:00 UTC). Награды открываются по порядку — пропущенные дни не открывают уровни — а после 7 отметок на следующий день автоматически начинается новый цикл (осколки героев, ускорения 3 ч, 1 000 самоцветов и сундуки снаряжения)."
     }
   };
 
@@ -5342,7 +5579,36 @@
     return pick || rowOf('heal');
   }
 
+  function renderWebStoreCheckin() {
+    const box = document.getElementById('webstore-checkin');
+    if (!box) return;
+    const wasOpen = !!(box.querySelector('details') && box.querySelector('details').open);
+    const w = WEBSTORE_I18N[currentLang] || WEBSTORE_I18N.en;
+    const isDone = !!state.checklist.webStore;
+    box.innerHTML = `<div class="webstore-row">
+        <button type="button" class="check-chip${isDone ? ' done' : ''}" id="webstore-checkin-btn">
+          <span>${isDone ? '✅' : '⬜'}</span>
+          <span>${esc(w.title)}<br><small>${esc(withLocalTimes(w.sub))}</small></span>
+        </button>
+        <a class="webstore-open-btn" href="https://store.centurygames.com/wos" target="_blank" rel="noopener">${esc(w.open)}</a>
+      </div>
+      <details class="webstore-how"${wasOpen ? ' open' : ''}>
+        <summary>${esc(w.how)}</summary>
+        <ol>${w.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <p>${esc(withLocalTimes(w.rules))}</p>
+      </details>`;
+    const btn = document.getElementById('webstore-checkin-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        state.checklist.webStore = !isDone;
+        saveState();
+        renderWebStoreCheckin();
+      });
+    }
+  }
+
   function renderChecklist() {
+    renderWebStoreCheckin();
     const wrap = document.getElementById('daily-checklist');
     const pill = document.getElementById('checklist-progress-pill');
     const running = RUNS.some(r => r.ev.daily && activeOn(r, today()));
@@ -7486,18 +7752,28 @@
   /* Alliance chat (Tab 4). Members live in many time zones, so these messages always use UTC.
      The game shows only the emojis in tools/in_game_emojis.txt; tools/check_page.js enforces that list. */
   const CHAT_LIMIT = 500;
-  function chatMessage(head, blocks) {
+  function chatMessage(head, blocks, foot = '') {
     const lists = blocks.filter(b => b.items.length).map(b => ({ ...b, items: [...b.items] }));
-    const write = () => `${head}\n\n${lists.map(b => (b.lines ? `${b.title}:\n${b.items.map(i => `• ${i}`).join('\n')}` : `${b.title}:\n• ${b.items.join(', ')}${b.cut ? ' …' : ''}`)).join('\n')}`;
-    while (write().length >= CHAT_LIMIT) {
+    const write = () => `${head}\n${lists.map(b => (b.lines ? `${b.title}:\n${b.items.map(i => `• ${i}`).join('\n')}` : `${b.title}:\n• ${b.items.join(', ')}${b.cut ? ' …' : ''}`)).join('\n')}${foot ? `\n\n${foot}` : ''}`;
+    while (write().length > CHAT_LIMIT || (write().match(/\n/g) || []).length > CHAT_LINES - 1) {
       /* A list with one line per day keeps every day and shortens the longest line instead */
       const daily = lists.find(b => b.lines);
       if (daily) {
+        if ((write().match(/\n/g) || []).length > CHAT_LINES - 1 && daily.items.length > 1) {
+          daily.items.pop();
+          continue;
+        }
         const at = daily.items.reduce((max, line, i) => (line.length > daily.items[max].length ? i : max), 0);
         const end = daily.items[at].lastIndexOf(', ');
-        if (end < 0) break;
-        daily.items[at] = `${daily.items[at].slice(0, end)} …`;
-        continue;
+        if (end >= 0) {
+          daily.items[at] = `${daily.items[at].slice(0, end)} …`;
+          continue;
+        }
+        if (daily.items.length > 1) {
+          daily.items.pop();
+          continue;
+        }
+        break;
       }
       const longest = lists.reduce((a, b) => (b.items.length > a.items.length ? b : a));
       if (longest.items.length < 2) break;
@@ -7595,15 +7871,16 @@
     const endLine = e => fill('chatEnding', { e });
 
     const head = `📅${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC📅`;
+    const foot = `🌐｜${fill('chatFooter', { u: GUIDE_LINK })}`;
     const rowsOf = (bests, oks, saved, ending) => {
       const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
-      return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...label, ...saved]), ...lines('🚨', ending.map(endLine))];
+      return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...label, ...saved]), ...lines('🚨', ending.map(endLine)), foot];
     };
     /* One item per line, wrapping lines by width where the 10 line breaks run out. Items share a line only when that is not enough. */
     let rows = [[best, ok], [best, pack(ok)], [pack(best), pack(ok)]].map(([b, o]) => rowsOf(b, o, save, ends))
       .find(list => joinRows(list));
     if (!rows) {
-      const room = CHAT_LINES - 1 - Math.min(save.length, 2) - label.length;
+      const room = Math.max(0, CHAT_LINES - 2 - Math.min(save.length, 2) - label.length);
       const count = () => best.length + ok.length + ends.length;
       for (const part of [ok, best, ends]) {
         if (count() > room) part.splice(0, part.length, ...pack(part, part === ends ? endLine : undefined));
@@ -7612,7 +7889,14 @@
       for (const part of [ok, ends, best]) {
         while (count() > room && part.length) part.pop();
       }
-      rows = rowsOf(best, ok, save.slice(0, CHAT_LINES - 1 - label.length - count()), ends);
+      let keptSave = save.slice(0, Math.max(0, CHAT_LINES - 2 - label.length - count()));
+      rows = rowsOf(best, ok, keptSave, ends);
+      for (const part of [keptSave, ok, ends, best]) {
+        while (rows.join('\n').length > CHAT_LIMIT && part.length) {
+          part.pop();
+          rows = rowsOf(best, ok, keptSave, ends);
+        }
+      }
     }
     /* In the preview, a name beside its own picture needs no second name in brackets */
     const shown = pictures.filter(r => PICTURED.includes(r.row)).reduce((all, r) => all.split(chatLabel(r)).join(chatLabel(r, true)), rows.join('\n'));
@@ -7633,7 +7917,7 @@
     if (soon.size) {
       messages.push({
         title: t('eventsStripHeading').replace(/\s*[（(].*$/, ''),
-        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }])
+        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }], `🌐｜${fill('chatFooter', { u: GUIDE_LINK })}`)
       });
     }
 
@@ -7666,7 +7950,7 @@
     const date = fmt(dayOf(DATA.update.date), { month: 'short', day: 'numeric' }, true);
     return {
       title: `${t('updateTitle')} — ${date}`,
-      text: `${t('updateTitle')} (${date})\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${GUIDE_LINK}\n\n${t('updateTools')}\n${TOOLKIT_LINK}`,
+      text: `${t('updateTitle')} (${date})\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${fill('chatFooter', { u: GUIDE_LINK })}\n\n${t('updateTools')}\n${TOOLKIT_LINK}`,
       inbox: true
     };
   }
