@@ -1074,6 +1074,17 @@
     transition: all 0.15s ease;
   }
   .lang-btn:hover { background: var(--surface-alt); border-color: var(--ink); }
+  .short-link-chip {
+    background: var(--accent-blue-soft);
+    border-color: #BAE6FD;
+    color: var(--accent-blue);
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+  }
+  .short-link-chip:hover { background: #E0F2FE; border-color: var(--accent-blue); color: var(--accent-blue); }
+  .short-link-chip .copy-ico { opacity: 0.72; transition: opacity 0.15s ease; }
+  .short-link-chip:hover .copy-ico { opacity: 1; }
   .lang-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     margin-top: 8px;
@@ -1298,6 +1309,11 @@
             <button type="button" role="switch" aria-checked="true" id="guest-mascot"><span></span><i aria-hidden="true"></i></button>
           </div>
           <div class="pill-badge amber" id="header-date-pill"></div>
+          <button type="button" class="lang-btn short-link-chip" id="btn-short-link" title="Copy is.gd/avg_event" aria-label="Copy short link is.gd/avg_event">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>is.gd/avg_event</span>
+            <svg class="copy-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
       </div>
       <div class="time-bar">
@@ -12027,6 +12043,7 @@
       if (e.target.id === 'detail-modal') closeModal();
     });
     document.getElementById('btn-lang-picker').addEventListener('click', openLangModal);
+    document.getElementById('btn-short-link').addEventListener('click', () => copyText('is.gd/avg_event'));
     document.getElementById('lang-close-btn').addEventListener('click', closeLangModal);
     document.getElementById('lang-footer-close-btn').addEventListener('click', closeLangModal);
     document.getElementById('lang-modal').addEventListener('click', e => {
