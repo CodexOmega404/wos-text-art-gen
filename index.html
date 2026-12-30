@@ -601,20 +601,36 @@
   /* Compact Daily Checklist Chips */
   .checklist-chips {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     grid-auto-flow: dense;
-    gap: 7px;
+    gap: 6px;
   }
 
   .check-chip:has(small) {
     grid-column: 1 / -1;
+    order: 1;
+  }
+
+  @media (min-width: 560px) {
+    .checklist-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .check-chip:has(small) {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 820px) {
+    .checklist-chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .check-chip {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 10px;
+    padding: 7px 10px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background: var(--bg);
@@ -624,15 +640,17 @@
     font-weight: 600;
     cursor: pointer;
     text-align: left;
-    min-height: 42px;
+    min-height: 38px;
+    min-width: 0;
   }
 
   .check-chip small {
-    display: inline-block;
-    margin-top: 2px;
-    font-size: 12px;
+    display: block;
+    margin-top: 1px;
+    font-size: 11.5px;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.3;
+    color: var(--ink-soft);
   }
 
   .check-chip.done {
@@ -642,27 +660,59 @@
     text-decoration: line-through;
   }
 
+  .check-chip.done small {
+    color: inherit;
+  }
+
   .webstore-box {
-    margin-top: 10px;
-    padding-top: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
     border-top: 1px solid var(--border);
   }
   .webstore-row {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 7px;
+    gap: 6px;
   }
   .webstore-row .check-chip {
-    flex: 1 1 210px;
+    flex: 1 1 220px;
     min-width: 0;
+  }
+  .webstore-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+  .webstore-how-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--accent-blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    min-height: 38px;
+  }
+  .webstore-how-btn:hover {
+    background: var(--accent-blue-soft);
   }
   .webstore-open-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 9px 13px;
+    padding: 7px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--accent-blue);
     background: var(--accent-blue-soft);
@@ -671,38 +721,36 @@
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    min-height: 42px;
+    min-height: 38px;
   }
   .webstore-open-btn:hover {
     filter: brightness(0.97);
   }
-  .webstore-how {
-    margin-top: 6px;
-    font-size: 12.5px;
+  .webstore-how-panel {
+    margin-top: 7px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
     color: var(--ink-soft);
   }
-  .webstore-how summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--accent-blue);
-    padding: 4px 0;
-  }
-  .webstore-how ol {
-    margin: 6px 0 6px 18px;
+  .webstore-how-panel ol {
+    margin: 0 0 6px 18px;
     padding: 0;
     line-height: 1.45;
   }
-  .webstore-how li {
+  .webstore-how-panel li {
     margin-bottom: 3px;
   }
-  .webstore-how p {
+  .webstore-how-panel p {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-muted);
     line-height: 1.45;
   }
-  [dir="rtl"] .webstore-how ol {
-    margin: 6px 18px 6px 0;
+  [dir="rtl"] .webstore-how-panel ol {
+    margin: 0 18px 6px 0;
   }
 
   /* Detail Modal (Mobile-Safe Flex Column: Pinned Header + Scrollable Body + Pinned Footer) */
@@ -1581,6 +1629,10 @@
       <div class="card">
         <h2 class="card-title">Ready-to-Paste Alliance Chat Announcements</h2>
         <p class="card-desc" id="chat-desc">Ready to paste into Whiteout Survival. Each message shows its own character and line break limits.</p>
+        <div class="mode-tray" role="tablist" aria-label="Chat Channel">
+          <button class="mode-btn active" id="btn-chat-alliance" data-chat-target="alliance">Alliance Only Chat</button>
+          <button class="mode-btn" id="btn-chat-world" data-chat-target="world">World Chat</button>
+        </div>
         <div id="chat-messages-list"></div>
       </div>
     </section>
@@ -1775,6 +1827,9 @@
       guestMascot: "Mascot",
       chatEnding: "{e} Ends",
       chatFooter: "For daily event reward guide, visit {u}",
+      chatAlliance: "Alliance Only Chat",
+      chatWorld: "World Chat",
+      chatReadOnly: "READ-ONLY CHAT",
       chatStarts: "STARTING SOON",
       timeUtc: "UTC (Game Time)",
       timeLocal: "My Time ({z})",
@@ -1911,6 +1966,9 @@
       guestMascot: "마스코트",
       chatEnding: "{e} 종료",
       chatFooter: "일일 이벤트 보상 가이드: {u} 방문",
+      chatAlliance: "연맹 전용 채팅",
+      chatWorld: "월드 채팅",
+      chatReadOnly: "읽기 전용 채팅",
       chatStarts: "곧 시작",
       timeUtc: "UTC (게임 시간)",
       timeLocal: "내 시간 ({z})",
@@ -2047,6 +2105,9 @@
       guestMascot: "吉祥物",
       chatEnding: "{e} 结束",
       chatFooter: "每日活动奖励指南，请访问 {u}",
+      chatAlliance: "仅限联盟聊天",
+      chatWorld: "世界聊天",
+      chatReadOnly: "仅限阅读频道",
       chatStarts: "即将开始",
       timeUtc: "UTC（游戏时间）",
       timeLocal: "我的时间（{z}）",
@@ -2183,6 +2244,9 @@
       guestMascot: "マスコット",
       chatEnding: "{e} 終了",
       chatFooter: "毎日のイベント報酬ガイドは {u} へ",
+      chatAlliance: "同盟チャット専用",
+      chatWorld: "世界チャット",
+      chatReadOnly: "閲覧専用チャット",
       chatStarts: "まもなく開始",
       timeUtc: "UTC（ゲーム時間）",
       timeLocal: "現地時間（{z}）",
@@ -2319,6 +2383,9 @@
       guestMascot: "Mascota",
       chatEnding: "Termina: {e}",
       chatFooter: "Guía diaria de recompensas, visita {u}",
+      chatAlliance: "Solo Chat de Alianza",
+      chatWorld: "Chat Mundial",
+      chatReadOnly: "CHAT DE SOLO LECTURA",
       chatStarts: "EMPIEZA PRONTO",
       timeUtc: "UTC (hora del juego)",
       timeLocal: "Mi hora ({z})",
@@ -2455,6 +2522,9 @@
       guestMascot: "Mascote",
       chatEnding: "Termina: {e}",
       chatFooter: "Guia diário de recompensas, acesse {u}",
+      chatAlliance: "Chat da Aliança",
+      chatWorld: "Chat Mundial",
+      chatReadOnly: "CHAT SOMENTE LEITURA",
       chatStarts: "COMEÇA EM BREVE",
       timeUtc: "UTC (hora do jogo)",
       timeLocal: "Meu horário ({z})",
@@ -2591,6 +2661,9 @@
       guestMascot: "Maskot",
       chatEnding: "{e} bitiyor",
       chatFooter: "Günlük etkinlik ödül rehberi için: {u}",
+      chatAlliance: "İttifak Sohbeti",
+      chatWorld: "Dünya Sohbeti",
+      chatReadOnly: "SALT OKUNUR SOHBET",
       chatStarts: "YAKINDA BAŞLIYOR",
       timeUtc: "UTC (oyun saati)",
       timeLocal: "Yerel saatim ({z})",
@@ -2727,6 +2800,9 @@
       guestMascot: "التميمة",
       chatEnding: "ينتهي: {e}",
       chatFooter: "لدليل مكافآت الفعاليات اليومي زُر {u}",
+      chatAlliance: "دردشة التحالف فقط",
+      chatWorld: "الدردشة العالمية",
+      chatReadOnly: "دردشة للقراءة فقط",
       chatStarts: "يبدأ قريباً",
       timeUtc: "UTC (توقيت اللعبة)",
       timeLocal: "توقيتي ({z})",
@@ -2863,6 +2939,9 @@
       guestMascot: "Maskot",
       chatEnding: "Berakhir: {e}",
       chatFooter: "Panduan hadiah acara harian, kunjungi {u}",
+      chatAlliance: "Obrolan Aliansi",
+      chatWorld: "Obrolan Dunia",
+      chatReadOnly: "CHAT BACA SAJA",
       chatStarts: "SEGERA DIMULAI",
       timeUtc: "UTC (waktu game)",
       timeLocal: "Waktu saya ({z})",
@@ -2999,6 +3078,9 @@
       guestMascot: "Maskottchen",
       chatEnding: "Endet: {e}",
       chatFooter: "Täglicher Event-Guide, besuche {u}",
+      chatAlliance: "Nur Allianz-Chat",
+      chatWorld: "Welt-Chat",
+      chatReadOnly: "NUR-LESE-CHAT",
       chatStarts: "STARTET BALD",
       timeUtc: "UTC (Spielzeit)",
       timeLocal: "Meine Zeit ({z})",
@@ -3135,6 +3217,9 @@
       guestMascot: "Mascotte",
       chatEnding: "Fin : {e}",
       chatFooter: "Guide quotidien des récompenses : {u}",
+      chatAlliance: "Chat d'Alliance",
+      chatWorld: "Chat Mondial",
+      chatReadOnly: "CHAT LECTURE SEULE",
       chatStarts: "COMMENCE BIENTÔT",
       timeUtc: "UTC (heure du jeu)",
       timeLocal: "Mon heure ({z})",
@@ -3271,6 +3356,9 @@
       guestMascot: "Mascotte",
       chatEnding: "Termina: {e}",
       chatFooter: "Guida giornaliera ai premi, visita {u}",
+      chatAlliance: "Solo Chat Alleanza",
+      chatWorld: "Chat Mondiale",
+      chatReadOnly: "CHAT SOLO LETTURA",
       chatStarts: "INIZIA PRESTO",
       timeUtc: "UTC (ora di gioco)",
       timeLocal: "La mia ora ({z})",
@@ -3407,6 +3495,9 @@
       guestMascot: "Маскот",
       chatEnding: "Заканчивается: {e}",
       chatFooter: "Гайд по наградам событий: {u}",
+      chatAlliance: "Чат альянса",
+      chatWorld: "Мировой чат",
+      chatReadOnly: "ЧАТ ТОЛЬКО ДЛЯ ЧТЕНИЯ",
       chatStarts: "СКОРО НАЧНЁТСЯ",
       timeUtc: "UTC (игровое время)",
       timeLocal: "Моё время ({z})",
@@ -4913,6 +5004,8 @@
     /* Tab 4: Alliance Chat static strings */
     setTxt('#tab-chat .card-title', t('chatTitle'));
     setTxt('#chat-desc', t('chatDesc'));
+    setTxt('#btn-chat-alliance', t('chatAlliance'));
+    setTxt('#btn-chat-world', t('chatWorld'));
     setTxt('#update-notice', `🔄 ${t('newVersion')}`);
     setTxt('#modal-footer-close-btn', t('closeBtn'));
 
@@ -5168,6 +5261,7 @@
     resTypeFilter: 'all', // 'all' | 'standard' | 'event'
     sortMode: 'mostEvents', // 'mostEvents' | 'standard'
     calFilter: 'all',
+    chatTarget: 'alliance', // 'alliance' | 'world'
     calWeek: 0,
     calcKey: '',
     calcValues: {},
@@ -5582,26 +5676,35 @@
   function renderWebStoreCheckin() {
     const box = document.getElementById('webstore-checkin');
     if (!box) return;
-    const wasOpen = !!(box.querySelector('details') && box.querySelector('details').open);
+    const isOpen = !!state.webStoreHowOpen;
     const w = WEBSTORE_I18N[currentLang] || WEBSTORE_I18N.en;
     const isDone = !!state.checklist.webStore;
     box.innerHTML = `<div class="webstore-row">
         <button type="button" class="check-chip${isDone ? ' done' : ''}" id="webstore-checkin-btn">
           <span>${isDone ? '✅' : '⬜'}</span>
-          <span>${esc(w.title)}<br><small>${esc(withLocalTimes(w.sub))}</small></span>
+          <span>${esc(w.title)}<small>${esc(withLocalTimes(w.sub))}</small></span>
         </button>
-        <a class="webstore-open-btn" href="https://store.centurygames.com/wos" target="_blank" rel="noopener">${esc(w.open)}</a>
+        <div class="webstore-actions">
+          <button type="button" class="webstore-how-btn" id="webstore-how-btn" aria-expanded="${isOpen}">${esc(w.how)} ${isOpen ? '▴' : '▾'}</button>
+          <a class="webstore-open-btn" href="https://store.centurygames.com/wos" target="_blank" rel="noopener">${esc(w.open)}</a>
+        </div>
       </div>
-      <details class="webstore-how"${wasOpen ? ' open' : ''}>
-        <summary>${esc(w.how)}</summary>
+      ${isOpen ? `<div class="webstore-how-panel">
         <ol>${w.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
         <p>${esc(withLocalTimes(w.rules))}</p>
-      </details>`;
+      </div>` : ''}`;
     const btn = document.getElementById('webstore-checkin-btn');
     if (btn) {
       btn.addEventListener('click', () => {
         state.checklist.webStore = !isDone;
         saveState();
+        renderWebStoreCheckin();
+      });
+    }
+    const howBtn = document.getElementById('webstore-how-btn');
+    if (howBtn) {
+      howBtn.addEventListener('click', () => {
+        state.webStoreHowOpen = !isOpen;
         renderWebStoreCheckin();
       });
     }
@@ -5625,7 +5728,7 @@
       const safest = safestSpeedup(today());
       const tip = m.id === 'speedup' ? fill(safest.id === 'heal' ? 'safeHeal' : 'safeToday', { r: loc(safest.name) }) : m.tip && loc(m.tip);
       btn.className = 'check-chip' + (isDone ? ' done' : '');
-      btn.innerHTML = `<span>${isDone ? '✅' : '⬜'}</span><span>${esc(loc(m.name))}${tip ? `<br><small>${esc(tip)}</small>` : ''}</span>`;
+      btn.innerHTML = `<span>${isDone ? '✅' : '⬜'}</span><span>${esc(loc(m.name))}${tip ? `<small>${esc(tip)}</small>` : ''}</span>`;
       btn.addEventListener('click', () => {
         state.checklist[m.id] = !isDone;
         saveState();
@@ -7754,7 +7857,7 @@
   const CHAT_LIMIT = 500;
   function chatMessage(head, blocks, foot = '') {
     const lists = blocks.filter(b => b.items.length).map(b => ({ ...b, items: [...b.items] }));
-    const write = () => `${head}\n${lists.map(b => (b.lines ? `${b.title}:\n${b.items.map(i => `• ${i}`).join('\n')}` : `${b.title}:\n• ${b.items.join(', ')}${b.cut ? ' …' : ''}`)).join('\n')}${foot ? `\n\n${foot}` : ''}`;
+    const write = () => `${head}\n${lists.map(b => (b.lines ? `${b.title}:\n${b.items.map(i => `• ${i}`).join('\n')}` : `${b.title}:\n• ${b.items.join(', ')}${b.cut ? ' …' : ''}`)).join('\n')}${foot ? `\n${foot}` : ''}`;
     while (write().length > CHAT_LIMIT || (write().match(/\n/g) || []).length > CHAT_LINES - 1) {
       /* A list with one line per day keeps every day and shortens the longest line instead */
       const daily = lists.find(b => b.lines);
@@ -7820,9 +7923,11 @@
   const gameWidth = s => [...s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')].reduce((sum, c) => sum + (LETTER_WIDTH[c] || (c.codePointAt(0) > 0x2000 ? 19 : 11)), 0);
 
   /* The rows as one message, or nothing when they can't fit the game's limits */
-  function joinRows(rows) {
+  function joinRows(rows, fixedTail = 0) {
     const extra = rows.length - CHAT_LINES;
+    const tailAt = rows.length - fixedTail;
     const gaps = rows.slice(0, -1).map((row, i) => {
+      if (fixedTail && i >= tailAt) return { i, wide: Infinity };
       const next = gameWidth(rows[i + 1].split(' ')[0]);
       const wide = Math.max(0, Math.round((GAME_LINE - next / 2 - gameWidth(row)) / GAME_WIDE_SPACE));
       /* A row about as wide as the line may wrap by itself, so nobody knows where it ends */
@@ -7834,7 +7939,7 @@
     return text.length <= CHAT_LIMIT ? text : '';
   }
 
-  function dailyMessage(day) {
+  function dailyMessage(day, forAlliance = true) {
     const wide = c => (c >= '\uE000' && c <= '\uF8FF' ? 3 : c.codePointAt(0) > 0x2E80 ? 2 : 1);
     const width = s => [...s].reduce((sum, c) => sum + wide(c), 0);
     const pack = (items, wrap = s => s) => items.reduce((lines, item) => {
@@ -7871,16 +7976,17 @@
     const endLine = e => fill('chatEnding', { e });
 
     const head = `📅${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC📅`;
-    const foot = `🌐｜${fill('chatFooter', { u: GUIDE_LINK })}`;
+    const foot = forAlliance ? [`🌐｜${fill('chatFooter', { u: GUIDE_LINK })}`, `——— 🚫 ${t('chatReadOnly')} 🚫 ———`] : [];
+    const fixed = 1 + foot.length;
     const rowsOf = (bests, oks, saved, ending) => {
       const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
-      return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...label, ...saved]), ...lines('🚨', ending.map(endLine)), foot];
+      return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...label, ...saved]), ...lines('🚨', ending.map(endLine)), ...foot];
     };
     /* One item per line, wrapping lines by width where the 10 line breaks run out. Items share a line only when that is not enough. */
     let rows = [[best, ok], [best, pack(ok)], [pack(best), pack(ok)]].map(([b, o]) => rowsOf(b, o, save, ends))
-      .find(list => joinRows(list));
+      .find(list => joinRows(list, foot.length));
     if (!rows) {
-      const room = Math.max(0, CHAT_LINES - 2 - Math.min(save.length, 2) - label.length);
+      const room = Math.max(0, CHAT_LINES - fixed - Math.min(save.length, 2) - label.length);
       const count = () => best.length + ok.length + ends.length;
       for (const part of [ok, best, ends]) {
         if (count() > room) part.splice(0, part.length, ...pack(part, part === ends ? endLine : undefined));
@@ -7889,7 +7995,7 @@
       for (const part of [ok, ends, best]) {
         while (count() > room && part.length) part.pop();
       }
-      let keptSave = save.slice(0, Math.max(0, CHAT_LINES - 2 - label.length - count()));
+      let keptSave = save.slice(0, Math.max(0, CHAT_LINES - fixed - label.length - count()));
       rows = rowsOf(best, ok, keptSave, ends);
       for (const part of [keptSave, ok, ends, best]) {
         while (rows.join('\n').length > CHAT_LIMIT && part.length) {
@@ -7900,24 +8006,26 @@
     }
     /* In the preview, a name beside its own picture needs no second name in brackets */
     const shown = pictures.filter(r => PICTURED.includes(r.row)).reduce((all, r) => all.split(chatLabel(r)).join(chatLabel(r, true)), rows.join('\n'));
-    return withIcons(joinRows(rows) || rows.join('\n'), shown);
+    return withIcons(joinRows(rows, foot.length) || rows.join('\n'), shown);
   }
 
   function chatMessages() {
     const runNames = runs => [...new Set(runs.map(r => loc(r.ev.name)))];
+    const forAlliance = state.chatTarget !== 'world';
     const first = today();
     const messages = [first, first + DAY].map(day => ({
       title: `${namedDay(day, true)} — ${t('chatDaily')}`,
-      ...dailyMessage(day)
+      ...dailyMessage(day, forAlliance)
     }));
 
     const mark = { best: '✅', ok: '🆗', hold: '🚫' };
     const soon = new Map();
     RUNS.filter(r => r.start > first && r.start <= first + 7 * DAY).forEach(r => soon.set(r.start, [...(soon.get(r.start) || []), r]));
     if (soon.size) {
+      const calFoot = forAlliance ? `🌐｜${fill('chatFooter', { u: GUIDE_LINK })}\n——— 🚫 ${t('chatReadOnly')} 🚫 ———` : '';
       messages.push({
         title: t('eventsStripHeading').replace(/\s*[（(].*$/, ''),
-        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }], `🌐｜${fill('chatFooter', { u: GUIDE_LINK })}`)
+        text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }], calFoot)
       });
     }
 
@@ -12353,6 +12461,14 @@
         state.calFilter = b.dataset.calFilter;
         document.querySelectorAll('[data-cal-filter]').forEach(x => x.classList.toggle('active', x === b));
         renderCalendar();
+      });
+    });
+
+    document.querySelectorAll('[data-chat-target]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.chatTarget = b.dataset.chatTarget;
+        document.querySelectorAll('[data-chat-target]').forEach(x => x.classList.toggle('active', x === b));
+        renderChat();
       });
     });
 
