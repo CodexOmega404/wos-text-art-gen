@@ -4994,7 +4994,7 @@
    "id": "fc",
    "gameIcon": "E010",
    "icon": "🔥",
-   "image": "images/fire-crystal.png",
+   "image": "images/fire-crystal.webp",
    "name": {
     "en": "Fire Crystal",
     "ko": "불의 수정",
@@ -5036,7 +5036,7 @@
   {
    "id": "rfc",
    "icon": "💎",
-   "image": "images/refined-fire-crystal.png",
+   "image": "images/refined-fire-crystal.webp",
    "name": {
     "en": "Refined Fire Crystal",
     "ko": "제련된 불의 수정",
@@ -5063,7 +5063,7 @@
   {
    "id": "fcs",
    "icon": "✨",
-   "image": "images/fire-crystal-shard.png",
+   "image": "images/fire-crystal-shard.webp",
    "name": {
     "en": "Fire Crystal Shard",
     "ko": "불의 수정 조각",
@@ -5106,7 +5106,7 @@
    "id": "train",
    "gameIcon": "E014",
    "icon": "⚔️",
-   "image": "images/training-speedup.png",
+   "image": "images/training-speedup.webp",
    "name": {
     "en": "Troop Training Speedup",
     "ko": "병력 훈련 가속",
@@ -5149,7 +5149,7 @@
    "id": "build",
    "gameIcon": "E013",
    "icon": "🏗️",
-   "image": "images/construction-speedup.png",
+   "image": "images/construction-speedup.webp",
    "name": {
     "en": "Construction Speedup",
     "ko": "건설 가속",
@@ -5192,7 +5192,7 @@
    "id": "research",
    "gameIcon": "E015",
    "icon": "🔬",
-   "image": "images/research-speedup.png",
+   "image": "images/research-speedup.webp",
    "name": {
     "en": "Research Speedup",
     "ko": "연구 가속",
@@ -5234,7 +5234,7 @@
   {
    "id": "heal",
    "icon": "🩹",
-   "image": "images/healing-speedup.png",
+   "image": "images/healing-speedup.webp",
    "name": {
     "en": "Troop Healing Speedup",
     "ko": "병력 치료 가속",
@@ -5276,7 +5276,7 @@
   {
    "id": "learn",
    "icon": "⚡",
-   "image": "images/learning-speedup.png",
+   "image": "images/learning-speedup.webp",
    "name": {
     "en": "Expert - Learning Speedup",
     "ko": "전문가 - 학습 가속",
@@ -5318,7 +5318,7 @@
   {
    "id": "sigil",
    "icon": "🎖️",
-   "image": "images/expert-sigils.png",
+   "image": "images/expert-sigils.webp",
    "name": {
     "en": "Expert - Sigils",
     "ko": "전문가 표식",
@@ -5360,7 +5360,7 @@
   {
    "id": "book",
    "icon": "📘",
-   "image": "images/book-of-knowledge.png",
+   "image": "images/book-of-knowledge.webp",
    "name": {
     "en": "Expert - Book of Knowledge",
     "ko": "지식의 서",
@@ -5402,7 +5402,7 @@
   {
    "id": "beast",
    "icon": "🔋",
-   "image": "images/chief-stamina.png",
+   "image": "images/chief-stamina.webp",
    "name": {
     "en": "Chief Stamina (Beast / Polar Terror)",
     "ko": "영주 스태미나 (야수 / 빙원 괴수)",
@@ -5460,7 +5460,7 @@
   {
    "id": "gather",
    "icon": "🌾",
-   "image": "images/gathering.png",
+   "image": "images/gathering.webp",
    "name": {
     "en": "Farm - Gathering",
     "ko": "자원 채집",
@@ -5518,7 +5518,7 @@
   {
    "id": "pet",
    "icon": "🐾",
-   "image": "images/pet-advancement.png",
+   "image": "images/pet-advancement.webp",
    "name": {
     "en": "Pets - Advance",
     "ko": "펫 승급",
@@ -5560,7 +5560,7 @@
   {
    "id": "charm",
    "icon": "🔮",
-   "image": "images/chief-charm.png",
+   "image": "images/chief-charm.webp",
    "name": {
     "en": "Chief - Charm",
     "ko": "영주 보석",
@@ -5602,7 +5602,7 @@
   {
    "id": "cgear",
    "icon": "🛡️",
-   "image": "images/chief-gear.png",
+   "image": "images/chief-gear.webp",
    "name": {
     "en": "Chief - Gear",
     "ko": "영주 장비",
@@ -5645,7 +5645,7 @@
    "id": "shard",
    "gameIcon": "E019",
    "icon": "🧩",
-   "image": "images/hero-shard.png",
+   "image": "images/hero-shard.webp",
    "name": {
     "en": "Hero - Shard",
     "ko": "영웅 조각",
@@ -5687,7 +5687,7 @@
   {
    "id": "widget",
    "icon": "⚙️",
-   "image": "images/hero-widget.png",
+   "image": "images/hero-widget.webp",
    "name": {
     "en": "Hero - Widget",
     "ko": "전용 장비 부속품",
@@ -5729,7 +5729,7 @@
   {
    "id": "mithril",
    "icon": "🪨",
-   "image": "images/mithril.png",
+   "image": "images/mithril.webp",
    "name": {
     "en": "Hero - Mithril",
     "ko": "미스릴",
@@ -5772,7 +5772,7 @@
    "id": "essence",
    "gameIcon": "E016",
    "icon": "💠",
-   "image": "images/essence-stones.png",
+   "image": "images/essence-stones.webp",
    "name": {
     "en": "Hero - Essence Stones",
     "ko": "마스터리 에너지석",
@@ -5814,7 +5814,7 @@
   {
    "id": "akey",
    "icon": "🗝️",
-   "image": "images/advanced-recruitment-keys.png",
+   "image": "images/advanced-recruitment-keys.webp",
    "name": {
     "en": "Advanced Recruitment Keys",
     "ko": "고급 모집 열쇠",
@@ -5841,7 +5841,7 @@
   {
    "id": "ekey",
    "icon": "🔑",
-   "image": "images/epic-recruitment-keys.png",
+   "image": "images/epic-recruitment-keys.webp",
    "name": {
     "en": "Epic Recruitment Keys",
     "ko": "에픽 모집 열쇠",
@@ -5883,7 +5883,7 @@
   {
    "id": "wheel",
    "icon": "💎",
-   "image": "images/lucky-wheel.png",
+   "image": "images/lucky-wheel.webp",
    "nonSvsOk": true,
    "name": {
     "en": "Gems - Lucky Wheel",

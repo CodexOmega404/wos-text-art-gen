@@ -9,7 +9,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.json': 'application/json', '.js': 'application/javascript', '.png': 'image/png', '.webp': 'image/webp' };
 const problems = [];
 const expect = (ok, what) => { if (!ok) problems.push(what); };
 
@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(ROOT) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
   let data = fs.readFileSync(file);
   /* A way in for this check, because the page keeps its script to itself */
-  if (file.endsWith('index.html')) data = data.toString().replace('  let show = null;', '  let show = null; window.inside = code => eval(code);');
+  if (file.endsWith('mascots.js')) data = data.toString().replace('  let show = null;', '  let show = null; window.inside = code => eval(code);');
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   res.end(data);
 });

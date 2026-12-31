@@ -12,7 +12,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.js': 'application/javascript' };
 const problems = [];
 const watch = '<script>window.moved = 0; addEventListener("scroll", () => { window.moved += 1; }, true);</script>';
 

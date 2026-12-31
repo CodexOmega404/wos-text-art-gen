@@ -83,7 +83,7 @@ def main():
                 needs = [[by_name[p['building']], str(p['level']).replace('FC ', 'FC')] for p in step.get('prerequisites', []) if by_name[p['building']] != key]
                 needs = [[b, max(lv, str(FURNACE_FROM), key=int) if b == 'furnace' and lv.isdigit() else lv] for b, lv in needs]
             levels.append([label, [cost.get(r, 0) for r in RESOURCES], step['buildTimeSeconds'], gain, needs])
-        out.append({'id': key, 'image': f'images/buildings/{key}.png', 'name': dict(zip(LANGS, names, strict=True)), 'levels': levels})
+        out.append({'id': key, 'image': f'images/buildings/{key}.webp', 'name': dict(zip(LANGS, names, strict=True)), 'levels': levels})
     lines = []
     for b in out:
         rows = ',\n'.join('    ' + json.dumps(row, separators=(',', ':')) for row in b['levels'])
