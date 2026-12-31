@@ -1664,13 +1664,13 @@
     <!-- TAB 3: UPCOMING CALENDAR -->
     <section id="tab-calendar" class="hidden">
       <div class="card">
-        <h2 class="card-title">Events Calendar (UTC)</h2>
+        <h2 class="card-title">Event Calendar (UTC)</h2>
         <p class="card-desc" id="cal-desc">Red bars mark an event's final day. Tap any row to view its full details.</p>
         <div class="filter-bar" id="calendar-weeks"></div>
         <div class="filter-bar" id="calendar-filters">
           <button class="chip-btn active" data-cal-filter="active">Active Events</button>
+          <button class="chip-btn" data-cal-filter="spending">Resource Events</button>
           <button class="chip-btn" data-cal-filter="all">All Events</button>
-          <button class="chip-btn" data-cal-filter="spending">Resource Spending Events</button>
         </div>
         <div class="cal-legend" id="calendar-legend"></div>
         <div class="swipe-hint" id="cal-swipe-hint">← Swipe calendar left or right for all days →</div>
@@ -1833,7 +1833,7 @@
       calcTitle: "Live Event Points Calculator",
       calcDesc: "Pick an event and day, then enter how much you plan to use.",
       calcLabel: "Select Event / Day to Calculate",
-      calTitle: "Events Calendar (UTC)",
+      calTitle: "Event Calendar (UTC)",
       calDesc: "Red bars mark an event's final day. Tap any row to view its full details.",
       calAll: "All Events",
       calSpend: "Resource Spending",
@@ -3755,19 +3755,19 @@
 
   /* Event Calendar filter chips, countdown sub-labels, and timeline legend in all 13 languages. */
   const CAL_I18N = {
-    en: { active: "Active Events", all: "All Events", spend: "Resource Spending Events", endsToday: "Ends today", daysLeft: "{n}d left", startsIn: "In {n}d", ended: "Ended", legActive: "Active", legLast: "Final day", legUpcoming: "Upcoming", empty: "No matching events this week." },
-    ko: { active: "진행 중 이벤트", all: "전체 이벤트", spend: "자원 소비 이벤트", endsToday: "오늘 종료", daysLeft: "{n}일 남음", startsIn: "{n}일 후", ended: "종료됨", legActive: "진행 중", legLast: "마지막 날", legUpcoming: "예정", empty: "이번 주에 해당하는 이벤트가 없습니다." },
-    zh: { active: "进行中活动", all: "全部活动", spend: "资源消耗活动", endsToday: "今日结束", daysLeft: "剩{n}天", startsIn: "{n}天后", ended: "已结束", legActive: "进行中", legLast: "最后一天", legUpcoming: "即将开始", empty: "本周暂无符合条件的活动。" },
-    ja: { active: "開催中のイベント", all: "すべてのイベント", spend: "資源消費イベント", endsToday: "本日終了", daysLeft: "残り{n}日", startsIn: "{n}日後", ended: "終了", legActive: "開催中", legLast: "最終日", legUpcoming: "開催予定", empty: "今週該当するイベントはありません。" },
-    es: { active: "Eventos Activos", all: "Todos los Eventos", spend: "Eventos de Gasto de Recursos", endsToday: "Termina hoy", daysLeft: "{n}d restantes", startsIn: "En {n}d", ended: "Finalizado", legActive: "Activo", legLast: "Último día", legUpcoming: "Próximo", empty: "No hay eventos coincidentes esta semana." },
-    pt: { active: "Eventos Ativos", all: "Todos os Eventos", spend: "Eventos de Gasto de Recursos", endsToday: "Termina hoje", daysLeft: "{n}d restantes", startsIn: "Em {n}d", ended: "Encerrado", legActive: "Ativo", legLast: "Último dia", legUpcoming: "Em breve", empty: "Nenhum evento correspondente nesta semana." },
-    tr: { active: "Aktif Etkinlikler", all: "Tüm Etkinlikler", spend: "Kaynak Harcama Etkinlikleri", endsToday: "Bugün bitiyor", daysLeft: "{n}g kaldı", startsIn: "{n}g sonra", ended: "Bitti", legActive: "Aktif", legLast: "Son gün", legUpcoming: "Yakında", empty: "Bu hafta eşleşen etkinlik yok." },
-    ar: { active: "الفعاليات النشطة", all: "كل الفعاليات", spend: "فعاليات إنفاق الموارد", endsToday: "ينتهي اليوم", daysLeft: "متبقي {n}ي", startsIn: "بعد {n}ي", ended: "انتهى", legActive: "نشط", legLast: "اليوم الأخير", legUpcoming: "قادم", empty: "لا توجد فعاليات مطابقة هذا الأسبوع." },
-    id: { active: "Acara Aktif", all: "Semua Acara", spend: "Acara Penggunaan Sumber Daya", endsToday: "Berakhir hari ini", daysLeft: "Sisa {n}h", startsIn: "Dalam {n}h", ended: "Berakhir", legActive: "Aktif", legLast: "Hari terakhir", legUpcoming: "Mendatang", empty: "Tidak ada acara yang cocok minggu ini." },
-    de: { active: "Aktive Events", all: "Alle Events", spend: "Ressourcen-Events", endsToday: "Endet heute", daysLeft: "Noch {n}T", startsIn: "In {n}T", ended: "Beendet", legActive: "Aktiv", legLast: "Letzter Tag", legUpcoming: "Bevorstehend", empty: "Keine passenden Events diese Woche." },
-    fr: { active: "Événements Actifs", all: "Tous les Événements", spend: "Événements Dépense de Ressources", endsToday: "Finit aujourd’hui", daysLeft: "{n}j restants", startsIn: "Dans {n}j", ended: "Terminé", legActive: "Actif", legLast: "Dernier jour", legUpcoming: "À venir", empty: "Aucun événement correspondant cette semaine." },
-    it: { active: "Eventi Attivi", all: "Tutti gli Eventi", spend: "Eventi Spesa Risorse", endsToday: "Finisce oggi", daysLeft: "{n}g rimasti", startsIn: "Tra {n}g", ended: "Concluso", legActive: "Attivo", legLast: "Ultimo giorno", legUpcoming: "In arrivo", empty: "Nessun evento corrispondente questa settimana." },
-    ru: { active: "Активные события", all: "Все события", spend: "События траты ресурсов", endsToday: "Конец сегодня", daysLeft: "Ост. {n}д", startsIn: "Через {n}д", ended: "Завершено", legActive: "Активно", legLast: "Последний день", legUpcoming: "Скоро", empty: "На этой неделе нет подходящих событий." }
+    en: { active: "Active Events", spend: "Resource Events", all: "All Events", endsToday: "Ends today", daysLeft: "{n}d left", startsIn: "In {n}d", ended: "Ended", legActive: "Active", legLast: "Final day", legUpcoming: "Upcoming", empty: "No matching events this week." },
+    ko: { active: "진행 중 이벤트", spend: "자원 이벤트", all: "전체 이벤트", endsToday: "오늘 종료", daysLeft: "{n}일 남음", startsIn: "{n}일 후", ended: "종료됨", legActive: "진행 중", legLast: "마지막 날", legUpcoming: "예정", empty: "이번 주에 해당하는 이벤트가 없습니다." },
+    zh: { active: "进行中活动", spend: "资源活动", all: "全部活动", endsToday: "今日结束", daysLeft: "剩{n}天", startsIn: "{n}天后", ended: "已结束", legActive: "进行中", legLast: "最后一天", legUpcoming: "即将开始", empty: "本周暂无符合条件的活动。" },
+    ja: { active: "開催中のイベント", spend: "資源イベント", all: "すべてのイベント", endsToday: "本日終了", daysLeft: "残り{n}日", startsIn: "{n}日後", ended: "終了", legActive: "開催中", legLast: "最終日", legUpcoming: "開催予定", empty: "今週該当するイベントはありません。" },
+    es: { active: "Eventos Activos", spend: "Eventos de Recursos", all: "Todos los Eventos", endsToday: "Termina hoy", daysLeft: "{n}d restantes", startsIn: "En {n}d", ended: "Finalizado", legActive: "Activo", legLast: "Último día", legUpcoming: "Próximo", empty: "No hay eventos coincidentes esta semana." },
+    pt: { active: "Eventos Ativos", spend: "Eventos de Recursos", all: "Todos os Eventos", endsToday: "Termina hoje", daysLeft: "{n}d restantes", startsIn: "Em {n}d", ended: "Encerrado", legActive: "Ativo", legLast: "Último dia", legUpcoming: "Em breve", empty: "Nenhum evento correspondente nesta semana." },
+    tr: { active: "Aktif Etkinlikler", spend: "Kaynak Etkinlikleri", all: "Tüm Etkinlikler", endsToday: "Bugün bitiyor", daysLeft: "{n}g kaldı", startsIn: "{n}g sonra", ended: "Bitti", legActive: "Aktif", legLast: "Son gün", legUpcoming: "Yakında", empty: "Bu hafta eşleşen etkinlik yok." },
+    ar: { active: "الفعاليات النشطة", spend: "فعاليات الموارد", all: "كل الفعاليات", endsToday: "ينتهي اليوم", daysLeft: "متبقي {n}ي", startsIn: "بعد {n}ي", ended: "انتهى", legActive: "نشط", legLast: "اليوم الأخير", legUpcoming: "قادم", empty: "لا توجد فعاليات مطابقة هذا الأسبوع." },
+    id: { active: "Acara Aktif", spend: "Acara Sumber Daya", all: "Semua Acara", endsToday: "Berakhir hari ini", daysLeft: "Sisa {n}h", startsIn: "Dalam {n}h", ended: "Berakhir", legActive: "Aktif", legLast: "Hari terakhir", legUpcoming: "Mendatang", empty: "Tidak ada acara yang cocok minggu ini." },
+    de: { active: "Aktive Events", spend: "Ressourcen-Events", all: "Alle Events", endsToday: "Endet heute", daysLeft: "Noch {n}T", startsIn: "In {n}T", ended: "Beendet", legActive: "Aktiv", legLast: "Letzter Tag", legUpcoming: "Bevorstehend", empty: "Keine passenden Events diese Woche." },
+    fr: { active: "Événements Actifs", spend: "Événements Ressources", all: "Tous les Événements", endsToday: "Finit aujourd’hui", daysLeft: "{n}j restants", startsIn: "Dans {n}j", ended: "Terminé", legActive: "Actif", legLast: "Dernier jour", legUpcoming: "À venir", empty: "Aucun événement correspondant cette semaine." },
+    it: { active: "Eventi Attivi", spend: "Eventi Risorse", all: "Tutti gli Eventi", endsToday: "Finisce oggi", daysLeft: "{n}g rimasti", startsIn: "Tra {n}g", ended: "Concluso", legActive: "Attivo", legLast: "Ultimo giorno", legUpcoming: "In arrivo", empty: "Nessun evento corrispondente questa settimana." },
+    ru: { active: "Активные события", spend: "События ресурсов", all: "Все события", endsToday: "Конец сегодня", daysLeft: "Ост. {n}д", startsIn: "Через {n}д", ended: "Завершено", legActive: "Активно", legLast: "Последний день", legUpcoming: "Скоро", empty: "На этой неделе нет подходящих событий." }
   };
 
   /* Texts of the Refined Fire Crystal calculator. `paces` names the weekly plans in RFC_PACES, in order. */
@@ -5469,7 +5469,7 @@
 
   /* A resource's picture from the game, or its emoji when it has none */
   const iconHtml = row => (row.image ? `<img class="res-icon" src="${esc(row.image)}" alt="" width="26" height="26" decoding="async">` : esc(row.icon));
-  const eventIconHtml = (ev, size = 18) => (ev && ev.image ? `<img class="ev-icon" src="${esc(ev.image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : '');
+  const eventIconHtml = (ev, size = 18) => (ev && ev.image ? `<img class="ev-icon" src="${esc(ev.image)}" alt="" width="${size}" height="${size}" decoding="async">` : '');
 
   /* row: the resource the popup is about, when its icon belongs in front of the title */
   function openModal(eyebrow, title, bodyHtml, row) {
