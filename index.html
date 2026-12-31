@@ -319,7 +319,7 @@
   .matrix-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 460px;
+    min-width: 620px;
   }
 
   .matrix-table th, .matrix-table td {
@@ -337,7 +337,44 @@
     font-size: 11.5px;
     font-weight: 700;
     color: var(--ink);
-    padding: 9px 4px;
+    padding: 9px 5px;
+  }
+
+  .matrix-table th.day-col, .matrix-table td.day-col {
+    min-width: 82px;
+    width: 82px;
+  }
+
+  .matrix-table th.day-col {
+    vertical-align: top;
+  }
+
+  .matrix-table th.day-col .th-day-label {
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .matrix-table th.day-col .th-day-sub {
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    opacity: 0.78;
+    overflow-wrap: break-word;
+  }
+
+  .matrix-table th.day-col .th-today-tag {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(217, 119, 6, 0.16);
+    color: var(--accent-amber);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    white-space: nowrap;
   }
 
   .matrix-table th.res-col, .matrix-table td.res-col {
@@ -359,10 +396,12 @@
   .matrix-table th.today-col {
     background: var(--accent-amber-soft);
     color: var(--accent-amber);
+    border-inline: 1px solid rgba(217, 119, 6, 0.24);
   }
 
   .matrix-table td.today-col {
-    background: rgba(254, 243, 199, 0.35);
+    background: rgba(254, 243, 199, 0.42);
+    border-inline: 1px solid rgba(217, 119, 6, 0.16);
   }
 
   .res-label-btn {
@@ -1125,21 +1164,40 @@
 
   .timeline-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
   .timeline-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.5px; }
-  .timeline-table th, .timeline-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  .timeline-table th, .timeline-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  .timeline-table th:first-child, .timeline-table td:first-child { padding-inline: 10px; }
   .timeline-table th { background: var(--surface-recessed); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
-  .timeline-table th.day-col, .timeline-table td.day-col { text-align: center; width: 70px; }
-  .timeline-table th.today-col { background: var(--accent-amber-soft); color: var(--accent-amber); }
+  .timeline-table th.day-col, .timeline-table td.day-col { text-align: center; width: 70px; padding-inline: 3px; }
+  .timeline-table th.today-col { background: var(--accent-amber-soft); color: var(--accent-amber); border-inline: 1px solid rgba(217, 119, 6, 0.24); }
+  .timeline-table td.today-col { background: rgba(254, 243, 199, 0.48); border-inline: 1px solid rgba(217, 119, 6, 0.18); }
+  .timeline-table tbody tr:hover td { background: rgba(15, 23, 42, 0.03); }
+  .timeline-table tbody tr:hover td.today-col { background: rgba(254, 243, 199, 0.72); }
+  .timeline-table tbody tr.cal-row-ended td:first-child { opacity: 0.65; }
   @media (max-width: 719px) {
     .timeline-table { min-width: 0; width: max-content; }
     .timeline-table th.day-col, .timeline-table td.day-col { min-width: 70px; }
     .timeline-table th:first-child, .timeline-table td:first-child {
       position: sticky; inset-inline-start: 0; z-index: 1;
-      width: 132px; min-width: 132px; max-width: 132px;
+      width: 148px; min-width: 148px; max-width: 148px;
       overflow-wrap: break-word; border-inline-end: 1px solid var(--border);
     }
     .timeline-table td:first-child { background: var(--bg); }
+    .timeline-table tbody tr:hover td:first-child { background: var(--surface-recessed); }
   }
-  .bar-cell { display: inline-block; width: 100%; height: 18px; border-radius: 5px; }
+  .cal-name-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .cal-meta { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--ink-muted); }
+  .cal-meta.ending { color: var(--accent-red); }
+  .cal-meta.active { color: var(--accent-green); }
+  .cal-meta.upcoming { color: var(--accent-blue); }
+  .cal-meta.ended { color: var(--ink-muted); opacity: 0.85; }
+  .cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 2px 0 8px; font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+  .cal-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .cal-legend-dot { width: 12px; height: 8px; border-radius: 3px; display: inline-block; }
+  .cal-chip-count { opacity: 0.72; font-weight: 700; margin-inline-start: 4px; }
+  .bar-cell { display: block; width: 100%; height: 18px; border-radius: 6px; }
+  .bar-cell.bar-start { border-start-end-radius: 2px; border-end-end-radius: 2px; }
+  .bar-cell.bar-mid { border-radius: 2px; }
+  .bar-cell.bar-end { border-start-start-radius: 2px; border-end-start-radius: 2px; }
   .bar-active { background: #16A34A; }
   .bar-ending { background: #DC2626; }
   .bar-upcoming { background: #0284C7; }
@@ -1391,7 +1449,11 @@
   }
   .source-line { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
   .source-line a { color: inherit; }
-  .cal-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
+  .cal-name { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-align: start; cursor: pointer; }
+  .ev-icon { width: 18px; height: 18px; object-fit: contain; flex: 0 0 auto; display: inline-block; }
+  .cal-name .ev-icon { width: 22px; height: 22px; }
+  .modal-event-name { display: flex; align-items: center; gap: 6px; }
+  .modal-event-name .ev-icon { width: 20px; height: 20px; }
   #calc-secondary-val small { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 </style>
 </head>
@@ -1451,7 +1513,7 @@
       <nav class="desktop-tabs" aria-label="Main sections">
         <button class="tab-btn active" data-tab="daily"><span aria-hidden="true">✅</span><span>Quick Matrix</span></button>
         <button class="tab-btn" data-tab="resources"><span aria-hidden="true">🧮</span><span>Points Calculator</span></button>
-        <button class="tab-btn" data-tab="calendar"><span aria-hidden="true">🗓️</span><span>Upcoming Events</span></button>
+        <button class="tab-btn" data-tab="calendar"><span aria-hidden="true">🗓️</span><span>Event Calendar</span></button>
         <button class="tab-btn" data-tab="chat"><span aria-hidden="true">💬</span><span>Alliance Chat</span></button>
       </nav>
     </header>
@@ -1465,7 +1527,7 @@
         <span>🧮</span><span>Calculator</span>
       </button>
       <button class="mobile-tab-btn" data-tab="calendar">
-        <span>🗓️</span><span>Events</span>
+        <span>🗓️</span><span>Calendar</span>
       </button>
       <button class="mobile-tab-btn" data-tab="chat">
         <span>💬</span><span>Chat</span>
@@ -1606,9 +1668,11 @@
         <p class="card-desc" id="cal-desc">Red bars mark an event's final day. Tap any row to view its full details.</p>
         <div class="filter-bar" id="calendar-weeks"></div>
         <div class="filter-bar" id="calendar-filters">
-          <button class="chip-btn active" data-cal-filter="all">All Events</button>
-          <button class="chip-btn" data-cal-filter="spending">Resource Spending</button>
+          <button class="chip-btn active" data-cal-filter="active">Active Events</button>
+          <button class="chip-btn" data-cal-filter="all">All Events</button>
+          <button class="chip-btn" data-cal-filter="spending">Resource Spending Events</button>
         </div>
+        <div class="cal-legend" id="calendar-legend"></div>
         <div class="swipe-hint" id="cal-swipe-hint">← Swipe calendar left or right for all days →</div>
         <div class="pinned-table">
           <div class="pinned-head" aria-hidden="true"></div>
@@ -1619,6 +1683,7 @@
             </table>
           </div>
         </div>
+        <p class="card-desc hidden" id="calendar-empty" style="margin-top:10px;"></p>
         <div class="events-strip" id="calendar-later"></div>
         <p class="source-line" id="calendar-source"></p>
       </div>
@@ -1724,11 +1789,11 @@
       appTitle: "Interactive Event Resource Guide",
       tab1: "Quick Matrix",
       tab2: "Points Calculator",
-      tab3: "Upcoming Events",
+      tab3: "Event Calendar",
       tab4: "Alliance Chat",
       mtab1: "Matrix",
       mtab2: "Calculator",
-      mtab3: "Events",
+      mtab3: "Calendar",
       mtab4: "Chat",
       checklistTitle: "Daily Double-Dip Checklist",
       doneSuffix: "Done",
@@ -1826,7 +1891,7 @@
       guestTurtle: "Turtle",
       guestMascot: "Mascot",
       chatEnding: "{e} Ends",
-      chatFooter: "For daily event reward guide, visit:",
+      chatFooter: "Event reward guide, visit:",
       chatAlliance: "Alliance Only Chat",
       chatWorld: "World Chat",
       chatReadOnly: "READ-ONLY CHAT",
@@ -1863,11 +1928,11 @@
       appTitle: "인터랙티브 이벤트 자원 가이드",
       tab1: "빠른 매트릭스",
       tab2: "포인트 계산기",
-      tab3: "예정 이벤트",
+      tab3: "이벤트 캘린더",
       tab4: "연맹 공지",
       mtab1: "매트릭스",
       mtab2: "계산기",
-      mtab3: "이벤트",
+      mtab3: "캘린더",
       mtab4: "공지",
       checklistTitle: "일일 중복 보상 체크리스트",
       doneSuffix: "완료",
@@ -1965,10 +2030,10 @@
       guestTurtle: "거북이",
       guestMascot: "마스코트",
       chatEnding: "{e} 종료",
-      chatFooter: "일일 이벤트 보상 가이드:",
+      chatFooter: "이벤트 보상 가이드:",
       chatAlliance: "연맹 전용 채팅",
       chatWorld: "월드 채팅",
-      chatReadOnly: "읽기 전용 채팅",
+      chatReadOnly: "읽기 전용",
       chatStarts: "곧 시작",
       timeUtc: "UTC (게임 시간)",
       timeLocal: "내 시간 ({z})",
@@ -2002,11 +2067,11 @@
       appTitle: "交互式活动资源指南",
       tab1: "快速矩阵",
       tab2: "积分计算器",
-      tab3: "即将到来活动",
+      tab3: "活动日历",
       tab4: "联盟公告",
       mtab1: "矩阵",
       mtab2: "计算器",
-      mtab3: "活动",
+      mtab3: "日历",
       mtab4: "公告",
       checklistTitle: "每日双重奖励清单",
       doneSuffix: "已完成",
@@ -2104,7 +2169,7 @@
       guestTurtle: "乌龟",
       guestMascot: "吉祥物",
       chatEnding: "{e} 结束",
-      chatFooter: "每日活动奖励指南，请访问：",
+      chatFooter: "每日活动奖励指南：",
       chatAlliance: "仅限联盟聊天",
       chatWorld: "世界聊天",
       chatReadOnly: "仅限阅读频道",
@@ -2141,11 +2206,11 @@
       appTitle: "インタラクティブ イベント資源ガイド",
       tab1: "クイック表",
       tab2: "ポイント計算機",
-      tab3: "今後のイベント",
+      tab3: "イベントカレンダー",
       tab4: "同盟チャット",
       mtab1: "一覧表",
       mtab2: "計算機",
-      mtab3: "イベント",
+      mtab3: "カレンダー",
       mtab4: "チャット",
       checklistTitle: "デイリー重複チェックリスト",
       doneSuffix: "完了",
@@ -2243,10 +2308,10 @@
       guestTurtle: "カメ",
       guestMascot: "マスコット",
       chatEnding: "{e} 終了",
-      chatFooter: "毎日のイベント報酬ガイドはこちら：",
+      chatFooter: "イベント報酬ガイド：",
       chatAlliance: "同盟チャット専用",
       chatWorld: "世界チャット",
-      chatReadOnly: "閲覧専用チャット",
+      chatReadOnly: "閲覧専用",
       chatStarts: "まもなく開始",
       timeUtc: "UTC（ゲーム時間）",
       timeLocal: "現地時間（{z}）",
@@ -2280,11 +2345,11 @@
       appTitle: "Guía Interactiva de Recursos y Eventos",
       tab1: "Matriz Rápida",
       tab2: "Calculadora",
-      tab3: "Próximos Eventos",
+      tab3: "Calendario de Eventos",
       tab4: "Chat de Alianza",
       mtab1: "Matriz",
       mtab2: "Cálculo",
-      mtab3: "Eventos",
+      mtab3: "Calendario",
       mtab4: "Chat",
       checklistTitle: "Lista Diaria de Doble Evento",
       doneSuffix: "Hecho",
@@ -2382,10 +2447,10 @@
       guestTurtle: "Tortuga",
       guestMascot: "Mascota",
       chatEnding: "Termina: {e}",
-      chatFooter: "Para guía diaria de recompensas, visita:",
+      chatFooter: "Guía de recompensas, visita:",
       chatAlliance: "Solo Chat de Alianza",
       chatWorld: "Chat Mundial",
-      chatReadOnly: "CHAT DE SOLO LECTURA",
+      chatReadOnly: "SOLO LECTURA",
       chatStarts: "EMPIEZA PRONTO",
       timeUtc: "UTC (hora del juego)",
       timeLocal: "Mi hora ({z})",
@@ -2419,11 +2484,11 @@
       appTitle: "Guia Interativo de Recursos e Eventos",
       tab1: "Matriz Rápida",
       tab2: "Calculadora",
-      tab3: "Próximos Eventos",
+      tab3: "Calendário de Eventos",
       tab4: "Chat da Aliança",
       mtab1: "Matriz",
       mtab2: "Cálculo",
-      mtab3: "Eventos",
+      mtab3: "Calendário",
       mtab4: "Chat",
       checklistTitle: "Checklist Diário de Evento Duplo",
       doneSuffix: "Feito",
@@ -2521,10 +2586,10 @@
       guestTurtle: "Tartaruga",
       guestMascot: "Mascote",
       chatEnding: "Termina: {e}",
-      chatFooter: "Para guia diário de recompensas, acesse:",
+      chatFooter: "Guia de recompensas, acesse:",
       chatAlliance: "Chat da Aliança",
       chatWorld: "Chat Mundial",
-      chatReadOnly: "CHAT SOMENTE LEITURA",
+      chatReadOnly: "SOMENTE LEITURA",
       chatStarts: "COMEÇA EM BREVE",
       timeUtc: "UTC (hora do jogo)",
       timeLocal: "Meu horário ({z})",
@@ -2558,11 +2623,11 @@
       appTitle: "Etkileşimli Etkinlik Kaynak Rehberi",
       tab1: "Hızlı Matris",
       tab2: "Puan Hesaplayıcı",
-      tab3: "Yaklaşan Etkinlikler",
+      tab3: "Etkinlik Takvimi",
       tab4: "İttifak Sohbeti",
       mtab1: "Matris",
       mtab2: "Hesap",
-      mtab3: "Etkinlik",
+      mtab3: "Takvim",
       mtab4: "Sohbet",
       checklistTitle: "Günlük Çifte Etkinlik Listesi",
       doneSuffix: "Tamam",
@@ -2660,10 +2725,10 @@
       guestTurtle: "Kaplumbağa",
       guestMascot: "Maskot",
       chatEnding: "{e} bitiyor",
-      chatFooter: "Günlük etkinlik ödül rehberi için:",
+      chatFooter: "Etkinlik ödül rehberi:",
       chatAlliance: "İttifak Sohbeti",
       chatWorld: "Dünya Sohbeti",
-      chatReadOnly: "SALT OKUNUR SOHBET",
+      chatReadOnly: "SALT OKUNUR",
       chatStarts: "YAKINDA BAŞLIYOR",
       timeUtc: "UTC (oyun saati)",
       timeLocal: "Yerel saatim ({z})",
@@ -2697,11 +2762,11 @@
       appTitle: "دليل موارد الفعاليات التفاعلي",
       tab1: "المصفوفة السريعة",
       tab2: "حاسبة النقاط",
-      tab3: "الفعاليات القادمة",
+      tab3: "تقويم الفعاليات",
       tab4: "دردشة التحالف",
       mtab1: "المصفوفة",
       mtab2: "الحاسبة",
-      mtab3: "الفعاليات",
+      mtab3: "التقويم",
       mtab4: "الدردشة",
       checklistTitle: "قائمة المهام اليومية المزدوجة",
       doneSuffix: "مكتمل",
@@ -2799,10 +2864,10 @@
       guestTurtle: "السلحفاة",
       guestMascot: "التميمة",
       chatEnding: "ينتهي: {e}",
-      chatFooter: "لدليل مكافآت الفعاليات اليومي، زُر:",
+      chatFooter: "دليل مكافآت الفعاليات:",
       chatAlliance: "دردشة التحالف فقط",
       chatWorld: "الدردشة العالمية",
-      chatReadOnly: "دردشة للقراءة فقط",
+      chatReadOnly: "للقراءة فقط",
       chatStarts: "يبدأ قريباً",
       timeUtc: "UTC (توقيت اللعبة)",
       timeLocal: "توقيتي ({z})",
@@ -2836,11 +2901,11 @@
       appTitle: "Panduan Sumber Daya Acara Interaktif",
       tab1: "Matriks Cepat",
       tab2: "Kalkulator Poin",
-      tab3: "Acara Mendatang",
+      tab3: "Kalender Acara",
       tab4: "Obrolan Aliansi",
       mtab1: "Matriks",
       mtab2: "Kalkulator",
-      mtab3: "Acara",
+      mtab3: "Kalender",
       mtab4: "Obrolan",
       checklistTitle: "Daftar Periksa Harian Ganda",
       doneSuffix: "Selesai",
@@ -2938,7 +3003,7 @@
       guestTurtle: "Kura-kura",
       guestMascot: "Maskot",
       chatEnding: "Berakhir: {e}",
-      chatFooter: "Panduan hadiah acara harian, kunjungi:",
+      chatFooter: "Panduan hadiah acara, buka:",
       chatAlliance: "Obrolan Aliansi",
       chatWorld: "Obrolan Dunia",
       chatReadOnly: "CHAT BACA SAJA",
@@ -2975,11 +3040,11 @@
       appTitle: "Interaktiver Event-Ressourcen-Guide",
       tab1: "Schnell-Matrix",
       tab2: "Punkterechner",
-      tab3: "Kommende Events",
+      tab3: "Event-Kalender",
       tab4: "Allianz-Chat",
       mtab1: "Matrix",
       mtab2: "Rechner",
-      mtab3: "Events",
+      mtab3: "Kalender",
       mtab4: "Chat",
       checklistTitle: "Tägliche Doppel-Event-Checkliste",
       doneSuffix: "Erledigt",
@@ -3077,7 +3142,7 @@
       guestTurtle: "Schildkröte",
       guestMascot: "Maskottchen",
       chatEnding: "Endet: {e}",
-      chatFooter: "Täglicher Event-Belohnungsguide:",
+      chatFooter: "Event-Belohnungsguide:",
       chatAlliance: "Nur Allianz-Chat",
       chatWorld: "Welt-Chat",
       chatReadOnly: "NUR-LESE-CHAT",
@@ -3114,11 +3179,11 @@
       appTitle: "Guide Interactif des Ressources d’Événements",
       tab1: "Matrice Rapide",
       tab2: "Calculateur",
-      tab3: "Événements à venir",
+      tab3: "Calendrier des Événements",
       tab4: "Chat Alliance",
       mtab1: "Matrice",
       mtab2: "Calcul",
-      mtab3: "Événements",
+      mtab3: "Calendrier",
       mtab4: "Chat",
       checklistTitle: "Checklist Quotidienne Double-Événement",
       doneSuffix: "Fait",
@@ -3216,10 +3281,10 @@
       guestTurtle: "Tortue",
       guestMascot: "Mascotte",
       chatEnding: "Fin : {e}",
-      chatFooter: "Guide quotidien des récompenses :",
+      chatFooter: "Guide des récompenses :",
       chatAlliance: "Chat d'Alliance",
       chatWorld: "Chat Mondial",
-      chatReadOnly: "CHAT LECTURE SEULE",
+      chatReadOnly: "LECTURE SEULE",
       chatStarts: "COMMENCE BIENTÔT",
       timeUtc: "UTC (heure du jeu)",
       timeLocal: "Mon heure ({z})",
@@ -3253,11 +3318,11 @@
       appTitle: "Guida Interattiva Risorse ed Eventi",
       tab1: "Matrice Rapida",
       tab2: "Calcolatore Punti",
-      tab3: "Prossimi Eventi",
+      tab3: "Calendario Eventi",
       tab4: "Chat Alleanza",
       mtab1: "Matrice",
       mtab2: "Calcolo",
-      mtab3: "Eventi",
+      mtab3: "Calendario",
       mtab4: "Chat",
       checklistTitle: "Checklist Giornaliera Doppio Evento",
       doneSuffix: "Fatti",
@@ -3355,10 +3420,10 @@
       guestTurtle: "Tartaruga",
       guestMascot: "Mascotte",
       chatEnding: "Termina: {e}",
-      chatFooter: "Per la guida giornaliera ai premi, visita:",
+      chatFooter: "Guida premi eventi, visita:",
       chatAlliance: "Solo Chat Alleanza",
       chatWorld: "Chat Mondiale",
-      chatReadOnly: "CHAT SOLO LETTURA",
+      chatReadOnly: "SOLO LETTURA",
       chatStarts: "INIZIA PRESTO",
       timeUtc: "UTC (ora di gioco)",
       timeLocal: "La mia ora ({z})",
@@ -3392,11 +3457,11 @@
       appTitle: "Интерактивный гид по ресурсам и событиям",
       tab1: "Матрица",
       tab2: "Калькулятор очков",
-      tab3: "Предстоящие события",
+      tab3: "Календарь событий",
       tab4: "Чат альянса",
       mtab1: "Матрица",
       mtab2: "Калькулятор",
-      mtab3: "События",
+      mtab3: "Календарь",
       mtab4: "Чат",
       checklistTitle: "Ежедневный чек-лист двойных наград",
       doneSuffix: "Готово",
@@ -3494,10 +3559,10 @@
       guestTurtle: "Черепаха",
       guestMascot: "Маскот",
       chatEnding: "Заканчивается: {e}",
-      chatFooter: "Ежедневный гайд по наградам:",
+      chatFooter: "Гайд по наградам:",
       chatAlliance: "Чат альянса",
       chatWorld: "Мировой чат",
-      chatReadOnly: "ЧАТ ТОЛЬКО ДЛЯ ЧТЕНИЯ",
+      chatReadOnly: "ТОЛЬКО ЧТЕНИЕ",
       chatStarts: "СКОРО НАЧНЁТСЯ",
       timeUtc: "UTC (игровое время)",
       timeLocal: "Моё время ({z})",
@@ -3686,6 +3751,23 @@
       ],
       rules: "Отмечаться можно раз в сутки (00:00 UTC). Награды открываются по порядку — пропущенные дни не открывают уровни — а после 7 отметок на следующий день автоматически начинается новый цикл (осколки героев, ускорения 3 ч, 1 000 самоцветов и сундуки снаряжения)."
     }
+  };
+
+  /* Event Calendar filter chips, countdown sub-labels, and timeline legend in all 13 languages. */
+  const CAL_I18N = {
+    en: { active: "Active Events", all: "All Events", spend: "Resource Spending Events", endsToday: "Ends today", daysLeft: "{n}d left", startsIn: "In {n}d", ended: "Ended", legActive: "Active", legLast: "Final day", legUpcoming: "Upcoming", empty: "No matching events this week." },
+    ko: { active: "진행 중 이벤트", all: "전체 이벤트", spend: "자원 소비 이벤트", endsToday: "오늘 종료", daysLeft: "{n}일 남음", startsIn: "{n}일 후", ended: "종료됨", legActive: "진행 중", legLast: "마지막 날", legUpcoming: "예정", empty: "이번 주에 해당하는 이벤트가 없습니다." },
+    zh: { active: "进行中活动", all: "全部活动", spend: "资源消耗活动", endsToday: "今日结束", daysLeft: "剩{n}天", startsIn: "{n}天后", ended: "已结束", legActive: "进行中", legLast: "最后一天", legUpcoming: "即将开始", empty: "本周暂无符合条件的活动。" },
+    ja: { active: "開催中のイベント", all: "すべてのイベント", spend: "資源消費イベント", endsToday: "本日終了", daysLeft: "残り{n}日", startsIn: "{n}日後", ended: "終了", legActive: "開催中", legLast: "最終日", legUpcoming: "開催予定", empty: "今週該当するイベントはありません。" },
+    es: { active: "Eventos Activos", all: "Todos los Eventos", spend: "Eventos de Gasto de Recursos", endsToday: "Termina hoy", daysLeft: "{n}d restantes", startsIn: "En {n}d", ended: "Finalizado", legActive: "Activo", legLast: "Último día", legUpcoming: "Próximo", empty: "No hay eventos coincidentes esta semana." },
+    pt: { active: "Eventos Ativos", all: "Todos os Eventos", spend: "Eventos de Gasto de Recursos", endsToday: "Termina hoje", daysLeft: "{n}d restantes", startsIn: "Em {n}d", ended: "Encerrado", legActive: "Ativo", legLast: "Último dia", legUpcoming: "Em breve", empty: "Nenhum evento correspondente nesta semana." },
+    tr: { active: "Aktif Etkinlikler", all: "Tüm Etkinlikler", spend: "Kaynak Harcama Etkinlikleri", endsToday: "Bugün bitiyor", daysLeft: "{n}g kaldı", startsIn: "{n}g sonra", ended: "Bitti", legActive: "Aktif", legLast: "Son gün", legUpcoming: "Yakında", empty: "Bu hafta eşleşen etkinlik yok." },
+    ar: { active: "الفعاليات النشطة", all: "كل الفعاليات", spend: "فعاليات إنفاق الموارد", endsToday: "ينتهي اليوم", daysLeft: "متبقي {n}ي", startsIn: "بعد {n}ي", ended: "انتهى", legActive: "نشط", legLast: "اليوم الأخير", legUpcoming: "قادم", empty: "لا توجد فعاليات مطابقة هذا الأسبوع." },
+    id: { active: "Acara Aktif", all: "Semua Acara", spend: "Acara Penggunaan Sumber Daya", endsToday: "Berakhir hari ini", daysLeft: "Sisa {n}h", startsIn: "Dalam {n}h", ended: "Berakhir", legActive: "Aktif", legLast: "Hari terakhir", legUpcoming: "Mendatang", empty: "Tidak ada acara yang cocok minggu ini." },
+    de: { active: "Aktive Events", all: "Alle Events", spend: "Ressourcen-Events", endsToday: "Endet heute", daysLeft: "Noch {n}T", startsIn: "In {n}T", ended: "Beendet", legActive: "Aktiv", legLast: "Letzter Tag", legUpcoming: "Bevorstehend", empty: "Keine passenden Events diese Woche." },
+    fr: { active: "Événements Actifs", all: "Tous les Événements", spend: "Événements Dépense de Ressources", endsToday: "Finit aujourd’hui", daysLeft: "{n}j restants", startsIn: "Dans {n}j", ended: "Terminé", legActive: "Actif", legLast: "Dernier jour", legUpcoming: "À venir", empty: "Aucun événement correspondant cette semaine." },
+    it: { active: "Eventi Attivi", all: "Tutti gli Eventi", spend: "Eventi Spesa Risorse", endsToday: "Finisce oggi", daysLeft: "{n}g rimasti", startsIn: "Tra {n}g", ended: "Concluso", legActive: "Attivo", legLast: "Ultimo giorno", legUpcoming: "In arrivo", empty: "Nessun evento corrispondente questa settimana." },
+    ru: { active: "Активные события", all: "Все события", spend: "События траты ресурсов", endsToday: "Конец сегодня", daysLeft: "Ост. {n}д", startsIn: "Через {n}д", ended: "Завершено", legActive: "Активно", legLast: "Последний день", legUpcoming: "Скоро", empty: "На этой неделе нет подходящих событий." }
   };
 
   /* Texts of the Refined Fire Crystal calculator. `paces` names the weekly plans in RFC_PACES, in order. */
@@ -4996,10 +5078,12 @@
     setTxt('label[for="calc-mode"]', t('calcLabel'));
     /* Tab 3: Calendar static strings */
     setTxt('#cal-desc', t('calDesc'));
+    const calI = CAL_I18N[currentLang] || CAL_I18N.en;
     const calBtns = document.querySelectorAll('[data-cal-filter]');
-    if (calBtns.length >= 2) {
-      calBtns[0].textContent = t('calAll'); calBtns[1].textContent = t('calSpend');
-    }
+    calBtns.forEach(b => {
+      const k = b.dataset.calFilter;
+      b.textContent = k === 'active' ? calI.active : k === 'spending' ? calI.spend : calI.all;
+    });
 
     /* Tab 4: Alliance Chat static strings */
     setTxt('#tab-chat .card-title', t('chatTitle'));
@@ -5174,7 +5258,7 @@
   function entryCard(e) {
     const lines = (e.items || []).map(s => `${esc(loc(DATA.actions[s.action].name))}: <strong>+${fmtNum(s.points)}</strong>`);
     return `<div class="modal-event-item">
-      <div class="modal-event-name">${esc(loc(e.run.ev.name))}${e.stage ? ` — ${esc(stageTitle(e.run.ev, e.stage))}` : ''}</div>
+      <div class="modal-event-name">${eventIconHtml(e.run.ev, 20)}<span>${esc(loc(e.run.ev.name))}${e.stage ? ` — ${esc(stageTitle(e.run.ev, e.stage))}` : ''}</span></div>
       <div class="modal-event-when">${esc(fmtRun(e.stage ? { start: e.run.start + (e.stage - 1) * DAY, end: e.run.start + (e.stage - 1) * DAY } : e.run))}</div>
       <div class="modal-event-pts">${[...lines, ...e.notes.map(esc)].join('<br>')}</div>
     </div>`;
@@ -5250,7 +5334,7 @@
     else if (!summary && !scoring.length && !ev.counts) parts.push(`<p class="source-line">${esc(t('noDetails'))}</p>`);
     if (ev.from) parts.push(`<p class="source-line">${esc(t('source')).replace('WoS Guru', ev.from.map(linkTo).join(', '))}</p>`);
     if (guide) parts.push(`<p class="source-line">${esc(t('source'))} · <a href="${esc(guide.url)}" target="_blank" rel="noopener">${esc(t('openGuide'))}</a></p>`);
-    openModal(runs.length ? fmtRun(focus || runs[0]) : '', loc(ev.name), parts.join(''));
+    openModal(runs.length ? fmtRun(focus || runs[0]) : '', loc(ev.name), parts.join(''), ev && ev.image ? ev : null);
   }
 
   /* App State */
@@ -5260,7 +5344,7 @@
     matrixMode: 'week', // 'week' | 'svs'
     resTypeFilter: 'all', // 'all' | 'standard' | 'event'
     sortMode: 'mostEvents', // 'mostEvents' | 'standard'
-    calFilter: 'all',
+    calFilter: 'active',
     chatTarget: 'alliance', // 'alliance' | 'world'
     calWeek: 0,
     calcKey: '',
@@ -5385,6 +5469,7 @@
 
   /* A resource's picture from the game, or its emoji when it has none */
   const iconHtml = row => (row.image ? `<img class="res-icon" src="${esc(row.image)}" alt="" width="26" height="26" decoding="async">` : esc(row.icon));
+  const eventIconHtml = (ev, size = 18) => (ev && ev.image ? `<img class="ev-icon" src="${esc(ev.image)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : '');
 
   /* row: the resource the popup is about, when its icon belongs in front of the title */
   function openModal(eyebrow, title, bodyHtml, row) {
@@ -5484,7 +5569,7 @@
       return tx('days').map((label, i) => {
         const isToday = i === svsTodayIdx;
         const stage = loc(DATA.events.svsprep.stages[i]);
-        return { label, sub: isToday ? `${stage} · ${t('todayWord')}` : stage, svsDay: i + 1, isToday };
+        return { label, sub: stage, todayTag: isToday ? t('todayWord') : '', svsDay: i + 1, isToday };
       });
     }
     return Array.from({ length: MATRIX_DAYS }, (_, i) => {
@@ -5545,8 +5630,8 @@
 
     document.getElementById('matrix-thead').innerHTML = `<tr>
       <th class="res-col">${t('colResource')}</th>
-      <th style="width:86px;">${t('colEvents')}</th>
-      ${cols.map(c => `<th class="${c.isToday ? 'today-col' : ''}"><div>${esc(c.label)}</div><div style="font-size:10px; opacity:0.75;">${esc(c.sub)}</div></th>`).join('')}
+      <th style="width:86px; min-width:86px;">${t('colEvents')}</th>
+      ${cols.map(c => `<th class="day-col${c.isToday ? ' today-col' : ''}"><div class="th-day-label">${esc(c.label)}</div><div class="th-day-sub">${esc(c.sub)}</div>${c.todayTag ? `<div class="th-today-tag">${esc(c.todayTag)}</div>` : ''}</th>`).join('')}
     </tr>`;
 
     const tbody = document.getElementById('matrix-tbody');
@@ -5617,7 +5702,7 @@
       row.cells.forEach((status, idx) => {
         const col = cols[idx];
         const td = document.createElement('td');
-        if (col.isToday) td.className = 'today-col';
+        td.className = col.isToday ? 'day-col today-col' : 'day-col';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'status-btn status-' + status;
@@ -5657,7 +5742,7 @@
       const ending = run.end === first;
       btn.className = `pill-badge clickable ${ending ? 'red' : run.start <= first ? 'green' : 'blue'}`;
       const range = run.start <= first ? `→ ${shortDay(run.end)}` : `${shortDay(run.start)} →`;
-      btn.textContent = `${loc(run.ev.name)} · ${ending ? `${t('todayWord')} ⏰` : range}`;
+      btn.innerHTML = `${eventIconHtml(run.ev, 18)}<span>${esc(loc(run.ev.name))} · ${esc(ending ? `${t('todayWord')} ⏰` : range)}</span>`;
       btn.addEventListener('click', () => openEvent(run.id, run));
       strip.appendChild(btn);
     });
@@ -5714,14 +5799,17 @@
     renderWebStoreCheckin();
     const wrap = document.getElementById('daily-checklist');
     const pill = document.getElementById('checklist-progress-pill');
-    const running = RUNS.some(r => r.ev.daily && activeOn(r, today()));
+    const activeDaily = RUNS.filter(r => r.ev.daily && activeOn(r, today()));
+    const running = activeDaily.length > 0;
     wrap.innerHTML = '';
     pill.classList.toggle('hidden', !running);
     if (!running) {
       wrap.textContent = t('noDaily');
       return;
     }
-    DATA.dailyMissions.forEach(m => {
+    const hasSpeedup = activeDaily.some(r => Object.values(r.ev.daily).includes('speedup'));
+    const activeMissions = DATA.dailyMissions.filter(m => m.id !== 'speedup' || hasSpeedup);
+    activeMissions.forEach(m => {
       const isDone = !!state.checklist[m.id];
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -5736,8 +5824,8 @@
       });
       wrap.appendChild(btn);
     });
-    const done = DATA.dailyMissions.filter(m => state.checklist[m.id]).length;
-    pill.textContent = `${done} / ${DATA.dailyMissions.length} ${t('doneSuffix')}`;
+    const done = activeMissions.filter(m => state.checklist[m.id]).length;
+    pill.textContent = `${done} / ${activeMissions.length} ${t('doneSuffix')}`;
   }
 
   /* Points calculator (Tab 2): one option per scoring day of every current or coming event */
@@ -7781,6 +7869,7 @@
   /* Render Calendar (Tab 3): one week at a time, Monday to Sunday */
   function renderCalendar() {
     if (!DATA) return;
+    const calI = CAL_I18N[currentLang] || CAL_I18N.en;
     document.querySelector('#tab-calendar .card-title').textContent = zoned('calTitle');
     const first = today();
     const monday = first - ((new Date(first).getUTCDay() + 6) % 7) * DAY;
@@ -7797,9 +7886,34 @@
       b.type = 'button';
       b.className = 'chip-btn' + (i === state.calWeek ? ' active' : '');
       b.textContent = `${fmt(w, { month: 'short', day: 'numeric' })} – ${fmt(w + 6 * DAY, { month: 'short', day: 'numeric' })}`;
-      b.addEventListener('click', () => { state.calWeek = i; renderCalendar(); });
+      b.addEventListener('click', () => {
+        state.calWeek = i;
+        if (i > 0 && state.calFilter === 'active') state.calFilter = 'all';
+        renderCalendar();
+      });
       weekBar.appendChild(b);
     });
+
+    const usesResources = r => r.ev.scoring || r.ev.counts || r.ev.daily || DATA.rows.some(row => row.event === r.id);
+    const weekRuns = RUNS.filter(r => r.end >= week && r.start <= week + 6 * DAY);
+    const todayActiveIds = new Set(RUNS.filter(r => activeOn(r, first)).map(r => r.id));
+    const allIds = new Set(weekRuns.map(r => r.id));
+    const spendIds = new Set(weekRuns.filter(usesResources).map(r => r.id));
+
+    document.querySelectorAll('[data-cal-filter]').forEach(b => {
+      const k = b.dataset.calFilter;
+      const label = k === 'active' ? calI.active : k === 'spending' ? calI.spend : calI.all;
+      const count = k === 'active' ? todayActiveIds.size : k === 'spending' ? spendIds.size : allIds.size;
+      b.innerHTML = `${esc(label)}<span class="cal-chip-count">(${count})</span>`;
+      b.classList.toggle('active', state.calFilter === k);
+    });
+
+    const legend = document.getElementById('calendar-legend');
+    if (legend) {
+      legend.innerHTML = `<span class="cal-legend-item"><span class="cal-legend-dot bar-active"></span>${esc(calI.legActive)}</span>
+        <span class="cal-legend-item"><span class="cal-legend-dot bar-ending"></span>${esc(calI.legLast)}</span>
+        <span class="cal-legend-item"><span class="cal-legend-dot bar-upcoming"></span>${esc(calI.legUpcoming)}</span>`;
+    }
 
     const days = Array.from({ length: 7 }, (_, i) => week + i * DAY);
     document.getElementById('calendar-thead').innerHTML = `<tr>
@@ -7807,22 +7921,62 @@
       ${days.map(d => `<th class="day-col${d === first ? ' today-col' : ''}">${esc(shortDay(d))}<br><span style="font-weight:500;">${esc(d === first ? t('todayWord') : fmt(d, { weekday: 'short' }))}${isLocal() ? `<br>${esc(clock(d))}` : ''}</span></th>`).join('')}
     </tr>`;
 
-    const usesResources = r => r.ev.scoring || r.ev.counts || r.ev.daily || DATA.rows.some(row => row.event === r.id);
     const byEvent = new Map();
-    RUNS.filter(r => r.end >= week && r.start <= week + 6 * DAY && (state.calFilter === 'all' || usesResources(r)))
+    weekRuns
+      .filter(r => state.calFilter === 'all' || (state.calFilter === 'active' ? activeOn(r, first) : usesResources(r)))
       .forEach(r => byEvent.set(r.id, [...(byEvent.get(r.id) || []), r]));
+
+    /* Sort every filter by remaining days left: active (fewest days left first), then upcoming (soonest first), then ended */
+    const primaryRun = runs => runs.find(r => activeOn(r, first)) || runs.find(r => r.end >= first) || runs[runs.length - 1];
+    const sortRank = runs => {
+      const r = primaryRun(runs);
+      if (activeOn(r, first)) return [0, Math.round((r.end - first) / DAY), r.start];
+      if (r.start > first) return [1, Math.round((r.start - first) / DAY), r.end];
+      return [2, -r.end, r.start];
+    };
+    const sortedEntries = [...byEvent.entries()].sort((a, b) => {
+      const ra = sortRank(a[1]), rb = sortRank(b[1]);
+      return (ra[0] - rb[0]) || (ra[1] - rb[1]) || (ra[2] - rb[2]) || loc(a[1][0].ev.name).localeCompare(loc(b[1][0].ev.name));
+    });
+
     const tbody = document.getElementById('calendar-tbody');
     tbody.innerHTML = '';
-    byEvent.forEach((runs, id) => {
+    const emptyEl = document.getElementById('calendar-empty');
+    if (emptyEl) {
+      emptyEl.textContent = calI.empty;
+      emptyEl.classList.toggle('hidden', sortedEntries.length > 0);
+    }
+    sortedEntries.forEach(([id, runs]) => {
+      const ref = primaryRun(runs);
+      let metaText = '', metaCls = '';
+      if (activeOn(ref, first)) {
+        const left = Math.round((ref.end - first) / DAY);
+        metaText = left === 0 ? calI.endsToday : calI.daysLeft.replace('{n}', left);
+        metaCls = left === 0 ? 'ending' : 'active';
+      } else if (ref.start > first) {
+        const startsIn = Math.round((ref.start - first) / DAY);
+        metaText = calI.startsIn.replace('{n}', startsIn);
+        metaCls = 'upcoming';
+      } else {
+        metaText = calI.ended;
+        metaCls = 'ended';
+      }
       const tr = document.createElement('tr');
       tr.style.cursor = 'pointer';
-      tr.innerHTML = `<td><button type="button" class="cal-name">${esc(loc(runs[0].ev.name))}</button></td>
+      if (metaCls === 'ended') tr.className = 'cal-row-ended';
+      tr.innerHTML = `<td><button type="button" class="cal-name">${eventIconHtml(runs[0].ev, 22)}<span class="cal-name-text"><span>${esc(loc(runs[0].ev.name))}</span><span class="cal-meta ${metaCls}">${esc(metaText)}</span></span></button></td>
         ${days.map(d => {
           const run = runs.find(r => activeOn(r, d));
           const kind = run && (d === run.end ? 'ending' : run.start > first ? 'upcoming' : 'active');
-          return `<td class="day-col">${run ? `<span class="bar-cell bar-${kind}"${d < first ? ' style="opacity:0.35;"' : ''}></span>` : '<span style="opacity:0.25;">·</span>'}</td>`;
+          let cap = '';
+          if (run) {
+            const hasPrev = d > run.start && d > week;
+            const hasNext = d < run.end && d < week + 6 * DAY;
+            cap = hasPrev && hasNext ? ' bar-mid' : hasNext ? ' bar-start' : hasPrev ? ' bar-end' : '';
+          }
+          return `<td class="day-col${d === first ? ' today-col' : ''}">${run ? `<span class="bar-cell bar-${kind}${cap}"${d < first ? ' style="opacity:0.35;"' : ''}></span>` : '<span style="opacity:0.25;">·</span>'}</td>`;
         }).join('')}`;
-      tr.addEventListener('click', () => openEvent(id, runs.find(r => r.end >= first) || runs[0]));
+      tr.addEventListener('click', () => openEvent(id, ref));
       tbody.appendChild(tr);
     });
 
@@ -7833,7 +7987,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill-badge clickable purple';
-      b.textContent = `${loc(run.ev.name)} · ${namedDay(run.start)}`;
+      b.innerHTML = `${eventIconHtml(run.ev, 18)}<span>${esc(loc(run.ev.name))} · ${esc(namedDay(run.start))}</span>`;
       b.addEventListener('click', () => openEvent(run.id, run));
       laterBox.appendChild(b);
     });
@@ -7979,8 +8133,9 @@
     const endLine = e => fill('chatEnding', { e });
 
     const head = `📅${fmt(day, { weekday: 'short' }, true).toLocaleUpperCase(tx('locale'))} ${shortDay(day, true)} UTC📅`;
-    const footFull = forAlliance ? [`🌐｜${t('chatFooter')}`, GUIDE_LINK, '', `——— 🚫 ${t('chatReadOnly')} 🚫 ———`] : [];
-    const footTight = forAlliance ? [`🌐｜${t('chatFooter')}`, GUIDE_LINK, `——— 🚫 ${t('chatReadOnly')} 🚫 ———`] : [];
+    const readOnly = `🚫🚫🚫 ${t('chatReadOnly')} 🚫🚫🚫`;
+    const footFull = forAlliance ? [`🌐｜${t('chatFooter')}`, GUIDE_LINK, '', readOnly] : [];
+    const footTight = forAlliance ? [`🌐｜${t('chatFooter')}`, GUIDE_LINK, readOnly] : [];
     const rowsOf = (bests, oks, saved, ending, foot = footFull) => {
       const lines = (mark, items) => items.map(i => `${mark}｜${i}`);
       return [head, ...lines('✅', bests), ...lines('🆗', oks), ...lines('🔒', [...label, ...saved]), ...lines('🚨', ending.map(endLine)), ...foot];
@@ -8030,8 +8185,9 @@
     const soon = new Map();
     RUNS.filter(r => r.start > first && r.start <= first + 7 * DAY).forEach(r => soon.set(r.start, [...(soon.get(r.start) || []), r]));
     if (soon.size) {
-      const calFoot = forAlliance ? `🌐｜${t('chatFooter')}\n${GUIDE_LINK}\n\n——— 🚫 ${t('chatReadOnly')} 🚫 ———` : '';
-      const calFootTight = forAlliance ? `🌐｜${t('chatFooter')}\n${GUIDE_LINK}\n——— 🚫 ${t('chatReadOnly')} 🚫 ———` : '';
+      const readOnly = `🚫🚫🚫 ${t('chatReadOnly')} 🚫🚫🚫`;
+      const calFoot = forAlliance ? `🌐｜${t('chatFooter')}\n${GUIDE_LINK}\n\n${readOnly}` : '';
+      const calFootTight = forAlliance ? `🌐｜${t('chatFooter')}\n${GUIDE_LINK}\n${readOnly}` : '';
       messages.push({
         title: t('eventsStripHeading').replace(/\s*[（(].*$/, ''),
         text: chatMessage(`📆 ${t('calTitle')}`, [{ title: `🔜 ${t('chatStarts')}`, lines: true, items: [...soon].map(([day, runs]) => `${namedDay(day, true)}: ${runNames(runs).join(', ')}`) }], calFoot, calFootTight)
@@ -12468,6 +12624,7 @@
     document.querySelectorAll('[data-cal-filter]').forEach(b => {
       b.addEventListener('click', () => {
         state.calFilter = b.dataset.calFilter;
+        if (state.calFilter === 'active' && state.calWeek > 0) state.calWeek = 0;
         document.querySelectorAll('[data-cal-filter]').forEach(x => x.classList.toggle('active', x === b));
         renderCalendar();
       });

@@ -2,8 +2,15 @@ name: Daily Event Guide Sync
 
 on:
   schedule:
-    # 01:00 UTC = 09:00 AM Asia/Manila (PHT)
+    # 23:15 UTC = 07:15 AM Asia/Manila (PHT) — 45 min before 00:00 UTC game reset
+    - cron: '15 23 * * *'
+    # 01:00 UTC = 09:00 AM Asia/Manila (PHT) — post-reset catch-up for late updates
     - cron: '0 1 * * *'
+  push:
+    branches:
+      - gemini
+    paths:
+      - 'data/events.json'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +24,7 @@ concurrency:
 
 jobs:
   daily-sync:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check out gemini branch
@@ -46,7 +54,9 @@ jobs:
         run: |
           set +e
           TODAY_UTC=$(date -u +%Y-%m-%d)
+          TIME_UTC=$(date -u +%H:%M)
           echo "today=$TODAY_UTC" >> "$GITHUB_OUTPUT"
+          echo "time_utc=$TIME_UTC" >> "$GITHUB_OUTPUT"
 
           python3 tools/update_calendar.py > /tmp/update_report.txt 2>&1
           UPDATE_RC=$?
@@ -58,13 +68,13 @@ jobs:
             exit 0
           fi
 
-          python3 tools/validate_data.py > /tmp/validate_report.txt 2>&1
+          python3 tools/validate_data.py --allow-new > /tmp/validate_report.txt 2>&1
           VAL_RC=$?
           cat /tmp/validate_report.txt
 
           if [ "$VAL_RC" -ne 0 ]; then
             echo "status=failed" >> "$GITHUB_OUTPUT"
-            echo "reason=validate_data.py reported errors (likely a new event needing 13-language details in data/events.json)" >> "$GITHUB_OUTPUT"
+            echo "reason=validate_data.py reported errors" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -156,6 +166,7 @@ jobs:
           SYNC_REASON: ${{ steps.sync.outputs.reason }}
           SYNC_PUBLISHED: ${{ steps.sync.outputs.published }}
           TODAY_UTC: ${{ steps.sync.outputs.today }}
+          TIME_UTC: ${{ steps.sync.outputs.time_utc }}
           PAGES_BUILD_OK: ${{ steps.pages_build.outputs.ok }}
           PAGES_BUILD_ERROR: ${{ steps.pages_build.outputs.error }}
           LIVE_OK: ${{ steps.verify_live.outputs.live_ok }}
@@ -173,6 +184,7 @@ jobs:
             const reason = process.env.SYNC_REASON || '';
             const published = process.env.SYNC_PUBLISHED === 'true';
             const today = process.env.TODAY_UTC;
+            const timeUtc = process.env.TIME_UTC || 'UTC';
             const liveFailed = status === 'ok' && published && process.env.LIVE_OK !== 'true';
 
             const hasEventDiff = /^\s+(ADDED|REMOVED):/m.test(report);
@@ -182,6 +194,7 @@ jobs:
               /CHANGED GUIDE PAGES .*?: (?!none$)/m,
               /UNREADABLE GUIDE PAGES .*?: (?!none$)/m
             ].some(re => re.test(report));
+            const hasValWarnings = /^WARNING:/m.test(valReport);
 
             // Stay silent when everything passed and only checked date or visible weeks rolled over.
             if (status === 'ok' && !liveFailed && !hasEventDiff && !hasAttention) {
@@ -191,15 +204,15 @@ jobs:
 
             const failed = status !== 'ok' || liveFailed;
             const headline = failed
-              ? `Daily run, 9:00 AM — Failed (${today})`
-              : `Daily run, 9:00 AM — Event updates (${today})`;
+              ? `Daily Event Sync — Failed (${today} ${timeUtc} UTC)`
+              : `Daily Event Sync — Event updates (${today} ${timeUtc} UTC)`;
 
             const pagesErr = process.env.PAGES_BUILD_OK === 'false'
               ? ` (Pages build request failed: ${process.env.PAGES_BUILD_ERROR || 'unknown error'})`
               : '';
 
             const sections = [
-              `Daily run, 9:00 AM (${today} UTC)`,
+              `Daily Event Sync (${today} ${timeUtc} UTC · trigger: \`${context.eventName}\`)`,
               '',
               failed
                 ? `**Status:** Failed — ${liveFailed ? `live \`guide.oxpro.stream/data/calendar.json\` still showed \`${process.env.LIVE_DATE}\` instead of \`${today}\`${pagesErr}.` : reason}`
@@ -211,14 +224,14 @@ jobs:
               '```'
             ];
 
-            if (valReport && status !== 'ok') {
+            if (valReport && (status !== 'ok' || hasValWarnings)) {
               sections.push('### Validation Output', '```', valReport, '```');
             }
             if ((p1Report || p2Report) && reason.includes('check_page.js')) {
               sections.push('### Page Check Output', '```', [p1Report, p2Report].filter(Boolean).join('\n\n'), '```');
             }
             if (hasAttention) {
-              sections.push('', '> **Action needed:** New or changed event details/guides were flagged above. Ask Gemini to add or update the 13-language entries in `data/events.json` (falling back to `https://www.whiteoutsurvival.wiki/event` if WoS Guru is missing or incomplete).');
+              sections.push('', '> **Action needed:** New or changed event details/guides were flagged above. Dates for new events were published live with fallback titles; ask Gemini to add or update the 13-language entries in `data/events.json` (falling back to `https://www.whiteoutsurvival.wiki/event` if WoS Guru is missing or incomplete).');
             }
 
             await github.rest.issues.create({

@@ -1,7 +1,7 @@
 {
  "state": "2931",
  "source": "https://wosguru.com/events",
- "checked": "2026-12-29",
+ "checked": "2026-12-31",
  "weeks": [
   "2026-12-28",
   "2027-01-04",
@@ -55,6 +55,11 @@
    "end": "2027-01-03"
   },
   {
+   "id": "vault-of-enigma",
+   "start": "2026-12-28",
+   "end": "2027-01-03"
+  },
+  {
    "id": "frostfire-mine",
    "start": "2026-12-29",
    "end": "2026-12-29"
@@ -80,9 +85,24 @@
    "end": "2027-01-02"
   },
   {
+   "id": "new-year-event",
+   "start": "2026-12-31",
+   "end": "2027-01-04"
+  },
+  {
+   "id": "mergeventure",
+   "start": "2027-01-01",
+   "end": "2027-01-03"
+  },
+  {
    "id": "svsbattle",
    "start": "2027-01-02",
    "end": "2027-01-02"
+  },
+  {
+   "id": "mercenary",
+   "start": "2027-01-02",
+   "end": "2027-01-04"
   },
   {
    "id": "transfer-pre",
@@ -211,7 +231,8 @@
   "/mercenary": "cff4dfc283645b25",
   "/snowbusters": "27938631b210c894",
   "/foundry-battle": "b518e6977ddf5d82",
-  "/iwl": "5b0bb68450301b72",
-  "/crazy-joe": "1d8163d0ddc84003"
+  "/iwl": "84cf3f5be79f702e",
+  "/crazy-joe": "1d8163d0ddc84003",
+  "/new-year-event": "fb8726a6b04bd41e"
  }
 }

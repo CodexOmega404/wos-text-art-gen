@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Check data/calendar.json and data/events.json before publishing.
 
-Usage: python3 tools/validate_data.py
+Usage: python3 tools/validate_data.py [--allow-new]
 Exit code 0 = safe to publish, 1 = errors that must be fixed first.
+With --allow-new, calendar runs missing from events.json warn instead of failing
+when they carry a fallback title from update_calendar.py.
 """
 import datetime as dt
 import json
@@ -13,6 +15,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / 'data'
 LANGS = ['en', 'ko', 'zh', 'ja', 'es', 'pt', 'tr', 'ar', 'id', 'de', 'fr', 'it', 'ru']
 errors = []
+warnings = []
 
 
 def numbers(value):
@@ -98,6 +101,7 @@ def check_buildings(buildings):
 
 
 def main():
+    allow_new = '--allow-new' in sys.argv
     calendar = json.loads((DATA / 'calendar.json').read_text('utf-8'))
     data = json.loads((DATA / 'events.json').read_text('utf-8'))
     events, guides, actions = data['events'], data['guides'], data['actions']
@@ -109,7 +113,10 @@ def main():
     for run in calendar['runs']:
         check_run(f'calendar {run["id"]}', run.get('start'), run.get('end'))
         if run['id'] not in events:
-            errors.append(f'calendar {run["id"]}: no entry in events.json')
+            if allow_new and isinstance(run.get('title'), str) and run['title'].strip():
+                warnings.append(f'calendar {run["id"]}: no entry in events.json yet (using fallback title "{run["title"]}")')
+            else:
+                errors.append(f'calendar {run["id"]}: no entry in events.json')
     seen = {(run['id'], run['start']) for run in calendar['runs']}
     if len(seen) != len(calendar['runs']):
         errors.append('calendar.json: duplicate runs')
@@ -146,6 +153,8 @@ def main():
 
     for name, event in events.items():
         check_text(f'event {name}', event['name'])
+        if 'image' in event and not (DATA.parent / event['image']).is_file():
+            errors.append(f'event {name}: no picture at {event["image"]}')
         if 'tip' in event:
             check_text(f'event {name} tip', event['tip'])
         for i, line in enumerate(event.get('summary', [])):
@@ -206,10 +215,13 @@ def main():
     check_research(json.loads((DATA / 'research.json').read_text(encoding='utf-8')))
     check_buildings(json.loads((DATA / 'buildings.json').read_text(encoding='utf-8'))['buildings'])
 
+    for line in warnings:
+        print('WARNING:', line)
     for line in errors:
         print('ERROR:', line)
+    warn_note = f', {len(warnings)} warnings' if warnings else ''
     print(f'{len(events)} events, {len(guides)} guides, {len(actions)} actions, {len(calendar["runs"])} dates: '
-          f'{len(errors)} errors')
+          f'{len(errors)} errors{warn_note}')
     return 1 if errors else 0
 
 

@@ -16,6 +16,7 @@
     "it": "Mobilitazione Alleanza",
     "ru": "Мобилизация альянса"
    },
+   "image": "images/events/mobilization.webp",
    "guide": "mobilization"
   },
   "canyon": {
@@ -34,6 +35,7 @@
     "it": "Scontro nel Canyon",
     "ru": "Битва в каньоне"
    },
+   "image": "images/events/canyon.webp",
    "guide": "canyon-clash"
   },
   "foundry": {
@@ -52,6 +54,7 @@
     "it": "Battaglia della Fonderia",
     "ru": "Битва за литейную"
    },
+   "image": "images/events/foundry.webp",
    "guide": "foundry"
   },
   "winter-festivities": {
@@ -70,6 +73,7 @@
     "it": "Festività Invernali",
     "ru": "Зимний праздник"
    },
+   "image": "images/events/winter-festivities.webp",
    "hidden": true
   },
   "christmas-symphony": {
@@ -561,6 +565,7 @@
     "it": "Gara di Armamenti",
     "ru": "Состязание вооружений"
    },
+   "image": "images/events/armament-competition.webp",
    "pointsBy": "alliance",
    "targets": [
     [
@@ -645,6 +650,7 @@
     "it": "Progetto Ufficiali",
     "ru": "Проект офицера"
    },
+   "image": "images/events/officer-project.webp",
    "pointsBy": "alliance",
    "targets": [
     [
@@ -712,7 +718,8 @@
     "fr": "Arène d’expédition",
     "it": "Arena di Spedizione",
     "ru": "Арена экспедиции"
-   }
+   },
+   "image": "images/events/arena.webp"
   },
   "svsprep": {
    "name": {
@@ -730,6 +737,7 @@
     "it": "Preparazione Stato contro Stato",
     "ru": "Подготовка к Битве штатов"
    },
+   "image": "images/events/svs.webp",
    "guide": "svs",
    "stages": [
     {
@@ -1443,6 +1451,7 @@
     "it": "Battaglia del castello Stato contro Stato",
     "ru": "Битва за замок (Битва штатов)"
    },
+   "image": "images/events/svs.webp",
    "guide": "svs"
   },
   "iwl-signup": {
@@ -1461,6 +1470,7 @@
     "it": "Iscrizione IWL",
     "ru": "Регистрация в Лигу Ледяного Огня"
    },
+   "image": "images/events/iwl.webp",
    "guide": "iwl"
   },
   "iwl": {
@@ -1479,6 +1489,7 @@
     "it": "Turni IWL",
     "ru": "Раунды Лиги Ледяного Огня"
    },
+   "image": "images/events/iwl.webp",
    "guide": "iwl"
   },
   "crazyjoe": {
@@ -1497,6 +1508,7 @@
     "it": "Crazy Joe",
     "ru": "Безумный Джо"
    },
+   "image": "images/events/crazyjoe.webp",
    "guide": "crazy-joe"
   },
   "transfer-pre": {
@@ -1515,6 +1527,7 @@
     "it": "Pre-trasferimento",
     "ru": "Предварительный перенос"
    },
+   "image": "images/events/transfer.webp",
    "guide": "transfer"
   },
   "transfer-invite": {
@@ -1533,6 +1546,7 @@
     "it": "Trasferimento su invito",
     "ru": "Перенос по приглашению"
    },
+   "image": "images/events/transfer.webp",
    "guide": "transfer"
   },
   "transfer-open": {
@@ -1551,6 +1565,7 @@
     "it": "Trasferimento aperto",
     "ru": "Открытый перенос"
    },
+   "image": "images/events/transfer.webp",
    "guide": "transfer"
   },
   "showdown": {
@@ -1569,6 +1584,7 @@
     "it": "Resa dei conti tra Alleanze",
     "ru": "Противостояние альянсов"
    },
+   "image": "images/events/showdown.webp",
    "guide": "showdown",
    "stageWord": "day",
    "stages": [
@@ -2033,6 +2049,7 @@
     "it": "Re del Campo di Ghiaccio",
     "ru": "Король ледяного поля"
    },
+   "image": "images/events/koi.webp",
    "guide": "koi",
    "stageWord": "day",
    "stages": [
@@ -2414,7 +2431,8 @@
     "fr": "Château Solaire",
     "it": "Castello di Fuoco Solare",
     "ru": "Замок Солнечного Огня"
-   }
+   },
+   "image": "images/events/suncastle.webp"
   },
   "ac-signup": {
    "name": {
@@ -2432,6 +2450,7 @@
     "it": "Iscrizione al Campionato dell'Alleanza",
     "ru": "Регистрация в Чемпионате альянсов"
    },
+   "image": "images/events/ac.webp",
    "guide": "ac"
   },
   "ac-battles": {
@@ -2450,6 +2469,7 @@
     "it": "Battaglie del Campionato dell'Alleanza",
     "ru": "Битвы Чемпионата альянсов"
    },
+   "image": "images/events/ac.webp",
    "guide": "ac"
   },
   "fortress": {
@@ -2468,6 +2488,7 @@
     "it": "Strutture e Battaglie della Fortezza",
     "ru": "Битвы за объекты и крепости"
    },
+   "image": "images/events/fortress.webp",
    "guide": "fortress"
   },
   "frostdragon": {
@@ -2486,6 +2507,7 @@
     "it": "Tiranno Drago del Gelo",
     "ru": "Тиран Ледяного Дракона"
    },
+   "image": "images/events/fdt.webp",
    "guide": "frostdragon"
   },
   "treasure-hunt": {
@@ -2504,6 +2526,7 @@
     "it": "Caccia al Tesoro & Fortuna Gelida",
     "ru": "Поиск сокровищ и Морозная удача"
    },
+   "image": "images/events/frosty-fortune.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2586,6 +2609,7 @@
     "it": "Stato di Potere: Abbinamento",
     "ru": "Битва штатов: подбор соперника"
    },
+   "image": "images/events/state-of-power.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2625,6 +2649,7 @@
     "it": "Sala degli Eroi",
     "ru": "Зал героев"
    },
+   "image": "images/events/hall-of-heroes.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2733,6 +2758,7 @@
     "it": "Fiamma e Zanne",
     "ru": "Пламя и клыки"
    },
+   "image": "images/events/flame-and-fangs.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2825,6 +2851,7 @@
     "it": "Ruota della Fortuna",
     "ru": "Колесо удачи"
    },
+   "image": "images/events/lucky-wheel.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2864,6 +2891,7 @@
     "it": "Sconfiggi Bestie Vicine",
     "ru": "Победить ближайших зверей"
    },
+   "image": "images/events/nearby-beasts.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2906,6 +2934,7 @@
     "it": "Emporio dell'Enigma",
     "ru": "Лавка загадок"
    },
+   "image": "images/events/emporium-of-enigma.webp",
    "by": "alliance",
    "runs": [
     [
@@ -2983,6 +3012,7 @@
     "it": "Prestigio Mercenario",
     "ru": "Престиж наёмников"
    },
+   "image": "images/events/mercenary-prestige.webp",
    "guide": "mercenary"
   },
   "snowbusters": {
@@ -3001,6 +3031,7 @@
     "it": "Spazzaneve",
     "ru": "Охотники за снегом"
    },
+   "image": "images/events/snowbusters.webp",
    "guide": "snowbusters"
   },
   "fishing": {
@@ -3019,6 +3050,7 @@
     "it": "Torneo di Pesca",
     "ru": "Турнир по рыбалке"
    },
+   "image": "images/events/fishing-tournament.webp",
    "guide": "fishing"
   },
   "state-of-power": {
@@ -3037,6 +3069,7 @@
     "it": "State of Power",
     "ru": "Битва штатов"
    },
+   "image": "images/events/state-of-power.webp",
    "guide": "svs"
   },
   "frostfire-mine": {
@@ -3055,6 +3088,7 @@
     "it": "Miniera Gelofuoco",
     "ru": "Шахта Морозного Огня"
    },
+   "image": "images/events/frostfire-mine.webp",
    "guide": "frostfire-mine"
   },
   "vault-of-enigma": {
@@ -3073,6 +3107,7 @@
     "it": "Caveau dell’Enigma",
     "ru": "Хранилище загадок"
    },
+   "image": "images/events/vault-of-enigma.webp",
    "summary": [
     {
      "en": "A 7-day solo event that returns every 28 days. One pack unlocks each day, and each pack can be purchased once during the run.",
@@ -3128,7 +3163,12 @@
     "it": "Impresa Gloriosa",
     "ru": "Славное начинание"
    },
-   "guide": "new-year-event"
+   "image": "images/events/glorious-endeavor.webp",
+   "guide": "new-year-event",
+   "daily": {
+    "beast": "beasts",
+    "ekey": "epic"
+   }
   },
   "mergeventure": {
    "name": {
@@ -3146,6 +3186,7 @@
     "it": "Avventura Fusione",
     "ru": "Приключение слияния"
    },
+   "image": "images/events/mergeventure.webp",
    "summary": [
     {
      "en": "A grid-merging minigame on Jessie's Dream Farm where you spend Merge Energy to spawn, combine, and match items to free buried pieces and clear fog.",
@@ -6146,19 +6187,19 @@
     "ru": "Добавлены детали для Хранилища загадок, Славного начинания и Приключения слияния"
    },
    {
-    "en": "Renamed Upcoming Calendar tab to Upcoming Events",
-    "ko": "예정 이벤트 일정 탭 이름을 예정 이벤트로 변경했습니다",
-    "zh": "将“即将到来日历”标签页更名为“即将到来活动”",
-    "ja": "タブ名を「イベント予定表」から「今後のイベント」に変更しました",
-    "es": "Se renombró la pestaña Calendario a Próximos Eventos",
-    "pt": "Aba Calendário renomeada para Próximos Eventos",
-    "tr": "Etkinlik Takvimi sekmesi Yaklaşan Etkinlikler olarak yeniden adlandırıldı",
-    "ar": "تمت إعادة تسمية تبويب تقويم الفعاليات إلى الفعاليات القادمة",
-    "id": "Tab Kalender Acara diubah namanya menjadi Acara Mendatang",
-    "de": "Tab Event-Kalender in Kommende Events umbenannt",
-    "fr": "L’onglet Calendrier a été renommé en Événements à venir",
-    "it": "Scheda Calendario Eventi rinominata in Prossimi Eventi",
-    "ru": "Вкладка «Календарь событий» переименована в «Предстоящие события»"
+    "en": "Renamed Upcoming Calendar tab to Event Calendar",
+    "ko": "예정 캘린더 탭 이름을 이벤트 캘린더로 변경했습니다",
+    "zh": "将“即将到来日历”标签页更名为“活动日历”",
+    "ja": "「今後のカレンダー」タブを「イベントカレンダー」に名称変更しました",
+    "es": "Se renombró la pestaña Calendario a Calendario de Eventos",
+    "pt": "Aba Calendário renomeada para Calendário de Eventos",
+    "tr": "Yaklaşan Takvim sekmesi Etkinlik Takvimi olarak değiştirildi",
+    "ar": "تمت إعادة تسمية تبويب التقويم إلى تقويم الفعاليات",
+    "id": "Tab Kalender Mendatang diubah namanya menjadi Kalender Acara",
+    "de": "Tab Kalender in Event-Kalender umbenannt",
+    "fr": "Onglet Calendrier renommé en Calendrier des Événements",
+    "it": "Scheda Calendario rinominata in Calendario Eventi",
+    "ru": "Вкладка календаря переименована в «Календарь событий»"
    },
    {
     "en": "Added Official Web Store Daily Check-In reminder and claim guide",
