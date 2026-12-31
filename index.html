@@ -1209,6 +1209,9 @@
     font-size: 13px; font-weight: 600; cursor: pointer; min-height: 42px;
   }
   .btn-green { background: var(--accent-green); color: #FFFFFF; border-color: var(--accent-green); }
+  .btn-discord { background: #5865F2; color: #FFFFFF; border-color: #5865F2; }
+  .btn-discord:hover { filter: brightness(0.94); }
+  .chat-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .chat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; }
   .chat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -3768,6 +3771,20 @@
     fr: { active: "Événements Actifs", spend: "Événements Ressources", all: "Tous les Événements", endsToday: "Finit aujourd’hui", daysLeft: "{n}j restants", startsIn: "Dans {n}j", ended: "Terminé", legActive: "Actif", legLast: "Dernier jour", legUpcoming: "À venir", empty: "Aucun événement correspondant cette semaine." },
     it: { active: "Eventi Attivi", spend: "Eventi Risorse", all: "Tutti gli Eventi", endsToday: "Finisce oggi", daysLeft: "{n}g rimasti", startsIn: "Tra {n}g", ended: "Concluso", legActive: "Attivo", legLast: "Ultimo giorno", legUpcoming: "In arrivo", empty: "Nessun evento corrispondente questa settimana." },
     ru: { active: "Активные события", spend: "События ресурсов", all: "Все события", endsToday: "Конец сегодня", daysLeft: "Ост. {n}д", startsIn: "Через {n}д", ended: "Завершено", legActive: "Активно", legLast: "Последний день", legUpcoming: "Скоро", empty: "На этой неделе нет подходящих событий." }
+  };
+
+  /* Localized labels for the Discord copy button and live-updates footer on the AVG Event Guide Update card. */
+  const DISCORD_COPY_I18N = {
+    en: "Copy for Discord", ko: "Discord용 복사", zh: "复制到 Discord", ja: "Discord用にコピー",
+    es: "Copiar para Discord", pt: "Copiar para Discord", tr: "Discord için Kopyala", ar: "نسخ إلى Discord",
+    id: "Salin untuk Discord", de: "Für Discord kopieren", fr: "Copier pour Discord", it: "Copia per Discord", ru: "Скопировать для Discord"
+  };
+  const UPDATE_LIVE_I18N = {
+    en: "To see the updates live, go here:", ko: "실시간 업데이트를 보려면 여기로 이동하세요:", zh: "查看实时更新请前往这里：",
+    ja: "最新の更新はこちらで確認できます：", es: "Para ver las novedades en vivo, entra aquí:", pt: "Para ver as novidades ao vivo, acesse aqui:",
+    tr: "Güncellemeleri canlı görmek için buraya gidin:", ar: "لمشاهدة التحديثات مباشرة، انتقل إلى هنا:", id: "Untuk melihat pembaruan secara langsung, buka di sini:",
+    de: "Um die Updates live zu sehen, geh hierhin:", fr: "Pour voir les mises à jour en direct, rendez-vous ici :", it: "Per vedere gli aggiornamenti dal vivo, vai qui:",
+    ru: "Чтобы увидеть обновления вживую, перейдите сюда:"
   };
 
   /* Texts of the Refined Fire Crystal calculator. `paces` names the weekly plans in RFC_PACES, in order. */
@@ -8219,11 +8236,29 @@
      It carries the date of the update, so an older one never reads as today's. docs/DAILY_UPDATE.md says when to rewrite it. */
   const GUIDE_LINK = 'is.gd/avg_event';
   const TOOLKIT_LINK = 'is.gd/avg_toolkit';
+  function discordItemEmoji(item) {
+    const s = (item && item.en ? item.en : '').toLowerCase();
+    if (/calendar|schedule|date|tab|rename/.test(s)) return '🗓️';
+    if (/web store|check-?in|claim|shop|gift|reward/.test(s)) return '🎁';
+    if (/icon|badge|visual|filter|header|layout|ui/.test(s)) return '🎨';
+    if (/fix|bug|sync|accuracy|broken/.test(s)) return '🛠️';
+    if (/point|calculator|svs|target|matrix/.test(s)) return '📊';
+    if (/chat|discord|message|inbox/.test(s)) return '💬';
+    if (/added|new|detail|guide/.test(s)) return '🆕';
+    return '✨';
+  }
+  function discordUpdateText(date) {
+    const live = UPDATE_LIVE_I18N[currentLang] || UPDATE_LIVE_I18N.en;
+    const items = DATA.update.items.map(i => `> ${discordItemEmoji(i)} ${loc(i)}`).join('\n');
+    return `## 📢 ${t('updateTitle')} — ${date}\n\n${items}\n\n🌐 **${live}**\n• [${GUIDE_LINK}](<https://${GUIDE_LINK}>)\n\n🧰 **${t('updateTools')}**\n• [${TOOLKIT_LINK}](<https://${TOOLKIT_LINK}>)`;
+  }
   function updateMessage() {
     const date = fmt(dayOf(DATA.update.date), { month: 'short', day: 'numeric' }, true);
+    const live = UPDATE_LIVE_I18N[currentLang] || UPDATE_LIVE_I18N.en;
     return {
       title: `${t('updateTitle')} — ${date}`,
-      text: `${t('updateTitle')} (${date})\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${t('chatFooter')} ${GUIDE_LINK}\n\n${t('updateTools')}\n${TOOLKIT_LINK}`,
+      text: `${t('updateTitle')} (${date})\n${DATA.update.items.map(i => `• ${loc(i)}`).join('\n')}\n\n${live}\n• ${GUIDE_LINK}\n\n${t('updateTools')}\n• ${TOOLKIT_LINK}`,
+      discord: discordUpdateText(date),
       inbox: true
     };
   }
@@ -8249,6 +8284,7 @@
       if (msg.inbox) pre.dataset.inbox = '';
       if (msg.preview) pre.dir = 'ltr';
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'btn btn-green';
       btn.textContent = t(msg.inbox ? 'copyInbox' : 'copyBtn');
       btn.addEventListener('click', () => copyText(msg.text));
@@ -8258,7 +8294,20 @@
         note.textContent = msg.note;
         card.appendChild(note);
       }
-      card.appendChild(btn);
+      if (msg.discord) {
+        const actions = document.createElement('div');
+        actions.className = 'chat-actions';
+        const dBtn = document.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = 'btn btn-discord';
+        dBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0c-.16-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04c-1.7.29-3.34.81-4.89 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span>${esc(DISCORD_COPY_I18N[currentLang] || DISCORD_COPY_I18N.en)}</span>`;
+        dBtn.addEventListener('click', () => copyText(msg.discord));
+        actions.appendChild(btn);
+        actions.appendChild(dBtn);
+        card.appendChild(actions);
+      } else {
+        card.appendChild(btn);
+      }
       container.appendChild(card);
     });
   }
